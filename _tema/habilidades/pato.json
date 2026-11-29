@@ -6187,6 +6187,366 @@
      ]
     }
    }
+  ],
+  "ab9579db": [
+   {
+    "t": "Reconheceu tecido de granulação como o achado do infarto no 10º dia.",
+    "tag": "Infarto no 10º dia",
+    "open": {
+     "p": "O que se vê no miocárdio infartado por volta do 10º dia?",
+     "r": "Tecido de granulação, com colágeno frouxo, neovascularização e macrófagos.",
+     "chaves": [
+      "granulação",
+      "neovascularização"
+     ]
+    }
+   },
+   {
+    "t": "Ordenou as fases histológicas do infarto no tempo.",
+    "tag": "Cronologia do infarto",
+    "open": {
+     "p": "Quando aparecem neutrófilos e quando aparece a fibrose densa no infarto?",
+     "r": "Neutrófilos do 1º ao 3º dia; fibrose densa só depois de semanas (cerca de 2 meses).",
+     "chaves": [
+      "1º ao 3º dia",
+      "semanas"
+     ]
+    }
+   }
+  ],
+  "769a97c1": [
+   {
+    "t": "Identificou a ativação simpática como motor do ciclo vicioso da IC.",
+    "tag": "Simpático na IC",
+    "open": {
+     "p": "Qual o efeito da ativação simpática mantida na insuficiência cardíaca?",
+     "r": "Mais norepinefrina, vasoconstrição e resistência periférica, aumentando a pós-carga do coração que já falha.",
+     "chaves": [
+      "norepinefrina",
+      "pós-carga"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que a vasopressina retém água na IC.",
+    "tag": "Vasopressina",
+    "open": {
+     "p": "Na insuficiência cardíaca, a vasopressina promove diurese?",
+     "r": "Não. Retém água e piora a congestão.",
+     "chaves": [
+      "retém água"
+     ]
+    }
+   }
+  ],
+  "7ebdc688": [
+   {
+    "t": "Reconheceu a cardiopatia chagásica pela lesão vorticilar e fibrose.",
+    "tag": "Chagas cardíaco",
+    "open": {
+     "p": "Lesão vorticilar, dilatação das 4 câmaras e fibrose em paciente do norte de Minas sugerem o quê?",
+     "r": "Cardiopatia chagásica crônica.",
+     "chaves": [
+      "chagásica"
+     ]
+    }
+   },
+   {
+    "t": "Definiu a forma indeterminada da doença de Chagas.",
+    "tag": "Forma indeterminada",
+    "open": {
+     "p": "O que define a forma indeterminada da doença de Chagas?",
+     "r": "Sorologia positiva, sem sintomas, com ECG e radiografia normais.",
+     "chaves": [
+      "ECG normal",
+      "sorologia"
+     ]
+    }
+   }
+  ],
+  "bfbcb85a": [
+   {
+    "t": "Associou a febre reumática aguda à resposta Th1.",
+    "tag": "Febre reumática Th1",
+    "open": {
+     "p": "Que tipo de resposta imune predomina na febre reumática aguda?",
+     "r": "Th1, com formação dos nódulos de Aschoff.",
+     "chaves": [
+      "Th1",
+      "Aschoff"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou os agentes da endocardite aguda e subaguda.",
+    "tag": "Aguda × subaguda",
+    "open": {
+     "p": "Qual agente causa endocardite aguda e qual causa subaguda?",
+     "r": "Aguda: Staphylococcus aureus. Subaguda: Streptococcus viridans.",
+     "chaves": [
+      "aureus",
+      "viridans"
+     ]
+    }
+   }
+  ],
+  "36aff39a": [
+   {
+    "t": "Relacionou êmbolos sépticos a aneurismas micóticos na endocardite.",
+    "tag": "Aneurisma micótico",
+    "open": {
+     "p": "Como a endocardite causa aneurismas micóticos?",
+     "r": "Êmbolos sépticos das vegetações se alojam em artérias e causam vasculite com dilatação da parede.",
+     "chaves": [
+      "êmbolos sépticos",
+      "vasculite"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o dano multissistêmico pela embolização da endocardite.",
+    "tag": "Embolização sistêmica",
+    "open": {
+     "p": "Que órgãos sofrem com a embolização da endocardite do lado esquerdo?",
+     "r": "Rim, baço, SNC e outros, com infartos e abscessos.",
+     "chaves": [
+      "rim",
+      "baço",
+      "SNC"
+     ]
+    }
+   }
+  ],
+  "ce9b30e6": [
+   {
+    "t": "Listou cirurgia, imobilização, neoplasia e trombofilia como fatores de risco do TEP.",
+    "tag": "Fatores de risco do TEP",
+    "open": {
+     "p": "Cite fatores de risco estabelecidos para tromboembolismo pulmonar.",
+     "r": "Cirurgia ou trauma recente, imobilização, neoplasia maligna e trombofilias.",
+     "chaves": [
+      "cirurgia",
+      "imobilização",
+      "trombofilias"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou os fatores de risco do TEP à tríade de Virchow.",
+    "tag": "Tríade de Virchow",
+    "open": {
+     "p": "Quais os três componentes da tríade de Virchow?",
+     "r": "Estase, lesão endotelial e hipercoagulabilidade.",
+     "chaves": [
+      "estase",
+      "lesão endotelial",
+      "hipercoagulabilidade"
+     ]
+    }
+   }
+  ],
+  "740100c": [
+   {
+    "t": "Explicou o infarto pulmonar hemorrágico pela dupla circulação.",
+    "tag": "Dupla circulação",
+    "open": {
+     "p": "Por que o infarto pulmonar é hemorrágico?",
+     "r": "As artérias brônquicas continuam levando sangue ao território isquêmico.",
+     "chaves": [
+      "artérias brônquicas"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que a maioria dos êmbolos pulmonares não causa infarto.",
+    "tag": "Embolia sem infarto",
+    "open": {
+     "p": "Toda embolia pulmonar causa infarto?",
+     "r": "Não. A circulação brônquica costuma evitar o infarto, que é mais provável com circulação já prejudicada (IC).",
+     "chaves": [
+      "circulação brônquica",
+      "não"
+     ]
+    }
+   }
+  ],
+  "c0400f8a": [
+   {
+    "t": "Reconheceu atelectasia obstrutiva por aspiração de corpo estranho.",
+    "tag": "Atelectasia obstrutiva",
+    "open": {
+     "p": "Macicez, murmúrio abolido e frêmito ausente em paciente com paralisia cerebral sugerem o quê?",
+     "r": "Atelectasia por obstrução brônquica, como na aspiração de corpo estranho.",
+     "chaves": [
+      "obstrução",
+      "corpo estranho"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou atelectasia de consolidação pelo frêmito.",
+    "tag": "Frêmito",
+    "open": {
+     "p": "Como fica o frêmito tóraco-vocal na consolidação e na atelectasia obstrutiva?",
+     "r": "Aumentado na consolidação; diminuído ou abolido na atelectasia obstrutiva.",
+     "chaves": [
+      "aumentado",
+      "abolido"
+     ]
+    }
+   }
+  ],
+  "222a56dc": [
+   {
+    "t": "Reconheceu abscesso pulmonar por embolia séptica da endocardite tricúspide.",
+    "tag": "Embolia séptica",
+    "open": {
+     "p": "Endocardite tricúspide com cavitação purulenta no pulmão sugere o quê?",
+     "r": "Abscesso pulmonar por embolia séptica de fragmentos da vegetação.",
+     "chaves": [
+      "abscesso",
+      "embolia séptica"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou abscesso pulmonar de empiema.",
+    "tag": "Abscesso × empiema",
+    "open": {
+     "p": "Qual a diferença entre abscesso pulmonar e empiema?",
+     "r": "Abscesso é cavidade com pus no parênquima; empiema é pus no espaço pleural.",
+     "chaves": [
+      "parênquima",
+      "pleural"
+     ]
+    }
+   }
+  ],
+  "893bb892": [
+   {
+    "t": "Reconheceu o tumor de Pancoast pela dor no ombro com síndrome de Horner.",
+    "tag": "Tumor de Pancoast",
+    "open": {
+     "p": "Tumor apical com dor no ombro e síndrome de Horner tem que nome?",
+     "r": "Tumor de Pancoast (do sulco superior).",
+     "chaves": [
+      "Pancoast"
+     ]
+    }
+   },
+   {
+    "t": "Explicou a síndrome de Horner pela invasão da cadeia simpática cervical.",
+    "tag": "Síndrome de Horner",
+    "open": {
+     "p": "Por que o tumor de Pancoast causa síndrome de Horner?",
+     "r": "Invade a cadeia simpática cervical, causando ptose, miose e anidrose.",
+     "chaves": [
+      "simpática",
+      "miose"
+     ]
+    }
+   }
+  ],
+  "d5429693": [
+   {
+    "t": "Identificou o carcinoma de células escamosas como o tumor mais comum da laringe.",
+    "tag": "CEC da laringe",
+    "open": {
+     "p": "Qual o tipo histológico mais comum do câncer de laringe?",
+     "r": "Carcinoma de células escamosas, cerca de 95% dos casos.",
+     "chaves": [
+      "escamosas",
+      "95%"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou o tumor supraglótico a sintomas tardios.",
+    "tag": "Supraglote",
+    "open": {
+     "p": "Por que o tumor supraglótico dá sintomas mais tarde que o glótico?",
+     "r": "Não atinge as cordas vocais no início, então a rouquidão demora; tem mais metástases linfonodais.",
+     "chaves": [
+      "cordas vocais",
+      "metástases"
+     ]
+    }
+   }
+  ],
+  "ff030d1c": [
+   {
+    "t": "Relacionou padrão glandular no ápice pulmonar ao adenocarcinoma.",
+    "tag": "Adenocarcinoma periférico",
+    "open": {
+     "p": "Qual tipo de câncer de pulmão forma glândulas e costuma ser periférico?",
+     "r": "O adenocarcinoma, que costuma surgir na periferia do pulmão.",
+     "chaves": [
+      "adenocarcinoma"
+     ]
+    }
+   },
+   {
+    "t": "Explicou a dor no braço do Pancoast pela invasão do plexo braquial.",
+    "tag": "Plexo braquial",
+    "open": {
+     "p": "Por que o tumor de Pancoast causa dor no ombro e no braço?",
+     "r": "Porque infiltra o plexo braquial, logo acima do ápice pulmonar.",
+     "chaves": [
+      "plexo braquial"
+     ]
+    }
+   }
+  ],
+  "bf2db98": [
+   {
+    "t": "Lembrou que o câncer de laringe é quase sempre escamoso.",
+    "tag": "Histologia da laringe",
+    "open": {
+     "p": "O câncer de laringe costuma ser adenocarcinoma ou carcinoma escamoso?",
+     "r": "Carcinoma de células escamosas, em cerca de 95% dos casos.",
+     "chaves": [
+      "escamosas"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou o tumor glótico, de sintomas precoces, do supraglótico.",
+    "tag": "Glote × supraglote",
+    "open": {
+     "p": "Qual tumor de laringe dá rouquidão precoce e qual dá sintomas tardios?",
+     "r": "O glótico dá rouquidão precoce; o supraglótico dá sintomas tardios e mais metástases.",
+     "chaves": [
+      "glótico",
+      "supraglótico"
+     ]
+    }
+   }
+  ],
+  "909cea70": [
+   {
+    "t": "Reconheceu ortopneia e crepitações basais como sinais de IC esquerda.",
+    "tag": "IC esquerda",
+    "open": {
+     "p": "Ortopneia que melhora ao sentar e crepitações basais sugerem o quê?",
+     "r": "Insuficiência cardíaca esquerda, com congestão pulmonar.",
+     "chaves": [
+      "esquerda",
+      "congestão pulmonar"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou o baixo débito da IC esquerda à hipoperfusão renal e cerebral.",
+    "tag": "Baixo débito",
+    "open": {
+     "p": "Que alterações o baixo débito da IC esquerda pode causar fora do pulmão?",
+     "r": "Insuficiência renal pré-renal e encefalopatia por hipoperfusão cerebral.",
+     "chaves": [
+      "pré-renal",
+      "hipoperfusão"
+     ]
+    }
+   }
   ]
  }
 }
