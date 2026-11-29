@@ -105,6 +105,7 @@
 .vgv-busca input:focus{outline:2px solid var(--vg-acc,#5aa9ff);outline-offset:-1px}
 .vgv-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;scrollbar-width:none}
 .vgv-tabs::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){.vgv-tabs{flex-wrap:wrap;overflow-x:visible}}
 .vgv-tabs button{flex:none;border:1px solid var(--vg-edge,rgba(127,127,127,.28));background:transparent;color:inherit;border-radius:999px;padding:6px 11px;font:600 12.5px/1.1 inherit;cursor:pointer;white-space:nowrap}
 .vgv-tabs button[aria-pressed="true"]{background:var(--vg-acc,#5aa9ff);border-color:var(--vg-acc,#5aa9ff);color:var(--vg-on-acc,#04162b)}
 .vgv-list{flex:1;overflow:auto;padding:4px 18px 24px}
