@@ -230,6 +230,26 @@ def extrair_micro(path):
     return segs, fase0, qs_hab
 
 
+def blocos_div(doc, abertura):
+    """Devolve o conteúdo de cada <div> que começa com `abertura`, até o </div> que o fecha
+    (contando os <div> de dentro), em vez de parar no primeiro </div>."""
+    tag = re.compile(r"<div\b|</div>", re.I)
+    i = doc.find(abertura)
+    while i != -1:
+        ini = i + len(abertura)
+        nivel, fim = 1, None
+        for m in tag.finditer(doc, ini):
+            nivel += 1 if m.group(0).lower() == "<div" else -1
+            if nivel == 0:
+                fim = m.start()
+                break
+        if fim is None:
+            yield doc[ini:]
+            return
+        yield doc[ini:fim]
+        i = doc.find(abertura, fim)
+
+
 def extrair_pato(pasta):
     segs, fase0, qs_hab, vistos = [], [], [], set()
     for arq in sorted(pasta.glob("*.html")):
@@ -277,8 +297,8 @@ def extrair_pato(pasta):
                     "provas_n": len(re.findall(r'class="q-source real"', p.group(2))),
                 })
                 # Questões de prova dentro de .pv-box na aula HTML estática (ex.: aula1.html)
-                for pm in re.finditer(r'<div class="pv-box">(.*?)</div>\s*(?:<!--/pv:fim-->|<details|</div>)', p.group(2), re.S):
-                    for qm in re.finditer(r'<article class="q" data-correct="([A-E])"(?: data-qid="([^"]+)")?[^>]*>(.*?)</article>', pm.group(1), re.S):
+                for pv_corpo in blocos_div(p.group(2), '<div class="pv-box">'):
+                    for qm in re.finditer(r'<article class="q" data-correct="([A-E])"(?: data-qid="([^"]+)")?[^>]*>(.*?)</article>', pv_corpo, re.S):
                         cor_l, qid, qbody = qm.group(1), qm.group(2) or f"{arq.stem}-{p.group(1)}", qm.group(3)
                         stem = re.search(r'<div class="q-stem">(.*?)</div>', qbody, re.S)
                         opts = re.findall(r'<button class="opt"[^>]*data-letter="([A-E])"[^>]*>.*?<span class="opt-text">(.*?)</span>', qbody, re.S)

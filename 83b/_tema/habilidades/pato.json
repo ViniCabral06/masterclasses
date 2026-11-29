@@ -797,6 +797,5396 @@
      ]
     }
    }
+  ],
+  "c56bdfd0": [
+   {
+    "t": "Reconheceu HAS estágio 3 com lesão de órgão-alvo como indicação de tratamento imediato.",
+    "tag": "HAS estágio 3",
+    "open": {
+     "p": "Com PA 190/110 e sinal de repercussão, é preciso MAPA antes de tratar?",
+     "r": "Não. PA ≥ 180/110 com lesão de órgão-alvo já confirma HAS e exige início imediato do tratamento.",
+     "chaves": [
+      "180/110",
+      "lesão de órgão-alvo"
+     ]
+    }
+   },
+   {
+    "t": "Evitou o tiazídico no paciente com gota.",
+    "tag": "Tiazídico × gota",
+    "open": {
+     "p": "Por que evitar diurético tiazídico em paciente com artrite gotosa?",
+     "r": "Porque o tiazídico eleva o ácido úrico e pode precipitar crises de gota.",
+     "chaves": [
+      "ácido úrico",
+      "hiperuricemia"
+     ]
+    }
+   }
+  ],
+  "e91cb899": [
+   {
+    "t": "Lembrou que a aterosclerose acomete artérias de grande e médio calibre.",
+    "tag": "Calibre do vaso",
+    "open": {
+     "p": "Que tipo de vaso a aterosclerose acomete predominantemente?",
+     "r": "Artérias elásticas e musculares de grande e médio calibre (aorta, coronárias, carótidas).",
+     "chaves": [
+      "artérias",
+      "grande e médio calibre"
+     ]
+    }
+   },
+   {
+    "t": "Localizou a placa ateromatosa na camada íntima.",
+    "tag": "Camada íntima",
+    "open": {
+     "p": "Em qual camada da parede arterial se forma a placa ateromatosa?",
+     "r": "Na íntima.",
+     "chaves": [
+      "íntima"
+     ]
+    }
+   }
+  ],
+  "8fd25c5f": [
+   {
+    "t": "Diferenciou diabetes insipidus de diabetes mellitus como fator de risco.",
+    "tag": "DI × DM",
+    "open": {
+     "p": "O diabetes insipidus é fator de risco para aterosclerose?",
+     "r": "Não. O fator de risco é o diabetes mellitus; o insipidus é distúrbio do ADH.",
+     "chaves": [
+      "mellitus",
+      "ADH"
+     ]
+    }
+   },
+   {
+    "t": "Listou os fatores de risco modificáveis da aterosclerose.",
+    "tag": "Fatores de risco",
+    "open": {
+     "p": "Cite fatores de risco modificáveis para aterosclerose.",
+     "r": "Tabagismo, hipertensão, dislipidemia, diabetes mellitus e sobrepeso/obesidade.",
+     "chaves": [
+      "tabagismo",
+      "dislipidemia",
+      "hipertensão"
+     ]
+    }
+   }
+  ],
+  "1a587c4a": [
+   {
+    "t": "Reconheceu angina estável pela dor aos esforços aliviada por repouso ou nitrato.",
+    "tag": "Angina estável",
+    "open": {
+     "p": "Dor torácica aos esforços que alivia com repouso ou nitrato sugere o quê?",
+     "r": "Angina estável, por placa aterosclerótica fixa que limita o fluxo no esforço.",
+     "chaves": [
+      "angina estável",
+      "placa fixa"
+     ]
+    }
+   },
+   {
+    "t": "Identificou os sítios clássicos de aterosclerose clinicamente relevante.",
+    "tag": "Sítios da placa",
+    "open": {
+     "p": "Quais são os sítios clássicos de aterosclerose clinicamente relevante?",
+     "r": "Coronárias, carótidas, aorta abdominal e artérias dos membros inferiores.",
+     "chaves": [
+      "coronárias",
+      "carótidas",
+      "aorta abdominal"
+     ]
+    }
+   }
+  ],
+  "9684e70a": [
+   {
+    "t": "Relacionou a localização das placas ao fluxo turbulento em bifurcações.",
+    "tag": "Fluxo turbulento",
+    "open": {
+     "p": "Onde as placas ateroscleróticas se formam preferencialmente e por quê?",
+     "r": "Em bifurcações, curvaturas e óstios, onde o fluxo turbulento lesa o endotélio.",
+     "chaves": [
+      "bifurcações",
+      "fluxo turbulento"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou placa estável de instável pela espessura da cápsula fibrosa.",
+    "tag": "Placa estável × instável",
+    "open": {
+     "p": "Como é a cápsula fibrosa da placa estável e da instável?",
+     "r": "Estável: cápsula espessa e pouco lipídio. Instável: cápsula fina e núcleo lipídico grande.",
+     "chaves": [
+      "cápsula fina",
+      "núcleo lipídico"
+     ]
+    }
+   }
+  ],
+  "9e90b183": [
+   {
+    "t": "Ordenou os eventos da aterogênese depois da lesão endotelial.",
+    "tag": "Sequência da aterogênese",
+    "open": {
+     "p": "Qual a sequência de eventos na íntima depois da lesão endotelial?",
+     "r": "Acúmulo de lipoproteínas → adesão de monócitos e plaquetas → migração de músculo liso → síntese de matriz.",
+     "chaves": [
+      "lipoproteínas",
+      "monócitos",
+      "músculo liso"
+     ]
+    }
+   },
+   {
+    "t": "Colocou a lesão endotelial como evento inicial da aterosclerose.",
+    "tag": "Lesão endotelial",
+    "open": {
+     "p": "Qual é o evento inicial da aterosclerose?",
+     "r": "A lesão ou disfunção endotelial.",
+     "chaves": [
+      "disfunção endotelial"
+     ]
+    }
+   }
+  ],
+  "fea1fcf3": [
+   {
+    "t": "Descreveu as células que interagem na formação da placa ateromatosa.",
+    "tag": "Células da placa",
+    "open": {
+     "p": "Quais células participam da formação da placa ateromatosa?",
+     "r": "Células endoteliais, macrófagos, linfócitos T e células musculares lisas, junto com lipoproteínas.",
+     "chaves": [
+      "macrófagos",
+      "linfócitos T",
+      "músculo liso"
+     ]
+    }
+   },
+   {
+    "t": "Classificou a estria lipídica como lesão inicial sem repercussão hemodinâmica.",
+    "tag": "Estria lipídica",
+    "open": {
+     "p": "A estria lipídica causa obstrução importante do fluxo?",
+     "r": "Não. É a lesão inicial e não compromete o fluxo de forma significativa.",
+     "chaves": [
+      "lesão inicial",
+      "sem obstrução"
+     ]
+    }
+   }
+  ],
+  "7d00b7c3": [
+   {
+    "t": "Ordenou acúmulo de lipoproteínas antes da adesão de monócitos.",
+    "tag": "Lipoproteína primeiro",
+    "open": {
+     "p": "Na aterogênese, o que vem primeiro: acúmulo de lipoproteínas ou adesão de monócitos?",
+     "r": "O acúmulo de lipoproteínas na íntima.",
+     "chaves": [
+      "lipoproteínas"
+     ]
+    }
+   },
+   {
+    "t": "Colocou a síntese de matriz pelo músculo liso como etapa final da placa.",
+    "tag": "Síntese de matriz",
+    "open": {
+     "p": "Qual etapa forma a capa fibrosa da placa?",
+     "r": "A migração das células musculares lisas da média para a íntima e a síntese de matriz extracelular.",
+     "chaves": [
+      "músculo liso",
+      "matriz extracelular"
+     ]
+    }
+   }
+  ],
+  "5b64604a": [
+   {
+    "t": "Identificou a origem das células musculares lisas da capa fibrosa.",
+    "tag": "Origem do músculo liso",
+    "open": {
+     "p": "De onde vêm as células musculares lisas da capa fibrosa?",
+     "r": "Da túnica média, por migração para a íntima e proliferação.",
+     "chaves": [
+      "túnica média",
+      "migração"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou claudicação intermitente à aterosclerose de artéria periférica.",
+    "tag": "Claudicação",
+    "open": {
+     "p": "O que a claudicação intermitente indica?",
+     "r": "Isquemia muscular ao esforço por estenose aterosclerótica de artéria dos membros inferiores.",
+     "chaves": [
+      "isquemia",
+      "estenose"
+     ]
+    }
+   }
+  ],
+  "bde80385": [
+   {
+    "t": "Lembrou o grau de obstrução a partir do qual a placa fica clinicamente relevante.",
+    "tag": "Grau de obstrução",
+    "open": {
+     "p": "A partir de que grau de obstrução a placa costuma dar sintomas?",
+     "r": "Cerca de 70% da luz ou mais.",
+     "chaves": [
+      "70%"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou placa mole à maior instabilidade e risco de ruptura.",
+    "tag": "Placa mole",
+    "open": {
+     "p": "Qual placa rompe com mais facilidade: mole ou dura?",
+     "r": "A mole, rica em lipídio e com cápsula fina.",
+     "chaves": [
+      "lipídio",
+      "cápsula fina"
+     ]
+    }
+   }
+  ],
+  "ef3b9525": [
+   {
+    "t": "Ligou a ruptura da placa à trombose e ao evento agudo.",
+    "tag": "Ruptura e trombose",
+    "open": {
+     "p": "Qual a consequência da ruptura de uma placa aterosclerótica?",
+     "r": "Exposição de material trombogênico, trombose e evento agudo (IAM, AVC).",
+     "chaves": [
+      "trombo",
+      "evento agudo"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o LDL como fator de risco para aterosclerose.",
+    "tag": "LDL",
+    "open": {
+     "p": "O LDL elevado tem relação com aterosclerose?",
+     "r": "Sim, é um dos principais fatores de risco.",
+     "chaves": [
+      "LDL",
+      "fator de risco"
+     ]
+    }
+   }
+  ],
+  "8aac7e4b": [
+   {
+    "t": "Explicou a oclusão coronariana aguda por ruptura de placa com trombo.",
+    "tag": "Mecanismo do IAM",
+    "open": {
+     "p": "Qual o mecanismo da oclusão coronariana no IAM com supra?",
+     "r": "Ruptura de placa inflamada, agregação plaquetária e trombo de fibrina.",
+     "chaves": [
+      "ruptura",
+      "plaquetas",
+      "fibrina"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou supra de ST a oclusão coronariana total.",
+    "tag": "Supra de ST",
+    "open": {
+     "p": "O supradesnivelamento de ST indica que tipo de isquemia?",
+     "r": "Isquemia transmural, por oclusão coronariana total.",
+     "chaves": [
+      "transmural",
+      "oclusão"
+     ]
+    }
+   }
+  ],
+  "f00a0de9": [
+   {
+    "t": "Localizou o aneurisma aterosclerótico na aorta abdominal de homens tabagistas.",
+    "tag": "Aneurisma de aorta",
+    "open": {
+     "p": "Onde é mais frequente o aneurisma aterosclerótico de aorta e em quem?",
+     "r": "Na aorta abdominal infrarrenal, em homens idosos tabagistas.",
+     "chaves": [
+      "aorta abdominal",
+      "tabagistas"
+     ]
+    }
+   },
+   {
+    "t": "Identificou a aterosclerose como principal causa do aneurisma de aorta abdominal.",
+    "tag": "Causa do aneurisma",
+    "open": {
+     "p": "Qual a principal causa de aneurisma de aorta abdominal?",
+     "r": "A aterosclerose.",
+     "chaves": [
+      "aterosclerose"
+     ]
+    }
+   }
+  ],
+  "9a604299": [
+   {
+    "t": "Reconheceu a aterosclerose como doença sistêmica em vários leitos.",
+    "tag": "Aterosclerose sistêmica",
+    "open": {
+     "p": "Paciente com IAM aterosclerótico pode ter placas em outros leitos?",
+     "r": "Sim. A aterosclerose é sistêmica e costuma acometer também vasos cerebrais, carótidas e aorta.",
+     "chaves": [
+      "sistêmica",
+      "vasos cerebrais"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou as pápulas dolorosas nos dedos à endocardite.",
+    "tag": "Nódulos de Osler",
+    "open": {
+     "p": "Pápulas dolorosas nas polpas dos dedos sugerem o quê?",
+     "r": "Nódulos de Osler, da endocardite infecciosa.",
+     "chaves": [
+      "Osler",
+      "endocardite"
+     ]
+    }
+   }
+  ],
+  "2be0bca1": [
+   {
+    "t": "Reconheceu insuficiência cardíaca esquerda por HAS crônica não controlada.",
+    "tag": "IC hipertensiva",
+    "open": {
+     "p": "Ortopneia em hipertenso de longa data sem tratamento sugere o quê?",
+     "r": "Insuficiência cardíaca esquerda por cardiopatia hipertensiva, com congestão pulmonar.",
+     "chaves": [
+      "insuficiência cardíaca",
+      "congestão pulmonar"
+     ]
+    }
+   },
+   {
+    "t": "Associou a congestão pulmonar às crepitações nas bases.",
+    "tag": "Crepitações",
+    "open": {
+     "p": "Que achado de ausculta se espera na congestão pulmonar?",
+     "r": "Crepitações (estertores) nas bases pulmonares.",
+     "chaves": [
+      "crepitações",
+      "bases"
+     ]
+    }
+   }
+  ],
+  "93035b50": [
+   {
+    "t": "Reconheceu que fibras hipertrofiadas e hipotróficas coexistem na cardiopatia hipertensiva.",
+    "tag": "Fibras heterogêneas",
+    "open": {
+     "p": "Na cardiopatia hipertensiva crônica, todas as fibras estão hipertrofiadas?",
+     "r": "Não. Áreas de fibras hipertrofiadas coexistem com fibras hipotróficas e fibrose.",
+     "chaves": [
+      "hipertrofiadas",
+      "hipotróficas"
+     ]
+    }
+   },
+   {
+    "t": "Identificou a sobrecarga de pressão como base da cardiopatia hipertensiva.",
+    "tag": "Sobrecarga de pressão",
+    "open": {
+     "p": "Que tipo de sobrecarga a HAS impõe ao ventrículo esquerdo?",
+     "r": "Sobrecarga de pressão, presente desde o início e não só na descompensação.",
+     "chaves": [
+      "pressão"
+     ]
+    }
+   }
+  ],
+  "40857b2f": [
+   {
+    "t": "Reconheceu que a hipertrofia concêntrica pode evoluir para dilatação.",
+    "tag": "Concêntrica → dilatação",
+    "open": {
+     "p": "A hipertrofia concêntrica do VE é definitiva?",
+     "r": "Não. Em fases avançadas pode evoluir para dilatação e insuficiência cardíaca.",
+     "chaves": [
+      "dilatação",
+      "insuficiência cardíaca"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a hipertrofia concêntrica à maior demanda de oxigênio e isquemia.",
+    "tag": "Hipertrofia e isquemia",
+    "open": {
+     "p": "Por que o coração hipertrofiado fica mais sujeito a isquemia?",
+     "r": "Porque a massa maior aumenta a demanda de O2 sem aumento proporcional da microcirculação.",
+     "chaves": [
+      "demanda de oxigênio",
+      "microcirculação"
+     ]
+    }
+   }
+  ],
+  "9f804bd0": [
+   {
+    "t": "Localizou a hipertrofia da cardiopatia hipertensiva no ventrículo esquerdo.",
+    "tag": "Hipertrofia do VE",
+    "open": {
+     "p": "Qual câmara sofre hipertrofia concêntrica na HAS?",
+     "r": "O ventrículo esquerdo.",
+     "chaves": [
+      "ventrículo esquerdo"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a remodelação ventricular à progressão para insuficiência cardíaca.",
+    "tag": "Remodelação",
+    "open": {
+     "p": "Qual a consequência da remodelação ventricular crônica pela HAS?",
+     "r": "Evolução para insuficiência cardíaca, muitas vezes após uma fase assintomática.",
+     "chaves": [
+      "insuficiência cardíaca",
+      "assintomática"
+     ]
+    }
+   }
+  ],
+  "e6f1739e": [
+   {
+    "t": "Descreveu a evolução de hipertrofia concêntrica para dilatação na HAS.",
+    "tag": "Concêntrica → dilatada",
+    "open": {
+     "p": "Como o VE do hipertenso evolui até a descompensação?",
+     "r": "Hipertrofia concêntrica primeiro; na descompensação o VE dilata e o coração aumenta.",
+     "chaves": [
+      "concêntrica",
+      "dilata"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu a fibrose miocárdica como lesão permanente.",
+    "tag": "Fibrose permanente",
+    "open": {
+     "p": "A fibrose miocárdica regride com o tratamento?",
+     "r": "Não. A fibrose é cicatricial e permanece.",
+     "chaves": [
+      "cicatricial",
+      "permanece"
+     ]
+    }
+   }
+  ],
+  "afefdbe7": [
+   {
+    "t": "Explicou o edema pulmonar cardiogênico pelo aumento da pressão hidrostática.",
+    "tag": "Edema cardiogênico",
+    "open": {
+     "p": "Qual o mecanismo do edema pulmonar na insuficiência cardíaca esquerda?",
+     "r": "Retenção de sangue no leito pulmonar com aumento da pressão hidrostática capilar.",
+     "chaves": [
+      "pressão hidrostática"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu ortopneia e dispneia paroxística noturna como sinais de IC esquerda.",
+    "tag": "Sinais de IC esquerda",
+    "open": {
+     "p": "Que sintomas sugerem insuficiência cardíaca esquerda?",
+     "r": "Dispneia aos esforços, ortopneia, dispneia paroxística noturna e estertores nas bases.",
+     "chaves": [
+      "ortopneia",
+      "dispneia paroxística noturna"
+     ]
+    }
+   }
+  ],
+  "8862246c": [
+   {
+    "t": "Reconheceu a anemia como causa de insuficiência cardíaca de alto débito.",
+    "tag": "IC de alto débito",
+    "open": {
+     "p": "Por que a anemia grave pode causar insuficiência cardíaca?",
+     "r": "O débito cardíaco aumenta cronicamente para compensar o baixo transporte de O2, até o coração falhar.",
+     "chaves": [
+      "alto débito",
+      "transporte de oxigênio"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou causas de baixo débito das de alto débito.",
+    "tag": "Baixo × alto débito",
+    "open": {
+     "p": "Cite causas de insuficiência cardíaca de alto débito.",
+     "r": "Anemia grave, tireotoxicose, beribéri, fístula arteriovenosa e sepse.",
+     "chaves": [
+      "anemia",
+      "tireotoxicose",
+      "fístula"
+     ]
+    }
+   }
+  ],
+  "acd7172b": [
+   {
+    "t": "Reconheceu o mecanismo de Frank-Starling como compensação à sobrecarga.",
+    "tag": "Frank-Starling",
+    "open": {
+     "p": "O que é o mecanismo de Frank-Starling?",
+     "r": "Maior estiramento da fibra miocárdica gera maior força de contração.",
+     "chaves": [
+      "estiramento",
+      "contração"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o SRAA e o simpático são ativados, não inibidos, na sobrecarga.",
+    "tag": "Ativação neuro-hormonal",
+    "open": {
+     "p": "Na sobrecarga cardíaca, o SRAA é ativado ou inibido?",
+     "r": "Ativado, assim como o sistema simpático.",
+     "chaves": [
+      "ativado",
+      "simpático"
+     ]
+    }
+   }
+  ],
+  "a41df9a6": [
+   {
+    "t": "Definiu cor pulmonale como doença do VD secundária a doença pulmonar.",
+    "tag": "Cor pulmonale",
+    "open": {
+     "p": "O que é cor pulmonale?",
+     "r": "Hipertrofia ou dilatação do ventrículo direito secundária a doença pulmonar primária.",
+     "chaves": [
+      "ventrículo direito",
+      "doença pulmonar"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou os mecanismos compensatórios ao remodelamento cardíaco.",
+    "tag": "Remodelamento",
+    "open": {
+     "p": "Em que culminam os mecanismos compensatórios da sobrecarga cardíaca?",
+     "r": "Em remodelamento do coração (hipertrofia, dilatação e fibrose).",
+     "chaves": [
+      "remodelamento"
+     ]
+    }
+   }
+  ],
+  "5711421e": [
+   {
+    "t": "Explicou como o simpático perpetua o ciclo de hipoperfusão na IC.",
+    "tag": "Simpático na IC",
+    "open": {
+     "p": "Como a ativação simpática crônica piora a insuficiência cardíaca?",
+     "r": "A norepinefrina aumenta a resistência periférica e a pós-carga, piorando o ciclo de hipoperfusão.",
+     "chaves": [
+      "norepinefrina",
+      "pós-carga"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu a vasopressina como hormônio que retém água e piora a congestão.",
+    "tag": "Vasopressina",
+    "open": {
+     "p": "A vasopressina alivia ou piora a congestão na IC?",
+     "r": "Piora, porque retém água livre.",
+     "chaves": [
+      "retém água"
+     ]
+    }
+   }
+  ],
+  "930e99fa": [
+   {
+    "t": "Relacionou a ativação do SRAA à retenção de sódio e água.",
+    "tag": "SRAA e volemia",
+    "open": {
+     "p": "Qual o efeito da ativação do SRAA na insuficiência cardíaca?",
+     "r": "Retenção de sódio e água pela aldosterona, aumentando a volemia e a congestão.",
+     "chaves": [
+      "aldosterona",
+      "sódio e água"
+     ]
+    }
+   },
+   {
+    "t": "Associou angiotensina II à vasoconstrição sistêmica.",
+    "tag": "Angiotensina II",
+    "open": {
+     "p": "Qual o efeito vascular da angiotensina II?",
+     "r": "Vasoconstrição, com aumento da resistência periférica.",
+     "chaves": [
+      "vasoconstrição"
+     ]
+    }
+   }
+  ],
+  "1d6d5d54": [
+   {
+    "t": "Atribuiu a dispneia da IC esquerda à congestão pulmonar retrógrada.",
+    "tag": "Congestão retrógrada",
+    "open": {
+     "p": "Por que a IC esquerda causa dispneia?",
+     "r": "O sangue fica retido no leito pulmonar e forma edema intersticial e alveolar.",
+     "chaves": [
+      "congestão",
+      "edema"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou IC esquerda de IC direita pelos achados.",
+    "tag": "IC esquerda × direita",
+    "open": {
+     "p": "Que achados diferenciam IC esquerda de IC direita?",
+     "r": "Esquerda: congestão pulmonar e crepitações. Direita: turgência jugular, hepatomegalia, ascite e edema de MMII.",
+     "chaves": [
+      "congestão pulmonar",
+      "turgência jugular"
+     ]
+    }
+   }
+  ],
+  "8b717196": [
+   {
+    "t": "Relacionou o baixo débito da IC esquerda a isquemia renal e cerebral.",
+    "tag": "Baixo débito anterógrado",
+    "open": {
+     "p": "Quais órgãos sofrem com o baixo débito da IC esquerda?",
+     "r": "Rins (isquemia renal, retenção) e cérebro (encefalopatia isquêmica).",
+     "chaves": [
+      "isquemia renal",
+      "encefalopatia"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o fígado em noz-moscada como sinal de congestão direita.",
+    "tag": "Noz-moscada",
+    "open": {
+     "p": "Fígado em noz-moscada indica que tipo de insuficiência?",
+     "r": "Insuficiência cardíaca direita, por congestão venosa sistêmica.",
+     "chaves": [
+      "direita",
+      "congestão venosa"
+     ]
+    }
+   }
+  ],
+  "58713dcd": [
+   {
+    "t": "Reconheceu insuficiência cardíaca como causa de dispneia confundida com pneumonia.",
+    "tag": "IC × pneumonia",
+    "open": {
+     "p": "Dispneia com ortopneia, estertores bibasais e edema que não melhora com antibiótico sugere o quê?",
+     "r": "Insuficiência cardíaca descompensada.",
+     "chaves": [
+      "insuficiência cardíaca"
+     ]
+    }
+   },
+   {
+    "t": "Associou derrame pleural bilateral e cardiomegalia à congestão cardíaca.",
+    "tag": "Achados de imagem",
+    "open": {
+     "p": "Que achados de radiografia sugerem insuficiência cardíaca?",
+     "r": "Índice cardiotorácico aumentado e derrame pleural bilateral.",
+     "chaves": [
+      "cardiotorácico",
+      "derrame pleural"
+     ]
+    }
+   }
+  ],
+  "d1c231fd": [
+   {
+    "t": "Explicou por que a dispneia paroxística noturna melhora ao sentar.",
+    "tag": "Melhora ortostática",
+    "open": {
+     "p": "Por que a dispneia paroxística noturna melhora quando o paciente senta ou levanta?",
+     "r": "Porque reduz o retorno venoso e a congestão pulmonar.",
+     "chaves": [
+      "retorno venoso",
+      "congestão"
+     ]
+    }
+   },
+   {
+    "t": "Associou a dispneia paroxística noturna à estenose mitral e à IC esquerda.",
+    "tag": "Causas de DPN",
+    "open": {
+     "p": "Cite condições que causam dispneia paroxística noturna.",
+     "r": "Insuficiência cardíaca esquerda, estenose mitral e insuficiência aórtica.",
+     "chaves": [
+      "estenose mitral",
+      "insuficiência cardíaca"
+     ]
+    }
+   }
+  ],
+  "c6739e40": [
+   {
+    "t": "Relacionou o derrame pleural à congestão venosa na insuficiência cardíaca.",
+    "tag": "Derrame pleural",
+    "open": {
+     "p": "Por que a insuficiência cardíaca causa derrame pleural?",
+     "r": "Pela congestão venosa, com aumento da pressão hidrostática.",
+     "chaves": [
+      "congestão venosa",
+      "pressão hidrostática"
+     ]
+    }
+   },
+   {
+    "t": "Ligou o baixo débito à encefalopatia isquêmica.",
+    "tag": "Encefalopatia isquêmica",
+    "open": {
+     "p": "Como a insuficiência cardíaca pode afetar o cérebro?",
+     "r": "O baixo débito causa hipoperfusão cerebral e encefalopatia isquêmica.",
+     "chaves": [
+      "baixo débito",
+      "hipoperfusão"
+     ]
+    }
+   }
+  ],
+  "98afad20": [
+   {
+    "t": "Classificou a cardiopatia chagásica crônica como insuficiência cardíaca sistólica.",
+    "tag": "IC sistólica chagásica",
+    "open": {
+     "p": "A cardiopatia chagásica crônica causa IC predominantemente sistólica ou diastólica?",
+     "r": "Sistólica, com cardiomiopatia dilatada e dificuldade de bombeamento.",
+     "chaves": [
+      "sistólica",
+      "dilatada"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que a forma indeterminada de Chagas é assintomática.",
+    "tag": "Forma indeterminada",
+    "open": {
+     "p": "O que define a forma indeterminada da doença de Chagas?",
+     "r": "Sorologia positiva sem sintomas e com ECG e exames de imagem normais.",
+     "chaves": [
+      "sorologia positiva",
+      "assintomática"
+     ]
+    }
+   }
+  ],
+  "5c9e34c1": [
+   {
+    "t": "Reconheceu que o coração chagásico crônico tem poucos ninhos de amastigotas.",
+    "tag": "Amastigotas na fase crônica",
+    "open": {
+     "p": "Na cardiopatia chagásica crônica, os ninhos de amastigotas são abundantes?",
+     "r": "Não. São raros; predominam fibrose e infiltrado mononuclear.",
+     "chaves": [
+      "raros",
+      "fibrose"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu a lesão vorticilar como achado típico do coração chagásico.",
+    "tag": "Lesão vorticilar",
+    "open": {
+     "p": "O que é a lesão vorticilar da cardiopatia chagásica?",
+     "r": "Afinamento da ponta do ventrículo esquerdo, o aneurisma apical.",
+     "chaves": [
+      "ponta",
+      "aneurisma apical"
+     ]
+    }
+   }
+  ],
+  "6902fcc5": [
+   {
+    "t": "Associou megacólon com aganglionose à doença de Chagas em área endêmica.",
+    "tag": "Megacólon chagásico",
+    "open": {
+     "p": "Megacólon com aganglionose em paciente do norte de Minas sugere o quê?",
+     "r": "Doença de Chagas, por destruição dos neurônios do plexo mioentérico.",
+     "chaves": [
+      "Chagas",
+      "plexo mioentérico"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o volvo de sigmoide como complicação do megacólon.",
+    "tag": "Volvo de sigmoide",
+    "open": {
+     "p": "Qual complicação aguda grave do megacólon chagásico?",
+     "r": "Volvo de sigmoide com obstrução intestinal e isquemia.",
+     "chaves": [
+      "volvo",
+      "obstrução"
+     ]
+    }
+   }
+  ],
+  "daffda1b": [
+   {
+    "t": "Descreveu a cardiopatia chagásica como dilatação das câmaras com miocardite fibrosante.",
+    "tag": "Morfologia chagásica",
+    "open": {
+     "p": "Qual a morfologia típica do coração na cardiopatia chagásica crônica?",
+     "r": "Dilatação das câmaras com miocardite crônica e fibrose.",
+     "chaves": [
+      "dilatação",
+      "miocardite crônica",
+      "fibrose"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou bloqueio de ramo direito com hemibloqueio anterior esquerdo à doença de Chagas.",
+    "tag": "BRD + BDAS",
+    "open": {
+     "p": "Que alteração de ECG é clássica da cardiopatia chagásica?",
+     "r": "Bloqueio de ramo direito associado a hemibloqueio anterior esquerdo.",
+     "chaves": [
+      "ramo direito",
+      "hemibloqueio"
+     ]
+    }
+   }
+  ],
+  "55da374b": [
+   {
+    "t": "Identificou fibrose endomisial e dilatação de câmaras na miocardiopatia chagásica.",
+    "tag": "Fibrose endomisial",
+    "open": {
+     "p": "Qual o achado microscópico característico da miocardiopatia chagásica crônica?",
+     "r": "Fibrose endomisial com infiltrado mononuclear.",
+     "chaves": [
+      "fibrose endomisial",
+      "mononuclear"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu que a doença de Chagas afeta o sistema de condução.",
+    "tag": "Sistema de condução",
+    "open": {
+     "p": "A doença de Chagas costuma causar arritmias?",
+     "r": "Sim. Acomete o sistema de condução e causa bloqueios e arritmias.",
+     "chaves": [
+      "bloqueios",
+      "arritmias"
+     ]
+    }
+   }
+  ],
+  "7227d67b": [
+   {
+    "t": "Listou as manifestações clínicas da cardiopatia chagásica.",
+    "tag": "Clínica chagásica",
+    "open": {
+     "p": "Como a cardiopatia chagásica se manifesta clinicamente?",
+     "r": "Insuficiência cardíaca, arritmias, tromboembolia e morte súbita.",
+     "chaves": [
+      "arritmias",
+      "tromboembolia",
+      "morte súbita"
+     ]
+    }
+   },
+   {
+    "t": "Situou megaesôfago e megacólon na fase crônica.",
+    "tag": "Megas na fase crônica",
+    "open": {
+     "p": "Megaesôfago e megacólon ocorrem em que fase da doença de Chagas?",
+     "r": "Na fase crônica.",
+     "chaves": [
+      "fase crônica"
+     ]
+    }
+   }
+  ],
+  "370b84c7": [
+   {
+    "t": "Explicou que a fibrose endomisial compromete as funções sistólica e diastólica.",
+    "tag": "Fibrose e função",
+    "open": {
+     "p": "Que funções do coração a fibrose endomisial compromete?",
+     "r": "A contração (sistólica) e o relaxamento (diastólica).",
+     "chaves": [
+      "sistólica",
+      "diastólica"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou dilatação e estase intracavitária à formação de trombos murais.",
+    "tag": "Trombos murais",
+    "open": {
+     "p": "Por que o coração chagásico forma trombos nas câmaras?",
+     "r": "Pela dilatação com estase sanguínea e lesão do endocárdio.",
+     "chaves": [
+      "estase",
+      "dilatação"
+     ]
+    }
+   }
+  ],
+  "e7756c2a": [
+   {
+    "t": "Descreveu a perda de células ganglionares do plexo mioentérico no megacólon chagásico.",
+    "tag": "Plexo de Auerbach",
+    "open": {
+     "p": "Qual a lesão histológica do megacólon chagásico?",
+     "r": "Destruição das células ganglionares do plexo mioentérico, com hipertrofia da musculatura lisa.",
+     "chaves": [
+      "células ganglionares",
+      "mioentérico"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a denervação à dismotilidade e à dilatação do cólon.",
+    "tag": "Denervação",
+    "open": {
+     "p": "Como a perda dos neurônios leva ao megacólon?",
+     "r": "A denervação causa incoordenação da motilidade, retenção fecal e dilatação.",
+     "chaves": [
+      "dismotilidade",
+      "dilatação"
+     ]
+    }
+   }
+  ],
+  "d309ffe8": [
+   {
+    "t": "Atribuiu a dispneia da febre reumática à disfunção valvar mitral.",
+    "tag": "Disfunção valvar",
+    "open": {
+     "p": "Na febre reumática com sopro mitral, por que a paciente tem dispneia?",
+     "r": "A disfunção da valva mitral causa congestão e edema pulmonar.",
+     "chaves": [
+      "valva mitral",
+      "congestão"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu a febre reumática pela faringite prévia, artrite e sopro.",
+    "tag": "Quadro reumático",
+    "open": {
+     "p": "Faringite não tratada seguida de artrite e sopro sugere o quê?",
+     "r": "Febre reumática aguda.",
+     "chaves": [
+      "febre reumática"
+     ]
+    }
+   }
+  ],
+  "6a709ca5": [
+   {
+    "t": "Localizou o foco pulmonar no 2º espaço intercostal esquerdo.",
+    "tag": "Foco pulmonar",
+    "open": {
+     "p": "Onde fica o foco pulmonar de ausculta?",
+     "r": "No 2º espaço intercostal esquerdo, junto à borda esternal.",
+     "chaves": [
+      "2º espaço",
+      "esquerdo"
+     ]
+    }
+   },
+   {
+    "t": "Associou estenose pulmonar à falência do ventrículo direito.",
+    "tag": "Estenose pulmonar",
+    "open": {
+     "p": "Que sinais a estenose pulmonar grave causa?",
+     "r": "Sinais de IC direita: turgência jugular, hepatomegalia e edema de MMII.",
+     "chaves": [
+      "turgência jugular",
+      "edema"
+     ]
+    }
+   }
+  ],
+  "e796a45a": [
+   {
+    "t": "Associou a febre reumática aguda à resposta TH1 por mimetismo molecular.",
+    "tag": "TH1 na febre reumática",
+    "open": {
+     "p": "Que tipo de resposta imune predomina na febre reumática aguda?",
+     "r": "Resposta TH1, por mimetismo molecular com a proteína M do estreptococo.",
+     "chaves": [
+      "TH1",
+      "mimetismo molecular"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o S. aureus como causa de endocardite aguda.",
+    "tag": "S. aureus agudo",
+    "open": {
+     "p": "A endocardite por Staphylococcus aureus tende a ser aguda ou subaguda?",
+     "r": "Aguda, rápida e destrutiva.",
+     "chaves": [
+      "aguda",
+      "destrutiva"
+     ]
+    }
+   }
+  ],
+  "8056f97": [
+   {
+    "t": "Relacionou estenose à sobrecarga de pressão e hipertrofia concêntrica.",
+    "tag": "Estenose → pressão",
+    "open": {
+     "p": "Que tipo de hipertrofia a estenose valvar causa na câmara a montante?",
+     "r": "Hipertrofia concêntrica, por sobrecarga de pressão.",
+     "chaves": [
+      "concêntrica",
+      "pressão"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou insuficiência valvar à sobrecarga de volume e hipertrofia excêntrica.",
+    "tag": "Insuficiência → volume",
+    "open": {
+     "p": "Que tipo de hipertrofia a insuficiência valvar causa?",
+     "r": "Hipertrofia excêntrica (dilatada), por sobrecarga de volume.",
+     "chaves": [
+      "excêntrica",
+      "volume"
+     ]
+    }
+   }
+  ],
+  "8afe04ca": [
+   {
+    "t": "Identificou a endocardite valvar como manifestação mais relevante da cardite reumática.",
+    "tag": "Endocardite reumática",
+    "open": {
+     "p": "Qual camada do coração é mais relevante na cardite reumática?",
+     "r": "O endocárdio valvar, sobretudo da mitral.",
+     "chaves": [
+      "endocárdio",
+      "mitral"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu a cardite reumática como pancardite.",
+    "tag": "Pancardite",
+    "open": {
+     "p": "Quais camadas a cardite reumática acomete?",
+     "r": "As três: endocárdio, miocárdio e pericárdio.",
+     "chaves": [
+      "endocárdio",
+      "miocárdio",
+      "pericárdio"
+     ]
+    }
+   }
+  ],
+  "5a669074": [
+   {
+    "t": "Aplicou os critérios maiores de Jones ao caso.",
+    "tag": "Critérios maiores",
+    "open": {
+     "p": "Quais são os critérios maiores de Jones?",
+     "r": "Cardite, poliartrite, coreia de Sydenham, eritema marginado e nódulos subcutâneos.",
+     "chaves": [
+      "cardite",
+      "poliartrite",
+      "coreia"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou critérios maiores e menores de Jones.",
+    "tag": "Critérios menores",
+    "open": {
+     "p": "Cite critérios menores de Jones.",
+     "r": "Febre, artralgia, VHS ou PCR elevados e PR prolongado.",
+     "chaves": [
+      "febre",
+      "artralgia",
+      "PR"
+     ]
+    }
+   }
+  ],
+  "a58ad533": [
+   {
+    "t": "Reconheceu o eritema marginado como critério maior de Jones.",
+    "tag": "Eritema marginado",
+    "open": {
+     "p": "Entre febre, VHS alto, PR longo e eritema marginado, qual é critério maior?",
+     "r": "O eritema marginado.",
+     "chaves": [
+      "eritema marginado"
+     ]
+    }
+   },
+   {
+    "t": "Usou o anti-DNase B como prova de infecção estreptocócica prévia.",
+    "tag": "Anti-DNase B",
+    "open": {
+     "p": "O que indica o anti-DNase B em títulos crescentes?",
+     "r": "Infecção estreptocócica recente, exigida para o diagnóstico de febre reumática.",
+     "chaves": [
+      "estreptocócica"
+     ]
+    }
+   }
+  ],
+  "fd8d76c": [
+   {
+    "t": "Reconheceu a pericardite fibrinosa como a típica da febre reumática.",
+    "tag": "Pericardite fibrinosa",
+    "open": {
+     "p": "Que tipo de pericardite ocorre na febre reumática?",
+     "r": "Fibrinosa (em pão com manteiga), não purulenta.",
+     "chaves": [
+      "fibrinosa"
+     ]
+    }
+   },
+   {
+    "t": "Situou o nódulo de Aschoff na fase aguda da cardite reumática.",
+    "tag": "Nódulo de Aschoff",
+    "open": {
+     "p": "Em que fase da febre reumática aparece o nódulo de Aschoff?",
+     "r": "Na fase aguda, como lesão patognomônica da cardite.",
+     "chaves": [
+      "fase aguda",
+      "patognomônico"
+     ]
+    }
+   }
+  ],
+  "166b3036": [
+   {
+    "t": "Identificou a fusão de comissuras como marca da estenose mitral reumática.",
+    "tag": "Fusão de comissuras",
+    "open": {
+     "p": "Qual a alteração morfológica típica da estenose mitral reumática?",
+     "r": "Fusão das comissuras com espessamento dos folhetos (boca de peixe).",
+     "chaves": [
+      "fusão das comissuras",
+      "boca de peixe"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou sequela reumática de endocardite infecciosa pelas vegetações.",
+    "tag": "Reumática × infecciosa",
+    "open": {
+     "p": "Vegetações destrutivas com colônias bacterianas indicam o quê?",
+     "r": "Endocardite infecciosa, não sequela reumática.",
+     "chaves": [
+      "endocardite infecciosa"
+     ]
+    }
+   }
+  ],
+  "d5a99095": [
+   {
+    "t": "Reconheceu estenose mitral pelo sopro diastólico no foco mitral.",
+    "tag": "Sopro da estenose mitral",
+    "open": {
+     "p": "Sopro diastólico no 5º espaço intercostal esquerdo, linha hemiclavicular, sugere o quê?",
+     "r": "Estenose mitral.",
+     "chaves": [
+      "estenose mitral"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou fibrilação atrial à dilatação do átrio esquerdo na estenose mitral.",
+    "tag": "FA na estenose mitral",
+    "open": {
+     "p": "Por que a estenose mitral causa fibrilação atrial?",
+     "r": "Porque a sobrecarga dilata o átrio esquerdo.",
+     "chaves": [
+      "átrio esquerdo",
+      "dilatação"
+     ]
+    }
+   }
+  ],
+  "bde18e1f": [
+   {
+    "t": "Descreveu espessamento das cúspides e fusão das comissuras na valvopatia reumática.",
+    "tag": "Morfologia reumática",
+    "open": {
+     "p": "Quais as alterações valvares da valvopatia reumática crônica?",
+     "r": "Espessamento das cúspides, fusão das comissuras e encurtamento das cordas.",
+     "chaves": [
+      "espessamento",
+      "fusão das comissuras"
+     ]
+    }
+   },
+   {
+    "t": "Identificou a mitral como valva mais acometida na doença reumática.",
+    "tag": "Valva mais acometida",
+    "open": {
+     "p": "Qual valva é mais acometida na doença reumática?",
+     "r": "A mitral.",
+     "chaves": [
+      "mitral"
+     ]
+    }
+   }
+  ],
+  "a04153bd": [
+   {
+    "t": "Reconheceu que o diagnóstico de febre reumática é clínico.",
+    "tag": "Diagnóstico clínico",
+    "open": {
+     "p": "Como se faz o diagnóstico de febre reumática?",
+     "r": "Clinicamente, pelos critérios de Jones com evidência de infecção estreptocócica prévia.",
+     "chaves": [
+      "critérios de Jones",
+      "clínico"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou nódulos subcutâneos de nódulos de Aschoff.",
+    "tag": "Subcutâneo × Aschoff",
+    "open": {
+     "p": "Os nódulos nas superfícies extensoras da febre reumática são nódulos de Aschoff?",
+     "r": "Não. São nódulos subcutâneos; o de Aschoff é lesão microscópica do coração.",
+     "chaves": [
+      "subcutâneos",
+      "coração"
+     ]
+    }
+   }
+  ],
+  "d8708450": [
+   {
+    "t": "Descreveu a vegetação da endocardite aguda como trombo com bactérias e neutrófilos.",
+    "tag": "Vegetação infecciosa",
+    "open": {
+     "p": "Do que é composta a vegetação da endocardite infecciosa?",
+     "r": "Fibrina e plaquetas com colônias bacterianas e neutrófilos.",
+     "chaves": [
+      "fibrina",
+      "colônias bacterianas"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou o acesso de diálise à endocardite tricúspide.",
+    "tag": "Porta de entrada",
+    "open": {
+     "p": "Por que paciente em diálise tem risco de endocardite?",
+     "r": "O acesso vascular é porta de entrada para bactérias da pele.",
+     "chaves": [
+      "acesso vascular",
+      "pele"
+     ]
+    }
+   }
+  ],
+  "9c304b91": [
+   {
+    "t": "Explicou o abscesso pulmonar por embolia séptica da endocardite tricúspide.",
+    "tag": "Embolia séptica",
+    "open": {
+     "p": "Por que a endocardite tricúspide causa abscesso pulmonar?",
+     "r": "A vegetação do lado direito embolisa para o pulmão e forma abscessos.",
+     "chaves": [
+      "embolia séptica",
+      "abscesso"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou abscesso pulmonar de empiema.",
+    "tag": "Abscesso × empiema",
+    "open": {
+     "p": "Qual a diferença entre abscesso pulmonar e empiema?",
+     "r": "Abscesso: pus no parênquima, com cavitação. Empiema: pus no espaço pleural.",
+     "chaves": [
+      "parênquima",
+      "espaço pleural"
+     ]
+    }
+   }
+  ],
+  "8ff3c5b8": [
+   {
+    "t": "Identificou o S. aureus como agente da endocardite aguda por acesso vascular.",
+    "tag": "S. aureus",
+    "open": {
+     "p": "Qual o agente mais provável de endocardite aguda tricúspide em paciente com acesso vascular?",
+     "r": "Staphylococcus aureus.",
+     "chaves": [
+      "Staphylococcus aureus"
+     ]
+    }
+   },
+   {
+    "t": "Associou Streptococcus viridans à endocardite subaguda.",
+    "tag": "S. viridans",
+    "open": {
+     "p": "Que agente causa endocardite subaguda em valva previamente lesada?",
+     "r": "Streptococcus viridans.",
+     "chaves": [
+      "viridans"
+     ]
+    }
+   }
+  ],
+  "21499338": [
+   {
+    "t": "Listou as condições predisponentes à endocardite infecciosa.",
+    "tag": "Fatores de risco",
+    "open": {
+     "p": "Cite condições que predispõem à endocardite infecciosa.",
+     "r": "Valvopatia reumática, prótese valvar, cateter de longa permanência e periodontite.",
+     "chaves": [
+      "prótese valvar",
+      "cateter",
+      "periodontite"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou droga injetável de droga inalatória como fator de risco.",
+    "tag": "Droga injetável",
+    "open": {
+     "p": "Que tipo de uso de drogas aumenta o risco de endocardite?",
+     "r": "O injetável, não o inalatório.",
+     "chaves": [
+      "injetável"
+     ]
+    }
+   }
+  ],
+  "75f930fa": [
+   {
+    "t": "Relacionou os êmbolos sépticos aos aneurismas micóticos.",
+    "tag": "Aneurisma micótico",
+    "open": {
+     "p": "O que é o aneurisma micótico da endocardite?",
+     "r": "Dilatação de vaso causada pela infecção de êmbolo séptico na parede, com risco de ruptura.",
+     "chaves": [
+      "êmbolo séptico",
+      "ruptura"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o dano multissistêmico por embolização na endocardite.",
+    "tag": "Dano multissistêmico",
+    "open": {
+     "p": "Que órgãos os êmbolos da endocardite do lado esquerdo podem lesar?",
+     "r": "Cérebro, rins, baço e outros órgãos sistêmicos.",
+     "chaves": [
+      "cérebro",
+      "rins",
+      "baço"
+     ]
+    }
+   }
+  ],
+  "20c590a3": [
+   {
+    "t": "Associou uso de drogas injetáveis à endocardite tricúspide por S. aureus.",
+    "tag": "Usuário de drogas",
+    "open": {
+     "p": "Qual valva e qual agente predominam na endocardite do usuário de drogas injetáveis?",
+     "r": "Tricúspide, por Staphylococcus aureus.",
+     "chaves": [
+      "tricúspide",
+      "aureus"
+     ]
+    }
+   },
+   {
+    "t": "Classificou nódulos de Osler e manchas de Roth como critérios menores.",
+    "tag": "Critérios de Duke",
+    "open": {
+     "p": "Nódulos de Osler e manchas de Roth são critérios maiores ou menores de Duke?",
+     "r": "Menores (fenômenos imunológicos).",
+     "chaves": [
+      "menores",
+      "imunológicos"
+     ]
+    }
+   }
+  ],
+  "e332d7c": [
+   {
+    "t": "Relacionou o gradiente de pressão à lesão endotelial e adesão de micro-organismos.",
+    "tag": "Gradiente de pressão",
+    "open": {
+     "p": "Por que defeitos com gradiente de pressão favorecem endocardite?",
+     "r": "O jato lesa o endotélio, forma trombo estéril e facilita a adesão de micro-organismos.",
+     "chaves": [
+      "jato",
+      "lesão endotelial"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o trombo estéril como nicho para a colonização bacteriana.",
+    "tag": "Endocardite trombótica",
+    "open": {
+     "p": "Qual o papel do trombo estéril na patogênese da endocardite?",
+     "r": "Serve de nicho onde as bactérias da bacteremia aderem.",
+     "chaves": [
+      "nicho",
+      "bacteremia"
+     ]
+    }
+   }
+  ],
+  "1c1ac211": [
+   {
+    "t": "Suspeitou de TEP pela dispneia súbita em paciente oncológica.",
+    "tag": "Suspeita de TEP",
+    "open": {
+     "p": "Dispneia súbita com taquicardia em paciente em quimioterapia sugere o quê?",
+     "r": "Tromboembolismo pulmonar.",
+     "chaves": [
+      "tromboembolismo pulmonar"
+     ]
+    }
+   },
+   {
+    "t": "Escolheu a angiotomografia como exame para confirmar TEP.",
+    "tag": "Angiotomografia",
+    "open": {
+     "p": "Qual o exame de escolha para confirmar TEP?",
+     "r": "Angiotomografia de tórax.",
+     "chaves": [
+      "angiotomografia"
+     ]
+    }
+   }
+  ],
+  "b0502a1f": [
+   {
+    "t": "Explicou por que o TEP raramente causa infarto pulmonar.",
+    "tag": "Dupla circulação",
+    "open": {
+     "p": "Por que a maioria dos TEP não causa infarto pulmonar?",
+     "r": "Porque a circulação brônquica mantém a irrigação do parênquima.",
+     "chaves": [
+      "circulação brônquica"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu o desbalanço ventilação-perfusão do TEP.",
+    "tag": "V/Q no TEP",
+    "open": {
+     "p": "Qual o desbalanço V/Q no tromboembolismo pulmonar?",
+     "r": "Ventilação preservada com perfusão reduzida (espaço morto).",
+     "chaves": [
+      "perfusão reduzida",
+      "espaço morto"
+     ]
+    }
+   }
+  ],
+  "c3ce40b": [
+   {
+    "t": "Aplicou a tríade de Virchow aos fatores de risco de TEP.",
+    "tag": "Tríade de Virchow",
+    "open": {
+     "p": "Quais são os componentes da tríade de Virchow?",
+     "r": "Estase, lesão endotelial e hipercoagulabilidade.",
+     "chaves": [
+      "estase",
+      "lesão endotelial",
+      "hipercoagulabilidade"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu que dislipidemia não é fator de risco clássico de TEP.",
+    "tag": "Dislipidemia × TEP",
+    "open": {
+     "p": "A dislipidemia é fator de risco clássico de tromboembolismo venoso?",
+     "r": "Não. É fator de risco de aterosclerose arterial.",
+     "chaves": [
+      "aterosclerose"
+     ]
+    }
+   }
+  ],
+  "162a9a7b": [
+   {
+    "t": "Reconheceu TEP pela dispneia súbita, dor pleurítica, hemoptise e edema assimétrico.",
+    "tag": "Quadro de TEP",
+    "open": {
+     "p": "Que achados juntos sugerem tromboembolismo pulmonar?",
+     "r": "Dispneia súbita, dor pleurítica, hemoptise, taquicardia e sinais de TVP em paciente de risco.",
+     "chaves": [
+      "dispneia súbita",
+      "TVP"
+     ]
+    }
+   },
+   {
+    "t": "Escolheu a angiotomografia com contraste para confirmar TEP de alta probabilidade.",
+    "tag": "Exame confirmatório",
+    "open": {
+     "p": "Em TEP de alta probabilidade clínica, qual exame confirma o diagnóstico?",
+     "r": "Angiotomografia de tórax com contraste; o D-dímero serve para baixa probabilidade.",
+     "chaves": [
+      "angiotomografia",
+      "D-dímero"
+     ]
+    }
+   }
+  ],
+  "1d1e4df3": [
+   {
+    "t": "Relacionou cirurgia ortopédica, imobilização e estrogênio à tríade de Virchow.",
+    "tag": "Risco de TEP",
+    "open": {
+     "p": "Por que a artroplastia de quadril e o anticoncepcional predispõem ao TEP?",
+     "r": "Cirurgia e imobilização causam estase e lesão endotelial; o estrogênio aumenta a coagulabilidade.",
+     "chaves": [
+      "estase",
+      "estrogênio"
+     ]
+    }
+   },
+   {
+    "t": "Explicou o cor pulmonale agudo na obstrução extensa da circulação pulmonar.",
+    "tag": "Cor pulmonale agudo",
+    "open": {
+     "p": "O que é cor pulmonale agudo no TEP?",
+     "r": "Falência aguda do VD por obstrução extensa da circulação pulmonar.",
+     "chaves": [
+      "ventrículo direito",
+      "falência aguda"
+     ]
+    }
+   }
+  ],
+  "31f7a56": [
+   {
+    "t": "Descreveu a origem do êmbolo do TEP na trombose venosa profunda.",
+    "tag": "Origem do êmbolo",
+    "open": {
+     "p": "De onde vem o trombo que causa o TEP?",
+     "r": "Das veias profundas dos membros inferiores.",
+     "chaves": [
+      "veias profundas"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o átrio esquerdo como fonte de embolia sistêmica, não pulmonar.",
+    "tag": "Embolia sistêmica",
+    "open": {
+     "p": "Trombo do átrio esquerdo emboliza para onde?",
+     "r": "Para a circulação sistêmica (cérebro, rins, membros).",
+     "chaves": [
+      "sistêmica"
+     ]
+    }
+   }
+  ],
+  "fd021b8b": [
+   {
+    "t": "Explicou por que o infarto pulmonar é hemorrágico.",
+    "tag": "Infarto hemorrágico",
+    "open": {
+     "p": "Por que o infarto pulmonar é tipicamente hemorrágico?",
+     "r": "Pela dupla circulação: o sangue das artérias brônquicas continua chegando à área necrótica.",
+     "chaves": [
+      "dupla circulação",
+      "brônquicas"
+     ]
+    }
+   },
+   {
+    "t": "Associou dor em panturrilha e cirurgia recente à TVP como fonte do TEP.",
+    "tag": "TVP como fonte",
+    "open": {
+     "p": "Dor na panturrilha após cirurgia ortopédica sugere o quê?",
+     "r": "Trombose venosa profunda.",
+     "chaves": [
+      "trombose venosa profunda"
+     ]
+    }
+   }
+  ],
+  "32bdf9ce": [
+   {
+    "t": "Explicou o infarto pulmonar quando a circulação brônquica está comprometida.",
+    "tag": "Infarto com ICC",
+    "open": {
+     "p": "Por que o paciente com ICC desenvolve infarto pulmonar após TEP?",
+     "r": "A ICC reduz a perfusão brônquica, que normalmente protege o pulmão do infarto.",
+     "chaves": [
+      "perfusão brônquica"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou o hematócrito elevado à hiperviscosidade e trombose.",
+    "tag": "Hiperviscosidade",
+    "open": {
+     "p": "Por que hematócrito alto favorece trombose?",
+     "r": "Deixa o sangue mais viscoso e favorece a estase.",
+     "chaves": [
+      "viscoso",
+      "estase"
+     ]
+    }
+   }
+  ],
+  "352e2692": [
+   {
+    "t": "Relacionou TEP recorrente à hipertensão pulmonar crônica.",
+    "tag": "TEP recorrente",
+    "open": {
+     "p": "Qual a consequência de episódios repetidos de tromboembolismo pulmonar?",
+     "r": "Obliteração progressiva do leito vascular e hipertensão pulmonar.",
+     "chaves": [
+      "hipertensão pulmonar"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu TVP pelo membro com edema, hiperemia e dor.",
+    "tag": "Sinais de TVP",
+    "open": {
+     "p": "Que sinais locais sugerem trombose venosa profunda?",
+     "r": "Edema unilateral, dor à palpação, calor e hiperemia.",
+     "chaves": [
+      "edema unilateral",
+      "dor"
+     ]
+    }
+   }
+  ],
+  "f44ceaee": [
+   {
+    "t": "Relacionou disfunção diastólica ao edema pulmonar cardiogênico.",
+    "tag": "Disfunção diastólica",
+    "open": {
+     "p": "Como a disfunção diastólica causa edema pulmonar?",
+     "r": "Eleva a pressão de enchimento do VE, que se transmite ao capilar pulmonar.",
+     "chaves": [
+      "pressão de enchimento"
+     ]
+    }
+   },
+   {
+    "t": "Associou a hipertensão pulmonar à doença cardíaca ou pulmonar de base.",
+    "tag": "Causa da hipertensão pulmonar",
+    "open": {
+     "p": "A hipertensão pulmonar costuma ser primária ou secundária?",
+     "r": "Secundária, em geral a doença cardíaca esquerda ou pulmonar crônica.",
+     "chaves": [
+      "secundária"
+     ]
+    }
+   }
+  ],
+  "144d2c93": [
+   {
+    "t": "Relacionou hipertensão pulmonar crônica à hipertrofia do ventrículo direito.",
+    "tag": "Hipertrofia do VD",
+    "open": {
+     "p": "Qual achado cardíaco é esperado na hipertensão pulmonar crônica?",
+     "r": "Hipertrofia e dilatação do ventrículo direito (cor pulmonale).",
+     "chaves": [
+      "ventrículo direito",
+      "cor pulmonale"
+     ]
+    }
+   },
+   {
+    "t": "Ligou fibrose cística e bronquiectasias à hipertensão pulmonar.",
+    "tag": "Doença pulmonar crônica",
+    "open": {
+     "p": "Por que a fibrose cística leva à hipertensão pulmonar?",
+     "r": "A doença pulmonar extensa causa hipóxia crônica e vasoconstrição pulmonar.",
+     "chaves": [
+      "hipóxia",
+      "vasoconstrição"
+     ]
+    }
+   }
+  ],
+  "b4942717": [
+   {
+    "t": "Ordenou a sequência de IAM até edema agudo de pulmão e óbito.",
+    "tag": "IAM → edema agudo",
+    "open": {
+     "p": "Como o IAM leva ao edema agudo de pulmão?",
+     "r": "Disfunção grave do VE → congestão pulmonar → edema agudo → hipóxia.",
+     "chaves": [
+      "disfunção do VE",
+      "congestão"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o líquido espumoso e róseo como sinal de edema agudo de pulmão.",
+    "tag": "Espuma rósea",
+    "open": {
+     "p": "Expectoração espumosa e rósea indica o quê?",
+     "r": "Edema agudo de pulmão.",
+     "chaves": [
+      "edema agudo de pulmão"
+     ]
+    }
+   }
+  ],
+  "2c85e434": [
+   {
+    "t": "Reconheceu a distribuição heterogênea das lesões no dano alveolar difuso.",
+    "tag": "DAD heterogêneo",
+    "open": {
+     "p": "As lesões da SDRA são uniformes no pulmão?",
+     "r": "Não. Há áreas rígidas e mal aeradas ao lado de áreas quase normais.",
+     "chaves": [
+      "heterogêneas",
+      "mal aeradas"
+     ]
+    }
+   },
+   {
+    "t": "Situou a hiperplasia de pneumócitos tipo II na fase proliferativa.",
+    "tag": "Fase proliferativa",
+    "open": {
+     "p": "Que pneumócito prolifera na fase proliferativa do DAD?",
+     "r": "O pneumócito tipo II.",
+     "chaves": [
+      "tipo II"
+     ]
+    }
+   }
+  ],
+  "49a2a57c": [
+   {
+    "t": "Associou a membrana hialina do DAD à doença da membrana hialina do recém-nascido.",
+    "tag": "Membrana hialina",
+    "open": {
+     "p": "Qual doença tem histologia idêntica à fase exsudativa do DAD?",
+     "r": "A doença da membrana hialina do recém-nascido.",
+     "chaves": [
+      "recém-nascido",
+      "membrana hialina"
+     ]
+    }
+   },
+   {
+    "t": "Identificou inalação de gás tóxico como causa de dano alveolar difuso.",
+    "tag": "Causa do DAD",
+    "open": {
+     "p": "Inalação de gás tóxico com hipoxemia grave causa que lesão pulmonar?",
+     "r": "Dano alveolar difuso (SDRA).",
+     "chaves": [
+      "dano alveolar difuso",
+      "SDRA"
+     ]
+    }
+   }
+  ],
+  "cc68f2e5": [
+   {
+    "t": "Explicou o edema da SDRA por lesão da barreira alvéolo-capilar.",
+    "tag": "Edema por permeabilidade",
+    "open": {
+     "p": "Qual o mecanismo do edema pulmonar na SDRA?",
+     "r": "Lesão da barreira alvéolo-capilar com aumento da permeabilidade.",
+     "chaves": [
+      "permeabilidade",
+      "alvéolo-capilar"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou edema de permeabilidade de edema hidrostático.",
+    "tag": "Permeabilidade × hidrostático",
+    "open": {
+     "p": "Que edema pulmonar é hidrostático?",
+     "r": "O cardiogênico, por aumento da pressão capilar.",
+     "chaves": [
+      "cardiogênico",
+      "pressão capilar"
+     ]
+    }
+   }
+  ],
+  "f59f8a27": [
+   {
+    "t": "Identificou membranas hialinas como achado da fase exsudativa da SDRA.",
+    "tag": "Fase exsudativa",
+    "open": {
+     "p": "Qual o achado histológico da fase aguda da SDRA?",
+     "r": "Exsudato com membranas hialinas revestindo os alvéolos.",
+     "chaves": [
+      "membranas hialinas"
+     ]
+    }
+   },
+   {
+    "t": "Situou a fibrose na fase tardia do dano alveolar difuso.",
+    "tag": "Fase de organização",
+    "open": {
+     "p": "Em que fase do DAD aparece a fibrose?",
+     "r": "Na fase tardia, de organização.",
+     "chaves": [
+      "organização",
+      "tardia"
+     ]
+    }
+   }
+  ],
+  "c7335a22": [
+   {
+    "t": "Explicou a patogênese do enfisema pelo desbalanço protease-antiprotease.",
+    "tag": "Protease × antiprotease",
+    "open": {
+     "p": "Qual o mecanismo do enfisema?",
+     "r": "Excesso de proteases (elastase) sobre antiproteases (alfa-1-antitripsina), destruindo os septos.",
+     "chaves": [
+      "elastase",
+      "alfa-1-antitripsina"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu enfisema pelo hipertimpanismo e murmúrio reduzido em tabagista.",
+    "tag": "Exame do enfisema",
+    "open": {
+     "p": "Que achados de exame físico sugerem enfisema?",
+     "r": "Hipertimpanismo à percussão e murmúrio vesicular diminuído.",
+     "chaves": [
+      "hipertimpanismo",
+      "murmúrio"
+     ]
+    }
+   }
+  ],
+  "6d7fddff": [
+   {
+    "t": "Relacionou bolhas subpleurais do enfisema ao pneumotórax espontâneo.",
+    "tag": "Bolhas e pneumotórax",
+    "open": {
+     "p": "Qual complicação direta do enfisema pode causar pneumotórax?",
+     "r": "Ruptura de bolhas subpleurais.",
+     "chaves": [
+      "bolhas",
+      "pneumotórax"
+     ]
+    }
+   },
+   {
+    "t": "Associou o enfisema à fase expiratória prolongada.",
+    "tag": "Expiração prolongada",
+    "open": {
+     "p": "No enfisema, qual fase da respiração fica prolongada?",
+     "r": "A expiratória.",
+     "chaves": [
+      "expiratória"
+     ]
+    }
+   }
+  ],
+  "e89d9a9": [
+   {
+    "t": "Identificou a elastase neutrofílica como mediadora da destruição no enfisema.",
+    "tag": "Elastase",
+    "open": {
+     "p": "Qual enzima destrói os septos alveolares no enfisema do tabagista?",
+     "r": "A elastase liberada pelos neutrófilos.",
+     "chaves": [
+      "elastase",
+      "neutrófilos"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o tórax em tonel como sinal de hiperinsuflação.",
+    "tag": "Tórax em tonel",
+    "open": {
+     "p": "O que indica o aumento do diâmetro ântero-posterior do tórax?",
+     "r": "Hiperinsuflação pulmonar, típica do enfisema.",
+     "chaves": [
+      "hiperinsuflação"
+     ]
+    }
+   }
+  ],
+  "d3a4f458": [
+   {
+    "t": "Explicou a hipertensão pulmonar no enfisema pela vasoconstrição hipóxica.",
+    "tag": "Vasoconstrição hipóxica",
+    "open": {
+     "p": "Por que o enfisema pode causar hipertensão pulmonar?",
+     "r": "A hipoxemia crônica contrai as arteríolas pulmonares e aumenta a resistência.",
+     "chaves": [
+      "hipoxemia",
+      "arteríolas"
+     ]
+    }
+   },
+   {
+    "t": "Identificou a forma centroacinar como o enfisema mais comum.",
+    "tag": "Centroacinar",
+    "open": {
+     "p": "Qual o tipo de enfisema mais comum e a que se associa?",
+     "r": "O centroacinar, associado ao tabagismo.",
+     "chaves": [
+      "centroacinar",
+      "tabagismo"
+     ]
+    }
+   }
+  ],
+  "7e90fcbf": [
+   {
+    "t": "Definiu enfisema como dilatação permanente dos espaços aéreos distais.",
+    "tag": "Definição de enfisema",
+    "open": {
+     "p": "Qual a definição morfológica de enfisema?",
+     "r": "Dilatação permanente dos espaços aéreos distais ao bronquíolo terminal, com destruição dos septos.",
+     "chaves": [
+      "dilatação permanente",
+      "septos"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o enfisema tem fibrose mínima.",
+    "tag": "Fibrose no enfisema",
+    "open": {
+     "p": "Há fibrose significativa no enfisema?",
+     "r": "Não. A fibrose é mínima ou ausente.",
+     "chaves": [
+      "mínima"
+     ]
+    }
+   }
+  ],
+  "b59e853c": [
+   {
+    "t": "Reconheceu enfisema pela hiperinsuflação com destruição alveolar na tomografia.",
+    "tag": "Imagem do enfisema",
+    "open": {
+     "p": "Hiperinsuflação com destruição de paredes alveolares na TC indica o quê?",
+     "r": "Enfisema.",
+     "chaves": [
+      "enfisema"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou enfisema de bronquite crônica pela lesão principal.",
+    "tag": "Enfisema × bronquite",
+    "open": {
+     "p": "Qual a lesão principal do enfisema e da bronquite crônica?",
+     "r": "Enfisema: destruição dos septos. Bronquite: inflamação e hipersecreção das vias aéreas.",
+     "chaves": [
+      "septos",
+      "hipersecreção"
+     ]
+    }
+   }
+  ],
+  "734b87a9": [
+   {
+    "t": "Reconheceu a herança autossômica recessiva da deficiência de alfa-1-antitripsina.",
+    "tag": "Herança da A1AT",
+    "open": {
+     "p": "Qual a herança da deficiência de alfa-1-antitripsina?",
+     "r": "Autossômica recessiva.",
+     "chaves": [
+      "autossômica recessiva"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a deficiência de alfa-1-antitripsina a enfisema panacinar e doença hepática.",
+    "tag": "A1AT pulmão e fígado",
+    "open": {
+     "p": "Que órgãos a deficiência de alfa-1-antitripsina acomete?",
+     "r": "Pulmão (enfisema panacinar, em jovens) e fígado (doença hepática crônica).",
+     "chaves": [
+      "panacinar",
+      "fígado"
+     ]
+    }
+   }
+  ],
+  "36f940b2": [
+   {
+    "t": "Usou o índice de Reid para medir a hipertrofia glandular da bronquite crônica.",
+    "tag": "Índice de Reid",
+    "open": {
+     "p": "O que mede o índice de Reid e qual valor indica bronquite crônica?",
+     "r": "A razão entre a camada glandular e a parede brônquica; acima de 0,4 na bronquite crônica.",
+     "chaves": [
+      "glândulas",
+      "0,4"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu metaplasia escamosa na bronquite crônica.",
+    "tag": "Metaplasia",
+    "open": {
+     "p": "A bronquite crônica pode causar metaplasia do epitélio brônquico?",
+     "r": "Sim, metaplasia escamosa e até displasia.",
+     "chaves": [
+      "metaplasia escamosa"
+     ]
+    }
+   }
+  ],
+  "70a89dee": [
+   {
+    "t": "Aplicou o critério clínico de tosse produtiva por 3 meses em 2 anos.",
+    "tag": "Critério clínico",
+    "open": {
+     "p": "Qual o critério clínico de bronquite crônica?",
+     "r": "Tosse produtiva por pelo menos 3 meses ao ano em 2 anos consecutivos.",
+     "chaves": [
+      "3 meses",
+      "2 anos"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a bronquite crônica à hipersecreção de muco.",
+    "tag": "Hipersecreção",
+    "open": {
+     "p": "Qual a alteração central da bronquite crônica?",
+     "r": "Inflamação crônica das vias aéreas com hipersecreção de muco.",
+     "chaves": [
+      "hipersecreção de muco"
+     ]
+    }
+   }
+  ],
+  "71f0f961": [
+   {
+    "t": "Localizou a obstrução da bronquite crônica nas pequenas vias aéreas.",
+    "tag": "Pequenas vias aéreas",
+    "open": {
+     "p": "Onde está a principal causa da obstrução na bronquite crônica?",
+     "r": "Na inflamação e obstrução das pequenas vias aéreas (bronquiolite).",
+     "chaves": [
+      "bronquiolite",
+      "pequenas vias"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou padrão obstrutivo de restritivo.",
+    "tag": "Obstrutivo × restritivo",
+    "open": {
+     "p": "Fibrose intersticial causa que padrão espirométrico?",
+     "r": "Restritivo.",
+     "chaves": [
+      "restritivo"
+     ]
+    }
+   }
+  ],
+  "395a3386": [
+   {
+    "t": "Descreveu hiperplasia de células caliciformes na bronquite crônica.",
+    "tag": "Caliciformes",
+    "open": {
+     "p": "Que alteração epitelial ocorre na bronquite crônica?",
+     "r": "Aumento das células caliciformes e possível metaplasia escamosa.",
+     "chaves": [
+      "caliciformes"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu que o enfisema não tem fibrose intersticial acentuada.",
+    "tag": "Enfisema sem fibrose",
+    "open": {
+     "p": "O enfisema se caracteriza por fibrose intersticial?",
+     "r": "Não, por destruição dos septos com pouca fibrose.",
+     "chaves": [
+      "destruição"
+     ]
+    }
+   }
+  ],
+  "e6f84cb3": [
+   {
+    "t": "Explicou a hipertensão pulmonar da DPOC por vasoconstrição hipóxica sustentada.",
+    "tag": "Hipóxia e resistência",
+    "open": {
+     "p": "Qual o mecanismo da hipertensão pulmonar na DPOC?",
+     "r": "Vasoconstrição pulmonar hipóxica sustentada, que aumenta a resistência vascular.",
+     "chaves": [
+      "vasoconstrição hipóxica"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu cor pulmonale pelo edema, turgência jugular e VD dilatado.",
+    "tag": "Cor pulmonale crônico",
+    "open": {
+     "p": "Edema de MMII e turgência jugular em DPOC grave sugerem o quê?",
+     "r": "Cor pulmonale, falência do VD por hipertensão pulmonar.",
+     "chaves": [
+      "cor pulmonale"
+     ]
+    }
+   }
+  ],
+  "5ca4ffbe": [
+   {
+    "t": "Reconheceu que a bronquiectasia pode ser localizada ou difusa e bilateral.",
+    "tag": "Extensão da bronquiectasia",
+    "open": {
+     "p": "A bronquiectasia é sempre localizada?",
+     "r": "Não. Pode ser localizada ou difusa e bilateral, como na fibrose cística.",
+     "chaves": [
+      "localizada",
+      "difusa"
+     ]
+    }
+   },
+   {
+    "t": "Definiu bronquiectasia como dilatação permanente dos brônquios.",
+    "tag": "Definição",
+    "open": {
+     "p": "O que é bronquiectasia?",
+     "r": "Dilatação permanente de brônquios por destruição da parede, com infecção crônica.",
+     "chaves": [
+      "dilatação permanente",
+      "infecção"
+     ]
+    }
+   }
+  ],
+  "91c2712b": [
+   {
+    "t": "Associou paralisia cerebral ao risco de aspiração de corpo estranho.",
+    "tag": "Risco de aspiração",
+    "open": {
+     "p": "Por que paciente com paralisia cerebral tem risco de aspiração?",
+     "r": "Por disfagia e falha da proteção da via aérea.",
+     "chaves": [
+      "disfagia"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu atelectasia pela abolição do murmúrio e do frêmito com macicez.",
+    "tag": "Sinais de atelectasia",
+    "open": {
+     "p": "Que achados de exame sugerem atelectasia obstrutiva?",
+     "r": "Murmúrio e frêmito abolidos com submacicez à percussão.",
+     "chaves": [
+      "frêmito",
+      "submacicez"
+     ]
+    }
+   }
+  ],
+  "ca2043e8": [
+   {
+    "t": "Classificou a atelectasia por corpo estranho como atelectasia de absorção.",
+    "tag": "Atelectasia de absorção",
+    "open": {
+     "p": "Que tipo de atelectasia o corpo estranho brônquico causa?",
+     "r": "De absorção (obstrutiva).",
+     "chaves": [
+      "absorção"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou o desvio do mediastino para o lado colapsado à perda de volume.",
+    "tag": "Desvio do mediastino",
+    "open": {
+     "p": "Na atelectasia por absorção, o mediastino desvia para qual lado?",
+     "r": "Para o mesmo lado da atelectasia.",
+     "chaves": [
+      "mesmo lado"
+     ]
+    }
+   }
+  ],
+  "e3c228ff": [
+   {
+    "t": "Reconheceu pneumonia comunitária em jovem imunocompetente.",
+    "tag": "Pneumonia comunitária",
+    "open": {
+     "p": "Febre, tosse produtiva e infiltrado em jovem hígido sugerem o quê?",
+     "r": "Pneumonia adquirida na comunidade.",
+     "chaves": [
+      "comunidade"
+     ]
+    }
+   },
+   {
+    "t": "Identificou a aspiração de microrganismos como via usual da pneumonia.",
+    "tag": "Via de infecção",
+    "open": {
+     "p": "Por qual via o agente costuma chegar ao pulmão na pneumonia comunitária?",
+     "r": "Pela via aérea, por inalação ou microaspiração.",
+     "chaves": [
+      "via aérea",
+      "aspiração"
+     ]
+    }
+   }
+  ],
+  "7b176540": [
+   {
+    "t": "Diferenciou pneumonia lobar de broncopneumonia pela distribuição.",
+    "tag": "Lobar × broncopneumonia",
+    "open": {
+     "p": "Qual a diferença de distribuição entre pneumonia lobar e broncopneumonia?",
+     "r": "Lobar: consolidação de um lobo inteiro. Broncopneumonia: focos múltiplos, em geral basais e bilaterais.",
+     "chaves": [
+      "lobo inteiro",
+      "focos múltiplos"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu a pneumonia intersticial pelo infiltrado mononuclear nos septos.",
+    "tag": "Pneumonia intersticial",
+    "open": {
+     "p": "Qual o achado histológico da pneumonia intersticial?",
+     "r": "Septos espessados por infiltrado mononuclear, sem exsudato alveolar importante.",
+     "chaves": [
+      "septos",
+      "mononuclear"
+     ]
+    }
+   }
+  ],
+  "beff3e75": [
+   {
+    "t": "Descreveu a macroscopia e a microscopia da fase exsudativa da SDRA.",
+    "tag": "SDRA precoce",
+    "open": {
+     "p": "Como estão os pulmões na fase precoce da SDRA?",
+     "r": "Pesados e firmes, com membranas hialinas à microscopia.",
+     "chaves": [
+      "pesados",
+      "membranas hialinas"
+     ]
+    }
+   },
+   {
+    "t": "Situou tecido de granulação e pneumócitos II na fase proliferativa, não na exsudativa.",
+    "tag": "Ordem das fases",
+    "open": {
+     "p": "Em que fase da SDRA surgem tecido de granulação e hiperplasia de pneumócitos II?",
+     "r": "Na fase proliferativa (organização).",
+     "chaves": [
+      "proliferativa"
+     ]
+    }
+   }
+  ],
+  "7293c9a1": [
+   {
+    "t": "Reconheceu tuberculose miliar pelo padrão miliar com sintomas sistêmicos.",
+    "tag": "TB miliar",
+    "open": {
+     "p": "Padrão miliar com febre, sudorese noturna e hepatoesplenomegalia sugere o quê?",
+     "r": "Tuberculose miliar, por disseminação do bacilo.",
+     "chaves": [
+      "miliar",
+      "disseminação"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a linfadenopatia e a hepatoesplenomegalia à disseminação linfática e hematogênica.",
+    "tag": "Disseminação",
+    "open": {
+     "p": "Como o bacilo chega a linfonodos, fígado e baço na TB miliar?",
+     "r": "Pelas vias linfática e hematogênica.",
+     "chaves": [
+      "linfática",
+      "hematogênica"
+     ]
+    }
+   }
+  ],
+  "17ab9d03": [
+   {
+    "t": "Reconheceu que a TB secundária é mais sintomática que a primária.",
+    "tag": "Primária × secundária",
+    "open": {
+     "p": "Qual forma de tuberculose costuma ser mais sintomática?",
+     "r": "A secundária (reativação ou reinfecção); a primária costuma ser assintomática.",
+     "chaves": [
+      "secundária",
+      "assintomática"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu o M. tuberculosis como bacilo aeróbio de crescimento lento.",
+    "tag": "Bacilo de Koch",
+    "open": {
+     "p": "Quais as características do Mycobacterium tuberculosis?",
+     "r": "Bacilo álcool-ácido resistente, aeróbio estrito e de crescimento lento.",
+     "chaves": [
+      "aeróbio",
+      "crescimento lento"
+     ]
+    }
+   }
+  ],
+  "c05a5510": [
+   {
+    "t": "Identificou a via aérea como transmissão principal da tuberculose.",
+    "tag": "Transmissão da TB",
+    "open": {
+     "p": "Como a tuberculose é transmitida?",
+     "r": "Por via aérea, com aerossóis eliminados ao tossir, falar ou espirrar.",
+     "chaves": [
+      "via aérea",
+      "aerossóis"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a dor torácica da TB ao acometimento pleural.",
+    "tag": "Dor pleural",
+    "open": {
+     "p": "A dor torácica da tuberculose vem de onde?",
+     "r": "Do acometimento da pleura.",
+     "chaves": [
+      "pleura"
+     ]
+    }
+   }
+  ],
+  "8a26ec9b": [
+   {
+    "t": "Identificou o granuloma com necrose caseosa como lesão da tuberculose.",
+    "tag": "Necrose caseosa",
+    "open": {
+     "p": "Qual o achado histológico característico da tuberculose?",
+     "r": "Inflamação granulomatosa com necrose caseosa central.",
+     "chaves": [
+      "granulomatosa",
+      "caseosa"
+     ]
+    }
+   },
+   {
+    "t": "Associou a TB secundária ao acometimento do lobo superior.",
+    "tag": "Lobo superior",
+    "open": {
+     "p": "Por que a TB de reativação acomete os ápices?",
+     "r": "Porque a tensão de oxigênio é maior nos ápices, favorecendo o bacilo aeróbio.",
+     "chaves": [
+      "ápices",
+      "oxigênio"
+     ]
+    }
+   }
+  ],
+  "cafb5687": [
+   {
+    "t": "Associou tumores centrais ao epitélio brônquico e ao tabagismo.",
+    "tag": "Tumores centrais",
+    "open": {
+     "p": "Quais tumores de pulmão são centrais e mais ligados ao cigarro?",
+     "r": "Carcinoma de pequenas células e escamoso.",
+     "chaves": [
+      "pequenas células",
+      "escamoso"
+     ]
+    }
+   },
+   {
+    "t": "Associou o adenocarcinoma à localização periférica e a não fumantes.",
+    "tag": "Adenocarcinoma periférico",
+    "open": {
+     "p": "Qual o câncer de pulmão mais comum em não fumantes e onde costuma ficar?",
+     "r": "O adenocarcinoma, periférico.",
+     "chaves": [
+      "adenocarcinoma",
+      "periférico"
+     ]
+    }
+   }
+  ],
+  "c6dcb34a": [
+   {
+    "t": "Reconheceu tumor de Pancoast pela massa apical com síndrome de Horner.",
+    "tag": "Pancoast",
+    "open": {
+     "p": "Massa no ápice pulmonar com ptose, miose e anidrose sugere o quê?",
+     "r": "Tumor de Pancoast com síndrome de Horner.",
+     "chaves": [
+      "Pancoast",
+      "Horner"
+     ]
+    }
+   },
+   {
+    "t": "Explicou a síndrome de Horner pela compressão da cadeia simpática cervical.",
+    "tag": "Cadeia simpática",
+    "open": {
+     "p": "Por que o tumor apical causa síndrome de Horner?",
+     "r": "Comprime a cadeia simpática cervical.",
+     "chaves": [
+      "simpática cervical"
+     ]
+    }
+   }
+  ],
+  "f26a352e": [
+   {
+    "t": "Associou hipercalcemia ao carcinoma escamoso por PTHrP.",
+    "tag": "PTHrP",
+    "open": {
+     "p": "Que tumor de pulmão causa hipercalcemia e por quê?",
+     "r": "O carcinoma escamoso, por produção de PTHrP.",
+     "chaves": [
+      "escamoso",
+      "PTHrP"
+     ]
+    }
+   },
+   {
+    "t": "Identificou pérolas córneas como marca do carcinoma escamoso.",
+    "tag": "Pérolas córneas",
+    "open": {
+     "p": "Qual o achado histológico típico do carcinoma escamoso?",
+     "r": "Células escamosas atípicas com pérolas córneas e pontes intercelulares.",
+     "chaves": [
+      "pérolas córneas"
+     ]
+    }
+   }
+  ],
+  "37355f73": [
+   {
+    "t": "Reconheceu o adenocarcinoma como tipo mais comum na localização periférica apical.",
+    "tag": "Tipo no ápice",
+    "open": {
+     "p": "Qual o tipo histológico mais comum no tumor de Pancoast?",
+     "r": "Adenocarcinoma.",
+     "chaves": [
+      "adenocarcinoma"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu o adenocarcinoma pela formação de glândulas e túbulos.",
+    "tag": "Histologia glandular",
+    "open": {
+     "p": "Como é a histologia do adenocarcinoma?",
+     "r": "Células atípicas formando glândulas e túbulos, às vezes com mucina.",
+     "chaves": [
+      "glândulas",
+      "mucina"
+     ]
+    }
+   }
+  ],
+  "f9fa0887": [
+   {
+    "t": "Reconheceu o carcinoma de grandes células como diagnóstico de exclusão.",
+    "tag": "Exclusão",
+    "open": {
+     "p": "Como se diagnostica o carcinoma de grandes células?",
+     "r": "Por exclusão: células grandes e anaplásicas sem diferenciação escamosa, glandular ou neuroendócrina.",
+     "chaves": [
+      "exclusão",
+      "sem diferenciação"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que a pancitoqueratina só confirma origem epitelial.",
+    "tag": "Pancitoqueratina",
+    "open": {
+     "p": "O que a positividade para pancitoqueratina (AE1/AE3) indica?",
+     "r": "Apenas que o tumor é epitelial (carcinoma).",
+     "chaves": [
+      "epitelial"
+     ]
+    }
+   }
+  ],
+  "e51d77ff": [
+   {
+    "t": "Reconheceu o carcinoma de grandes células como o mais raro e agressivo.",
+    "tag": "Grandes células",
+    "open": {
+     "p": "Qual a característica clínica do carcinoma de grandes células?",
+     "r": "É o mais raro, cresce rápido e costuma ser diagnosticado tardiamente.",
+     "chaves": [
+      "raro",
+      "agressivo"
+     ]
+    }
+   },
+   {
+    "t": "Associou o padrão lepídico à imitação de pneumonia.",
+    "tag": "Padrão lepídico",
+    "open": {
+     "p": "Qual tumor cresce ao longo dos septos e simula pneumonia?",
+     "r": "O adenocarcinoma de padrão lepídico.",
+     "chaves": [
+      "lepídico"
+     ]
+    }
+   }
+  ],
+  "2494b5bf": [
+   {
+    "t": "Listou os componentes da barreira antirrefluxo.",
+    "tag": "Barreira antirrefluxo",
+    "open": {
+     "p": "Quais estruturas formam a barreira antirrefluxo?",
+     "r": "Esfíncter esofágico inferior, ligamento frenoesofágico e ângulo de His.",
+     "chaves": [
+      "esfíncter inferior",
+      "ângulo de His"
+     ]
+    }
+   },
+   {
+    "t": "Explicou como a hérnia hiatal desfaz a barreira antirrefluxo.",
+    "tag": "Hérnia hiatal",
+    "open": {
+     "p": "Por que a hérnia hiatal por deslizamento favorece o refluxo?",
+     "r": "Desloca a junção para o tórax e tira o EEI do apoio do diafragma.",
+     "chaves": [
+      "junção",
+      "diafragma"
+     ]
+    }
+   }
+  ],
+  "3d11789d": [
+   {
+    "t": "Explicou a formação das varizes esofágicas pela hipertensão portal.",
+    "tag": "Varizes esofágicas",
+    "open": {
+     "p": "Como a hipertensão portal forma varizes esofágicas?",
+     "r": "Desvia o sangue para colaterais portossistêmicas, que dilatam as veias esofágicas.",
+     "chaves": [
+      "colaterais",
+      "portossistêmicas"
+     ]
+    }
+   },
+   {
+    "t": "Associou cirrose alcoólica à hipertensão portal.",
+    "tag": "Cirrose e porta",
+    "open": {
+     "p": "Por que a cirrose causa hipertensão portal?",
+     "r": "A fibrose e os nódulos aumentam a resistência ao fluxo portal dentro do fígado.",
+     "chaves": [
+      "resistência",
+      "fibrose"
+     ]
+    }
+   }
+  ],
+  "fcddfba4": [
+   {
+    "t": "Pensou em varizes esofágicas na hemorragia digestiva do esquistossomótico.",
+    "tag": "HDA na esquistossomose",
+    "open": {
+     "p": "Hematêmese volumosa em esquistossomótico com esplenomegalia sugere o quê?",
+     "r": "Ruptura de varizes esofágicas.",
+     "chaves": [
+      "varizes esofágicas"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a esquistossomose à hipertensão portal pré-sinusoidal sem insuficiência hepática.",
+    "tag": "Esquistossomose hepatoesplênica",
+    "open": {
+     "p": "Por que o esquistossomótico tem hipertensão portal sem icterícia nem ascite?",
+     "r": "A fibrose é periportal (pré-sinusoidal) e a função do hepatócito fica preservada.",
+     "chaves": [
+      "periportal",
+      "preservada"
+     ]
+    }
+   }
+  ],
+  "10117205": [
+   {
+    "t": "Descreveu varizes como veias submucosas dilatadas e permanentes.",
+    "tag": "Natureza das varizes",
+    "open": {
+     "p": "As varizes esofágicas regridem tratando a causa?",
+     "r": "Não. São veias submucosas dilatadas e permanentes.",
+     "chaves": [
+      "submucosas",
+      "permanentes"
+     ]
+    }
+   },
+   {
+    "t": "Escolheu a endoscopia como diagnóstico e tratamento das varizes.",
+    "tag": "EDA nas varizes",
+    "open": {
+     "p": "Qual exame diagnostica e trata as varizes esofágicas?",
+     "r": "A endoscopia digestiva alta, com ligadura ou escleroterapia.",
+     "chaves": [
+      "endoscopia",
+      "ligadura"
+     ]
+    }
+   }
+  ],
+  "8de609c2": [
+   {
+    "t": "Traçou o caminho da pressão portal pela veia gástrica esquerda.",
+    "tag": "Gástrica esquerda",
+    "open": {
+     "p": "Por qual veia a hipertensão portal chega às veias esofágicas?",
+     "r": "Pela veia gástrica esquerda.",
+     "chaves": [
+      "gástrica esquerda"
+     ]
+    }
+   },
+   {
+    "t": "Localizou as varizes nos terços distal e médio do esôfago.",
+    "tag": "Localização das varizes",
+    "open": {
+     "p": "Em que parte do esôfago se formam as varizes da hipertensão portal?",
+     "r": "Nos terços distal e médio.",
+     "chaves": [
+      "distal",
+      "médio"
+     ]
+    }
+   }
+  ],
+  "bf8e1861": [
+   {
+    "t": "Diferenciou Mallory-Weiss de Boerhaave pela profundidade da lesão.",
+    "tag": "Mallory-Weiss × Boerhaave",
+    "open": {
+     "p": "Qual a diferença entre Mallory-Weiss e Boerhaave?",
+     "r": "Mallory-Weiss: laceração de mucosa e submucosa. Boerhaave: ruptura transmural.",
+     "chaves": [
+      "mucosa",
+      "transmural"
+     ]
+    }
+   },
+   {
+    "t": "Associou enfisema subcutâneo e mediastinite à ruptura transmural do esôfago.",
+    "tag": "Boerhaave",
+    "open": {
+     "p": "Dor torácica, enfisema subcutâneo e mediastinite após vômitos sugerem o quê?",
+     "r": "Síndrome de Boerhaave.",
+     "chaves": [
+      "Boerhaave"
+     ]
+    }
+   }
+  ],
+  "36c90228": [
+   {
+    "t": "Relacionou o etilismo tanto a Mallory-Weiss quanto às varizes.",
+    "tag": "Etilismo e HDA",
+    "open": {
+     "p": "Como o etilismo leva a Mallory-Weiss e a varizes?",
+     "r": "Pelos vômitos (Mallory-Weiss) e pela cirrose com hipertensão portal (varizes).",
+     "chaves": [
+      "vômitos",
+      "cirrose"
+     ]
+    }
+   },
+   {
+    "t": "Explicou as lacerações pelo aumento da pressão intragástrica.",
+    "tag": "Pressão intragástrica",
+    "open": {
+     "p": "Qual o mecanismo da laceração de Mallory-Weiss?",
+     "r": "Aumento súbito da pressão intragástrica durante o vômito.",
+     "chaves": [
+      "pressão intragástrica"
+     ]
+    }
+   }
+  ],
+  "e614c3c1": [
+   {
+    "t": "Atribuiu a hematêmese após vômitos incoercíveis à laceração de Mallory-Weiss.",
+    "tag": "Mallory-Weiss",
+    "open": {
+     "p": "Hematêmese com raias de sangue após vômitos repetidos sugere o quê?",
+     "r": "Laceração de Mallory-Weiss.",
+     "chaves": [
+      "Mallory-Weiss"
+     ]
+    }
+   },
+   {
+    "t": "Localizou a laceração de Mallory-Weiss perto da junção esofagogástrica.",
+    "tag": "Localização",
+    "open": {
+     "p": "Onde ocorre a laceração de Mallory-Weiss?",
+     "r": "Na junção esofagogástrica, longitudinal.",
+     "chaves": [
+      "junção esofagogástrica"
+     ]
+    }
+   }
+  ],
+  "8a2f60b": [
+   {
+    "t": "Relacionou gravidez e obesidade ao aumento da pressão intra-abdominal e refluxo.",
+    "tag": "Pressão abdominal",
+    "open": {
+     "p": "Por que gravidez e obesidade favorecem o refluxo?",
+     "r": "Aumentam a pressão intra-abdominal.",
+     "chaves": [
+      "pressão intra-abdominal"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu hiperemia e erosões como achados endoscópicos mais comuns da DRGE.",
+    "tag": "Endoscopia na DRGE",
+    "open": {
+     "p": "Qual o achado endoscópico mais comum na DRGE?",
+     "r": "Hiperemia e erosões do esôfago distal.",
+     "chaves": [
+      "erosões",
+      "hiperemia"
+     ]
+    }
+   }
+  ],
+  "99b79043": [
+   {
+    "t": "Identificou hérnia de hiato e tabagismo como causas de DRGE.",
+    "tag": "Causas da DRGE",
+    "open": {
+     "p": "Cite fatores que causam DRGE.",
+     "r": "Hérnia de hiato e fatores que relaxam o EEI, como tabagismo.",
+     "chaves": [
+      "hérnia de hiato",
+      "tabagismo"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o tabagismo reduz o tônus do EEI.",
+    "tag": "Tabagismo e EEI",
+    "open": {
+     "p": "O tabagismo aumenta ou reduz o tônus do esfíncter inferior?",
+     "r": "Reduz o tônus do EEI e favorece o refluxo.",
+     "chaves": [
+      "reduz"
+     ]
+    }
+   }
+  ],
+  "832d373f": [
+   {
+    "t": "Explicou como a obesidade favorece hérnia hiatal e refluxo.",
+    "tag": "Obesidade e refluxo",
+    "open": {
+     "p": "Por que a obesidade favorece o refluxo?",
+     "r": "Aumenta a pressão intra-abdominal, favorecendo a hérnia hiatal.",
+     "chaves": [
+      "pressão intra-abdominal",
+      "hérnia"
+     ]
+    }
+   },
+   {
+    "t": "Definiu hérnia hiatal por deslizamento.",
+    "tag": "Hérnia por deslizamento",
+    "open": {
+     "p": "O que é hérnia hiatal por deslizamento?",
+     "r": "Subida da junção esofagogástrica e parte do estômago para o tórax pelo hiato.",
+     "chaves": [
+      "junção",
+      "hiato"
+     ]
+    }
+   }
+  ],
+  "e6c4fff8": [
+   {
+    "t": "Listou os fatores que relaxam o esfíncter esofágico inferior.",
+    "tag": "Relaxam o EEI",
+    "open": {
+     "p": "Cite fatores que relaxam o esfíncter esofágico inferior.",
+     "r": "Estresse, tabagismo, álcool, café, chocolate e frituras.",
+     "chaves": [
+      "tabagismo",
+      "café",
+      "chocolate"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou o relaxamento do EEI à pirose.",
+    "tag": "EEI e pirose",
+    "open": {
+     "p": "Por que o relaxamento do EEI causa pirose?",
+     "r": "Permite o refluxo de ácido gástrico para o esôfago.",
+     "chaves": [
+      "refluxo",
+      "ácido"
+     ]
+    }
+   }
+  ],
+  "c6c41a53": [
+   {
+    "t": "Separou os fatores de refluxo entre os que relaxam o EEI e os que elevam a pressão abdominal.",
+    "tag": "Dois mecanismos",
+    "open": {
+     "p": "Quais os dois mecanismos dos fatores de refluxo?",
+     "r": "Relaxar o EEI (cigarro, álcool, café, chocolate) ou aumentar a pressão abdominal (obesidade, refeições volumosas).",
+     "chaves": [
+      "relaxar",
+      "pressão abdominal"
+     ]
+    }
+   },
+   {
+    "t": "Associou DRGE crônica com mucosa vermelho-salmão a Barrett e adenocarcinoma.",
+    "tag": "DRGE → adenocarcinoma",
+    "open": {
+     "p": "Que complicação a DRGE de longa data com Barrett pode ter?",
+     "r": "Adenocarcinoma do esôfago distal.",
+     "chaves": [
+      "adenocarcinoma"
+     ]
+    }
+   }
+  ],
+  "5f555c29": [
+   {
+    "t": "Descreveu a tríade histológica da esofagite de refluxo.",
+    "tag": "Tríade da esofagite",
+    "open": {
+     "p": "Quais os achados de biópsia da esofagite de refluxo?",
+     "r": "Hiperplasia da camada basal, alongamento das papilas e inflamação intraepitelial.",
+     "chaves": [
+      "camada basal",
+      "papilas"
+     ]
+    }
+   },
+   {
+    "t": "Associou células multinucleadas com inclusões à esofagite herpética.",
+    "tag": "Esofagite herpética",
+    "open": {
+     "p": "Células multinucleadas com moldagem nuclear indicam o quê?",
+     "r": "Esofagite herpética.",
+     "chaves": [
+      "herpética"
+     ]
+    }
+   }
+  ],
+  "515afa1e": [
+   {
+    "t": "Reconheceu eosinófilos intraepiteliais na esofagite de refluxo.",
+    "tag": "Eosinófilos",
+    "open": {
+     "p": "Que células inflamatórias aparecem no epitélio na esofagite de refluxo?",
+     "r": "Eosinófilos (discretos), neutrófilos e linfócitos.",
+     "chaves": [
+      "eosinófilos"
+     ]
+    }
+   },
+   {
+    "t": "Explicou o alongamento papilar como resposta regenerativa.",
+    "tag": "Alongamento papilar",
+    "open": {
+     "p": "Por que as papilas se alongam na esofagite de refluxo?",
+     "r": "É uma resposta regenerativa à agressão ácida, junto com a hiperplasia basal.",
+     "chaves": [
+      "regenerativa"
+     ]
+    }
+   }
+  ],
+  "c77afb5a": [
+   {
+    "t": "Quantificou a hiperplasia basal da esofagite de refluxo.",
+    "tag": "Hiperplasia basal",
+    "open": {
+     "p": "Qual o critério de hiperplasia da camada basal?",
+     "r": "Mais de 20% da espessura do epitélio.",
+     "chaves": [
+      "20%"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou esofagite de refluxo de esôfago de Barrett.",
+    "tag": "Esofagite × Barrett",
+    "open": {
+     "p": "Qual achado define Barrett e não esofagite simples?",
+     "r": "Metaplasia intestinal com células caliciformes.",
+     "chaves": [
+      "metaplasia intestinal"
+     ]
+    }
+   }
+  ],
+  "565da115": [
+   {
+    "t": "Reconheceu que esofagite e Barrett podem ser assintomáticos.",
+    "tag": "Barrett silencioso",
+    "open": {
+     "p": "O esôfago de Barrett sempre dá sintomas?",
+     "r": "Não. Pode ser assintomático, o que dificulta o diagnóstico.",
+     "chaves": [
+      "assintomático"
+     ]
+    }
+   },
+   {
+    "t": "Identificou a metaplasia intestinal como adaptação no Barrett.",
+    "tag": "Adaptação",
+    "open": {
+     "p": "Qual o evento adaptativo no esôfago de Barrett?",
+     "r": "Metaplasia intestinal (escamoso para colunar).",
+     "chaves": [
+      "metaplasia intestinal"
+     ]
+    }
+   }
+  ],
+  "78311020": [
+   {
+    "t": "Confirmou Barrett pela metaplasia intestinal com células caliciformes.",
+    "tag": "Diagnóstico de Barrett",
+    "open": {
+     "p": "Que achado da biópsia confirma esôfago de Barrett?",
+     "r": "Metaplasia intestinal com células caliciformes no epitélio colunar.",
+     "chaves": [
+      "caliciformes"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu a mucosa vermelho-salmão acima da junção como suspeita de Barrett.",
+    "tag": "Aspecto endoscópico",
+    "open": {
+     "p": "Como é o Barrett na endoscopia?",
+     "r": "Mucosa vermelho-salmão subindo acima da junção esofagogástrica.",
+     "chaves": [
+      "vermelho-salmão"
+     ]
+    }
+   }
+  ],
+  "1c982b57": [
+   {
+    "t": "Relacionou refluxo ácido crônico à metaplasia de Barrett.",
+    "tag": "Etiologia do Barrett",
+    "open": {
+     "p": "Qual a principal causa do esôfago de Barrett?",
+     "r": "O refluxo ácido crônico.",
+     "chaves": [
+      "refluxo ácido"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o diagnóstico de Barrett é histopatológico.",
+    "tag": "Diagnóstico histológico",
+    "open": {
+     "p": "O diagnóstico de Barrett é endoscópico ou histológico?",
+     "r": "Histopatológico, pela biópsia.",
+     "chaves": [
+      "biópsia"
+     ]
+    }
+   }
+  ],
+  "406bc399": [
+   {
+    "t": "Reconheceu metaplasia intestinal na biópsia da mucosa vermelho-salmão.",
+    "tag": "Biópsia do Barrett",
+    "open": {
+     "p": "O que a biópsia de mucosa vermelho-salmão no esôfago distal deve mostrar no Barrett?",
+     "r": "Epitélio colunar com células caliciformes (metaplasia intestinal).",
+     "chaves": [
+      "colunar",
+      "caliciformes"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou Barrett de carcinoma pela ausência de células infiltrativas.",
+    "tag": "Barrett × carcinoma",
+    "open": {
+     "p": "Células atípicas infiltrativas com estroma desmoplásico indicam o quê?",
+     "r": "Carcinoma invasor.",
+     "chaves": [
+      "carcinoma invasor"
+     ]
+    }
+   }
+  ],
+  "5b962cc2": [
+   {
+    "t": "Diagnosticou esôfago de Barrett pela metaplasia intestinal na DRGE crônica.",
+    "tag": "Barrett por DRGE",
+    "open": {
+     "p": "Pirose crônica com metaplasia intestinal no esôfago distal é o quê?",
+     "r": "Esôfago de Barrett secundário à DRGE.",
+     "chaves": [
+      "Barrett",
+      "DRGE"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou Barrett de esofagite eosinofílica.",
+    "tag": "Esofagite eosinofílica",
+    "open": {
+     "p": "Qual o achado típico da esofagite eosinofílica?",
+     "r": "Muitos eosinófilos intraepiteliais em todo o esôfago, em geral em jovens atópicos.",
+     "chaves": [
+      "eosinófilos",
+      "atópicos"
+     ]
+    }
+   }
+  ],
+  "38b87c29": [
+   {
+    "t": "Localizou adenocarcinoma na junção e carcinoma escamoso no terço médio.",
+    "tag": "Localização dos tumores",
+    "open": {
+     "p": "Onde predominam o adenocarcinoma e o carcinoma escamoso do esôfago?",
+     "r": "Adenocarcinoma: junção esofagogástrica. Escamoso: terço médio.",
+     "chaves": [
+      "junção",
+      "terço médio"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a estase do megaesôfago chagásico ao carcinoma escamoso.",
+    "tag": "Megaesôfago e câncer",
+    "open": {
+     "p": "Por que o megaesôfago chagásico aumenta o risco de carcinoma escamoso?",
+     "r": "A estase alimentar crônica irrita a mucosa.",
+     "chaves": [
+      "estase",
+      "escamoso"
+     ]
+    }
+   }
+  ],
+  "ae1e3a0b": [
+   {
+    "t": "Associou tabagismo, etilismo e bebidas quentes ao carcinoma escamoso do esôfago.",
+    "tag": "Fatores do escamoso",
+    "open": {
+     "p": "Quais os fatores de risco do carcinoma escamoso do esôfago?",
+     "r": "Tabagismo, etilismo e bebidas muito quentes, como chimarrão.",
+     "chaves": [
+      "tabagismo",
+      "etilismo",
+      "chimarrão"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu a sequência precursora do carcinoma escamoso.",
+    "tag": "Displasia escamosa",
+    "open": {
+     "p": "Qual a sequência precursora do carcinoma escamoso do esôfago?",
+     "r": "Displasia escamosa de baixo e alto grau, carcinoma in situ e invasor.",
+     "chaves": [
+      "displasia escamosa",
+      "in situ"
+     ]
+    }
+   }
+  ],
+  "3c491f59": [
+   {
+    "t": "Relacionou o grau de diferenciação do escamoso à queratinização.",
+    "tag": "Diferenciação",
+    "open": {
+     "p": "Como é a queratinização no carcinoma escamoso pouco diferenciado?",
+     "r": "Pouca ou nenhuma; pérolas córneas frequentes são do bem diferenciado.",
+     "chaves": [
+      "pouca",
+      "bem diferenciado"
+     ]
+    }
+   },
+   {
+    "t": "Associou glândulas e anel de sinete ao adenocarcinoma.",
+    "tag": "Achados glandulares",
+    "open": {
+     "p": "Glândulas e células em anel de sinete indicam que tipo de tumor?",
+     "r": "Adenocarcinoma.",
+     "chaves": [
+      "adenocarcinoma"
+     ]
+    }
+   }
+  ],
+  "775ca75f": [
+   {
+    "t": "Identificou adenocarcinoma sobre Barrett no terço inferior.",
+    "tag": "Adenocarcinoma e Barrett",
+    "open": {
+     "p": "Lesão vegetante dentro de mucosa vermelho-salmão no esôfago distal é provavelmente o quê?",
+     "r": "Adenocarcinoma sobre esôfago de Barrett.",
+     "chaves": [
+      "adenocarcinoma",
+      "Barrett"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o T do estadiamento é a profundidade de invasão.",
+    "tag": "Estadiamento T",
+    "open": {
+     "p": "O que define o T no estadiamento do câncer de esôfago?",
+     "r": "A profundidade de infiltração na parede, não o tamanho.",
+     "chaves": [
+      "profundidade"
+     ]
+    }
+   }
+  ],
+  "30ea2eba": [
+   {
+    "t": "Descreveu a histologia do adenocarcinoma do esôfago.",
+    "tag": "Histologia",
+    "open": {
+     "p": "Como é a biópsia do adenocarcinoma do esôfago?",
+     "r": "Células colunares atípicas em arranjos tubulares (glândulas).",
+     "chaves": [
+      "colunares",
+      "tubulares"
+     ]
+    }
+   },
+   {
+    "t": "Associou núcleos em sal e pimenta a tumor neuroendócrino.",
+    "tag": "Sal e pimenta",
+    "open": {
+     "p": "Células pequenas com cromatina em sal e pimenta indicam o quê?",
+     "r": "Tumor neuroendócrino.",
+     "chaves": [
+      "neuroendócrino"
+     ]
+    }
+   }
+  ],
+  "8e8d0df7": [
+   {
+    "t": "Explicou a lesão gástrica do AINE pela inibição da COX-1.",
+    "tag": "AINE e COX-1",
+    "open": {
+     "p": "Por que o AINE lesa a mucosa gástrica?",
+     "r": "Inibe a COX-1 e reduz as prostaglandinas gastroprotetoras.",
+     "chaves": [
+      "COX-1",
+      "prostaglandinas"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou células parietais e principais pelo que produzem.",
+    "tag": "Parietal × principal",
+    "open": {
+     "p": "O que produzem as células parietais e as principais do estômago?",
+     "r": "Parietais: HCl e fator intrínseco. Principais: pepsinogênio.",
+     "chaves": [
+      "HCl",
+      "pepsinogênio"
+     ]
+    }
+   }
+  ],
+  "7dbd9041": [
+   {
+    "t": "Explicou a anemia perniciosa pela perda do fator intrínseco.",
+    "tag": "Fator intrínseco",
+    "open": {
+     "p": "Qual o mecanismo da anemia na gastrite autoimune?",
+     "r": "A destruição das células parietais tira o fator intrínseco e a B12 não é absorvida.",
+     "chaves": [
+      "fator intrínseco",
+      "B12"
+     ]
+    }
+   },
+   {
+    "t": "Associou gastrite autoimune a outras doenças autoimunes.",
+    "tag": "Autoimunidade associada",
+    "open": {
+     "p": "Que doenças se associam à gastrite autoimune?",
+     "r": "Tireoidite de Hashimoto, vitiligo e diabetes tipo 1.",
+     "chaves": [
+      "Hashimoto",
+      "vitiligo"
+     ]
+    }
+   }
+  ],
+  "fca02280": [
+   {
+    "t": "Explicou a hipergastrinemia da gastrite autoimune com antro preservado.",
+    "tag": "Hipergastrinemia",
+    "open": {
+     "p": "Por que a gastrite autoimune causa hipergastrinemia?",
+     "r": "A hipocloridria estimula as células G do antro, que está preservado.",
+     "chaves": [
+      "hipocloridria",
+      "células G"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou hipergastrinemia à hiperplasia neuroendócrina.",
+    "tag": "Hiperplasia neuroendócrina",
+    "open": {
+     "p": "Qual a consequência da gastrina elevada na gastrite autoimune?",
+     "r": "Hiperplasia de células neuroendócrinas, com risco de tumor carcinoide.",
+     "chaves": [
+      "neuroendócrinas",
+      "carcinoide"
+     ]
+    }
+   }
+  ],
+  "f75c932e": [
+   {
+    "t": "Explicou como a urease do H. pylori aumenta a gastrina.",
+    "tag": "Urease e gastrina",
+    "open": {
+     "p": "Como o H. pylori aumenta a produção de ácido?",
+     "r": "A amônia da urease alcaliniza o antro, aumenta a gastrina e reduz a somatostatina.",
+     "chaves": [
+      "amônia",
+      "gastrina",
+      "somatostatina"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o H. pylori fica no muco, sem invadir a mucosa.",
+    "tag": "Local da bactéria",
+    "open": {
+     "p": "Onde o H. pylori fica na mucosa gástrica?",
+     "r": "Na camada de muco, junto à superfície do epitélio.",
+     "chaves": [
+      "muco",
+      "superfície"
+     ]
+    }
+   }
+  ],
+  "a8ddcb6f": [
+   {
+    "t": "Reconheceu neutrófilos como marca de atividade na gastrite por H. pylori.",
+    "tag": "Gastrite ativa",
+    "open": {
+     "p": "O que indica neutrófilos na biópsia de gastrite?",
+     "r": "Atividade inflamatória, típica do H. pylori.",
+     "chaves": [
+      "atividade"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou a importância da pesquisa da bactéria na biópsia.",
+    "tag": "Pesquisa do H. pylori",
+    "open": {
+     "p": "Por que pesquisar o H. pylori na biópsia mesmo com urease positiva?",
+     "r": "Para confirmar a causa e orientar o tratamento.",
+     "chaves": [
+      "confirmar",
+      "tratamento"
+     ]
+    }
+   }
+  ],
+  "63a3d44c": [
+   {
+    "t": "Reconheceu pangastrite pelo acometimento do antro e do corpo.",
+    "tag": "Pangastrite",
+    "open": {
+     "p": "Gastrite com H. pylori no antro e no corpo é chamada de quê?",
+     "r": "Pangastrite.",
+     "chaves": [
+      "pangastrite"
+     ]
+    }
+   },
+   {
+    "t": "Considerou atrofia e metaplasia intestinal como lesões pré-neoplásicas.",
+    "tag": "Lesões pré-neoplásicas",
+    "open": {
+     "p": "Atrofia e metaplasia intestinal gástricas têm que significado?",
+     "r": "São pré-neoplásicas; o risco aumenta com a extensão.",
+     "chaves": [
+      "pré-neoplásicas"
+     ]
+    }
+   }
+  ],
+  "db84bee4": [
+   {
+    "t": "Lembrou que a urease converte ureia em amônia.",
+    "tag": "Reação da urease",
+    "open": {
+     "p": "O que a urease do H. pylori faz?",
+     "r": "Converte ureia em amônia, alcalinizando o meio.",
+     "chaves": [
+      "ureia",
+      "amônia"
+     ]
+    }
+   },
+   {
+    "t": "Localizou a atrofia da gastrite autoimune no corpo e fundo.",
+    "tag": "Atrofia autoimune",
+    "open": {
+     "p": "Onde predomina a atrofia na gastrite autoimune?",
+     "r": "Em corpo e fundo, com o antro poupado.",
+     "chaves": [
+      "corpo",
+      "fundo"
+     ]
+    }
+   }
+  ],
+  "35e4c5c4": [
+   {
+    "t": "Relacionou gastrite antral por H. pylori à hipercloridria e à úlcera duodenal.",
+    "tag": "H. pylori e úlcera duodenal",
+    "open": {
+     "p": "Como o H. pylori do antro causa úlcera duodenal?",
+     "r": "Aumenta a gastrina e o HCl, e o ácido em excesso agride o bulbo.",
+     "chaves": [
+      "gastrina",
+      "hipercloridria"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu a dor que melhora com alimentação como típica da úlcera duodenal.",
+    "tag": "Dor da úlcera duodenal",
+    "open": {
+     "p": "Como é a dor típica da úlcera duodenal?",
+     "r": "Epigástrica, melhora com a alimentação e acorda o paciente de madrugada.",
+     "chaves": [
+      "melhora com alimentação",
+      "madrugada"
+     ]
+    }
+   }
+  ],
+  "51a90f55": [
+   {
+    "t": "Classificou a úlcera que atravessa a parede e é bloqueada por órgão como terebrante.",
+    "tag": "Úlcera terebrante",
+    "open": {
+     "p": "Como se chama a úlcera que atravessa a parede e fica bloqueada por um órgão vizinho?",
+     "r": "Úlcera penetrante (terebrante).",
+     "chaves": [
+      "penetrante",
+      "terebrante"
+     ]
+    }
+   },
+   {
+    "t": "Listou os locais e as causas da úlcera péptica.",
+    "tag": "Úlcera péptica",
+    "open": {
+     "p": "Onde pode ocorrer úlcera péptica e quais as causas?",
+     "r": "Esôfago, estômago e duodeno; por H. pylori, AINE, tabagismo e DRGE.",
+     "chaves": [
+      "H. pylori",
+      "AINE"
+     ]
+    }
+   }
+  ],
+  "feccc6d3": [
+   {
+    "t": "Lembrou o diagnóstico diferencial obrigatório da úlcera gástrica com neoplasia.",
+    "tag": "Úlcera gástrica × câncer",
+    "open": {
+     "p": "Por que toda úlcera gástrica precisa de biópsia?",
+     "r": "Porque pode ser uma neoplasia ulcerada.",
+     "chaves": [
+      "neoplasia"
+     ]
+    }
+   },
+   {
+    "t": "Indicou biopsiar a borda e não o fundo da úlcera.",
+    "tag": "Onde biopsiar",
+    "open": {
+     "p": "Onde se biopsia uma úlcera gástrica suspeita?",
+     "r": "Na borda; o fundo tem só necrose e fibrina.",
+     "chaves": [
+      "borda"
+     ]
+    }
+   }
+  ],
+  "bddd0140": [
+   {
+    "t": "Descreveu as camadas do fundo da úlcera péptica.",
+    "tag": "Camadas do fundo",
+    "open": {
+     "p": "Quais as camadas do fundo da úlcera péptica, da superfície para a profundidade?",
+     "r": "Exsudato fibrinoso, necrose fibrinoide, tecido de granulação e fibrose.",
+     "chaves": [
+      "necrose fibrinoide",
+      "granulação"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu a macroscopia da úlcera péptica benigna.",
+    "tag": "Úlcera benigna",
+    "open": {
+     "p": "Como é a úlcera péptica benigna à macroscopia?",
+     "r": "Arredondada, com bordas planas e regulares e fundo limpo.",
+     "chaves": [
+      "bordas regulares",
+      "fundo limpo"
+     ]
+    }
+   }
+  ],
+  "3f927ae": [
+   {
+    "t": "Associou cepas cagA positivas a maior risco de adenocarcinoma gástrico.",
+    "tag": "Cepa cagA",
+    "open": {
+     "p": "Que cepa de H. pylori dá mais risco de câncer gástrico?",
+     "r": "A cagA positiva, que causa inflamação mais intensa.",
+     "chaves": [
+      "cagA"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou dieta rica em sal e pobre em antioxidantes ao câncer gástrico.",
+    "tag": "Dieta e câncer gástrico",
+    "open": {
+     "p": "Que fatores da dieta aumentam o risco de câncer gástrico?",
+     "r": "Excesso de sal e conservas e pouca fruta e verdura.",
+     "chaves": [
+      "sal",
+      "antioxidantes"
+     ]
+    }
+   }
+  ],
+  "1832104": [
+   {
+    "t": "Classificou o tumor de células coesas glandulares como tipo intestinal de Lauren.",
+    "tag": "Tipo intestinal",
+    "open": {
+     "p": "Adenocarcinoma gástrico com glândulas de células coesas é de que tipo de Lauren?",
+     "r": "Intestinal.",
+     "chaves": [
+      "intestinal"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a gastrite atrófica com hipocloridria ao maior risco de câncer.",
+    "tag": "Atrofia e câncer",
+    "open": {
+     "p": "Que padrão de gastrite por H. pylori dá mais risco de câncer gástrico?",
+     "r": "O de atrofia de corpo, metaplasia e hipocloridria.",
+     "chaves": [
+      "atrofia",
+      "hipocloridria"
+     ]
+    }
+   }
+  ],
+  "c0061707": [
+   {
+    "t": "Identificou o H. pylori como principal fator de risco do tipo intestinal.",
+    "tag": "Fator de risco",
+    "open": {
+     "p": "Qual o principal fator de risco do adenocarcinoma gástrico do tipo intestinal?",
+     "r": "A infecção crônica pelo H. pylori.",
+     "chaves": [
+      "H. pylori"
+     ]
+    }
+   },
+   {
+    "t": "Associou mutação do APC ao câncer colorretal.",
+    "tag": "APC",
+    "open": {
+     "p": "Mutação germinativa do APC se associa a que câncer?",
+     "r": "Câncer colorretal (polipose adenomatosa familiar).",
+     "chaves": [
+      "colorretal"
+     ]
+    }
+   }
+  ],
+  "4d63dce5": [
+   {
+    "t": "Descreveu a sequência de Correa até o tipo intestinal.",
+    "tag": "Cascata de Correa",
+    "open": {
+     "p": "Qual a sequência que leva ao câncer gástrico do tipo intestinal?",
+     "r": "Gastrite crônica → atrofia → metaplasia intestinal → displasia → carcinoma.",
+     "chaves": [
+      "atrofia",
+      "metaplasia",
+      "displasia"
+     ]
+    }
+   },
+   {
+    "t": "Associou linite plástica ao tipo difuso, não ao intestinal.",
+    "tag": "Linite plástica",
+    "open": {
+     "p": "Que tipo de Lauren se espalha pela parede como linite plástica?",
+     "r": "O difuso.",
+     "chaves": [
+      "difuso"
+     ]
+    }
+   }
+  ],
+  "bdb8aef": [
+   {
+    "t": "Explicou a linite plástica pelo crescimento infiltrativo das células em anel de sinete.",
+    "tag": "Linite plástica",
+    "open": {
+     "p": "Por que o estômago fica rígido na linite plástica?",
+     "r": "As células em anel de sinete infiltram toda a parede, que fica espessa e rígida.",
+     "chaves": [
+      "anel de sinete",
+      "infiltrativo"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu a célula em anel de sinete pelo muco que desloca o núcleo.",
+    "tag": "Anel de sinete",
+    "open": {
+     "p": "Como é a célula em anel de sinete?",
+     "r": "Célula isolada com vacúolo de muco que empurra o núcleo para a periferia.",
+     "chaves": [
+      "muco",
+      "núcleo"
+     ]
+    }
+   }
+  ],
+  "2b4fce26": [
+   {
+    "t": "Classificou a linite plástica como Borrmann IV.",
+    "tag": "Borrmann IV",
+    "open": {
+     "p": "Qual a classificação de Borrmann da infiltração difusa?",
+     "r": "Borrmann IV.",
+     "chaves": [
+      "IV"
+     ]
+    }
+   },
+   {
+    "t": "Classificou células pouco coesas e em anel de sinete como tipo difuso.",
+    "tag": "Tipo difuso",
+    "open": {
+     "p": "Células pouco coesas em anel de sinete são de que tipo de Lauren?",
+     "r": "Tipo difuso de Lauren, com células pouco coesas.",
+     "chaves": [
+      "difuso"
+     ]
+    }
+   }
+  ],
+  "ab933372": [
+   {
+    "t": "Classificou úlcera com bordas infiltrativas como Borrmann III.",
+    "tag": "Borrmann III",
+    "open": {
+     "p": "Que tipo de Borrmann é a úlcera com bordas infiltradas?",
+     "r": "Borrmann III.",
+     "chaves": [
+      "III"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou os tipos de Borrmann I a IV.",
+    "tag": "Classificação de Borrmann",
+    "open": {
+     "p": "Descreva os tipos de Borrmann.",
+     "r": "I: polipoide. II: úlcera de bordas nítidas. III: úlcera de bordas infiltradas. IV: infiltração difusa.",
+     "chaves": [
+      "polipoide",
+      "infiltração difusa"
+     ]
+    }
+   }
+  ],
+  "aa41aa66": [
+   {
+    "t": "Classificou o estômago rígido sem lesão definida como Borrmann IV.",
+    "tag": "Infiltração difusa",
+    "open": {
+     "p": "Estômago rígido, pouco distensível, sem úlcera definida, é que Borrmann?",
+     "r": "Tipo IV, linite plástica.",
+     "chaves": [
+      "linite plástica"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu Borrmann II pela úlcera de bordas elevadas e nítidas.",
+    "tag": "Borrmann II",
+    "open": {
+     "p": "Como é o Borrmann II?",
+     "r": "Úlcera com bordas elevadas e nítidas.",
+     "chaves": [
+      "bordas nítidas"
+     ]
+    }
+   }
+  ],
+  "d2d2f4a4": [
+   {
+    "t": "Identificou o tipo difuso pelas células pouco coesas em anel de sinete.",
+    "tag": "Lauren difuso",
+    "open": {
+     "p": "Qual o tipo histológico de Lauren com células isoladas em anel de sinete?",
+     "r": "Tipo difuso de Lauren, com células em anel de sinete.",
+     "chaves": [
+      "difuso"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou o tipo difuso a pacientes mais jovens e sem cascata de atrofia.",
+    "tag": "Perfil do difuso",
+    "open": {
+     "p": "Em quem o tipo difuso é mais comum?",
+     "r": "Em pacientes mais jovens, sem a sequência atrofia-metaplasia.",
+     "chaves": [
+      "jovens"
+     ]
+    }
+   }
+  ],
+  "e26a7b53": [
+   {
+    "t": "Definiu câncer gástrico precoce pela restrição à mucosa ou submucosa.",
+    "tag": "Câncer precoce",
+    "open": {
+     "p": "O que define câncer gástrico precoce?",
+     "r": "Invasão restrita à mucosa ou submucosa, independentemente do tamanho.",
+     "chaves": [
+      "mucosa",
+      "submucosa"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou carcinoma in situ de invasor pela membrana basal.",
+    "tag": "In situ",
+    "open": {
+     "p": "O que define carcinoma in situ?",
+     "r": "Células neoplásicas sem ultrapassar a membrana basal.",
+     "chaves": [
+      "membrana basal"
+     ]
+    }
+   }
+  ],
+  "23ecdd3e": [
+   {
+    "t": "Identificou o coração esquerdo e a aorta como fontes do êmbolo mesentérico.",
+    "tag": "Fonte do êmbolo",
+    "open": {
+     "p": "De onde vem o êmbolo da isquemia mesentérica?",
+     "r": "Do coração esquerdo (como na FA) ou da aorta.",
+     "chaves": [
+      "fibrilação atrial",
+      "aorta"
+     ]
+    }
+   },
+   {
+    "t": "Explicou por que a mucosa é a primeira camada a sofrer isquemia.",
+    "tag": "Mucosa primeiro",
+    "open": {
+     "p": "Qual camada do intestino sofre isquemia primeiro?",
+     "r": "A mucosa, mais distante da irrigação da serosa e muito ativa.",
+     "chaves": [
+      "mucosa"
+     ]
+    }
+   }
+  ],
+  "8d371650": [
+   {
+    "t": "Reconheceu isquemia mesentérica pela dor desproporcional ao exame físico.",
+    "tag": "Dor desproporcional",
+    "open": {
+     "p": "Dor abdominal súbita e intensa com exame pobre em paciente com FA sugere o quê?",
+     "r": "Isquemia mesentérica aguda por embolia.",
+     "chaves": [
+      "isquemia mesentérica"
+     ]
+    }
+   },
+   {
+    "t": "Explicou a peritonite pela translocação bacteriana na necrose.",
+    "tag": "Translocação",
+    "open": {
+     "p": "Por que o infarto intestinal causa peritonite antes de perfurar?",
+     "r": "A necrose aumenta a permeabilidade e permite a translocação bacteriana.",
+     "chaves": [
+      "permeabilidade",
+      "translocação"
+     ]
+    }
+   }
+  ],
+  "b48673a3": [
+   {
+    "t": "Reconheceu que a rede colateral venosa não impede a trombose mesentérica.",
+    "tag": "Colaterais venosas",
+    "open": {
+     "p": "A rica rede colateral venosa protege da trombose da mesentérica?",
+     "r": "Não. A trombose ocorre apesar das colaterais.",
+     "chaves": [
+      "não protege"
+     ]
+    }
+   },
+   {
+    "t": "Listou as causas de trombose venosa mesentérica.",
+    "tag": "Causas da trombose venosa",
+    "open": {
+     "p": "Cite causas de trombose venosa mesentérica.",
+     "r": "Hipercoagulabilidade (policitemia, anticoncepcional), inflamação abdominal e flebites.",
+     "chaves": [
+      "hipercoagulabilidade",
+      "inflamação"
+     ]
+    }
+   }
+  ],
+  "66c746b1": [
+   {
+    "t": "Identificou o território da mesentérica superior como o mais acometido no infarto embólico.",
+    "tag": "Mesentérica superior",
+    "open": {
+     "p": "Qual território intestinal é mais acometido no infarto embólico?",
+     "r": "O da mesentérica superior, sobretudo o delgado (íleo).",
+     "chaves": [
+      "mesentérica superior",
+      "delgado"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou infarto embólico de necrose de mucosa por hipotensão.",
+    "tag": "Hipotensão e mucosa",
+    "open": {
+     "p": "O que a hipotensão prolongada causa no intestino?",
+     "r": "Necrose restrita à mucosa, em áreas de transição de irrigação.",
+     "chaves": [
+      "mucosa"
+     ]
+    }
+   }
+  ],
+  "3630cdb1": [
+   {
+    "t": "Reconheceu o início da apendicite com dor periumbilical, hiporexia e náuseas.",
+    "tag": "Início da apendicite",
+    "open": {
+     "p": "Como começa o quadro típico da apendicite aguda?",
+     "r": "Dor periumbilical, hiporexia e náuseas, depois migrando para a fossa ilíaca direita.",
+     "chaves": [
+      "periumbilical",
+      "fossa ilíaca direita"
+     ]
+    }
+   },
+   {
+    "t": "Associou sinal de Murphy à colecistite.",
+    "tag": "Sinal de Murphy",
+    "open": {
+     "p": "Sinal de Murphy positivo sugere o quê?",
+     "r": "Colecistite aguda.",
+     "chaves": [
+      "colecistite"
+     ]
+    }
+   }
+  ],
+  "36540b76": [
+   {
+    "t": "Explicou a apendicite pela obstrução da luz e proliferação bacteriana.",
+    "tag": "Obstrução e bactérias",
+    "open": {
+     "p": "Qual a sequência inicial da apendicite?",
+     "r": "Obstrução da luz, retenção de secreções e proliferação bacteriana.",
+     "chaves": [
+      "obstrução",
+      "proliferação bacteriana"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou granuloma do Crohn de granuloma da tuberculose.",
+    "tag": "Crohn × tuberculose",
+    "open": {
+     "p": "Como é o granuloma da doença de Crohn?",
+     "r": "Não caseoso; granuloma caseoso com BAAR é de tuberculose.",
+     "chaves": [
+      "não caseoso"
+     ]
+    }
+   }
+  ],
+  "4a48111e": [
+   {
+    "t": "Identificou o fecalito como principal causa de obstrução do apêndice.",
+    "tag": "Fecalito",
+    "open": {
+     "p": "Qual a principal causa da obstrução na apendicite?",
+     "r": "O fecalito.",
+     "chaves": [
+      "fecalito"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu que o diagnóstico de apendicite é sobretudo clínico.",
+    "tag": "Diagnóstico clínico",
+    "open": {
+     "p": "O diagnóstico de apendicite depende de imagem?",
+     "r": "Não. História e exame físico costumam bastar.",
+     "chaves": [
+      "clínico"
+     ]
+    }
+   }
+  ],
+  "3a004559": [
+   {
+    "t": "Explicou a dor na fossa ilíaca direita pela irritação do peritônio parietal.",
+    "tag": "Dor somática",
+    "open": {
+     "p": "Por que a dor da apendicite se localiza na fossa ilíaca direita?",
+     "r": "A inflamação atinge a serosa e irrita o peritônio parietal, dando dor somática.",
+     "chaves": [
+      "peritônio parietal",
+      "somática"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou dor visceral de dor somática na apendicite.",
+    "tag": "Visceral × somática",
+    "open": {
+     "p": "Por que a dor inicial da apendicite é periumbilical?",
+     "r": "É dor visceral, autonômica e referida.",
+     "chaves": [
+      "visceral"
+     ]
+    }
+   }
+  ],
+  "22fd6f80": [
+   {
+    "t": "Ordenou a sequência fisiopatológica da apendicite.",
+    "tag": "Sequência",
+    "open": {
+     "p": "Qual a sequência fisiopatológica da apendicite?",
+     "r": "Obstrução → retenção de muco → proliferação bacteriana e distensão → dor.",
+     "chaves": [
+      "obstrução",
+      "distensão"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a distensão da parede à isquemia e perfuração.",
+    "tag": "Distensão e isquemia",
+    "open": {
+     "p": "O que a distensão do apêndice pode causar?",
+     "r": "Compressão venosa, isquemia, gangrena e perfuração.",
+     "chaves": [
+      "isquemia",
+      "perfuração"
+     ]
+    }
+   }
+  ],
+  "579fbd55": [
+   {
+    "t": "Classificou os divertículos do cólon como pseudodivertículos adquiridos.",
+    "tag": "Pseudodivertículo",
+    "open": {
+     "p": "Por que os divertículos do cólon são pseudodivertículos?",
+     "r": "Só mucosa e submucosa herniam pela muscular própria.",
+     "chaves": [
+      "mucosa",
+      "submucosa"
+     ]
+    }
+   },
+   {
+    "t": "Listou as complicações da diverticulite.",
+    "tag": "Complicações",
+    "open": {
+     "p": "Quais as complicações da diverticulite?",
+     "r": "Abscesso, obstrução, perfuração e fístulas.",
+     "chaves": [
+      "abscesso",
+      "perfuração",
+      "fístulas"
+     ]
+    }
+   }
+  ],
+  "b94f1676": [
+   {
+    "t": "Reconheceu que a maioria dos divertículos é assintomática.",
+    "tag": "Diverticulose",
+    "open": {
+     "p": "A maioria das pessoas com divertículos tem sintomas?",
+     "r": "Não. A maioria é assintomática.",
+     "chaves": [
+      "assintomática"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a doença diverticular à dieta ocidental pobre em fibras.",
+    "tag": "Dieta ocidental",
+    "open": {
+     "p": "Por que a doença diverticular é mais comum no Ocidente?",
+     "r": "Pela dieta pobre em fibras, que aumenta a pressão no cólon.",
+     "chaves": [
+      "fibras",
+      "pressão"
+     ]
+    }
+   }
+  ],
+  "d6661e43": [
+   {
+    "t": "Localizou os divertículos na borda mesentérica, onde os vasos penetram.",
+    "tag": "Borda mesentérica",
+    "open": {
+     "p": "Onde se formam os divertículos do cólon?",
+     "r": "Na borda mesentérica, onde os vasos atravessam a muscular.",
+     "chaves": [
+      "borda mesentérica",
+      "vasos"
+     ]
+    }
+   },
+   {
+    "t": "Identificou o sigmoide como local mais comum da doença diverticular.",
+    "tag": "Sigmoide",
+    "open": {
+     "p": "Qual o segmento do cólon mais acometido por divertículos?",
+     "r": "O sigmoide.",
+     "chaves": [
+      "sigmoide"
+     ]
+    }
+   }
+  ],
+  "fded7e10": [
+   {
+    "t": "Reconheceu peritonite e sepse como complicações graves da diverticulite.",
+    "tag": "Evolução grave",
+    "open": {
+     "p": "Rigidez abdominal e hipotensão na diverticulite indicam o quê?",
+     "r": "Peritonite com sepse por perfuração.",
+     "chaves": [
+      "peritonite",
+      "sepse"
+     ]
+    }
+   },
+   {
+    "t": "Associou massa palpável na fossa ilíaca esquerda a abscesso diverticular.",
+    "tag": "Abscesso",
+    "open": {
+     "p": "Massa palpável dolorosa na fossa ilíaca esquerda na diverticulite sugere o quê?",
+     "r": "Abscesso pericolônico.",
+     "chaves": [
+      "abscesso"
+     ]
+    }
+   }
+  ],
+  "c45a6f33": [
+   {
+    "t": "Identificou os dois fatores de formação dos divertículos.",
+    "tag": "Dois fatores",
+    "open": {
+     "p": "Quais os dois fatores principais da formação dos divertículos?",
+     "r": "Fraqueza local da parede e aumento da pressão intraluminal.",
+     "chaves": [
+      "fraqueza",
+      "pressão intraluminal"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou constipação e pouca fibra ao aumento da pressão no cólon.",
+    "tag": "Constipação",
+    "open": {
+     "p": "Por que constipação favorece divertículos?",
+     "r": "Fezes duras exigem contrações mais fortes e aumentam a pressão intraluminal.",
+     "chaves": [
+      "pressão"
+     ]
+    }
+   }
+  ],
+  "26fbe59f": [
+   {
+    "t": "Classificou as DII como imunomediadas, não autoimunes.",
+    "tag": "Imunomediadas",
+    "open": {
+     "p": "As doenças inflamatórias intestinais são autoimunes?",
+     "r": "Não. São imunomediadas, com linfócitos T CD4+ e papel da microbiota.",
+     "chaves": [
+      "imunomediadas",
+      "microbiota"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou o efeito do tabagismo no Crohn e na retocolite.",
+    "tag": "Tabagismo nas DII",
+    "open": {
+     "p": "Qual o efeito do cigarro no Crohn e na retocolite?",
+     "r": "Piora o Crohn e parece proteger da retocolite.",
+     "chaves": [
+      "piora",
+      "protege"
+     ]
+    }
+   }
+  ],
+  "76654a92": [
+   {
+    "t": "Reconheceu Crohn pelas lesões salteadas com íleo e ASCA positivo.",
+    "tag": "Padrão do Crohn",
+    "open": {
+     "p": "Lesões salteadas com íleo terminal e ASCA positivo sugerem o quê?",
+     "r": "Doença de Crohn.",
+     "chaves": [
+      "Crohn"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que granuloma não é obrigatório para diagnosticar Crohn.",
+    "tag": "Granuloma opcional",
+    "open": {
+     "p": "A ausência de granulomas afasta Crohn?",
+     "r": "Não. Os granulomas aparecem em só parte dos casos.",
+     "chaves": [
+      "não afasta"
+     ]
+    }
+   }
+  ],
+  "d3b1fd04": [
+   {
+    "t": "Descreveu a cicatrização da tuberculose com fibrose e calcificação.",
+    "tag": "Cicatrização da TB",
+    "open": {
+     "p": "O que acontece com os granulomas na cicatrização da tuberculose?",
+     "r": "Ganham colágeno, viram fibrose e podem calcificar.",
+     "chaves": [
+      "fibrose",
+      "calcificação"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu os componentes do granuloma tuberculoso.",
+    "tag": "Granuloma",
+    "open": {
+     "p": "Quais células formam o granuloma da tuberculose?",
+     "r": "Células epitelioides, gigantes multinucleadas e linfócitos.",
+     "chaves": [
+      "epitelioides",
+      "gigantes"
+     ]
+    }
+   }
+  ],
+  "392bca91": [
+   {
+    "t": "Reconheceu que a BCG protege das formas graves da infância.",
+    "tag": "Proteção da BCG",
+    "open": {
+     "p": "Contra que formas de tuberculose a BCG protege?",
+     "r": "As graves da infância: miliar e meningoencefálica.",
+     "chaves": [
+      "miliar",
+      "meningoencefálica"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou a eficácia limitada da BCG na tuberculose pulmonar do adulto.",
+    "tag": "BCG no adulto",
+    "open": {
+     "p": "A BCG protege bem contra a tuberculose pulmonar do adulto?",
+     "r": "Não. A eficácia é variável e limitada.",
+     "chaves": [
+      "limitada"
+     ]
+    }
+   }
+  ],
+  "bcd00e8": [
+   {
+    "t": "Associou espessamento da serosa e fístulas ao Crohn transmural.",
+    "tag": "Crohn transmural",
+    "open": {
+     "p": "Fístulas e espessamento da serosa são de qual DII?",
+     "r": "Da doença de Crohn, pela inflamação transmural.",
+     "chaves": [
+      "transmural",
+      "fístulas"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu a retocolite como inflamação contínua a partir do reto.",
+    "tag": "Padrão da RCU",
+    "open": {
+     "p": "Como é a distribuição da retocolite ulcerativa?",
+     "r": "Contínua, começando no reto, restrita à mucosa e submucosa.",
+     "chaves": [
+      "contínua",
+      "reto"
+     ]
+    }
+   }
+  ],
+  "81773bbf": [
+   {
+    "t": "Relacionou a lesão e regeneração epitelial contínuas da RCU ao adenocarcinoma.",
+    "tag": "RCU e câncer",
+    "open": {
+     "p": "Por que a retocolite ulcerativa aumenta o risco de câncer?",
+     "r": "Lesão e regeneração epitelial contínuas favorecem displasia e adenocarcinoma.",
+     "chaves": [
+      "regeneração",
+      "displasia"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que a RCU não acomete o delgado nem causa fístulas.",
+    "tag": "Limites da RCU",
+    "open": {
+     "p": "A retocolite causa má absorção ou fístulas?",
+     "r": "Não. Fica no cólon e é superficial.",
+     "chaves": [
+      "cólon",
+      "superficial"
+     ]
+    }
+   }
+  ],
+  "91d5b846": [
+   {
+    "t": "Usou ASCA positivo e p-ANCA negativo a favor de Crohn.",
+    "tag": "Sorologia",
+    "open": {
+     "p": "Que sorologia favorece Crohn e qual favorece RCU?",
+     "r": "Crohn: ASCA+ e p-ANCA−. RCU: p-ANCA+ e ASCA−.",
+     "chaves": [
+      "ASCA",
+      "p-ANCA"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu que manifestações extraintestinais ocorrem nas duas DII.",
+    "tag": "Manifestações extraintestinais",
+    "open": {
+     "p": "Artrite, uveíte e eritema nodoso diferenciam Crohn de RCU?",
+     "r": "Não. Ocorrem nas duas doenças.",
+     "chaves": [
+      "nas duas"
+     ]
+    }
+   }
+  ],
+  "2dc512f5": [
+   {
+    "t": "Reconheceu a criptite como achado característico da RCU.",
+    "tag": "Criptite",
+    "open": {
+     "p": "Qual achado histológico é mais característico da RCU?",
+     "r": "Criptite com microabscessos de cripta.",
+     "chaves": [
+      "microabscessos de cripta"
+     ]
+    }
+   },
+   {
+    "t": "Associou granulomas não caseosos ao Crohn.",
+    "tag": "Granulomas no Crohn",
+    "open": {
+     "p": "Granulomas não caseosos favorecem qual DII?",
+     "r": "A doença de Crohn.",
+     "chaves": [
+      "Crohn"
+     ]
+    }
+   }
+  ],
+  "2513f7e7": [
+   {
+    "t": "Listou os dados que favorecem RCU sobre Crohn.",
+    "tag": "A favor da RCU",
+    "open": {
+     "p": "Que dados favorecem retocolite ulcerativa?",
+     "r": "Inflamação contínua do reto, úlceras rasas, íleo normal e p-ANCA positivo.",
+     "chaves": [
+      "contínua",
+      "rasas",
+      "p-ANCA"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu úlceras em fissura e lesões salteadas como dados de Crohn.",
+    "tag": "A favor do Crohn",
+    "open": {
+     "p": "Que dados endoscópicos favorecem Crohn?",
+     "r": "Lesões salteadas, úlceras profundas em fissura e acometimento ileal.",
+     "chaves": [
+      "salteadas",
+      "fissura"
+     ]
+    }
+   }
+  ],
+  "816239b6": [
+   {
+    "t": "Relacionou as crises das DII ao estresse físico ou mental.",
+    "tag": "Estresse e crises",
+    "open": {
+     "p": "Que fatores podem desencadear crises de DII?",
+     "r": "Estresse físico (cirurgia, infecção) ou mental.",
+     "chaves": [
+      "estresse"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que criptite pode ocorrer também no Crohn.",
+    "tag": "Criptite não exclusiva",
+    "open": {
+     "p": "A criptite é exclusiva da retocolite?",
+     "r": "Não. Pode ocorrer no Crohn.",
+     "chaves": [
+      "Crohn"
+     ]
+    }
+   }
+  ],
+  "6f05dad9": [
+   {
+    "t": "Ranqueou o risco de malignização entre pólipos viloso e hiperplásico.",
+    "tag": "Risco dos pólipos",
+    "open": {
+     "p": "Qual pólipo tem maior risco de câncer: viloso ou hiperplásico pequeno?",
+     "r": "O adenoma viloso; o hiperplásico pequeno praticamente não maligniza.",
+     "chaves": [
+      "viloso",
+      "hiperplásico"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou tamanho do adenoma ao risco de malignização.",
+    "tag": "Tamanho",
+    "open": {
+     "p": "Adenoma menor que 1 cm tem risco alto de câncer?",
+     "r": "Não. O risco sobe com tamanho acima de 1 cm, arquitetura vilosa e displasia de alto grau.",
+     "chaves": [
+      "1 cm",
+      "vilosa"
+     ]
+    }
+   }
+  ],
+  "f4f693e1": [
+   {
+    "t": "Associou o adenoma tubular à via supressora do gene APC.",
+    "tag": "Via APC",
+    "open": {
+     "p": "Qual via molecular se liga ao adenoma tubular clássico?",
+     "r": "A via supressora, com mutação do APC.",
+     "chaves": [
+      "APC"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que todo adenoma tem displasia por definição.",
+    "tag": "Adenoma = displasia",
+    "open": {
+     "p": "Todo adenoma tem displasia?",
+     "r": "Sim, de baixo ou alto grau.",
+     "chaves": [
+      "displasia"
+     ]
+    }
+   }
+  ],
+  "3fbdff82": [
+   {
+    "t": "Reconheceu que sangue nas fezes pode vir de erosão de adenoma benigno.",
+    "tag": "Sangramento benigno",
+    "open": {
+     "p": "Sangue nas fezes em paciente com adenomas indica sempre câncer?",
+     "r": "Não. Pode vir de erosão por atrito dos adenomas.",
+     "chaves": [
+      "erosão",
+      "benigno"
+     ]
+    }
+   },
+   {
+    "t": "Associou centenas de adenomas com predomínio esquerdo à polipose adenomatosa familiar.",
+    "tag": "PAF",
+    "open": {
+     "p": "Centenas de pólipos adenomatosos no cólon sugerem o quê?",
+     "r": "Polipose adenomatosa familiar.",
+     "chaves": [
+      "polipose adenomatosa familiar"
+     ]
+    }
+   }
+  ],
+  "32d1897e": [
+   {
+    "t": "Identificou a mutação germinativa do APC como base da PAF.",
+    "tag": "APC e beta-catenina",
+    "open": {
+     "p": "Qual a base molecular da polipose adenomatosa familiar?",
+     "r": "Mutação germinativa do APC, que libera a beta-catenina para estimular a proliferação.",
+     "chaves": [
+      "APC",
+      "beta-catenina"
+     ]
+    }
+   },
+   {
+    "t": "Associou MSH2 e instabilidade de microssatélites à síndrome de Lynch.",
+    "tag": "Lynch",
+    "open": {
+     "p": "Mutação em MSH2 com instabilidade de microssatélites é de qual síndrome?",
+     "r": "Síndrome de Lynch (HNPCC).",
+     "chaves": [
+      "Lynch"
+     ]
+    }
+   }
+  ],
+  "3acad338": [
+   {
+    "t": "Lembrou que adenomas têm displasia com atipia nuclear por definição.",
+    "tag": "Atipia nuclear",
+    "open": {
+     "p": "O que todo adenoma tem por definição?",
+     "r": "Displasia, com atipia nuclear.",
+     "chaves": [
+      "displasia",
+      "atipia"
+     ]
+    }
+   },
+   {
+    "t": "Localizou os pólipos da PAF predominando no cólon esquerdo.",
+    "tag": "Cólon esquerdo",
+    "open": {
+     "p": "Onde predominam os pólipos na polipose adenomatosa familiar?",
+     "r": "No cólon esquerdo.",
+     "chaves": [
+      "esquerdo"
+     ]
+    }
+   }
+  ],
+  "1b413d62": [
+   {
+    "t": "Associou tumores do cólon esquerdo à obstrução e mudança do hábito intestinal.",
+    "tag": "Cólon esquerdo",
+    "open": {
+     "p": "Como costuma se manifestar o câncer do cólon esquerdo?",
+     "r": "Alteração do hábito intestinal, fezes afiladas e obstrução.",
+     "chaves": [
+      "obstrução",
+      "hábito intestinal"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o estadiamento depende da profundidade de invasão.",
+    "tag": "Profundidade",
+    "open": {
+     "p": "O que pesa mais no estadiamento do câncer colorretal: diâmetro ou profundidade?",
+     "r": "A profundidade de invasão da parede.",
+     "chaves": [
+      "profundidade"
+     ]
+    }
+   }
+  ],
+  "1d32630c": [
+   {
+    "t": "Relacionou a forma macroscópica do câncer colorretal à localização.",
+    "tag": "Forma × local",
+    "open": {
+     "p": "Onde predominam o adenocarcinoma exofítico e o ulceroinfiltrativo?",
+     "r": "Exofítico no ceco; ulceroinfiltrativo no retossigmoide.",
+     "chaves": [
+      "ceco",
+      "retossigmoide"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o grau de diferenciação interfere no prognóstico.",
+    "tag": "Diferenciação",
+    "open": {
+     "p": "O grau de diferenciação do adenocarcinoma colorretal influencia o prognóstico?",
+     "r": "Sim; os pouco diferenciados têm pior prognóstico.",
+     "chaves": [
+      "pior prognóstico"
+     ]
+    }
+   }
+  ],
+  "37ca3a2b": [
+   {
+    "t": "Reconheceu adenocarcinoma invasor pela invasão da submucosa com desmoplasia.",
+    "tag": "Invasão e desmoplasia",
+    "open": {
+     "p": "O que diferencia adenocarcinoma invasor de adenoma?",
+     "r": "A invasão da submucosa com estroma desmoplásico.",
+     "chaves": [
+      "submucosa",
+      "desmoplásico"
+     ]
+    }
+   },
+   {
+    "t": "Associou câncer de cólon direito à anemia ferropriva.",
+    "tag": "Cólon direito",
+    "open": {
+     "p": "Como costuma se manifestar o câncer do cólon direito?",
+     "r": "Anemia ferropriva por sangramento oculto, com massa vegetante.",
+     "chaves": [
+      "anemia ferropriva"
+     ]
+    }
+   }
+  ],
+  "6226e7d3": [
+   {
+    "t": "Reconheceu adenocarcinoma colorretal pela atipia acentuada com estroma desmoplásico.",
+    "tag": "Adenocarcinoma retal",
+    "open": {
+     "p": "Glândulas rudimentares atípicas em estroma desmoplásico indicam o quê?",
+     "r": "Adenocarcinoma colorretal invasor.",
+     "chaves": [
+      "adenocarcinoma",
+      "desmoplásico"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou pseudopólipos inflamatórios da RCU de neoplasia.",
+    "tag": "Pseudopólipos",
+    "open": {
+     "p": "O que são pseudopólipos da retocolite?",
+     "r": "Ilhas de mucosa regenerada entre úlceras, sem neoplasia.",
+     "chaves": [
+      "mucosa regenerada"
+     ]
+    }
+   }
+  ],
+  "965b25f8": [
+   {
+    "t": "Reconheceu congestão hepática passiva por insuficiência cardíaca direita.",
+    "tag": "Fígado cardíaco",
+    "open": {
+     "p": "Hepatomegalia dolorosa com turgência jugular e refluxo hepatojugular sugere o quê?",
+     "r": "Congestão hepática passiva por IC direita.",
+     "chaves": [
+      "congestão passiva",
+      "IC direita"
+     ]
+    }
+   },
+   {
+    "t": "Explicou a dor no hipocôndrio direito pela distensão da cápsula hepática.",
+    "tag": "Distensão da cápsula",
+    "open": {
+     "p": "Por que o fígado congesto dói?",
+     "r": "A congestão distende a cápsula de Glisson.",
+     "chaves": [
+      "cápsula"
+     ]
+    }
+   }
+  ],
+  "2f924bf4": [
+   {
+    "t": "Descreveu o fígado em noz-moscada com congestão centrolobular.",
+    "tag": "Noz-moscada",
+    "open": {
+     "p": "Como é o fígado congesto à necropsia?",
+     "r": "Aspecto em noz-moscada, com congestão da zona 3 (centrolobular).",
+     "chaves": [
+      "noz-moscada",
+      "zona 3"
+     ]
+    }
+   },
+   {
+    "t": "Associou fibrose em haste de cachimbo à esquistossomose.",
+    "tag": "Haste de cachimbo",
+    "open": {
+     "p": "Fibrose periportal em haste de cachimbo é típica de quê?",
+     "r": "Da esquistossomose hepatoesplênica.",
+     "chaves": [
+      "esquistossomose"
+     ]
+    }
+   }
+  ],
+  "f49cd3": [
+   {
+    "t": "Reconheceu síndrome de Budd-Chiari pela ausência de fluxo nas veias hepáticas.",
+    "tag": "Budd-Chiari",
+    "open": {
+     "p": "Dor, hepatomegalia e ascite rápida sem fluxo nas veias hepáticas sugerem o quê?",
+     "r": "Síndrome de Budd-Chiari.",
+     "chaves": [
+      "Budd-Chiari"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu a congestão centrolobular com necrose na Budd-Chiari.",
+    "tag": "Necrose centrolobular",
+    "open": {
+     "p": "Qual região do lóbulo sofre mais na síndrome de Budd-Chiari?",
+     "r": "A centrolobular (zona 3), com congestão e necrose.",
+     "chaves": [
+      "centrolobular"
+     ]
+    }
+   }
+  ],
+  "74828528": [
+   {
+    "t": "Classificou a obstrução das veias hepáticas como pós-hepática.",
+    "tag": "Nível pós-hepático",
+    "open": {
+     "p": "Obstrução das veias hepáticas é causa pré, intra ou pós-hepática de hipertensão portal?",
+     "r": "Pós-hepática.",
+     "chaves": [
+      "pós-hepática"
+     ]
+    }
+   },
+   {
+    "t": "Associou policitemia vera à trombose das veias hepáticas.",
+    "tag": "Estado trombogênico",
+    "open": {
+     "p": "Que condições predispõem à síndrome de Budd-Chiari?",
+     "r": "Estados trombogênicos, como policitemia vera e anticoncepcional.",
+     "chaves": [
+      "policitemia",
+      "anticoncepcional"
+     ]
+    }
+   }
+  ],
+  "23c7b6bb": [
+   {
+    "t": "Reconheceu icterícia fisiológica do recém-nascido pela hiperbilirrubinemia indireta.",
+    "tag": "Icterícia fisiológica",
+    "open": {
+     "p": "Hiperbilirrubinemia indireta nos primeiros dias de vida que melhora sugere o quê?",
+     "r": "Icterícia fisiológica do recém-nascido.",
+     "chaves": [
+      "fisiológica"
+     ]
+    }
+   },
+   {
+    "t": "Explicou como a fototerapia age sobre a bilirrubina indireta.",
+    "tag": "Fototerapia",
+    "open": {
+     "p": "Como a fototerapia trata a icterícia neonatal?",
+     "r": "Torna a bilirrubina indireta hidrossolúvel, sem convertê-la em direta.",
+     "chaves": [
+      "hidrossolúvel"
+     ]
+    }
+   }
+  ],
+  "3dd273a4": [
+   {
+    "t": "Lembrou que só a bilirrubina direta é eliminada na urina.",
+    "tag": "Colúria",
+    "open": {
+     "p": "Qual bilirrubina causa colúria?",
+     "r": "A direta (conjugada), que é hidrossolúvel.",
+     "chaves": [
+      "direta"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou bilirrubina indireta ligada à albumina da direta conjugada.",
+    "tag": "Indireta × direta",
+    "open": {
+     "p": "Qual bilirrubina circula ligada à albumina e qual é conjugada?",
+     "r": "A indireta circula ligada à albumina; a direta é conjugada com ácido glicurônico no hepatócito.",
+     "chaves": [
+      "albumina",
+      "ácido glicurônico"
+     ]
+    }
+   }
+  ],
+  "89adaca4": [
+   {
+    "t": "Reconheceu a pouca utilidade da classificação micro e macronodular.",
+    "tag": "Micro × macronodular",
+    "open": {
+     "p": "A classificação da cirrose em micro e macronodular define a causa?",
+     "r": "Não. Várias causas dão os dois padrões.",
+     "chaves": [
+      "não define"
+     ]
+    }
+   },
+   {
+    "t": "Localizou o início da fibrose nas hepatites virais e na doença gordurosa.",
+    "tag": "Zona da fibrose",
+    "open": {
+     "p": "Onde começa a fibrose nas hepatites virais e na doença gordurosa?",
+     "r": "Virais: zona 1 (periportal). Gordurosa e alcoólica: zona 3 (perivenular).",
+     "chaves": [
+      "zona 1",
+      "zona 3"
+     ]
+    }
+   }
+  ],
+  "8ac3b261": [
+   {
+    "t": "Lembrou que a cirrose é sempre difusa.",
+    "tag": "Cirrose difusa",
+    "open": {
+     "p": "A cirrose pode ser focal?",
+     "r": "Não. É sempre difusa.",
+     "chaves": [
+      "difusa"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou cirrose e nódulo dominante ao carcinoma hepatocelular.",
+    "tag": "Cirrose e CHC",
+    "open": {
+     "p": "Por que um nódulo que se destaca no cirrótico deve ser investigado?",
+     "r": "Porque a cirrose é um dos principais fatores de risco para carcinoma hepatocelular.",
+     "chaves": [
+      "carcinoma hepatocelular"
+     ]
+    }
+   }
+  ],
+  "ec7a7994": [
+   {
+    "t": "Definiu cirrose por fibrose em septos e nódulos regenerativos.",
+    "tag": "Definição de cirrose",
+    "open": {
+     "p": "O que define a cirrose?",
+     "r": "Fibrose em septos e nódulos regenerativos, com subversão difusa da arquitetura.",
+     "chaves": [
+      "septos",
+      "nódulos regenerativos"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu a cirrose como fator de risco para carcinoma hepatocelular.",
+    "tag": "Risco de CHC",
+    "open": {
+     "p": "A cirrose aumenta o risco de qual tumor?",
+     "r": "Do carcinoma hepatocelular.",
+     "chaves": [
+      "hepatocelular"
+     ]
+    }
+   }
+  ],
+  "3a7fbc6e": [
+   {
+    "t": "Associou nódulo dominante com alfafetoproteína alta ao carcinoma hepatocelular.",
+    "tag": "Alfafetoproteína",
+    "open": {
+     "p": "Nódulo em cirrótico com alfafetoproteína muito elevada sugere o quê?",
+     "r": "Carcinoma hepatocelular.",
+     "chaves": [
+      "carcinoma hepatocelular"
+     ]
+    }
+   },
+   {
+    "t": "Descreveu a histologia do CHC em trabéculas espessas.",
+    "tag": "Trabéculas espessas",
+    "open": {
+     "p": "Como é a histologia do carcinoma hepatocelular?",
+     "r": "Hepatócitos atípicos dispostos em trabéculas espessas.",
+     "chaves": [
+      "trabéculas espessas"
+     ]
+    }
+   }
+  ],
+  "8a6c0301": [
+   {
+    "t": "Explicou a síndrome hepatorrenal pela vasodilatação sistêmica e vasoconstrição renal.",
+    "tag": "Hepatorrenal",
+    "open": {
+     "p": "Qual o mecanismo da síndrome hepatorrenal?",
+     "r": "Vasodilatação sistêmica, ativação do SRAA e do simpático e vasoconstrição renal.",
+     "chaves": [
+      "vasodilatação",
+      "vasoconstrição renal"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu o rim estruturalmente normal na síndrome hepatorrenal.",
+    "tag": "Sedimento normal",
+    "open": {
+     "p": "Como está o sedimento urinário na síndrome hepatorrenal?",
+     "r": "Normal, porque o rim não tem lesão estrutural.",
+     "chaves": [
+      "normal"
+     ]
+    }
+   }
+  ],
+  "d454568c": [
+   {
+    "t": "Atribuiu a encefalopatia hepática ao acúmulo de amônia.",
+    "tag": "Amônia",
+    "open": {
+     "p": "Qual a patogênese mais aceita da encefalopatia hepática?",
+     "r": "Acúmulo de amônia que o fígado não metaboliza.",
+     "chaves": [
+      "amônia"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu flapping e inversão do sono como sinais de encefalopatia hepática.",
+    "tag": "Sinais neurológicos",
+    "open": {
+     "p": "Que sinais sugerem encefalopatia hepática?",
+     "r": "Sonolência, inversão do ciclo sono-vigília, confusão e flapping.",
+     "chaves": [
+      "flapping",
+      "sono-vigília"
+     ]
+    }
+   }
+  ],
+  "6ddebbab": [
+   {
+    "t": "Reconheceu síndrome hepatorrenal pela creatinina subindo com sedimento normal no cirrótico.",
+    "tag": "Diagnóstico de SHR",
+    "open": {
+     "p": "Cirrótico com oligúria, creatinina subindo e sedimento normal sem febre tem o quê?",
+     "r": "Síndrome hepatorrenal.",
+     "chaves": [
+      "hepatorrenal"
+     ]
+    }
+   },
+   {
+    "t": "Afastou infecção e nefrite pelo sedimento normal e ausência de febre.",
+    "tag": "Diferenciais renais",
+    "open": {
+     "p": "O que afasta pielonefrite e nefrite intersticial nesse caso?",
+     "r": "Sedimento urinário normal e ausência de febre.",
+     "chaves": [
+      "sedimento normal"
+     ]
+    }
+   }
+  ],
+  "cdf7ecc8": [
+   {
+    "t": "Explicou por que a amônia chega ao cérebro no cirrótico.",
+    "tag": "Shunts portossistêmicos",
+    "open": {
+     "p": "Por que a amônia do intestino chega ao SNC no cirrótico?",
+     "r": "O fígado não a converte em ureia e ela escapa pelos shunts portossistêmicos.",
+     "chaves": [
+      "ureia",
+      "shunts"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou encefalopatia hepática de hipoglicemia e hemorragia.",
+    "tag": "Diferenciais",
+    "open": {
+     "p": "Confusão com flapping em cirrótico sugere encefalopatia ou hemorragia intracraniana?",
+     "r": "Encefalopatia hepática.",
+     "chaves": [
+      "encefalopatia hepática"
+     ]
+    }
+   }
+  ],
+  "8ce462b7": [
+   {
+    "t": "Reconheceu a lesão renal funcional da síndrome hepatorrenal.",
+    "tag": "Rim funcional",
+    "open": {
+     "p": "Na síndrome hepatorrenal o rim tem lesão estrutural?",
+     "r": "Não. A lesão é funcional, por vasoconstrição renal.",
+     "chaves": [
+      "funcional",
+      "vasoconstrição"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou a vasodilatação esplâncnica à queda da perfusão renal.",
+    "tag": "Vasodilatação esplâncnica",
+    "open": {
+     "p": "Por que a vasodilatação esplâncnica do cirrótico prejudica o rim?",
+     "r": "Reduz o volume efetivo, a perfusão renal cai e o SRAA e o simpático contraem a aferente.",
+     "chaves": [
+      "perfusão renal",
+      "SRAA"
+     ]
+    }
+   }
+  ],
+  "376587be": [
+   {
+    "t": "Classificou IC direita e Budd-Chiari como causas pós-hepáticas.",
+    "tag": "Causas pós-hepáticas",
+    "open": {
+     "p": "Cite causas pós-hepáticas de hipertensão portal.",
+     "r": "Insuficiência cardíaca direita e síndrome de Budd-Chiari.",
+     "chaves": [
+      "IC direita",
+      "Budd-Chiari"
+     ]
+    }
+   },
+   {
+    "t": "Localizou os ovos da esquistossomose na zona 1.",
+    "tag": "Zona 1",
+    "open": {
+     "p": "Em que região do lóbulo se depositam os ovos do Schistosoma?",
+     "r": "Nos espaços porta (zona 1).",
+     "chaves": [
+      "espaços porta",
+      "zona 1"
+     ]
+    }
+   }
+  ],
+  "80613bf8": [
+   {
+    "t": "Descreveu a resposta Th2 com granulomas em ovos de diferentes idades.",
+    "tag": "Granulomas e Th2",
+    "open": {
+     "p": "Como são os granulomas da esquistossomose crônica?",
+     "r": "Resposta Th2, com granulomas em ovos de diferentes idades, viáveis ou calcificados.",
+     "chaves": [
+      "Th2",
+      "diferentes idades"
+     ]
+    }
+   },
+   {
+    "t": "Relacionou cabeça de medusa e hemorroidas à hipertensão portal.",
+    "tag": "Colaterais portais",
+    "open": {
+     "p": "Cabeça de medusa e hemorroidas na esquistossomose decorrem de quê?",
+     "r": "Da hipertensão portal com circulação colateral.",
+     "chaves": [
+      "hipertensão portal",
+      "colateral"
+     ]
+    }
+   }
+  ],
+  "d890814": [
+   {
+    "t": "Descreveu a fibrose de Symmers restrita aos espaços porta.",
+    "tag": "Fibrose de Symmers",
+    "open": {
+     "p": "Como é a fibrose hepática da esquistossomose?",
+     "r": "Restrita aos espaços porta e periportais, com a arquitetura lobular preservada.",
+     "chaves": [
+      "periportal",
+      "preservada"
+     ]
+    }
+   },
+   {
+    "t": "Explicou a função hepática preservada na esquistossomose.",
+    "tag": "Função preservada",
+    "open": {
+     "p": "Por que o esquistossomótico tem albumina normal e sem icterícia?",
+     "r": "O parênquima e os hepatócitos ficam preservados.",
+     "chaves": [
+      "hepatócitos preservados"
+     ]
+    }
+   }
+  ],
+  "7ded2e7e": [
+   {
+    "t": "Classificou a forma hepatoesplênica compensada.",
+    "tag": "Hepatoesplênica compensada",
+    "open": {
+     "p": "O que define a forma hepatoesplênica compensada?",
+     "r": "Hipertensão portal (varizes, esplenomegalia) sem insuficiência hepática.",
+     "chaves": [
+      "hipertensão portal",
+      "sem insuficiência"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que o sangramento sozinho não define descompensação.",
+    "tag": "Descompensação",
+    "open": {
+     "p": "O que define a forma hepatoesplênica descompensada?",
+     "r": "Sinais de insuficiência hepática, como icterícia, ascite ou encefalopatia.",
+     "chaves": [
+      "insuficiência hepática"
+     ]
+    }
+   }
+  ],
+  "6451eeb7": [
+   {
+    "t": "Diferenciou fibrose esquistossomótica de cirrose verdadeira.",
+    "tag": "Esquistossomose × cirrose",
+    "open": {
+     "p": "A esquistossomose causa cirrose?",
+     "r": "Não. Causa fibrose periportal sem nódulos de regeneração.",
+     "chaves": [
+      "sem nódulos"
+     ]
+    }
+   },
+   {
+    "t": "Classificou a hipertensão portal da esquistossomose como intra-hepática pré-sinusoidal.",
+    "tag": "Pré-sinusoidal",
+    "open": {
+     "p": "Em que nível está a hipertensão portal da esquistossomose?",
+     "r": "Intra-hepática pré-sinusoidal.",
+     "chaves": [
+      "pré-sinusoidal"
+     ]
+    }
+   }
+  ],
+  "2a927a3c": [
+   {
+    "t": "Associou a forma hepatoesplênica a jovens com alta carga parasitária.",
+    "tag": "Carga parasitária",
+    "open": {
+     "p": "Em quem a forma hepatoesplênica é mais comum?",
+     "r": "Em jovens com alta carga parasitária e reinfecções repetidas.",
+     "chaves": [
+      "alta carga",
+      "reinfecções"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que a fibrose em haste de cachimbo não evolui para cirrose.",
+    "tag": "Sem cirrose",
+    "open": {
+     "p": "A fibrose em haste de cachimbo evolui para cirrose?",
+     "r": "Não. A fibrose periportal não forma nódulos de regeneração nem vira cirrose.",
+     "chaves": [
+      "não evolui"
+     ]
+    }
+   }
+  ],
+  "3c12e66f": [
+   {
+    "t": "Reconheceu a alta taxa de cronificação da hepatite C.",
+    "tag": "Cronificação do HCV",
+    "open": {
+     "p": "Qual hepatite viral cronifica com mais frequência?",
+     "r": "A hepatite C, em mais de 70% dos casos.",
+     "chaves": [
+      "hepatite C",
+      "70%"
+     ]
+    }
+   },
+   {
+    "t": "Associou hepatócitos em vidro fosco à hepatite B crônica.",
+    "tag": "Vidro fosco",
+    "open": {
+     "p": "Hepatócitos em vidro fosco indicam o quê?",
+     "r": "Hepatite B crônica, pelo acúmulo de HBsAg.",
+     "chaves": [
+      "hepatite B crônica",
+      "HBsAg"
+     ]
+    }
+   }
+  ],
+  "3bb63ec3": [
+   {
+    "t": "Diferenciou o material genético dos vírus B e C.",
+    "tag": "DNA × RNA",
+    "open": {
+     "p": "Qual o material genético dos vírus da hepatite B e C?",
+     "r": "HBV: DNA. HCV: RNA.",
+     "chaves": [
+      "DNA",
+      "RNA"
+     ]
+    }
+   },
+   {
+    "t": "Localizou o início da fibrose das hepatites virais crônicas na zona 1.",
+    "tag": "Fibrose periportal",
+    "open": {
+     "p": "Onde começa a fibrose nas hepatites virais crônicas?",
+     "r": "Na zona 1, periportal.",
+     "chaves": [
+      "zona 1"
+     ]
+    }
+   }
+  ],
+  "26911c9c": [
+   {
+    "t": "Interpretou anti-HBs isolado como imunidade vacinal.",
+    "tag": "Imunidade vacinal",
+    "open": {
+     "p": "HBsAg e anti-HBc negativos com anti-HBs positivo indicam o quê?",
+     "r": "Imunidade à hepatite B por vacinação.",
+     "chaves": [
+      "vacinação"
+     ]
+    }
+   },
+   {
+    "t": "Lembrou que não há vacina para a hepatite C.",
+    "tag": "Sem vacina para HCV",
+    "open": {
+     "p": "Existe vacina contra a hepatite C?",
+     "r": "Não existe vacina contra a hepatite C.",
+     "chaves": [
+      "não"
+     ]
+    }
+   }
+  ],
+  "ee7c79ba": [
+   {
+    "t": "Interpretou anti-HAV IgM negativo com total positivo como imunidade à A.",
+    "tag": "Anti-HAV",
+    "open": {
+     "p": "Anti-HAV IgM negativo e anti-HAV total positivo indicam o quê?",
+     "r": "Imunidade à hepatite A, sem doença atual.",
+     "chaves": [
+      "imune"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu hepatite B aguda pelo anti-HBc IgM positivo.",
+    "tag": "Anti-HBc IgM",
+    "open": {
+     "p": "HBsAg e anti-HBc IgM positivos indicam o quê?",
+     "r": "Hepatite B aguda.",
+     "chaves": [
+      "aguda"
+     ]
+    }
+   }
+  ],
+  "eab7e38e": [
+   {
+    "t": "Reconheceu hepatite fulminante medicamentosa por paracetamol.",
+    "tag": "Paracetamol",
+    "open": {
+     "p": "Qual a causa mais comum de hepatite fulminante?",
+     "r": "Medicamentosa, sobretudo por paracetamol.",
+     "chaves": [
+      "paracetamol"
+     ]
+    }
+   },
+   {
+    "t": "Diferenciou fígado agudo de fígado com doença crônica.",
+    "tag": "Agudo × crônico",
+    "open": {
+     "p": "Fibrose e nódulos regenerativos indicam doença aguda ou crônica?",
+     "r": "Crônica.",
+     "chaves": [
+      "crônica"
+     ]
+    }
+   }
+  ],
+  "513916": [
+   {
+    "t": "Explicou a confusão mental da insuficiência hepática aguda pela amônia.",
+    "tag": "Encefalopatia aguda",
+    "open": {
+     "p": "Por que a insuficiência hepática aguda causa confusão mental?",
+     "r": "Acúmulo de amônia e alteração de neurotransmissores no SNC.",
+     "chaves": [
+      "amônia",
+      "neurotransmissores"
+     ]
+    }
+   },
+   {
+    "t": "Interpretou a queda das transaminases na hepatite fulminante como sinal ruim.",
+    "tag": "Queda das transaminases",
+    "open": {
+     "p": "Na hepatite fulminante, a queda das transaminases indica melhora?",
+     "r": "Não. Pode indicar que restam poucos hepatócitos.",
+     "chaves": [
+      "poucos hepatócitos"
+     ]
+    }
+   }
+  ],
+  "bcf065fa": [
+   {
+    "t": "Descreveu o fígado reduzido e amolecido da necrose maciça.",
+    "tag": "Necrose maciça",
+    "open": {
+     "p": "Como fica o fígado na hepatite fulminante?",
+     "r": "Reduzido, retraído e amolecido, com necrose maciça e perda do arcabouço reticular.",
+     "chaves": [
+      "reduzido",
+      "necrose maciça"
+     ]
+    }
+   },
+   {
+    "t": "Associou infiltrado mononuclear à hepatite viral.",
+    "tag": "Infiltrado mononuclear",
+    "open": {
+     "p": "Que infiltrado predomina na hepatite viral?",
+     "r": "Mononuclear (linfócitos).",
+     "chaves": [
+      "mononuclear"
+     ]
+    }
+   }
+  ],
+  "9c13a611": [
+   {
+    "t": "Reconheceu hepatite de interface e folículos linfoides como achados da hepatite C crônica.",
+    "tag": "Histologia do HCV",
+    "open": {
+     "p": "Quais os achados de biópsia típicos da hepatite C crônica?",
+     "r": "Hepatite de interface, folículos linfoides portais e esteatose.",
+     "chaves": [
+      "interface",
+      "folículos linfoides"
+     ]
+    }
+   },
+   {
+    "t": "Associou balonização e hialino de Mallory à hepatite alcoólica.",
+    "tag": "Mallory-Denk",
+    "open": {
+     "p": "Balonização, hialino de Mallory e neutrófilos indicam o quê?",
+     "r": "Esteato-hepatite alcoólica.",
+     "chaves": [
+      "alcoólica"
+     ]
+    }
+   }
+  ],
+  "95b46eda": [
+   {
+    "t": "Reconheceu que a mulher metaboliza o etanol com mais dificuldade.",
+    "tag": "Sexo e etanol",
+    "open": {
+     "p": "Por que a mulher é mais suscetível ao álcool que o homem?",
+     "r": "Metaboliza o etanol com mais dificuldade, em parte por efeito do estrogênio.",
+     "chaves": [
+      "estrogênio"
+     ]
+    }
+   },
+   {
+    "t": "Identificou as vias principais de oxidação do etanol.",
+    "tag": "Vias do etanol",
+    "open": {
+     "p": "Quais as principais vias de metabolização do etanol no fígado?",
+     "r": "Álcool desidrogenase (ADH) e citocromo P450 (CYP2E1); a catalase contribui pouco.",
+     "chaves": [
+      "ADH",
+      "P450"
+     ]
+    }
+   }
+  ],
+  "64264cb0": [
+   {
+    "t": "Associou neutrófilos entre os hepatócitos à hepatite alcoólica.",
+    "tag": "Neutrófilos lobulares",
+    "open": {
+     "p": "Que infiltrado lobular é típico da hepatite alcoólica?",
+     "r": "De neutrófilos.",
+     "chaves": [
+      "neutrófilos"
+     ]
+    }
+   },
+   {
+    "t": "Localizou o início da fibrose alcoólica na zona 3.",
+    "tag": "Fibrose perivenular",
+    "open": {
+     "p": "Onde começa a fibrose na doença hepática alcoólica?",
+     "r": "Na zona 3, perivenular.",
+     "chaves": [
+      "zona 3",
+      "perivenular"
+     ]
+    }
+   }
+  ],
+  "266aa26d": [
+   {
+    "t": "Descreveu a tríade da esteato-hepatite alcoólica.",
+    "tag": "Esteato-hepatite",
+    "open": {
+     "p": "Quais os achados histológicos da esteato-hepatite alcoólica?",
+     "r": "Balonização dos hepatócitos, neutrófilos e hialino de Mallory.",
+     "chaves": [
+      "balonização",
+      "Mallory"
+     ]
+    }
+   },
+   {
+    "t": "Reconheceu que a doença hepática alcoólica é reversível no início.",
+    "tag": "Reversibilidade",
+    "open": {
+     "p": "A esteatose alcoólica é reversível?",
+     "r": "Sim, com a abstinência; nem todo etilista evolui para cirrose.",
+     "chaves": [
+      "reversível",
+      "abstinência"
+     ]
+    }
+   }
   ]
  }
 }
