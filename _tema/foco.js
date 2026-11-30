@@ -261,7 +261,13 @@ html[data-theme="dark"] .vgf-leg i.g5{background:#000;box-shadow:0 0 0 1.5px #ff
   const TIPO = { huma: cad, prev: cad, img: cad, lab: cad, micro: r => /^P/i.test(r) ? 'p' : 's', semio: r => /^(P|ED)/i.test(r) ? 'p' : 's', farmaco: r => /^P/i.test(r) ? 'p' : 's', pato: () => 'p' }; // Patologia: os grifos das aulas são das parciais (rótulo "Parcial N — Questão X")
   const PROVA = r => { const x = typeof examById !== 'undefined' && examById[r]; return x && x.exam ? x.exam : String(r).split(/[-.:]/)[0]; };
   const NIV = /^(exam|fq|f)([1-5])$/;
-  const CSS_SM = 'mark.vgf-sm{background:none!important;color:inherit!important;box-shadow:none!important;border:0!important;padding:0!important;text-decoration:none!important}mark.vgf-sm::before,mark.vgf-sm::after{display:none!important}';
+  const CSS_SM = 'mark.vgf-sm{background:none!important;color:inherit!important;box-shadow:none!important;border:0!important;padding:0!important;text-decoration:none!important}mark.vgf-sm::before,mark.vgf-sm::after{display:none!important}' +
+    // grifo apagado pelo filtro some por inteiro: sem sublinhado do botão interno, sem cursor de ajuda e sem a caixinha "Cobrado em…"
+    'mark.vgf-sm,mark.vgf-sm *{text-decoration:none!important;cursor:inherit!important;border-bottom:0!important}' +
+    '.ref-wrap:has(>mark.vgf-sm)>.ref-pop{display:none!important}';
+  // a caixinha das provas que o próprio master abre por JS (passar o mouse, tocar, focar) não abre num grifo apagado
+  const BLOQ_SM = e => { const t = e.target; if (!t || !t.closest || !t.closest('mark.vgf-sm') || t.closest('a[href]')) return; e.stopPropagation(); if (e.type === 'click') e.preventDefault(); };
+  const bloqueiaSM = d => ['mouseover', 'mouseenter', 'pointerover', 'pointerenter', 'focusin', 'click', 'touchstart'].forEach(t => d.addEventListener(t, BLOQ_SM, true));
   const docsVistos = new WeakSet();
   function docsTexto() {
     const out = [D];
@@ -329,7 +335,7 @@ html[data-theme="dark"] .vgf-leg i.g5{background:#000;box-shadow:0 0 0 1.5px #ff
     docsTexto().forEach(d => {
       if (!docsVistos.has(d)) {
         docsVistos.add(d);
-        const s = d.createElement('style'); s.textContent = CSS_SM; (d.head || d.body).appendChild(s);
+        const s = d.createElement('style'); s.textContent = CSS_SM; (d.head || d.body).appendChild(s); bloqueiaSM(d);
         if (d !== D) new MutationObserver(() => { if (!d.__vgfT) d.__vgfT = setTimeout(() => { d.__vgfT = 0; textos(); }, 60); }).observe(d.body, { childList: true, subtree: true });
       }
       d.querySelectorAll('mark[data-refs]').forEach(m => {
