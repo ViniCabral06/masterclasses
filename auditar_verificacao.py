@@ -56,7 +56,8 @@ def checar_comprimento(alts, gab):
 
 """Regra "habilidade concreta e bem desenvolvida" (CLAUDE.md, item 7; skill masterclass-medica, seção E):
 o texto da habilidade traz o conteúdo (conceito + o que se sabe dele), na 3ª pessoa, sem molde nem rótulo vazio."""
-H_MOLDE = re.compile(r"a partir dos dados (descritos|da questão)|^Reconheceu o significado de .+ na situação clínica", re.I)
+H_MOLDE = re.compile(r"a partir dos dados (descritos|da questão)|^Reconheceu o significado de .+ na situação clínica|"
+                     r"no contexto apresentado\.?$|^(Identificou|Explicou) por que a conclusão .+ se aplica ao caso", re.I)
 H_LEMBROU = re.compile(r"^(Lembrou|Recordou|Revisou)\b")
 # verbo que só nomeia a tarefa ("Definiu X.", "Explicou os achados.") sem dizer o conteúdo
 H_ROTULO = re.compile(r"^(Definiu|Explicou|Descreveu|Comparou|Listou|Ordenou|Caracterizou|Classificou|Interpretou|Identificou|"
@@ -93,6 +94,11 @@ def checar_habilidades(habs, contexto, erros):
         return
     if len(habs) < 2:
         erros.append(f"{contexto}: menos de 2 habilidades ({len(habs)})")
+    # as habilidades de uma questão testam coisas diferentes (nada de a mesma ideia com outro verbo)
+    nucleos = [re.sub(r"^[^:]*:\s*", "", str(h.get("t") or "")).strip().lower() for h in habs if isinstance(h, dict)]
+    resps = [r for r in (str((h.get("open") or {}).get("r") or "").strip().lower() for h in habs if isinstance(h, dict)) if len(r) > 40]
+    if len(set(nucleos)) < len(nucleos) or len(set(resps)) < len(resps):
+        erros.append(f"{contexto}: habilidades repetidas (testam a mesma coisa): {[h.get('t') for h in habs if isinstance(h, dict)]}")
     for idx, h in enumerate(habs):
         if not isinstance(h, dict):
             erros.append(f"{contexto} hab[{idx}]: deve ser objeto")
