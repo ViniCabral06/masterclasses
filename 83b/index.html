@@ -674,9 +674,9 @@ const TICK = ["De aluno pra aluno","A gente também teve essa dúvida","Explicad
 const T83 = true;
 window.VGP_HUB = true;
 {
-  const manter = ["lab", "img", "pato", "dic", "semio", "prev"];
+  const manter = ["dic"];
   Object.keys(SUBJECTS).forEach(k=>{ if(!manter.includes(k)) delete SUBJECTS[k]; });
-  Object.assign(SUBJECTS.pato, {name:"Patologia · Prática 2", href:"Patologia médica/Patologia_I_Masterclass.html#pratica2",
+  if (SUBJECTS.pato) Object.assign(SUBJECTS.pato, {name:"Patologia · Prática 2", href:"Patologia médica/Patologia_I_Masterclass.html#pratica2",
     desc:"A prova prática de TGI e fígado, lâmina por lâmina: esôfago, estômago, intestino, fígado e pâncreas, com treino de lâminas e simulados.",
     tags:["Esôfago","Estômago","Intestino","Fígado","Pâncreas","Treino de lâminas"], readout:["Prática 2","TGI e fígado · lâminas e simulados"]});
 }
@@ -1017,7 +1017,7 @@ show(location.hash.slice(1)||'home',false);
 </script>
 <script src="_tema/modelos.js?v=a24da698"></script>
 <script src="_tema/palco.js?v=713ea5fe"></script>
-<script src="_tema/propaganda.js?v=2ed31d7c"></script>
+<script src="_tema/propaganda.js?v=dd1a1ef1"></script>
 <script src="_tema/liquido.js?v=9082e28b"></script>
 <script type="module">
 // modo leve: sem 3D (o hub continua igual, só sem o fundo animado)

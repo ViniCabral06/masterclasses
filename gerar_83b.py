@@ -13,16 +13,12 @@ OUT = ROOT / "83b"
 MIDIA = ("_img", "audios", "imagens", "img", "midia")
 H_FIM = "<!--/vidro:cabeca-->"
 
-# pasta -> master. Patologia entra só com a Prática 2.
+# pasta -> master. Desde 30/11/2026 a vitrine mostra só DIC IV.
+# (Para voltar a mostrar Patologia só com a Prática 2, ponha "Patologia médica": "Patologia_I_Masterclass.html" aqui e "pato" em MANTER.)
 MASTERS = {
     "DIC IV": "DIC_IV_Masterclass.html",
-    "Semiologia": "Semiologia.html",
-    "Medicina preventiva": "Medicina_Preventiva_Masterclass.html",
-    "Propedêutica laboratorial": "Propedeutica_Laboratorial_Masterclass.html",
-    "Propedêutica de imagem": "Propedeutica_Imagem_Masterclass.html",
-    "Patologia médica": "Patologia_I_Masterclass.html",
 }
-MANTER = ["lab", "img", "pato", "dic", "semio", "prev"]
+MANTER = ["dic"]
 
 HUB_FILTRO = """/* ---- vitrine 83B (só existe nesta cópia) ---- */
 const T83 = true;
@@ -30,7 +26,7 @@ window.VGP_HUB = true;
 {
   const manter = %s;
   Object.keys(SUBJECTS).forEach(k=>{ if(!manter.includes(k)) delete SUBJECTS[k]; });
-  Object.assign(SUBJECTS.pato, {name:"Patologia · Prática 2", href:"Patologia médica/Patologia_I_Masterclass.html#pratica2",
+  if (SUBJECTS.pato) Object.assign(SUBJECTS.pato, {name:"Patologia · Prática 2", href:"Patologia médica/Patologia_I_Masterclass.html#pratica2",
     desc:"A prova prática de TGI e fígado, lâmina por lâmina: esôfago, estômago, intestino, fígado e pâncreas, com treino de lâminas e simulados.",
     tags:["Esôfago","Estômago","Intestino","Fígado","Pâncreas","Treino de lâminas"], readout:["Prática 2","TGI e fígado · lâminas e simulados"]});
 }
