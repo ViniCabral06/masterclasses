@@ -3,7 +3,7 @@
   "byHash": {
     "85777059": [
       {
-        "t": "Reconheceu o significado de massa pancreática na situação clínica.",
+        "t": "Reconhece massa pancreática: é tipicamente hipovascular e hipoatenuante.",
         "tag": "Massa pancreática",
         "open": {
           "p": "Como o adenocarcinoma ductal pancreático costuma realçar em comparação com o parênquima adjacente?",
@@ -16,7 +16,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução simultânea na situação clínica.",
+        "t": "Reconhece obstrução simultânea: a massa pode obstruir simultaneamente as vias biliar e pancreática, produzindo duplo ducto.",
         "tag": "Obstrução simultânea",
         "open": {
           "p": "Na colangio-RM, colédoco e ducto pancreático estão dilatados. Qual mecanismo sugere uma massa da cabeça pancreática?",
@@ -31,7 +31,7 @@
     ],
     "3e2e08a1": [
       {
-        "t": "Reconheceu o significado de hidrotórax hepático na situação clínica.",
+        "t": "Reconhece hidrotórax hepático: o líquido ascítico pode atravessar pequenos defeitos diafragmáticos e alcançar a pleura, mais frequentemente à direita.",
         "tag": "Hidrotórax hepático",
         "open": {
           "p": "Por que uma cirrose com ascite pode produzir derrame pleural predominantemente à direita?",
@@ -44,7 +44,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de líquido pleural livre na situação clínica.",
+        "t": "Reconhece líquido pleural livre: o líquido livre acompanha a gravidade, alterando sua distribuição.",
         "tag": "Líquido pleural livre",
         "open": {
           "p": "O limite superior da opacidade pleural sobe lateralmente. Que comportamento esperar em decúbito lateral?",
@@ -59,7 +59,7 @@
     ],
     "4ba2ace7": [
       {
-        "t": "Reconheceu o significado de trajeto da sonda na situação clínica.",
+        "t": "Reconhece trajeto da sonda: o trajeto deve acompanhar o esôfago, cruzar o diafragma e terminar no segmento digestivo previsto, com a ponta identificada.",
         "tag": "Trajeto da sonda",
         "open": {
           "p": "Que percurso é esperado da sonda enteral na radiografia do caso da prova?",
@@ -100,7 +100,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de tórax sem infiltrado na situação clínica.",
+        "t": "Reconhece tórax sem infiltrado: o achado é compatível com acometimento de vias aéreas superiores, sem evidência radiográfica de pneumonia.",
         "tag": "Tórax sem infiltrado",
         "open": {
           "p": "Como interpretar um RX sem infiltrado em paciente com rinorreia, espirros e ausculta normal?",
@@ -115,7 +115,7 @@
     ],
     "9ed719f7": [
       {
-        "t": "Reconheceu o significado de reverberação horizontal na situação clínica.",
+        "t": "Reconhece reverberação horizontal: as linhas A resultam de reverberação em pulmão aerado.",
         "tag": "Reverberação horizontal",
         "open": {
           "p": "Observe os ecos paralelos que repetem a linha pleural. Que fenômeno explica a repetição?",
@@ -128,7 +128,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de artefato vertical na situação clínica.",
+        "t": "Reconhece artefato vertical: a linha B atravessa a imagem em profundidade e acompanha a pleura.",
         "tag": "Artefato vertical",
         "open": {
           "p": "Um traço brilhante parte da pleura, alcança o fundo da tela e apaga as linhas horizontais. Que tipo de eco é esse?",
@@ -143,7 +143,7 @@
     ],
     "e1ca4b1": [
       {
-        "t": "Reconheceu o significado de ar extrapulmonar na situação clínica.",
+        "t": "Reconhece ar extrapulmonar: fora do pulmão, o ar pleural não contém vasos pulmonares.",
         "tag": "Ar extrapulmonar",
         "open": {
           "p": "Por que desaparece a trama vascular além da linha pleural visível no ápice?",
@@ -156,7 +156,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de pleura visceral na situação clínica.",
+        "t": "Reconhece pleura visceral: a pleura visceral delimita o pulmão parcialmente colabado.",
         "tag": "Pleura visceral",
         "open": {
           "p": "Qual estrutura forma a linha fina que separa o pulmão do espaço sem vasos na periferia?",
@@ -171,7 +171,7 @@
     ],
     "a72b7ae0": [
       {
-        "t": "Reconheceu o significado de hiperdensidade hemática na situação clínica.",
+        "t": "Reconhece hiperdensidade hemática: o sangue agudo tem atenuação maior que o parênquima cerebral adjacente.",
         "tag": "Hiperdensidade hemática",
         "open": {
           "p": "No exame craniano sem contraste, que propriedade explica o aspecto claro do foco de hemorragia aguda?",
@@ -184,7 +184,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de referência da água na situação clínica.",
+        "t": "Reconhece referência da água: a água é a referência de zero unidade Hounsfield.",
         "tag": "Referência da água",
         "open": {
           "p": "Uma região homogênea de conteúdo líquido mede aproximadamente zero na escala descrita. Qual material define esse ponto?",
@@ -199,7 +199,7 @@
     ],
     "e1fc1ea5": [
       {
-        "t": "Reconheceu o significado de ar subdiafragmático na situação clínica.",
+        "t": "Reconhece ar subdiafragmático: o ar livre sobe e ocupa o espaço intraperitoneal subdiafragmático.",
         "tag": "Ar subdiafragmático",
         "open": {
           "p": "No exame em pé, um crescente escuro separa o fígado da cúpula direita. Onde se encontra o gás?",
@@ -212,7 +212,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de detecção tomográfica na situação clínica.",
+        "t": "Reconhece detecção tomográfica: a avaliação seccional detecta volumes pequenos de ar livre ocultos na radiografia.",
         "tag": "Detecção tomográfica",
         "open": {
           "p": "Apesar do RX inconclusivo, a TC mostra pequenas bolhas anteriores ao fígado. Que vantagem explica essa diferença?",
@@ -255,7 +255,7 @@
     ],
     "a7084fd9": [
       {
-        "t": "Reconheceu o significado de síndrome intersticial na situação clínica.",
+        "t": "Reconhece síndrome intersticial: linhas B numerosas e bilaterais sustentam síndrome intersticial, cujo mecanismo deve ser correlacionado à clínica.",
         "tag": "Síndrome intersticial",
         "open": {
           "p": "Há várias linhas verticais em múltiplos campos dos dois lados. Que padrão pulmonar a distribuição favorece?",
@@ -268,7 +268,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de espessamento septal na situação clínica.",
+        "t": "Reconhece espessamento septal: as linhas B de Kerley representam septos interlobulares espessados, frequentemente por edema.",
         "tag": "Espessamento septal",
         "open": {
           "p": "Observe os traços basais curtos e horizontais que tocam a pleura. Qual estrutura foi espessada?",
@@ -296,7 +296,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de índice cardiotorácico na situação clínica.",
+        "t": "Reconhece índice cardiotorácico: a razão 16/28 é aproximadamente 0,57, acima do limite convencional de 0,50 em PA.",
         "tag": "Índice cardiotorácico",
         "open": {
           "p": "Em uma PA bem inspirada, coração e tórax medem 16 e 28 cm nos maiores diâmetros transversos. Que medida está aumentada?",
@@ -352,7 +352,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de vasos obscurecidos na situação clínica.",
+        "t": "Reconhece vasos obscurecidos: o preenchimento alveolar extenso produz consolidação com possível broncograma.",
         "tag": "Vasos obscurecidos",
         "open": {
           "p": "Um segmento se torna tão denso que apaga os vasos, restando brônquios escuros. Que mecanismo é compatível?",
@@ -380,7 +380,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de reverberação horizontal na situação clínica.",
+        "t": "Reconhece reverberação horizontal: as linhas A resultam de reverberação em pulmão aerado.",
         "tag": "Reverberação horizontal",
         "open": {
           "p": "Observe os ecos paralelos que repetem a linha pleural. Que fenômeno explica a repetição?",
@@ -395,7 +395,7 @@
     ],
     "df5c1042": [
       {
-        "t": "Reconheceu o significado de líquido pleural livre na situação clínica.",
+        "t": "Reconhece líquido pleural livre: o líquido livre acompanha a gravidade, alterando sua distribuição.",
         "tag": "Líquido pleural livre",
         "open": {
           "p": "O limite superior da opacidade pleural sobe lateralmente. Que comportamento esperar em decúbito lateral?",
@@ -451,7 +451,7 @@
     ],
     "643f267c": [
       {
-        "t": "Reconheceu o significado de artefato vertical na situação clínica.",
+        "t": "Reconhece artefato vertical: a linha B atravessa a imagem em profundidade e acompanha a pleura.",
         "tag": "Artefato vertical",
         "open": {
           "p": "Um traço brilhante parte da pleura, alcança o fundo da tela e apaga as linhas horizontais. Que tipo de eco é esse?",
@@ -464,7 +464,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de espessamento septal na situação clínica.",
+        "t": "Reconhece espessamento septal: as linhas B de Kerley representam septos interlobulares espessados, frequentemente por edema.",
         "tag": "Espessamento septal",
         "open": {
           "p": "Observe os traços basais curtos e horizontais que tocam a pleura. Qual estrutura foi espessada?",
@@ -507,7 +507,7 @@
     ],
     "57aa5ea3": [
       {
-        "t": "Reconheceu o significado de septo interlobular na situação clínica.",
+        "t": "Reconhece septo interlobular: o espessamento dos septos delimita os lóbulos pulmonares secundários.",
         "tag": "Septo interlobular",
         "open": {
           "p": "Que estrutura desenha os contornos poligonais e as linhas perpendiculares à pleura em um cardiopata?",
@@ -535,7 +535,7 @@
     ],
     "568bca0a": [
       {
-        "t": "Reconheceu o significado de perda de cartilagem na situação clínica.",
+        "t": "Reconhece perda de cartilagem: sua espessura é inferida pela largura do espaço.",
         "tag": "Perda de cartilagem",
         "open": {
           "p": "No joelho, o espaço se reduz mais no compartimento medial. O estreitamento reflete perda de qual tecido?",
@@ -563,7 +563,7 @@
     ],
     "6bedcf9a": [
       {
-        "t": "Reconheceu o significado de hiperdensidade hemática na situação clínica.",
+        "t": "Reconhece hiperdensidade hemática: o sangue agudo tem atenuação maior que o parênquima cerebral adjacente.",
         "tag": "Hiperdensidade hemática",
         "open": {
           "p": "No exame craniano sem contraste, que propriedade explica o aspecto claro do foco de hemorragia aguda?",
@@ -591,7 +591,7 @@
     ],
     "bdccbba0": [
       {
-        "t": "Reconheceu o significado de vasos obscurecidos na situação clínica.",
+        "t": "Reconhece vasos obscurecidos: o preenchimento alveolar extenso produz consolidação com possível broncograma.",
         "tag": "Vasos obscurecidos",
         "open": {
           "p": "Um segmento se torna tão denso que apaga os vasos, restando brônquios escuros. Que mecanismo é compatível?",
@@ -619,7 +619,7 @@
     ],
     "71e166d9": [
       {
-        "t": "Reconheceu o significado de septo interlobular na situação clínica.",
+        "t": "Reconhece septo interlobular: o espessamento dos septos delimita os lóbulos pulmonares secundários.",
         "tag": "Septo interlobular",
         "open": {
           "p": "Que estrutura desenha os contornos poligonais e as linhas perpendiculares à pleura em um cardiopata?",
@@ -647,7 +647,7 @@
     ],
     "275e4292": [
       {
-        "t": "Reconheceu o significado de justificação do exame na situação clínica.",
+        "t": "Reconhece justificação do exame: é preciso ponderar se a nova imagem tem benefício clínico que justifique irradiar novamente.",
         "tag": "Justificação do exame",
         "open": {
           "p": "O paciente já dispõe de exame recente que responde à pergunta clínica. Que princípio deve ser aplicado antes de repetir a exposição?",
@@ -660,7 +660,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de aquisição posteroanterior na situação clínica.",
+        "t": "Reconhece aquisição posteroanterior: em PA o coração fica mais próximo do detector e sofre menor magnificação.",
         "tag": "Aquisição posteroanterior",
         "open": {
           "p": "No paciente estável que consegue cooperar, deseja-se avaliar o coração minimizando a ampliação. Qual projeção frontal é preferida?",
@@ -703,7 +703,7 @@
     ],
     "a137e791": [
       {
-        "t": "Reconheceu o significado de falha de enchimento na situação clínica.",
+        "t": "Reconhece falha de enchimento: o trombo impede o enchimento local pelo contraste e cria um defeito intraluminal.",
         "tag": "Falha de enchimento",
         "open": {
           "p": "Observe o material escuro circundado por sangue opacificado em ramo pulmonar. Qual sinal sustenta embolia?",
@@ -716,7 +716,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de opacificação pulmonar na situação clínica.",
+        "t": "Reconhece opacificação pulmonar: a aquisição deve coincidir com boa concentração de contraste na circulação arterial pulmonar.",
         "tag": "Opacificação pulmonar",
         "open": {
           "p": "Para procurar um defeito nas artérias pulmonares, em que momento deve ser adquirida a angiotomografia?",
@@ -744,7 +744,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de conteúdo anecoico na situação clínica.",
+        "t": "Reconhece conteúdo anecoico: o líquido simples produz poucos ecos internos e aparece preto.",
         "tag": "Conteúdo anecoico",
         "open": {
           "p": "No interior da estrutura líquida descrita, qual padrão se espera antes de avaliar sua parede posterior?",
@@ -759,7 +759,7 @@
     ],
     "56a7c44f": [
       {
-        "t": "Reconheceu o significado de ar pleural anterior na situação clínica.",
+        "t": "Reconhece ar pleural anterior: o ar pleural tende a ocupar a região não dependente no paciente deitado.",
         "tag": "Ar pleural anterior",
         "open": {
           "p": "Na TC em decúbito dorsal, identifica-se gás sem trama junto à face anterior do tórax. Qual localização explica esse padrão?",
@@ -772,7 +772,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de enfisema subcutâneo na situação clínica.",
+        "t": "Reconhece enfisema subcutâneo: o pneumotórax ocupa a pleura.",
         "tag": "Enfisema subcutâneo",
         "open": {
           "p": "Na TC, gás delineando planos musculares e subcutâneos da parede torácica ocupa qual compartimento?",
@@ -787,7 +787,7 @@
     ],
     "24f71d47": [
       {
-        "t": "Reconheceu o significado de cistos empilhados na situação clínica.",
+        "t": "Reconhece cistos empilhados: a reorganização fibrótica produz faveolamento com espaços císticos sobrepostos.",
         "tag": "Cistos empilhados",
         "open": {
           "p": "Observe as pequenas cavidades subpleurais em camadas nas bases. Que alteração expressa fibrose avançada?",
@@ -815,7 +815,7 @@
     ],
     "11ca2e17": [
       {
-        "t": "Reconheceu o significado de tórax sem infiltrado na situação clínica.",
+        "t": "Reconhece tórax sem infiltrado: o achado é compatível com acometimento de vias aéreas superiores, sem evidência radiográfica de pneumonia.",
         "tag": "Tórax sem infiltrado",
         "open": {
           "p": "Como interpretar um RX sem infiltrado em paciente com rinorreia, espirros e ausculta normal?",
@@ -828,7 +828,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de comparação bilateral na situação clínica.",
+        "t": "Reconhece comparação bilateral: comparar zonas simétricas dos dois lados ajuda a perceber diferenças locais de transparência.",
         "tag": "Comparação bilateral",
         "open": {
           "p": "Para evitar perder uma pequena opacidade no campo médio, como se deve percorrer os campos pulmonares?",
@@ -843,7 +843,7 @@
     ],
     "de7193fd": [
       {
-        "t": "Reconheceu que o lobo médio direito.",
+        "t": "Reconhece que o lobo médio direito apaga a borda cardíaca direita (silhueta).",
         "tag": "Lobo médio",
         "open": {
           "p": "Qual lobo costuma apagar a borda cardíaca direita quando há consolidação em contato com o coração?",
@@ -884,7 +884,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de vasos obscurecidos na situação clínica.",
+        "t": "Reconhece vasos obscurecidos: o preenchimento alveolar extenso produz consolidação com possível broncograma.",
         "tag": "Vasos obscurecidos",
         "open": {
           "p": "Um segmento se torna tão denso que apaga os vasos, restando brônquios escuros. Que mecanismo é compatível?",
@@ -927,7 +927,7 @@
     ],
     "64772a6d": [
       {
-        "t": "Reconheceu o significado de falha de enchimento na situação clínica.",
+        "t": "Reconhece falha de enchimento: o trombo impede o enchimento local pelo contraste e cria um defeito intraluminal.",
         "tag": "Falha de enchimento",
         "open": {
           "p": "Observe o material escuro circundado por sangue opacificado em ramo pulmonar. Qual sinal sustenta embolia?",
@@ -940,7 +940,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de opacificação pulmonar na situação clínica.",
+        "t": "Reconhece opacificação pulmonar: a aquisição deve coincidir com boa concentração de contraste na circulação arterial pulmonar.",
         "tag": "Opacificação pulmonar",
         "open": {
           "p": "Para procurar um defeito nas artérias pulmonares, em que momento deve ser adquirida a angiotomografia?",
@@ -955,7 +955,7 @@
     ],
     "5538e1f6": [
       {
-        "t": "Reconheceu o significado de coleção pleural livre na situação clínica.",
+        "t": "Reconhece coleção pleural livre: o derrame livre ocupa a porção dependente e se molda à parede.",
         "tag": "Coleção pleural livre",
         "open": {
           "p": "O líquido forma um crescente posterior no paciente deitado. Como sua forma se relaciona à gravidade?",
@@ -968,7 +968,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de localização extraparenquimatosa na situação clínica.",
+        "t": "Reconhece localização extraparenquimatosa: a coleção se encontra no espaço pleural, fora do parênquima.",
         "tag": "Localização extraparenquimatosa",
         "open": {
           "p": "Qual interpretação distingue o crescente posterior de líquido da opacidade que preenche os alvéolos?",
@@ -983,7 +983,7 @@
     ],
     "2f95ab5b": [
       {
-        "t": "Reconheceu o significado de septo interlobular na situação clínica.",
+        "t": "Reconhece septo interlobular: o espessamento dos septos delimita os lóbulos pulmonares secundários.",
         "tag": "Septo interlobular",
         "open": {
           "p": "Que estrutura desenha os contornos poligonais e as linhas perpendiculares à pleura em um cardiopata?",
@@ -996,7 +996,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de espessamento septal na situação clínica.",
+        "t": "Reconhece espessamento septal: as linhas B de Kerley representam septos interlobulares espessados, frequentemente por edema.",
         "tag": "Espessamento septal",
         "open": {
           "p": "Observe os traços basais curtos e horizontais que tocam a pleura. Qual estrutura foi espessada?",
@@ -1011,7 +1011,7 @@
     ],
     "7587d6e7": [
       {
-        "t": "Reconheceu o significado de líquido pleural livre na situação clínica.",
+        "t": "Reconhece líquido pleural livre: o líquido livre acompanha a gravidade, alterando sua distribuição.",
         "tag": "Líquido pleural livre",
         "open": {
           "p": "O limite superior da opacidade pleural sobe lateralmente. Que comportamento esperar em decúbito lateral?",
@@ -1024,7 +1024,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de decúbito lateral na situação clínica.",
+        "t": "Reconhece decúbito lateral: o líquido livre forma uma lâmina no lado dependente quando o paciente é colocado em decúbito lateral.",
         "tag": "Decúbito lateral",
         "open": {
           "p": "Qual posicionamento com feixe horizontal demonstra se o líquido pleural muda de lugar sob ação da gravidade?",
@@ -1039,7 +1039,7 @@
     ],
     "bcb05997": [
       {
-        "t": "Reconheceu o significado de obstrução por intubação na situação clínica.",
+        "t": "Reconhece obstrução por intubação: a ventilação do pulmão esquerdo cessou e o ar foi reabsorvido, levando a colapso.",
         "tag": "Obstrução por intubação",
         "open": {
           "p": "Após intubação seletiva direita, por que o hemitórax esquerdo ficou opaco e menor?",
@@ -1067,7 +1067,7 @@
     ],
     "9dd3c748": [
       {
-        "t": "Reconheceu o significado de reverberação horizontal na situação clínica.",
+        "t": "Reconhece reverberação horizontal: as linhas A resultam de reverberação em pulmão aerado.",
         "tag": "Reverberação horizontal",
         "open": {
           "p": "Observe os ecos paralelos que repetem a linha pleural. Que fenômeno explica a repetição?",
@@ -1080,7 +1080,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de contato pleural local na situação clínica.",
+        "t": "Reconhece contato pleural local: a presença de contato e movimento pleural afasta pneumotórax naquele local.",
         "tag": "Contato pleural local",
         "open": {
           "p": "Na área examinada há deslizamento entre as pleuras durante a respiração. O que isso demonstra naquele ponto?",
@@ -1123,7 +1123,7 @@
     ],
     "582f2750": [
       {
-        "t": "Reconheceu o significado de hemorragia alveolar na situação clínica.",
+        "t": "Reconhece hemorragia alveolar: o preenchimento alveolar hemorrágico pode produzir vidro fosco e consolidação.",
         "tag": "Hemorragia alveolar",
         "open": {
           "p": "Hemoptise, coagulopatia e opacidades alveolares em placas sugerem qual material nos alvéolos?",
@@ -1136,7 +1136,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de vasos preservados na situação clínica.",
+        "t": "Reconhece vasos preservados: no vidro fosco, os contornos vasculares continuam identificáveis.",
         "tag": "Vasos preservados",
         "open": {
           "p": "A densidade aumenta, mas ainda se acompanham os vasos dentro da opacidade. Qual detalhe separa esse padrão da consolidação?",
@@ -1151,7 +1151,7 @@
     ],
     "2ff6afc0": [
       {
-        "t": "Reconheceu o significado de margem suspeita na situação clínica.",
+        "t": "Reconhece margem suspeita: a espiculação eleva a suspeita de neoplasia, sobretudo se houver crescimento.",
         "tag": "Margem suspeita",
         "open": {
           "p": "Uma lesão arredondada apresenta prolongamentos radiais na borda. Que aspecto pesa na avaliação do risco?",
@@ -1164,7 +1164,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de massa pulmonar na situação clínica.",
+        "t": "Reconhece massa pulmonar: lesões focais pulmonares maiores que 3 cm são chamadas de massas.",
         "tag": "Massa pulmonar",
         "open": {
           "p": "Uma opacidade focal mede 4,2 cm no maior eixo. Que categoria de tamanho deve constar no laudo?",
@@ -1192,7 +1192,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de vasos obscurecidos na situação clínica.",
+        "t": "Reconhece vasos obscurecidos: o preenchimento alveolar extenso produz consolidação com possível broncograma.",
         "tag": "Vasos obscurecidos",
         "open": {
           "p": "Um segmento se torna tão denso que apaga os vasos, restando brônquios escuros. Que mecanismo é compatível?",
@@ -1248,7 +1248,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de dilatação pielocalicial na situação clínica.",
+        "t": "Reconhece dilatação pielocalicial: o represamento de urina a montante da obstrução produz hidronefrose.",
         "tag": "Dilatação pielocalicial",
         "open": {
           "p": "No ultrassom, cálices e pelve estão distendidos por conteúdo anecoico. Que mecanismo explica o aspecto?",
@@ -1263,7 +1263,7 @@
     ],
     "5a39e91f": [
       {
-        "t": "Reconheceu o significado de retificação diafragmática na situação clínica.",
+        "t": "Reconhece retificação diafragmática: o aumento do volume pulmonar deprime e retifica o diafragma.",
         "tag": "Retificação diafragmática",
         "open": {
           "p": "No filme frontal do tabagista, as cúpulas estão baixas e planas. Que efeito do aprisionamento aéreo se manifesta?",
@@ -1276,7 +1276,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de ampliação retroesternal na situação clínica.",
+        "t": "Reconhece ampliação retroesternal: a faixa clara retroesternal fica aumentada.",
         "tag": "Ampliação retroesternal",
         "open": {
           "p": "No perfil do tórax, qual sinal reforça hiperinsuflação além do aumento do diâmetro anteroposterior?",
@@ -1291,7 +1291,7 @@
     ],
     "97eab963": [
       {
-        "t": "Reconheceu o significado de drenagem pelo brônquio na situação clínica.",
+        "t": "Reconhece drenagem pelo brônquio: após necrose, o material drena por brônquio pérvio e o ar ocupa a cavidade.",
         "tag": "Drenagem pelo brônquio",
         "open": {
           "p": "Por que uma região previamente sólida pode passar a conter gás no centro?",
@@ -1304,7 +1304,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de distribuição apical na situação clínica.",
+        "t": "Reconhece distribuição apical: o predomínio nos lobos superiores com focos vizinhos é sugestivo no contexto clínico adequado.",
         "tag": "Distribuição apical",
         "open": {
           "p": "Em paciente com sintomas constitucionais, a cavidade alta tem pequenos focos satélites. Que característica da distribuição favorece tuberculose?",
@@ -1319,7 +1319,7 @@
     ],
     "5324f7af": [
       {
-        "t": "Reconheceu o significado de inflamação perivesicular na situação clínica.",
+        "t": "Reconhece inflamação perivesicular: o líquido perivesicular apoia inflamação aguda, sobretudo com distensão e espessamento da parede.",
         "tag": "Inflamação perivesicular",
         "open": {
           "p": "Com dor e Murphy positivo, há líquido ao redor da vesícula. O que esse achado acrescenta à presença de cálculo?",
@@ -1332,7 +1332,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de cálculo móvel na situação clínica.",
+        "t": "Reconhece cálculo móvel: atenuação do som pelo cálculo produz sombra acústica posterior.",
         "tag": "Cálculo móvel",
         "open": {
           "p": "Um foco vesicular hiperecoico muda de posição quando o paciente vira. Que achado posterior deve ser pesquisado?",
@@ -1347,7 +1347,7 @@
     ],
     "66f0399": [
       {
-        "t": "Reconheceu o significado de vidro fosco periférico na situação clínica.",
+        "t": "Reconhece vidro fosco periférico: opacidades bilaterais de predomínio periférico, que precisam ser interpretadas junto à clínica.",
         "tag": "Vidro fosco periférico",
         "open": {
           "p": "Em quadro viral agudo, qual distribuição de vidro fosco é frequentemente descrita na COVID-19?",
@@ -1360,7 +1360,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de vasos preservados na situação clínica.",
+        "t": "Reconhece vasos preservados: no vidro fosco, os contornos vasculares continuam identificáveis.",
         "tag": "Vasos preservados",
         "open": {
           "p": "A densidade aumenta, mas ainda se acompanham os vasos dentro da opacidade. Qual detalhe separa esse padrão da consolidação?",
@@ -1375,7 +1375,7 @@
     ],
     "9dab2d63": [
       {
-        "t": "Reconheceu o significado de falha de relaxamento na situação clínica.",
+        "t": "Reconhece falha de relaxamento: a falha de relaxamento da junção esofagogástrica na acalasia dificulta o esvaziamento.",
         "tag": "Falha de relaxamento",
         "open": {
           "p": "No esofagograma, o esôfago está dilatado e termina em afilamento distal liso. Qual mecanismo produz o bico de pássaro?",
@@ -1388,7 +1388,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de investigação de alarme na situação clínica.",
+        "t": "Reconhece investigação de alarme: sinais de alarme justificam visualizar a mucosa e investigar uma lesão estenosante.",
         "tag": "Investigação de alarme",
         "open": {
           "p": "Um paciente com refluxo passa a apresentar disfagia progressiva e emagrecimento. Que indicação de EDA foi acrescentada?",
@@ -1403,7 +1403,7 @@
     ],
     "d5adc3c7": [
       {
-        "t": "Reconheceu o significado de ar subdiafragmático na situação clínica.",
+        "t": "Reconhece ar subdiafragmático: o ar livre sobe e ocupa o espaço intraperitoneal subdiafragmático.",
         "tag": "Ar subdiafragmático",
         "open": {
           "p": "No exame em pé, um crescente escuro separa o fígado da cúpula direita. Onde se encontra o gás?",
@@ -1416,7 +1416,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de detecção tomográfica na situação clínica.",
+        "t": "Reconhece detecção tomográfica: a avaliação seccional detecta volumes pequenos de ar livre ocultos na radiografia.",
         "tag": "Detecção tomográfica",
         "open": {
           "p": "Apesar do RX inconclusivo, a TC mostra pequenas bolhas anteriores ao fígado. Que vantagem explica essa diferença?",
@@ -1444,7 +1444,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de dilatação pielocalicial na situação clínica.",
+        "t": "Reconhece dilatação pielocalicial: o represamento de urina a montante da obstrução produz hidronefrose.",
         "tag": "Dilatação pielocalicial",
         "open": {
           "p": "No ultrassom, cálices e pelve estão distendidos por conteúdo anecoico. Que mecanismo explica o aspecto?",
@@ -1459,7 +1459,7 @@
     ],
     "8a80794a": [
       {
-        "t": "Reconheceu o significado de septo interlobular na situação clínica.",
+        "t": "Reconhece septo interlobular: o espessamento dos septos delimita os lóbulos pulmonares secundários.",
         "tag": "Septo interlobular",
         "open": {
           "p": "Que estrutura desenha os contornos poligonais e as linhas perpendiculares à pleura em um cardiopata?",
@@ -1472,7 +1472,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de espessamento septal na situação clínica.",
+        "t": "Reconhece espessamento septal: as linhas B de Kerley representam septos interlobulares espessados, frequentemente por edema.",
         "tag": "Espessamento septal",
         "open": {
           "p": "Observe os traços basais curtos e horizontais que tocam a pleura. Qual estrutura foi espessada?",
@@ -1487,7 +1487,7 @@
     ],
     "52e9c2b": [
       {
-        "t": "Reconheceu o significado de vasos obscurecidos na situação clínica.",
+        "t": "Reconhece vasos obscurecidos: o preenchimento alveolar extenso produz consolidação com possível broncograma.",
         "tag": "Vasos obscurecidos",
         "open": {
           "p": "Um segmento se torna tão denso que apaga os vasos, restando brônquios escuros. Que mecanismo é compatível?",
@@ -1528,7 +1528,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de relação com vasos na situação clínica.",
+        "t": "Reconhece relação com vasos: as relações anatômicas situam a lesão no compartimento mediastinal correto.",
         "tag": "Relação com vasos",
         "open": {
           "p": "Antes de nomear uma massa, o examinador localiza a veia braquiocefálica e os grandes vasos. A que etapa isso corresponde?",
@@ -1543,7 +1543,7 @@
     ],
     "9ddfecc8": [
       {
-        "t": "Reconheceu o significado de ar subdiafragmático na situação clínica.",
+        "t": "Reconhece ar subdiafragmático: o ar livre sobe e ocupa o espaço intraperitoneal subdiafragmático.",
         "tag": "Ar subdiafragmático",
         "open": {
           "p": "No exame em pé, um crescente escuro separa o fígado da cúpula direita. Onde se encontra o gás?",
@@ -1556,7 +1556,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de detecção tomográfica na situação clínica.",
+        "t": "Reconhece detecção tomográfica: a avaliação seccional detecta volumes pequenos de ar livre ocultos na radiografia.",
         "tag": "Detecção tomográfica",
         "open": {
           "p": "Apesar do RX inconclusivo, a TC mostra pequenas bolhas anteriores ao fígado. Que vantagem explica essa diferença?",
@@ -1571,7 +1571,7 @@
     ],
     "de24ffff": [
       {
-        "t": "Reconheceu o significado de inflamação perivesicular na situação clínica.",
+        "t": "Reconhece inflamação perivesicular: o líquido perivesicular apoia inflamação aguda, sobretudo com distensão e espessamento da parede.",
         "tag": "Inflamação perivesicular",
         "open": {
           "p": "Com dor e Murphy positivo, há líquido ao redor da vesícula. O que esse achado acrescenta à presença de cálculo?",
@@ -1584,7 +1584,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de perfil colestático na situação clínica.",
+        "t": "Reconhece perfil colestático: predomínio de bilirrubina direta, elevação de fosfatase alcalina e GGT e possível leucocitose.",
         "tag": "Perfil colestático",
         "open": {
           "p": "Que alterações laboratoriais sustentam obstrução biliar com infecção no contexto da tríade de Charcot?",
@@ -1612,7 +1612,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de investigação de alarme na situação clínica.",
+        "t": "Reconhece investigação de alarme: sinais de alarme justificam visualizar a mucosa e investigar uma lesão estenosante.",
         "tag": "Investigação de alarme",
         "open": {
           "p": "Um paciente com refluxo passa a apresentar disfagia progressiva e emagrecimento. Que indicação de EDA foi acrescentada?",
@@ -1627,7 +1627,7 @@
     ],
     "40c7ce8e": [
       {
-        "t": "Reconheceu o significado de risco intermediário na situação clínica.",
+        "t": "Reconhece risco intermediário: a imagem ajuda a confirmar ou afastar apendicite e a identificar outras causas da dor.",
         "tag": "Risco intermediário",
         "open": {
           "p": "Um adulto tem sintomas compatíveis e escore clínico intermediário. Qual é o papel da imagem nesse ponto?",
@@ -1640,7 +1640,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de apêndice não visto na situação clínica.",
+        "t": "Reconhece apêndice não visto: reavaliação clínica, observação ou avaliação cirúrgica dependem da suspeita residual.",
         "tag": "Apêndice não visto",
         "open": {
           "p": "A não visualização do apêndice encerra a investigação quando persistem dor focal e sinais inflamatórios?",
@@ -1655,7 +1655,7 @@
     ],
     "f74d1501": [
       {
-        "t": "Reconheceu o significado de líquido pleural livre na situação clínica.",
+        "t": "Reconhece líquido pleural livre: o líquido livre acompanha a gravidade, alterando sua distribuição.",
         "tag": "Líquido pleural livre",
         "open": {
           "p": "O limite superior da opacidade pleural sobe lateralmente. Que comportamento esperar em decúbito lateral?",
@@ -1668,7 +1668,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de derrame na congestão na situação clínica.",
+        "t": "Reconhece derrame na congestão: pode ser bilateral ou predominante à direita e costuma distribuir-se livremente na pleura.",
         "tag": "Derrame na congestão",
         "open": {
           "p": "Qual distribuição pode ocorrer no derrame pleural por insuficiência cardíaca?",
@@ -1683,7 +1683,7 @@
     ],
     "f15b722": [
       {
-        "t": "Reconheceu o significado de perda de cartilagem na situação clínica.",
+        "t": "Reconhece perda de cartilagem: sua espessura é inferida pela largura do espaço.",
         "tag": "Perda de cartilagem",
         "open": {
           "p": "No joelho, o espaço se reduz mais no compartimento medial. O estreitamento reflete perda de qual tecido?",
@@ -1724,7 +1724,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de risco hemorrágico na situação clínica.",
+        "t": "Reconhece risco hemorrágico: adenomas hepáticos podem sangrar, sobretudo quando maiores.",
         "tag": "Risco hemorrágico",
         "open": {
           "p": "Uma mulher em uso de anticoncepcional tem lesão compatível com adenoma. Que complicação justifica atenção ao seguimento?",
@@ -1739,7 +1739,7 @@
     ],
     "935701a3": [
       {
-        "t": "Reconheceu o significado de critério bioquímico na situação clínica.",
+        "t": "Reconhece critério bioquímico: a lipase acima de três vezes o limite, associada à dor típica, permite o diagnóstico sem exigir TC confirmatória.",
         "tag": "Critério bioquímico",
         "open": {
           "p": "Dor epigástrica típica acompanha lipase cinco vezes o limite superior. Qual segundo critério já está satisfeito?",
@@ -1752,7 +1752,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de investigação biliar na situação clínica.",
+        "t": "Reconhece investigação biliar: a USG procura uma causa biliar e sinais de obstrução, enquanto a lipase isolada não define etiologia.",
         "tag": "Investigação biliar",
         "open": {
           "p": "A pancreatite foi confirmada. O que a pesquisa ultrassonográfica de cálculos acrescenta ao diagnóstico já feito?",
@@ -1767,7 +1767,7 @@
     ],
     "39e852a9": [
       {
-        "t": "Reconheceu o significado de disseminação hematogênica na situação clínica.",
+        "t": "Reconhece disseminação hematogênica: a disseminação pela corrente sanguínea distribui pequenos focos difusamente.",
         "tag": "Disseminação hematogênica",
         "open": {
           "p": "Os dois pulmões contêm incontáveis micronódulos de tamanho semelhante. Qual via explica o padrão miliar da tuberculose?",
@@ -1780,7 +1780,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de implantes miliares na situação clínica.",
+        "t": "Reconhece implantes miliares: a disseminação hematogênica difusa produz distribuição aleatória.",
         "tag": "Implantes miliares",
         "open": {
           "p": "Micronódulos de tamanho semelhante aparecem sem respeito aos limites lobulares. Qual via favorece esse aspecto?",
@@ -1823,7 +1823,7 @@
     ],
     "b066af1f": [
       {
-        "t": "Reconheceu o significado de necrose pancreática na situação clínica.",
+        "t": "Reconhece necrose pancreática: a ausência de realce indica perda de perfusão, compatível com necrose.",
         "tag": "Necrose pancreática",
         "open": {
           "p": "Qual área do pâncreas está comprometida quando um segmento não realça após contraste em exame adequado?",
@@ -1836,7 +1836,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de parênquima viável na situação clínica.",
+        "t": "Reconhece parênquima viável: a perfusão preservada afasta necrose macroscópica na área que realça.",
         "tag": "Parênquima viável",
         "open": {
           "p": "A glândula está aumentada, mas realça em toda a extensão. Que interpretação do realce favorece a forma edematosa?",
@@ -1851,7 +1851,7 @@
     ],
     "7ce3de90": [
       {
-        "t": "Reconheceu o significado de aquisição sem contraste na situação clínica.",
+        "t": "Reconhece aquisição sem contraste: na TC sem contraste o cálculo se destaca sem opacificação concorrente da via excretora.",
         "tag": "Aquisição sem contraste",
         "open": {
           "p": "No adulto não gestante com cólica renal, em que aquisição é mais simples distinguir um cálculo hiperatenuante da urina?",
@@ -1879,7 +1879,7 @@
     ],
     "c203ec8f": [
       {
-        "t": "Reconheceu o significado de falha de relaxamento na situação clínica.",
+        "t": "Reconhece falha de relaxamento: a falha de relaxamento da junção esofagogástrica na acalasia dificulta o esvaziamento.",
         "tag": "Falha de relaxamento",
         "open": {
           "p": "No esofagograma, o esôfago está dilatado e termina em afilamento distal liso. Qual mecanismo produz o bico de pássaro?",
@@ -1892,7 +1892,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução neoplásica na situação clínica.",
+        "t": "Reconhece obstrução neoplásica: uma neoplasia pode produzir estenose fixa e irregular, exigindo confirmação endoscópica.",
         "tag": "Obstrução neoplásica",
         "open": {
           "p": "Em paciente com disfagia progressiva e emagrecimento, o estreitamento é irregular. Qual hipótese estrutural deve ser investigada?",
@@ -1920,7 +1920,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de conteúdo anecoico na situação clínica.",
+        "t": "Reconhece conteúdo anecoico: o líquido simples produz poucos ecos internos e aparece preto.",
         "tag": "Conteúdo anecoico",
         "open": {
           "p": "No interior da estrutura líquida descrita, qual padrão se espera antes de avaliar sua parede posterior?",
@@ -1935,7 +1935,7 @@
     ],
     "9ac44b33": [
       {
-        "t": "Reconheceu o significado de ar subdiafragmático na situação clínica.",
+        "t": "Reconhece ar subdiafragmático: o ar livre sobe e ocupa o espaço intraperitoneal subdiafragmático.",
         "tag": "Ar subdiafragmático",
         "open": {
           "p": "No exame em pé, um crescente escuro separa o fígado da cúpula direita. Onde se encontra o gás?",
@@ -1948,7 +1948,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de critério bioquímico na situação clínica.",
+        "t": "Reconhece critério bioquímico: a lipase acima de três vezes o limite, associada à dor típica, permite o diagnóstico sem exigir TC confirmatória.",
         "tag": "Critério bioquímico",
         "open": {
           "p": "Dor epigástrica típica acompanha lipase cinco vezes o limite superior. Qual segundo critério já está satisfeito?",
@@ -1963,7 +1963,7 @@
     ],
     "d0003a60": [
       {
-        "t": "Reconheceu o significado de remodelamento cirrótico na situação clínica.",
+        "t": "Reconhece remodelamento cirrótico: fibrose e nódulos de regeneração deformam a superfície do fígado.",
         "tag": "Remodelamento cirrótico",
         "open": {
           "p": "Observe a margem nodular e irregular do fígado. Que alteração crônica de arquitetura sustenta esse aspecto?",
@@ -1976,7 +1976,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de hipertensão portal na situação clínica.",
+        "t": "Reconhece hipertensão portal: hipertensão no sistema porta favorece esplenomegalia, ascite e circulação colateral.",
         "tag": "Hipertensão portal",
         "open": {
           "p": "Além da alteração hepática, o corte mostra ascite e aumento do baço. Que repercussão hemodinâmica integra esses sinais?",
@@ -1991,7 +1991,7 @@
     ],
     "2aecc90a": [
       {
-        "t": "Reconheceu o significado de septações mucinosas na situação clínica.",
+        "t": "Reconhece septações mucinosas: o arranjo macrocístico multiloculado difere dos pequenos cistos de lesões serosas.",
         "tag": "Septações mucinosas",
         "open": {
           "p": "Uma lesão pancreática contém grandes lóculos separados por septos. Que arquitetura favorece neoplasia cística mucinosa?",
@@ -2019,7 +2019,7 @@
     ],
     "e6a4a74b": [
       {
-        "t": "Reconheceu o significado de perda de cartilagem na situação clínica.",
+        "t": "Reconhece perda de cartilagem: sua espessura é inferida pela largura do espaço.",
         "tag": "Perda de cartilagem",
         "open": {
           "p": "No joelho, o espaço se reduz mais no compartimento medial. O estreitamento reflete perda de qual tecido?",
@@ -2060,7 +2060,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de espessamento septal na situação clínica.",
+        "t": "Reconhece espessamento septal: as linhas B de Kerley representam septos interlobulares espessados, frequentemente por edema.",
         "tag": "Espessamento septal",
         "open": {
           "p": "Observe os traços basais curtos e horizontais que tocam a pleura. Qual estrutura foi espessada?",
@@ -2075,7 +2075,7 @@
     ],
     "867445b2": [
       {
-        "t": "Reconheceu o significado de cistos empilhados na situação clínica.",
+        "t": "Reconhece cistos empilhados: a reorganização fibrótica produz faveolamento com espaços císticos sobrepostos.",
         "tag": "Cistos empilhados",
         "open": {
           "p": "Observe as pequenas cavidades subpleurais em camadas nas bases. Que alteração expressa fibrose avançada?",
@@ -2103,7 +2103,7 @@
     ],
     "38329a62": [
       {
-        "t": "Reconheceu o significado de coleção pleural livre na situação clínica.",
+        "t": "Reconhece coleção pleural livre: o derrame livre ocupa a porção dependente e se molda à parede.",
         "tag": "Coleção pleural livre",
         "open": {
           "p": "O líquido forma um crescente posterior no paciente deitado. Como sua forma se relaciona à gravidade?",
@@ -2116,7 +2116,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de colapso por compressão na situação clínica.",
+        "t": "Reconhece colapso por compressão: a coleção comprime o parênquima adjacente e provoca atelectasia passiva.",
         "tag": "Colapso por compressão",
         "open": {
           "p": "Qual mecanismo explica a faixa de pulmão denso e de volume reduzido junto ao derrame volumoso?",
@@ -2131,7 +2131,7 @@
     ],
     "db8fae59": [
       {
-        "t": "Reconheceu o significado de reação pleural na situação clínica.",
+        "t": "Reconhece reação pleural: pode ocorrer derrame pleural reativo, com predomínio à esquerda.",
         "tag": "Reação pleural",
         "open": {
           "p": "Em paciente com inflamação pancreática, qual achado extrabdominal pode aparecer no RX de tórax?",
@@ -2144,7 +2144,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de líquido pleural livre na situação clínica.",
+        "t": "Reconhece líquido pleural livre: o líquido livre acompanha a gravidade, alterando sua distribuição.",
         "tag": "Líquido pleural livre",
         "open": {
           "p": "O limite superior da opacidade pleural sobe lateralmente. Que comportamento esperar em decúbito lateral?",
@@ -2215,7 +2215,7 @@
     ],
     "aa332a49": [
       {
-        "t": "Reconheceu o significado de obstrução do delgado na situação clínica.",
+        "t": "Reconhece obstrução do delgado: as pregas circulares atravessam toda a luz e ajudam a distinguir delgado de cólon.",
         "tag": "Obstrução do delgado",
         "open": {
           "p": "As alças dilatadas são centrais, com pregas que cruzam toda a luz. Em que segmento se localiza a obstrução ilustrada?",
@@ -2228,7 +2228,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de níveis em escada na situação clínica.",
+        "t": "Reconhece níveis em escada: vários níveis centrais em alturas diferentes associados a alças delgadas dilatadas.",
         "tag": "Níveis em escada",
         "open": {
           "p": "Qual distribuição dos níveis hidroaéreos favorece obstrução mecânica do delgado?",
@@ -2243,7 +2243,7 @@
     ],
     "e63ae79f": [
       {
-        "t": "Reconheceu o significado de investigação biliar na situação clínica.",
+        "t": "Reconhece investigação biliar: a USG procura uma causa biliar e sinais de obstrução, enquanto a lipase isolada não define etiologia.",
         "tag": "Investigação biliar",
         "open": {
           "p": "A pancreatite foi confirmada. O que a pesquisa ultrassonográfica de cálculos acrescenta ao diagnóstico já feito?",
@@ -2256,7 +2256,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de cálculo móvel na situação clínica.",
+        "t": "Reconhece cálculo móvel: atenuação do som pelo cálculo produz sombra acústica posterior.",
         "tag": "Cálculo móvel",
         "open": {
           "p": "Um foco vesicular hiperecoico muda de posição quando o paciente vira. Que achado posterior deve ser pesquisado?",
@@ -2284,7 +2284,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de perfil colestático na situação clínica.",
+        "t": "Reconhece perfil colestático: predomínio de bilirrubina direta, elevação de fosfatase alcalina e GGT e possível leucocitose.",
         "tag": "Perfil colestático",
         "open": {
           "p": "Que alterações laboratoriais sustentam obstrução biliar com infecção no contexto da tríade de Charcot?",
@@ -2312,7 +2312,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de dilatação pielocalicial na situação clínica.",
+        "t": "Reconhece dilatação pielocalicial: o represamento de urina a montante da obstrução produz hidronefrose.",
         "tag": "Dilatação pielocalicial",
         "open": {
           "p": "No ultrassom, cálices e pelve estão distendidos por conteúdo anecoico. Que mecanismo explica o aspecto?",
@@ -2327,7 +2327,7 @@
     ],
     "86ecbea9": [
       {
-        "t": "Reconheceu o significado de parênquima viável na situação clínica.",
+        "t": "Reconhece parênquima viável: a perfusão preservada afasta necrose macroscópica na área que realça.",
         "tag": "Parênquima viável",
         "open": {
           "p": "A glândula está aumentada, mas realça em toda a extensão. Que interpretação do realce favorece a forma edematosa?",
@@ -2340,7 +2340,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de gordura inflamada na situação clínica.",
+        "t": "Reconhece gordura inflamada: edema e exsudato por aumento da permeabilidade vascular alteram o aspecto da gordura.",
         "tag": "Gordura inflamada",
         "open": {
           "p": "O que produz aumento da atenuação da gordura próxima ao pâncreas na pancreatite edematosa?",
@@ -2355,7 +2355,7 @@
     ],
     "d0d83dd8": [
       {
-        "t": "Reconheceu o significado de apêndice não visto na situação clínica.",
+        "t": "Reconhece apêndice não visto: reavaliação clínica, observação ou avaliação cirúrgica dependem da suspeita residual.",
         "tag": "Apêndice não visto",
         "open": {
           "p": "A não visualização do apêndice encerra a investigação quando persistem dor focal e sinais inflamatórios?",
@@ -2368,7 +2368,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de inflamação periapendicular na situação clínica.",
+        "t": "Reconhece inflamação periapendicular: ela demonstra inflamação local e reforça o significado do aumento de calibre.",
         "tag": "Inflamação periapendicular",
         "open": {
           "p": "Na TC, o apêndice alargado tem gordura adjacente densificada. O que acrescenta a reação da gordura ao diâmetro isolado?",
@@ -2424,7 +2424,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de risco hemorrágico na situação clínica.",
+        "t": "Reconhece risco hemorrágico: adenomas hepáticos podem sangrar, sobretudo quando maiores.",
         "tag": "Risco hemorrágico",
         "open": {
           "p": "Uma mulher em uso de anticoncepcional tem lesão compatível com adenoma. Que complicação justifica atenção ao seguimento?",
@@ -2452,7 +2452,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de relação com vasos na situação clínica.",
+        "t": "Reconhece relação com vasos: as relações anatômicas situam a lesão no compartimento mediastinal correto.",
         "tag": "Relação com vasos",
         "open": {
           "p": "Antes de nomear uma massa, o examinador localiza a veia braquiocefálica e os grandes vasos. A que etapa isso corresponde?",
@@ -2467,7 +2467,7 @@
     ],
     "c026b08d": [
       {
-        "t": "Reconheceu o significado de vasos preservados na situação clínica.",
+        "t": "Reconhece vasos preservados: no vidro fosco, os contornos vasculares continuam identificáveis.",
         "tag": "Vasos preservados",
         "open": {
           "p": "A densidade aumenta, mas ainda se acompanham os vasos dentro da opacidade. Qual detalhe separa esse padrão da consolidação?",
@@ -2480,7 +2480,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de vasos obscurecidos na situação clínica.",
+        "t": "Reconhece vasos obscurecidos: o preenchimento alveolar extenso produz consolidação com possível broncograma.",
         "tag": "Vasos obscurecidos",
         "open": {
           "p": "Um segmento se torna tão denso que apaga os vasos, restando brônquios escuros. Que mecanismo é compatível?",
@@ -2495,7 +2495,7 @@
     ],
     "54dbc19": [
       {
-        "t": "Reconheceu o significado de osteoartrite inicial na situação clínica.",
+        "t": "Reconhece osteoartrite inicial: a osteoartrite inicial pode ser sintomática antes que surjam sinais radiográficos.",
         "tag": "Osteoartrite inicial",
         "open": {
           "p": "Dor mecânica, crepitação e rigidez breve podem preceder alterações no RX do joelho?",
@@ -2508,7 +2508,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de perda de cartilagem na situação clínica.",
+        "t": "Reconhece perda de cartilagem: sua espessura é inferida pela largura do espaço.",
         "tag": "Perda de cartilagem",
         "open": {
           "p": "No joelho, o espaço se reduz mais no compartimento medial. O estreitamento reflete perda de qual tecido?",
@@ -2523,7 +2523,7 @@
     ],
     "8af5a923": [
       {
-        "t": "Reconheceu o significado de metástases hematogênicas na situação clínica.",
+        "t": "Reconhece metástases hematogênicas: implantes metastáticos pulmonares podem alcançar tamanhos variados.",
         "tag": "Metástases hematogênicas",
         "open": {
           "p": "Em paciente oncológico, as lesões arredondadas bilaterais têm diâmetros muito diferentes. Qual explicação integra esse aspecto?",
@@ -2536,7 +2536,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de disseminação metastática na situação clínica.",
+        "t": "Reconhece disseminação metastática: implantes hematogênicos podem produzir nódulos ou massas de calibres variados.",
         "tag": "Disseminação metastática",
         "open": {
           "p": "Várias lesões redondas bilaterais têm tamanhos diferentes. Qual hipótese uma neoplasia prévia reforça?",
@@ -2551,7 +2551,7 @@
     ],
     "960a38c0": [
       {
-        "t": "Reconheceu o significado de falha de relaxamento na situação clínica.",
+        "t": "Reconhece falha de relaxamento: a falha de relaxamento da junção esofagogástrica na acalasia dificulta o esvaziamento.",
         "tag": "Falha de relaxamento",
         "open": {
           "p": "No esofagograma, o esôfago está dilatado e termina em afilamento distal liso. Qual mecanismo produz o bico de pássaro?",
@@ -2564,7 +2564,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução neoplásica na situação clínica.",
+        "t": "Reconhece obstrução neoplásica: uma neoplasia pode produzir estenose fixa e irregular, exigindo confirmação endoscópica.",
         "tag": "Obstrução neoplásica",
         "open": {
           "p": "Em paciente com disfagia progressiva e emagrecimento, o estreitamento é irregular. Qual hipótese estrutural deve ser investigada?",
@@ -2620,7 +2620,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de vasos obscurecidos na situação clínica.",
+        "t": "Reconhece vasos obscurecidos: o preenchimento alveolar extenso produz consolidação com possível broncograma.",
         "tag": "Vasos obscurecidos",
         "open": {
           "p": "Um segmento se torna tão denso que apaga os vasos, restando brônquios escuros. Que mecanismo é compatível?",
@@ -2635,7 +2635,7 @@
     ],
     "873943e": [
       {
-        "t": "Reconheceu o significado de reavaliação abdominal na situação clínica.",
+        "t": "Reconhece reavaliação abdominal: orientar retorno se houver piora, febre, vômitos persistentes ou outros sinais de alarme.",
         "tag": "Reavaliação abdominal",
         "open": {
           "p": "Que orientação acompanha a alta no caso da prova com exame benigno e sem sinais de obstrução?",
@@ -2676,7 +2676,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de cálculo móvel na situação clínica.",
+        "t": "Reconhece cálculo móvel: atenuação do som pelo cálculo produz sombra acústica posterior.",
         "tag": "Cálculo móvel",
         "open": {
           "p": "Um foco vesicular hiperecoico muda de posição quando o paciente vira. Que achado posterior deve ser pesquisado?",
@@ -2691,7 +2691,7 @@
     ],
     "7ae46db4": [
       {
-        "t": "Reconheceu o significado de níveis em escada na situação clínica.",
+        "t": "Reconhece níveis em escada: vários níveis centrais em alturas diferentes associados a alças delgadas dilatadas.",
         "tag": "Níveis em escada",
         "open": {
           "p": "Qual distribuição dos níveis hidroaéreos favorece obstrução mecânica do delgado?",
@@ -2704,7 +2704,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução do delgado na situação clínica.",
+        "t": "Reconhece obstrução do delgado: as pregas circulares atravessam toda a luz e ajudam a distinguir delgado de cólon.",
         "tag": "Obstrução do delgado",
         "open": {
           "p": "As alças dilatadas são centrais, com pregas que cruzam toda a luz. Em que segmento se localiza a obstrução ilustrada?",
@@ -2719,7 +2719,7 @@
     ],
     "69d1282c": [
       {
-        "t": "Reconheceu o significado de falha de relaxamento na situação clínica.",
+        "t": "Reconhece falha de relaxamento: a falha de relaxamento da junção esofagogástrica na acalasia dificulta o esvaziamento.",
         "tag": "Falha de relaxamento",
         "open": {
           "p": "No esofagograma, o esôfago está dilatado e termina em afilamento distal liso. Qual mecanismo produz o bico de pássaro?",
@@ -2732,7 +2732,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de investigação de alarme na situação clínica.",
+        "t": "Reconhece investigação de alarme: sinais de alarme justificam visualizar a mucosa e investigar uma lesão estenosante.",
         "tag": "Investigação de alarme",
         "open": {
           "p": "Um paciente com refluxo passa a apresentar disfagia progressiva e emagrecimento. Que indicação de EDA foi acrescentada?",
@@ -2760,7 +2760,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de conteúdo anecoico na situação clínica.",
+        "t": "Reconhece conteúdo anecoico: o líquido simples produz poucos ecos internos e aparece preto.",
         "tag": "Conteúdo anecoico",
         "open": {
           "p": "No interior da estrutura líquida descrita, qual padrão se espera antes de avaliar sua parede posterior?",
@@ -2775,7 +2775,7 @@
     ],
     "67576d74": [
       {
-        "t": "Reconheceu o significado de desvio contralateral na situação clínica.",
+        "t": "Reconhece desvio contralateral: o aumento da pressão no hemitórax afetado desloca o mediastino ao lado oposto.",
         "tag": "Desvio contralateral",
         "open": {
           "p": "Na imagem do paciente hipotenso, qual consequência da pressão crescente explica a mudança do mediastino?",
@@ -2803,7 +2803,7 @@
     ],
     "e9c5cf13": [
       {
-        "t": "Reconheceu o significado de massa pancreática na situação clínica.",
+        "t": "Reconhece massa pancreática: é tipicamente hipovascular e hipoatenuante.",
         "tag": "Massa pancreática",
         "open": {
           "p": "Como o adenocarcinoma ductal pancreático costuma realçar em comparação com o parênquima adjacente?",
@@ -2816,7 +2816,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução simultânea na situação clínica.",
+        "t": "Reconhece obstrução simultânea: a massa pode obstruir simultaneamente as vias biliar e pancreática, produzindo duplo ducto.",
         "tag": "Obstrução simultânea",
         "open": {
           "p": "Na colangio-RM, colédoco e ducto pancreático estão dilatados. Qual mecanismo sugere uma massa da cabeça pancreática?",
@@ -2859,7 +2859,7 @@
     ],
     "5b2e14b4": [
       {
-        "t": "Reconheceu o significado de torção do sigmoide na situação clínica.",
+        "t": "Reconhece torção do sigmoide: o volvo distende o segmento fechado, com aposição das paredes mediais da alça.",
         "tag": "Torção do sigmoide",
         "open": {
           "p": "Por que uma grande alça em U pode assumir configuração de grão de café?",
@@ -2872,7 +2872,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução do cólon na situação clínica.",
+        "t": "Reconhece obstrução do cólon: a topografia e as haustrações apontam para cólon.",
         "tag": "Obstrução do cólon",
         "open": {
           "p": "A dilatação acompanha a moldura periférica, com haustrações incompletas. Que estrutura está predominantemente distendida?",
@@ -2887,7 +2887,7 @@
     ],
     "13084f03": [
       {
-        "t": "Reconheceu o significado de inflamação perivesicular na situação clínica.",
+        "t": "Reconhece inflamação perivesicular: o líquido perivesicular apoia inflamação aguda, sobretudo com distensão e espessamento da parede.",
         "tag": "Inflamação perivesicular",
         "open": {
           "p": "Com dor e Murphy positivo, há líquido ao redor da vesícula. O que esse achado acrescenta à presença de cálculo?",
@@ -2900,7 +2900,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de cálculo móvel na situação clínica.",
+        "t": "Reconhece cálculo móvel: atenuação do som pelo cálculo produz sombra acústica posterior.",
         "tag": "Cálculo móvel",
         "open": {
           "p": "Um foco vesicular hiperecoico muda de posição quando o paciente vira. Que achado posterior deve ser pesquisado?",
@@ -2928,7 +2928,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de septo interlobular na situação clínica.",
+        "t": "Reconhece septo interlobular: o espessamento dos septos delimita os lóbulos pulmonares secundários.",
         "tag": "Septo interlobular",
         "open": {
           "p": "Que estrutura desenha os contornos poligonais e as linhas perpendiculares à pleura em um cardiopata?",
@@ -2943,7 +2943,7 @@
     ],
     "7d38d421": [
       {
-        "t": "Reconheceu o significado de tórax sem infiltrado na situação clínica.",
+        "t": "Reconhece tórax sem infiltrado: o achado é compatível com acometimento de vias aéreas superiores, sem evidência radiográfica de pneumonia.",
         "tag": "Tórax sem infiltrado",
         "open": {
           "p": "Como interpretar um RX sem infiltrado em paciente com rinorreia, espirros e ausculta normal?",
@@ -2956,7 +2956,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de comparação bilateral na situação clínica.",
+        "t": "Reconhece comparação bilateral: comparar zonas simétricas dos dois lados ajuda a perceber diferenças locais de transparência.",
         "tag": "Comparação bilateral",
         "open": {
           "p": "Para evitar perder uma pequena opacidade no campo médio, como se deve percorrer os campos pulmonares?",
@@ -2971,7 +2971,7 @@
     ],
     "53e29f0f": [
       {
-        "t": "Reconheceu o significado de aquisição sem contraste na situação clínica.",
+        "t": "Reconhece aquisição sem contraste: na TC sem contraste o cálculo se destaca sem opacificação concorrente da via excretora.",
         "tag": "Aquisição sem contraste",
         "open": {
           "p": "No adulto não gestante com cólica renal, em que aquisição é mais simples distinguir um cálculo hiperatenuante da urina?",
@@ -2984,7 +2984,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de dilatação pielocalicial na situação clínica.",
+        "t": "Reconhece dilatação pielocalicial: o represamento de urina a montante da obstrução produz hidronefrose.",
         "tag": "Dilatação pielocalicial",
         "open": {
           "p": "No ultrassom, cálices e pelve estão distendidos por conteúdo anecoico. Que mecanismo explica o aspecto?",
@@ -2999,7 +2999,7 @@
     ],
     "7e514a11": [
       {
-        "t": "Reconheceu o significado de preenchimento centrípeto na situação clínica.",
+        "t": "Reconhece preenchimento centrípeto: o contraste progride da periferia para o centro.",
         "tag": "Preenchimento centrípeto",
         "open": {
           "p": "Uma lesão hepática realça primeiro em glóbulos periféricos. Como o hemangioma típico se comporta nas fases seguintes?",
@@ -3027,7 +3027,7 @@
     ],
     "41981dc1": [
       {
-        "t": "Reconheceu o significado de aorta ascendente na situação clínica.",
+        "t": "Reconhece aorta ascendente: anteriormente, à direita do tronco pulmonar.",
         "tag": "Aorta ascendente",
         "open": {
           "p": "No corte axial do tronco pulmonar, onde buscar a aorta ascendente?",
@@ -3040,7 +3040,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de falha de enchimento na situação clínica.",
+        "t": "Reconhece falha de enchimento: o trombo impede o enchimento local pelo contraste e cria um defeito intraluminal.",
         "tag": "Falha de enchimento",
         "open": {
           "p": "Observe o material escuro circundado por sangue opacificado em ramo pulmonar. Qual sinal sustenta embolia?",
@@ -3055,7 +3055,7 @@
     ],
     "f8bc0a2a": [
       {
-        "t": "Reconheceu o significado de perda de cartilagem na situação clínica.",
+        "t": "Reconhece perda de cartilagem: sua espessura é inferida pela largura do espaço.",
         "tag": "Perda de cartilagem",
         "open": {
           "p": "No joelho, o espaço se reduz mais no compartimento medial. O estreitamento reflete perda de qual tecido?",
@@ -3083,7 +3083,7 @@
     ],
     "cb4d60a0": [
       {
-        "t": "Reconheceu o significado de aquisição sem contraste na situação clínica.",
+        "t": "Reconhece aquisição sem contraste: na TC sem contraste o cálculo se destaca sem opacificação concorrente da via excretora.",
         "tag": "Aquisição sem contraste",
         "open": {
           "p": "No adulto não gestante com cólica renal, em que aquisição é mais simples distinguir um cálculo hiperatenuante da urina?",
@@ -3111,7 +3111,7 @@
     ],
     "b761da89": [
       {
-        "t": "Reconheceu o significado de trajeto do contraste na situação clínica.",
+        "t": "Reconhece trajeto do contraste: pela veia cava superior após atravessar o sistema venoso braquiocefálico.",
         "tag": "Trajeto do contraste",
         "open": {
           "p": "Por qual estrutura o contraste injetado em veia do braço chega ao átrio direito?",
@@ -3124,7 +3124,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de aorta ascendente na situação clínica.",
+        "t": "Reconhece aorta ascendente: anteriormente, à direita do tronco pulmonar.",
         "tag": "Aorta ascendente",
         "open": {
           "p": "No corte axial do tronco pulmonar, onde buscar a aorta ascendente?",
@@ -3139,7 +3139,7 @@
     ],
     "22450cda": [
       {
-        "t": "Reconheceu o significado de enfisema subcutâneo na situação clínica.",
+        "t": "Reconhece enfisema subcutâneo: o pneumotórax ocupa a pleura.",
         "tag": "Enfisema subcutâneo",
         "open": {
           "p": "Na TC, gás delineando planos musculares e subcutâneos da parede torácica ocupa qual compartimento?",
@@ -3152,7 +3152,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de ar pleural anterior na situação clínica.",
+        "t": "Reconhece ar pleural anterior: o ar pleural tende a ocupar a região não dependente no paciente deitado.",
         "tag": "Ar pleural anterior",
         "open": {
           "p": "Na TC em decúbito dorsal, identifica-se gás sem trama junto à face anterior do tórax. Qual localização explica esse padrão?",
@@ -3167,7 +3167,7 @@
     ],
     "e068aed4": [
       {
-        "t": "Reconheceu o significado de metástases hepáticas na situação clínica.",
+        "t": "Reconhece metástases hepáticas: o contexto e a multiplicidade favorecem implantes metastáticos, que podem apresentar centro hipodenso.",
         "tag": "Metástases hepáticas",
         "open": {
           "p": "Como interpretar múltiplos nódulos hepáticos com realce periférico em paciente com câncer conhecido?",
@@ -3180,7 +3180,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de metástases hematogênicas na situação clínica.",
+        "t": "Reconhece metástases hematogênicas: implantes metastáticos pulmonares podem alcançar tamanhos variados.",
         "tag": "Metástases hematogênicas",
         "open": {
           "p": "Em paciente oncológico, as lesões arredondadas bilaterais têm diâmetros muito diferentes. Qual explicação integra esse aspecto?",
@@ -3195,7 +3195,7 @@
     ],
     "3d4559f8": [
       {
-        "t": "Reconheceu o significado de falha de relaxamento na situação clínica.",
+        "t": "Reconhece falha de relaxamento: a falha de relaxamento da junção esofagogástrica na acalasia dificulta o esvaziamento.",
         "tag": "Falha de relaxamento",
         "open": {
           "p": "No esofagograma, o esôfago está dilatado e termina em afilamento distal liso. Qual mecanismo produz o bico de pássaro?",
@@ -3208,7 +3208,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução neoplásica na situação clínica.",
+        "t": "Reconhece obstrução neoplásica: uma neoplasia pode produzir estenose fixa e irregular, exigindo confirmação endoscópica.",
         "tag": "Obstrução neoplásica",
         "open": {
           "p": "Em paciente com disfagia progressiva e emagrecimento, o estreitamento é irregular. Qual hipótese estrutural deve ser investigada?",
@@ -3223,7 +3223,7 @@
     ],
     "e8cfc98b": [
       {
-        "t": "Reconheceu o significado de vasos preservados na situação clínica.",
+        "t": "Reconhece vasos preservados: no vidro fosco, os contornos vasculares continuam identificáveis.",
         "tag": "Vasos preservados",
         "open": {
           "p": "A densidade aumenta, mas ainda se acompanham os vasos dentro da opacidade. Qual detalhe separa esse padrão da consolidação?",
@@ -3236,7 +3236,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de vasos obscurecidos na situação clínica.",
+        "t": "Reconhece vasos obscurecidos: o preenchimento alveolar extenso produz consolidação com possível broncograma.",
         "tag": "Vasos obscurecidos",
         "open": {
           "p": "Um segmento se torna tão denso que apaga os vasos, restando brônquios escuros. Que mecanismo é compatível?",
@@ -3251,7 +3251,7 @@
     ],
     "30ffc839": [
       {
-        "t": "Reconheceu o significado de infecção da necrose na situação clínica.",
+        "t": "Reconhece infecção da necrose: sua ausência não exclui necrose infectada.",
         "tag": "Infecção da necrose",
         "open": {
           "p": "Em uma coleção necrótica sem intervenção prévia, o que a presença de gás faz suspeitar?",
@@ -3264,7 +3264,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de necrose pancreática na situação clínica.",
+        "t": "Reconhece necrose pancreática: a ausência de realce indica perda de perfusão, compatível com necrose.",
         "tag": "Necrose pancreática",
         "open": {
           "p": "Qual área do pâncreas está comprometida quando um segmento não realça após contraste em exame adequado?",
@@ -3279,7 +3279,7 @@
     ],
     "e9fc31de": [
       {
-        "t": "Reconheceu o significado de gordura inflamada na situação clínica.",
+        "t": "Reconhece gordura inflamada: edema e exsudato por aumento da permeabilidade vascular alteram o aspecto da gordura.",
         "tag": "Gordura inflamada",
         "open": {
           "p": "O que produz aumento da atenuação da gordura próxima ao pâncreas na pancreatite edematosa?",
@@ -3292,7 +3292,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de parênquima viável na situação clínica.",
+        "t": "Reconhece parênquima viável: a perfusão preservada afasta necrose macroscópica na área que realça.",
         "tag": "Parênquima viável",
         "open": {
           "p": "A glândula está aumentada, mas realça em toda a extensão. Que interpretação do realce favorece a forma edematosa?",
@@ -3307,7 +3307,7 @@
     ],
     "f2a11b02": [
       {
-        "t": "Reconheceu o significado de reverberação horizontal na situação clínica.",
+        "t": "Reconhece reverberação horizontal: as linhas A resultam de reverberação em pulmão aerado.",
         "tag": "Reverberação horizontal",
         "open": {
           "p": "Observe os ecos paralelos que repetem a linha pleural. Que fenômeno explica a repetição?",
@@ -3320,7 +3320,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de retificação diafragmática na situação clínica.",
+        "t": "Reconhece retificação diafragmática: o aumento do volume pulmonar deprime e retifica o diafragma.",
         "tag": "Retificação diafragmática",
         "open": {
           "p": "No filme frontal do tabagista, as cúpulas estão baixas e planas. Que efeito do aprisionamento aéreo se manifesta?",
@@ -3335,7 +3335,7 @@
     ],
     "d1bcaefb": [
       {
-        "t": "Reconheceu o significado de massa pancreática na situação clínica.",
+        "t": "Reconhece massa pancreática: é tipicamente hipovascular e hipoatenuante.",
         "tag": "Massa pancreática",
         "open": {
           "p": "Como o adenocarcinoma ductal pancreático costuma realçar em comparação com o parênquima adjacente?",
@@ -3348,7 +3348,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução simultânea na situação clínica.",
+        "t": "Reconhece obstrução simultânea: a massa pode obstruir simultaneamente as vias biliar e pancreática, produzindo duplo ducto.",
         "tag": "Obstrução simultânea",
         "open": {
           "p": "Na colangio-RM, colédoco e ducto pancreático estão dilatados. Qual mecanismo sugere uma massa da cabeça pancreática?",
@@ -3363,7 +3363,7 @@
     ],
     "b3225256": [
       {
-        "t": "Reconheceu o significado de espessamento septal na situação clínica.",
+        "t": "Reconhece espessamento septal: as linhas B de Kerley representam septos interlobulares espessados, frequentemente por edema.",
         "tag": "Espessamento septal",
         "open": {
           "p": "Observe os traços basais curtos e horizontais que tocam a pleura. Qual estrutura foi espessada?",
@@ -3391,7 +3391,7 @@
     ],
     "33d6298a": [
       {
-        "t": "Reconheceu o significado de perda de cartilagem na situação clínica.",
+        "t": "Reconhece perda de cartilagem: sua espessura é inferida pela largura do espaço.",
         "tag": "Perda de cartilagem",
         "open": {
           "p": "No joelho, o espaço se reduz mais no compartimento medial. O estreitamento reflete perda de qual tecido?",
@@ -3419,7 +3419,7 @@
     ],
     "1728ba50": [
       {
-        "t": "Reconheceu o significado de perfil colestático na situação clínica.",
+        "t": "Reconhece perfil colestático: predomínio de bilirrubina direta, elevação de fosfatase alcalina e GGT e possível leucocitose.",
         "tag": "Perfil colestático",
         "open": {
           "p": "Que alterações laboratoriais sustentam obstrução biliar com infecção no contexto da tríade de Charcot?",
@@ -3460,7 +3460,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de obstrução por intubação na situação clínica.",
+        "t": "Reconhece obstrução por intubação: a ventilação do pulmão esquerdo cessou e o ar foi reabsorvido, levando a colapso.",
         "tag": "Obstrução por intubação",
         "open": {
           "p": "Após intubação seletiva direita, por que o hemitórax esquerdo ficou opaco e menor?",
@@ -3475,7 +3475,7 @@
     ],
     "8c067ee7": [
       {
-        "t": "Reconheceu o significado de comprometimento vascular cognitivo na situação clínica.",
+        "t": "Reconhece comprometimento vascular cognitivo: disfunção executiva, lentificação e lesões isquêmicas compatíveis na neuroimagem.",
         "tag": "Comprometimento vascular cognitivo",
         "open": {
           "p": "Que conjunto favorece comprometimento cognitivo vascular em uma pessoa com AVC prévio?",
@@ -3488,7 +3488,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de sequela isquêmica na situação clínica.",
+        "t": "Reconhece sequela isquêmica: perda crônica de tecido após lesão cerebral, compatível com sequela do evento isquêmico.",
         "tag": "Sequela isquêmica",
         "open": {
           "p": "O que a encefalomalácia representa em uma região previamente acometida por AVC?",
@@ -3503,7 +3503,7 @@
     ],
     "6a3b7886": [
       {
-        "t": "Reconheceu o significado de obstrução do delgado na situação clínica.",
+        "t": "Reconhece obstrução do delgado: as pregas circulares atravessam toda a luz e ajudam a distinguir delgado de cólon.",
         "tag": "Obstrução do delgado",
         "open": {
           "p": "As alças dilatadas são centrais, com pregas que cruzam toda a luz. Em que segmento se localiza a obstrução ilustrada?",
@@ -3516,7 +3516,7 @@
         }
       },
       {
-        "t": "Reconheceu o significado de níveis em escada na situação clínica.",
+        "t": "Reconhece níveis em escada: vários níveis centrais em alturas diferentes associados a alças delgadas dilatadas.",
         "tag": "Níveis em escada",
         "open": {
           "p": "Qual distribuição dos níveis hidroaéreos favorece obstrução mecânica do delgado?",

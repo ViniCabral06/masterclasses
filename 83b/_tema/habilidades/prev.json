@@ -436,7 +436,7 @@
     ],
     "a3182fc9": [
       {
-        "t": "Identifiquei as indicações pneumocócicas sequenciais para pacientes com DM2 e DPOC",
+        "t": "Identificou as indicações pneumocócicas sequenciais para pacientes com DM2 e DPOC",
         "tag": "Esquema pneumocócico especial",
         "open": {
           "p": "Qual é a sequência e o intervalo recomendados entre as vacinas pneumocócicas conjugada 13-valente e polissacarídica 23-valente para adultos com DM2 e DPOC?",
@@ -449,7 +449,7 @@
         }
       },
       {
-        "t": "Completei o calendário vacinal do adulto com comorbidades além dos pneumococos",
+        "t": "Completou o calendário vacinal do adulto com comorbidades além dos pneumococos",
         "tag": "Vacinação adulto comorbidades",
         "open": {
           "p": "Além do esquema pneumocócico, quais outras vacinas compõem a conduta adequada para esse adulto de 45 anos com DM2 e DPOC?",
@@ -464,7 +464,7 @@
     ],
     "8a85b8b4": [
       {
-        "t": "Articulei as vigilâncias Sanitária e Epidemiológica diante de surto alimentar",
+        "t": "Articulou as vigilâncias Sanitária e Epidemiológica diante de surto alimentar",
         "tag": "Vigilância sanitária epidemiológica",
         "open": {
           "p": "Por que tanto a Vigilância Sanitária quanto a Vigilância Epidemiológica devem atuar em um caso de intoxicação por bombom contaminado?",
@@ -493,7 +493,7 @@
     ],
     "1dbe662c": [
       {
-        "t": "Defini o esquema padrão de três doses para adulto sem vacinação contra hepatite B",
+        "t": "Definiu o esquema padrão de três doses para adulto sem vacinação contra hepatite B",
         "tag": "Esquema vacinal hepatite B",
         "open": {
           "p": "Qual esquema de doses e intervalos deve ser aplicado em um adulto de 30 anos que não recebeu as doses da vacina contra hepatite B na infância?",
@@ -505,7 +505,7 @@
         }
       },
       {
-        "t": "Descartei a necessidade de sorologia anti-HBs prévia ou dose única de reforço",
+        "t": "Descartou a necessidade de sorologia anti-HBs prévia ou dose única de reforço",
         "tag": "Sorologia prévia hepatite B",
         "open": {
           "p": "É necessário solicitar teste sorológico anti-HBs antes de iniciar a vacinação contra hepatite B nesse adulto sem histórico vacinal?",
@@ -520,7 +520,7 @@
     ],
     "2eab7ac": [
       {
-        "t": "Classifiquei corretamente o acompanhamento dos hipertensos dentro da prevenção secundária",
+        "t": "Classificou corretamente o acompanhamento dos hipertensos dentro da prevenção secundária",
         "tag": "Níveis de prevenção",
         "open": {
           "p": "Segundo os níveis de prevenção abordados no programa da UBS, em qual nível se enquadra o acompanhamento de hipertensos para evitar a progressão da doença?",
@@ -533,7 +533,7 @@
         }
       },
       {
-        "t": "Diferenciei ações de prevenção primária e rastreamento das de prevenção terciária",
+        "t": "Diferenciou ações de prevenção primária e rastreamento das de prevenção terciária",
         "tag": "Prevenção primária e secundária",
         "open": {
           "p": "Por que não se classificam as palestras sobre hábitos saudáveis como prevenção terciária nem o rastreamento da pressão arterial como prevenção primária?",
@@ -549,7 +549,7 @@
     ],
     "c8fe905a": [
       {
-        "t": "Reconheci que a meningite bacteriana exige notificação compulsória imediata na vigilância",
+        "t": "Reconheceu que a meningite bacteriana exige notificação compulsória imediata na vigilância",
         "tag": "Notificação compulsória imediata",
         "open": {
           "p": "Qual é o prazo ou a periodicidade de notificação compulsória exigida diante de um caso de meningite bacteriana no Brasil?",
@@ -561,7 +561,7 @@
         }
       },
       {
-        "t": "Priorizei a notificação na suspeita clínica sem aguardar confirmação etiológica",
+        "t": "Priorizou a notificação na suspeita clínica sem aguardar confirmação etiológica",
         "tag": "Suspeita versus confirmação",
         "open": {
           "p": "Deve-se aguardar a confirmação laboratorial do agente etiológico ou o óbito para notificar um caso de meningite?",
@@ -575,7 +575,7 @@
     ],
     "2b8bb0dc": [
       {
-        "t": "Identifiquei a subnotificação em áreas remotas como gargalo dos registros vitais",
+        "t": "Identificou a subnotificação em áreas remotas como gargalo dos registros vitais",
         "tag": "Subnotificação registros vitais",
         "open": {
           "p": "Qual é um desafio crítico enfrentado no Brasil quanto ao registro e uso dos dados de nascimentos e óbitos?",
@@ -588,7 +588,7 @@
         }
       },
       {
-        "t": "Reconheci o papel epidemiológico dos dados vitais no planejamento de políticas públicas",
+        "t": "Reconheceu o papel epidemiológico dos dados vitais no planejamento de políticas públicas",
         "tag": "Sistemas de estatísticas vitais",
         "open": {
           "p": "Os dados das declarações de nascimento e óbito são restritos por sigilo ou podem ser analisados em estudos epidemiológicos?",
@@ -604,7 +604,7 @@
     ],
     "c8c4eaf3": [
       {
-        "t": "Apliquei o prazo oportuno de 72 horas para vacinação de bloqueio no sarampo",
+        "t": "Aplicou o prazo oportuno de 72 horas para vacinação de bloqueio no sarampo",
         "tag": "Bloqueio vacinal sarampo",
         "open": {
           "p": "Até quantas horas após o contato com um caso suspeito de sarampo pode ser realizada a vacinação de bloqueio?",
@@ -617,7 +617,7 @@
         }
       },
       {
-        "t": "Descartei prazos incorretos de transmissibilidade, isolamento e restrição etária",
+        "t": "Descartou prazos incorretos de transmissibilidade, isolamento e restrição etária",
         "tag": "Transmissibilidade e controle sarampo",
         "open": {
           "p": "Em situação de bloqueio vacinal do sarampo, crianças de 6 a 11 meses podem receber a vacina, e a transmissão dura 10 dias antes e após o exantema?",
@@ -632,7 +632,7 @@
     ],
     "3b5404d5": [
       {
-        "t": "Diferenciei simples coleta e arquivamento de dados da função analítica do SIS",
+        "t": "Diferenciou simples coleta e arquivamento de dados da função analítica do SIS",
         "tag": "Função do SIS",
         "open": {
           "p": "De acordo com a OMS e no contexto do SUS, como o Sistema de Informação em Saúde (SIS) vai além da simples coleta e armazenamento de dados?",
@@ -646,7 +646,7 @@
         }
       },
       {
-        "t": "Associei a informação produzida pelo SIS à gestão e ao planejamento no SUS",
+        "t": "Associou a informação produzida pelo SIS à gestão e ao planejamento no SUS",
         "tag": "Tomada de decisão SUS",
         "open": {
           "p": "Qual é a finalidade final das informações geradas pelo SIS dentro do Sistema Único de Saúde?",
@@ -660,7 +660,7 @@
     ],
     "990976d0": [
       {
-        "t": "Relacionei o cruzamento SIM e SINAN ao cálculo da letalidade de agravos",
+        "t": "Relacionou o cruzamento SIM e SINAN ao cálculo da letalidade de agravos",
         "tag": "Integração SIM e SINAN",
         "open": {
           "p": "Como o uso integrado do SIM e do SINAN auxilia o monitoramento epidemiológico?",
@@ -674,7 +674,7 @@
         }
       },
       {
-        "t": "Reconheci que sistemas como SIH/SUS, SISVAN e SINASC integram análises e políticas nacionais",
+        "t": "Reconheceu que sistemas como SIH/SUS, SISVAN e SINASC integram análises e políticas nacionais",
         "tag": "Sistemas de informação SUS",
         "open": {
           "p": "O SIH/SUS, o SISVAN e o SINASC funcionam de forma isolada e sem relevância epidemiológica nacional?",
@@ -690,7 +690,7 @@
     ],
     "e6f53f6e": [
       {
-        "t": "Identifiquei as estratégias intersetoriais do PNI para recompor as coberturas vacinais",
+        "t": "Identificou as estratégias intersetoriais do PNI para recompor as coberturas vacinais",
         "tag": "Estratégias do PNI",
         "open": {
           "p": "Quais estratégias o PNI adota no Brasil para recuperar altas coberturas vacinais?",
@@ -704,7 +704,7 @@
         }
       },
       {
-        "t": "Compreendi que a hesitação vacinal ultrapassa barreiras estritamente logísticas",
+        "t": "Compreendeu que a hesitação vacinal ultrapassa barreiras estritamente logísticas",
         "tag": "Causas da hesitação vacinal",
         "open": {
           "p": "A hesitação vacinal decorre exclusivamente de barreiras logísticas como falta de vacinas ou de unidades de saúde?",
@@ -717,7 +717,7 @@
         }
       },
       {
-        "t": "Relacionei a imunidade de rebanho e a meta de 95% a todo o calendário",
+        "t": "Relacionou a imunidade de rebanho e a meta de 95% a todo o calendário",
         "tag": "Imunidade coletiva e meta",
         "open": {
           "p": "Vacinar apenas grupos de risco garante a proteção coletiva, e a meta de 95% vale só para transmissão direta?",
@@ -732,7 +732,7 @@
     ],
     "279e61e9": [
       {
-        "t": "Conceituei o paradoxo da prevenção na Estratégia de Amplitude Populacional",
+        "t": "Conceituou o paradoxo da prevenção na Estratégia de Amplitude Populacional",
         "tag": "Paradoxo da prevenção",
         "open": {
           "p": "O que significa o 'paradoxo da prevenção' observado na Estratégia de Amplitude Populacional (EAP)?",
@@ -745,7 +745,7 @@
         }
       },
       {
-        "t": "Distingui o foco individual da Estratégia de Alto Risco do alcance estrutural da EAP",
+        "t": "Distinguiu o foco individual da Estratégia de Alto Risco do alcance estrutural da EAP",
         "tag": "Alto risco versus populacional",
         "open": {
           "p": "Como diferem a Estratégia de Alto Risco (EAR) e a Estratégia de Amplitude Populacional (EAP) quanto ao alvo e aos determinantes sociais?",
@@ -761,7 +761,7 @@
     ],
     "f17c3856": [
       {
-        "t": "Identifiquei a soma de casos novos e antigos em tratamento como medida de prevalência",
+        "t": "Identificou a soma de casos novos e antigos em tratamento como medida de prevalência",
         "tag": "Prevalência versus incidência",
         "open": {
           "p": "Qual indicador epidemiológico representa o total de casos existentes (novos e antigos em tratamento) de tuberculose em uma população?",
@@ -774,7 +774,7 @@
         }
       },
       {
-        "t": "Diferenciei coeficiente de prevalência de taxas de mortalidade geral e letalidade",
+        "t": "Diferenciou coeficiente de prevalência de taxas de mortalidade geral e letalidade",
         "tag": "Indicadores de morbimortalidade",
         "open": {
           "p": "Por que os 4.000 casos existentes de tuberculose em 2.000.000 de habitantes não correspondem à taxa de mortalidade geral nem à de letalidade?",
@@ -790,7 +790,7 @@
     ],
     "d93a460a": [
       {
-        "t": "Caracterizei o surto como elevação de casos em área restrita ou instituição",
+        "t": "Caracterizou o surto como elevação de casos em área restrita ou instituição",
         "tag": "Definição de surto",
         "open": {
           "p": "O que caracteriza um surto na classificação epidemiológica das doenças transmissíveis?",
@@ -803,7 +803,7 @@
         }
       },
       {
-        "t": "Distingui endemia, epidemia e pandemia quanto à expectativa e abrangência dos casos",
+        "t": "Distinguiu endemia, epidemia e pandemia quanto à expectativa e abrangência dos casos",
         "tag": "Endemia epidemia pandemia",
         "open": {
           "p": "Qual a diferença conceitual entre endemia, epidemia e pandemia?",
@@ -819,7 +819,7 @@
     ],
     "cdf60023": [
       {
-        "t": "Distingui prevenção específica de doenças da promoção ampla da qualidade de vida",
+        "t": "Distinguiu prevenção específica de doenças da promoção ampla da qualidade de vida",
         "tag": "Prevenção versus promoção",
         "open": {
           "p": "Qual é a diferença fundamental entre prevenção de doenças e promoção da saúde?",
@@ -833,7 +833,7 @@
         }
       },
       {
-        "t": "Reconheci a atuação sobre determinantes sociais e intersetorialidade na promoção da saúde",
+        "t": "Reconheceu a atuação sobre determinantes sociais e intersetorialidade na promoção da saúde",
         "tag": "Determinantes e intersetorialidade",
         "open": {
           "p": "A promoção da saúde limita-se a medidas clínicas individuais e é função exclusiva do setor saúde?",
@@ -848,7 +848,7 @@
     ],
     "47ee56f2": [
       {
-        "t": "Associei os quatro sorotipos da dengue ao maior risco de gravidade na circulação simultânea",
+        "t": "Associou os quatro sorotipos da dengue ao maior risco de gravidade na circulação simultânea",
         "tag": "Sorotipos e gravidade dengue",
         "open": {
           "p": "Quantos sorotipos possui o vírus da dengue e o que pode ocorrer quando há circulação simultânea deles?",
@@ -861,7 +861,7 @@
         }
       },
       {
-        "t": "Descartei erros sobre transmissão exclusiva por vetor e notificação facultativa da Zika",
+        "t": "Descartou erros sobre transmissão exclusiva por vetor e notificação facultativa da Zika",
         "tag": "Transmissão e notificação arboviroses",
         "open": {
           "p": "A transmissão de Dengue, Zika e Chikungunya ocorre apenas pela picada do Aedes aegypti e a notificação de Zika em gestantes é facultativa?",

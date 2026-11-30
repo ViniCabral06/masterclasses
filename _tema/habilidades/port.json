@@ -441,7 +441,7 @@
     ],
     "bb7c2740": [
       {
-        "t": "Identifiquei a lacuna na investigação clínica e priorizei retomar a anamnese detalhada.",
+        "t": "Identificou a lacuna na investigação clínica e priorizou retomar a anamnese detalhada.",
         "tag": "Anamnese ocupacional detalhada",
         "open": {
           "p": "Em um quadro prolongado sem diagnóstico após vários exames, o que deve ser aprofundado antes de ampliar exames ou encaminhar?",
@@ -454,7 +454,7 @@
         }
       },
       {
-        "t": "Apliquei a Res. CFM 2.056/2013 ao exigir o detalhamento das atividades laborais, não só o nome da profissão.",
+        "t": "Aplicou a Res. CFM 2.056/2013 ao exigir o detalhamento das atividades laborais, não só o nome da profissão.",
         "tag": "Resolução CFM 2.056/2013",
         "open": {
           "p": "Segundo a Res. CFM 2.056/2013, basta anotar apenas o nome da profissão na anamnese? Por quê?",
@@ -469,7 +469,7 @@
     ],
     "4ae80fec": [
       {
-        "t": "Distingui o caráter médico do atestado de óbito quanto à emissão e ao registro das causas.",
+        "t": "Distinguiu o caráter médico do atestado de óbito quanto à emissão e ao registro das causas.",
         "tag": "Atestado de óbito",
         "open": {
           "p": "Quem emite o atestado de óbito e o que esse documento declara?",
@@ -482,7 +482,7 @@
         }
       },
       {
-        "t": "Associei a certidão de óbito ao registro civil emitido pelo cartório para efeitos legais.",
+        "t": "Associou a certidão de óbito ao registro civil emitido pelo cartório para efeitos legais.",
         "tag": "Certidão de óbito",
         "open": {
           "p": "Quem emite a certidão de óbito, com base em que documento e para que ela serve?",
@@ -497,7 +497,7 @@
     ],
     "7a565aad": [
       {
-        "t": "Relacionei a qualidade do registro em prontuário à continuidade assistencial e à segurança do paciente.",
+        "t": "Relacionou a qualidade do registro em prontuário à continuidade assistencial e à segurança do paciente.",
         "tag": "Segurança assistencial",
         "open": {
           "p": "De que maneira o registro adequado no prontuário impacta diretamente o cuidado clínico do paciente?",
@@ -510,7 +510,7 @@
         }
       },
       {
-        "t": "Reconheci a função ético-legal do prontuário e descartei alternativas restritivas com \"apenas\" ou \"somente\".",
+        "t": "Reconheceu a função ético-legal do prontuário e descartou alternativas restritivas com \"apenas\" ou \"somente\".",
         "tag": "Função ético-legal",
         "open": {
           "p": "Além da assistência clínica, a quem e para que o registro adequado em prontuário oferece respaldo?",
@@ -525,7 +525,7 @@
     ],
     "42b79ba1": [
       {
-        "t": "Defini o laudo médico pelo seu conteúdo essencial de achados de exames e conclusões.",
+        "t": "Definiu o laudo médico pelo seu conteúdo essencial de achados de exames e conclusões.",
         "tag": "Conceito de laudo",
         "open": {
           "p": "O que caracteriza um laudo médico quanto à autoria e ao conteúdo?",
@@ -538,7 +538,7 @@
         }
       },
       {
-        "t": "Diferenciei o laudo de outros registros assistenciais, como receitas, descrições cirúrgicas ou listas.",
+        "t": "Diferenciou o laudo de outros registros assistenciais, como receitas, descrições cirúrgicas ou listas.",
         "tag": "Diferenciação documental",
         "open": {
           "p": "Por que uma lista de pacientes atendidos ou um registro de receitas não pode ser chamado de laudo médico?",
@@ -553,7 +553,7 @@
     ],
     "f3f76027": [
       {
-        "t": "Identifiquei regionalismos e abreviações não padronizadas como a falha linguística do registro.",
+        "t": "Identificou regionalismos e abreviações não padronizadas como a falha linguística do registro.",
         "tag": "Padronização da linguagem",
         "open": {
           "p": "Quais tipos de termos tornam inadequado um registro como \"muxoxo no lombo, med IM, sob obs.\"?",
@@ -566,7 +566,7 @@
         }
       },
       {
-        "t": "Avaliei o impacto da falta de clareza na comunicação da equipe e na segurança jurídica.",
+        "t": "Avaliou o impacto da falta de clareza na comunicação da equipe e na segurança jurídica.",
         "tag": "Risco comunicacional",
         "open": {
           "p": "Quais consequências práticas e legais decorrem do uso de termos regionais e abreviações imprecisas no prontuário?",
@@ -581,7 +581,7 @@
     ],
     "af8e4fa5": [
       {
-        "t": "Confrontei cada item da prescrição descrita para separar elementos adequados das falhas reais.",
+        "t": "Confrontou cada item da prescrição descrita para separar elementos adequados das falhas reais.",
         "tag": "Análise de prescrição",
         "open": {
           "p": "Em uma prescrição com nome e documento do paciente e medicamentos por extenso, quais falhas restam se as orientações estão incompletas e falta o total?",
@@ -594,7 +594,7 @@
         }
       },
       {
-        "t": "Relacionei as orientações de uso à adscrição e a quantidade a dispensar à subscrição da receita.",
+        "t": "Relacionou as orientações de uso à adscrição e a quantidade a dispensar à subscrição da receita.",
         "tag": "Adscrição e subscrição",
         "open": {
           "p": "Qual é a diferença prática entre a falha na adscrição e a falha na subscrição de uma prescrição médica?",
@@ -609,7 +609,7 @@
     ],
     "f2f7e500": [
       {
-        "t": "Vinculei a explicação dos achados do laudo à autonomia e ao direito à informação do paciente.",
+        "t": "Vinculou a explicação dos achados do laudo à autonomia e ao direito à informação do paciente.",
         "tag": "Autonomia do paciente",
         "open": {
           "p": "Qual princípio ético e direito do paciente fundamenta o dever médico de explicar os achados do laudo?",
@@ -622,7 +622,7 @@
         }
       },
       {
-        "t": "Reconheci que a compreensão do laudo sustenta a decisão compartilhada e o vínculo médico-paciente.",
+        "t": "Reconheceu que a compreensão do laudo sustenta a decisão compartilhada e o vínculo médico-paciente.",
         "tag": "Decisão compartilhada",
         "open": {
           "p": "De que forma esclarecer os achados de um exame influencia a relação médico-paciente e o tratamento?",
@@ -637,7 +637,7 @@
     ],
     "cc89c6ec": [
       {
-        "t": "Listei os cinco núcleos obrigatórios do sumário de alta segundo a ABNT (2014) e normativas.",
+        "t": "Listou os cinco núcleos obrigatórios do sumário de alta segundo a ABNT (2014) e normativas.",
         "tag": "Conteúdo do sumário",
         "open": {
           "p": "Quais são os elementos obrigatórios que devem constar em um sumário de alta hospitalar?",
@@ -650,7 +650,7 @@
         }
       },
       {
-        "t": "Distingui o sumário de alta como síntese estruturada, evitando reduzi-lo a item único ou cópia integral do prontuário.",
+        "t": "Distinguiu o sumário de alta como síntese estruturada, evitando reduzi-lo a item único ou cópia integral do prontuário.",
         "tag": "Síntese de alta",
         "open": {
           "p": "Por que o sumário de alta não equivale nem a apenas diagnóstico com data, nem à cópia integral do prontuário?",
@@ -693,7 +693,7 @@
     ],
     "7f260ceb": [
       {
-        "t": "Agrupei sono, alimentação e atividade física como indicadores da rotina cotidiana do paciente.",
+        "t": "Agrupou sono, alimentação e atividade física como indicadores da rotina cotidiana do paciente.",
         "tag": "Dados do cotidiano",
         "open": {
           "p": "Que tipo de informação clínica representam relatos sobre horas de sono, padrão alimentar e prática de exercícios?",
@@ -706,7 +706,7 @@
         }
       },
       {
-        "t": "Aloquei o relato na seção de hábitos e costumes da anamnese, separando-o de queixa principal e antecedentes.",
+        "t": "Alocou o relato na seção de hábitos e costumes da anamnese, separando-o de queixa principal e antecedentes.",
         "tag": "Hábitos e costumes",
         "open": {
           "p": "Em qual seção da anamnese se registra o relato de sono, alimentação e sedentarismo, e por que não na queixa principal?",
@@ -721,7 +721,7 @@
     ],
     "796ab5fb": [
       {
-        "t": "Adaptei a orientação terapêutica ao perfil de letramento em saúde do paciente idoso com baixa escolaridade.",
+        "t": "Adaptou a orientação terapêutica ao perfil de letramento em saúde do paciente idoso com baixa escolaridade.",
         "tag": "Letramento em saúde",
         "open": {
           "p": "Ao prescrever múltiplos medicamentos para um paciente idoso com pouca escolaridade, qual estratégia favorece a compreensão?",
@@ -734,7 +734,7 @@
         }
       },
       {
-        "t": "Descartei terceirizar a explicação ou limitar-se à receita digitada por não garantirem entendimento.",
+        "t": "Descartou terceirizar a explicação ou limitar-se à receita digitada por não garantirem entendimento.",
         "tag": "Comunicação acessível",
         "open": {
           "p": "Por que apenas digitar a receita ou delegar a explicação ao acompanhante ou à farmácia é insuficiente nesse cenário?",
@@ -762,7 +762,7 @@
         }
       },
       {
-        "t": "Reconheci o caráter obrigatório da entrega na alta, afastando barreiras administrativas ou pedido prévio.",
+        "t": "Reconheceu o caráter obrigatório da entrega na alta, afastando barreiras administrativas ou pedido prévio.",
         "tag": "Obrigatoriedade ética",
         "open": {
           "p": "A entrega do sumário de alta depende de solicitação formal do paciente ou de critério da direção administrativa do hospital?",

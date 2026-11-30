@@ -1457,7 +1457,7 @@
     }
    },
    {
-    "t": "Diferenciou IC esquerda de IC direita pelos achados.",
+    "t": "Separa IC esquerda (congestão pulmonar) de direita (turgência, hepatomegalia, edema).",
     "tag": "IC esquerda × direita",
     "open": {
      "p": "Que achados diferenciam IC esquerda de IC direita?",
@@ -3945,7 +3945,7 @@
     }
    },
    {
-    "t": "Descreveu a sequência precursora do carcinoma escamoso.",
+    "t": "Ordena displasia escamosa, carcinoma in situ e invasor no esôfago.",
     "tag": "Displasia escamosa",
     "open": {
      "p": "Qual a sequência precursora do carcinoma escamoso do esôfago?",

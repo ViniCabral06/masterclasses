@@ -978,7 +978,7 @@
      "ref": "tgi1 — Esôfago normal e barreira antirrefluxo",
      "hab": [
       {
-       "t": "Identificou as duas falhas centrais do esôfago.",
+       "t": "Resume as falhas do esôfago: EEI (refluxo) e território venoso (varizes).",
        "tag": "Duas falhas",
        "open": {
         "p": "Quais as duas falhas que originam a patologia esofágica?",
@@ -3451,7 +3451,7 @@
      "ref": "tgi1 — Lacerações: Mallory-Weiss e Boerhaave",
      "hab": [
       {
-       "t": "Usou o contexto clínico para orientar a HDA.",
+       "t": "Usa o contexto da HDA: hepatopatia sugere varizes; vômitos, Mallory-Weiss; disfagia, câncer.",
        "tag": "Contexto",
        "open": {
         "p": "Como o contexto orienta a causa da HDA?",
@@ -3778,7 +3778,7 @@
        "tag": "VCAM-1",
        "open": {
         "p": "Que molécula de adesão capta monócitos no endotélio disfuncional?",
-        "r": "VCAM-1: associou VCAM-1 à adesão de monócitos.",
+        "r": "A molécula VCAM-1.",
         "chaves": [
          "VCAM-1"
         ]
@@ -3789,7 +3789,7 @@
        "tag": "MCP-1",
        "open": {
         "p": "Que quimiocina atrai monócitos para a íntima?",
-        "r": "MCP-1: associou MCP-1 à migração dos monócitos.",
+        "r": "A quimiocina MCP-1.",
         "chaves": [
          "MCP-1"
         ]
@@ -4677,7 +4677,7 @@
        "tag": "EDA normal",
        "open": {
         "p": "A EDA é sempre alterada na DRGE?",
-        "r": "Não: lembrou a EDA frequentemente normal.",
+        "r": "Não. A EDA é frequentemente normal na DRGE.",
         "chaves": [
          "não"
         ]
@@ -4932,7 +4932,7 @@
        "tag": "Coloração Sudan",
        "open": {
         "p": "Que coloração evidencia lipídios neutros?",
-        "r": "Sudan: associou o Sudan à coloração de lipídios.",
+        "r": "O corante Sudan.",
         "chaves": [
          "Sudan"
         ]
@@ -5223,7 +5223,7 @@
        "tag": "Doença sem obstrução",
        "open": {
         "p": "A aterosclerose pode existir sem reduzir a luz?",
-        "r": "Sim: lembrou que a doença precede a obstrução.",
+        "r": "Sim, a doença começa antes de estreitar a luz.",
         "chaves": [
          "sim"
         ]
@@ -5321,7 +5321,7 @@
      "ref": "aula1 — Morfologia: da estria lipídica à placa ateromatosa",
      "hab": [
       {
-       "t": "Classificou as lesões pelos critérios histológicos.",
+       "t": "Classifica como placa ateromatosa: núcleo lipídico, colesterol, capa fibrosa e luz reduzida.",
        "tag": "Critérios histológicos",
        "open": {
         "p": "Que achados classificam uma lesão como placa ateromatosa?",
@@ -6359,7 +6359,7 @@
      "ref": "aula1 — Placa estável x instável e as lesões complicadas",
      "hab": [
       {
-       "t": "Listou os critérios morfológicos da placa vulnerável.",
+       "t": "Reconhece a placa vulnerável: capa < 65 µm, centro necrótico > 40% e inflamação.",
        "tag": "Critérios de vulnerabilidade",
        "open": {
         "p": "Quais os critérios morfológicos da placa vulnerável?",
@@ -7831,7 +7831,7 @@
     "ref": "aula1 — Consequências da doença aterosclerótica",
     "hab": [
      {
-      "t": "Listou os quatro mecanismos da doença aterosclerótica.",
+      "t": "Cita estenose, placa aguda, embolia e aneurisma como falhas do vaso.",
       "tag": "Quatro mecanismos",
       "open": {
        "p": "Quais os quatro modos de falha do vaso aterosclerótico?",
@@ -8724,7 +8724,7 @@
        "tag": "Célula perene",
        "open": {
         "p": "O cardiomiócito é célula lábil, estável ou perene?",
-        "r": "Perene: classificou o cardiomiócito como célula perene.",
+        "r": "Perene (não se divide).",
         "chaves": [
          "perene"
         ]
@@ -9758,7 +9758,7 @@
      "ref": "aula1 — Cardiopatia hipertensiva",
      "hab": [
       {
-       "t": "Listou os dois critérios da cardiopatia hipertensiva.",
+       "t": "Exige hipertrofia concêntrica do VE sem outra causa e evidência de HAS.",
        "tag": "Critérios",
        "open": {
         "p": "Quais os critérios diagnósticos da cardiopatia hipertensiva?",
@@ -10154,7 +10154,7 @@
      "ref": "aula1 — Cardiopatia hipertensiva",
      "hab": [
       {
-       "t": "Aplicou os dois critérios com evidência renal.",
+       "t": "Usa a nefroesclerose como evidência de HAS em outro órgão.",
        "tag": "Critérios aplicados",
        "open": {
         "p": "A nefroesclerose ajuda no diagnóstico de cardiopatia hipertensiva?",
@@ -11701,7 +11701,7 @@
        }
       },
       {
-       "t": "Reconheceu os dois lados da equação isquêmica.",
+       "t": "Sabe que a isquemia vem de menos oferta ou de mais demanda de O2.",
        "tag": "Dois lados",
        "open": {
         "p": "Quais as duas formas de gerar isquemia?",
@@ -11983,7 +11983,7 @@
        }
       },
       {
-       "t": "Aplicou a equação oferta-demanda a fatores extracoronários.",
+       "t": "Cita anemia, hipoxemia e taquicardia como piora da isquemia sem mudar a placa.",
        "tag": "Fatores extracoronários",
        "open": {
         "p": "Cite fatores que pioram a isquemia sem mudar a placa.",
@@ -12068,7 +12068,7 @@
     "ref": "aula2 — Isquemia miocárdica: o desequilíbrio entre oferta e demanda",
     "hab": [
      {
-      "t": "Explicou os dois lados da equação isquêmica.",
+      "t": "Opõe oferta de O2 e demanda metabólica na equação da isquemia.",
       "tag": "Equação",
       "open": {
        "p": "Quais os dois lados da equação da isquemia?",
@@ -12845,7 +12845,7 @@
      "ref": "aula2 — Da placa aterosclerótica à oclusão: aterosclerose, trombose e vasoespasmo",
      "hab": [
       {
-       "t": "Listou os três atores da oclusão coronária.",
+       "t": "Cita aterosclerose, trombose e vasoespasmo na oclusão coronária.",
        "tag": "Três atores",
        "open": {
         "p": "Quais os três atores da oclusão coronária?",
@@ -13513,7 +13513,7 @@
        "tag": "Histologia decide",
        "open": {
         "p": "Se a EDA sugere gastrite e a biópsia é normal, há gastrite?",
-        "r": "Não: priorizou a histologia sobre a endoscopia.",
+        "r": "Não. Gastrite é diagnóstico histológico.",
         "chaves": [
          "não"
         ]
@@ -13635,7 +13635,7 @@
        "tag": "Assintomática",
        "open": {
         "p": "A maioria das gastrites crônicas tem sintomas?",
-        "r": "Não: lembrou que muitos são assintomáticos.",
+        "r": "Não. A maioria é assintomática.",
         "chaves": [
          "não"
         ]
@@ -13805,7 +13805,7 @@
        "tag": "Dissociação",
        "open": {
         "p": "Pode haver gastrite sem sintomas?",
-        "r": "Sim: separou sintomas de doença histológica.",
+        "r": "Sim, a maioria é assintomática.",
         "chaves": [
          "sim"
         ]
@@ -14241,7 +14241,7 @@
        "tag": "Sem troponina",
        "open": {
         "p": "Alguma forma de angina eleva troponina?",
-        "r": "Não: lembrou que nenhuma angina eleva troponina.",
+        "r": "Não. Nenhuma angina causa necrose nem eleva troponina.",
         "chaves": [
          "não"
         ]
@@ -14896,7 +14896,7 @@
        "tag": "Prova",
        "open": {
         "p": "Quantas somativas cobraram gastrite autoimune?",
-        "r": "5 de 6: lembrou a importância em prova.",
+        "r": "5 das 6 somativas.",
         "chaves": [
          "5"
         ]
@@ -15066,7 +15066,7 @@
        "tag": "Antro",
        "open": {
         "p": "O antro é lesado na gastrite autoimune?",
-        "r": "Não: lembrou que o antro é preservado.",
+        "r": "Não. O antro é preservado.",
         "chaves": [
          "não"
         ]
@@ -16048,7 +16048,7 @@
        "tag": "Ácido",
        "open": {
         "p": "O H. pylori produz ácido?",
-        "r": "Não: corrigiu a produção de ácido.",
+        "r": "Não. Ele alcaliniza o meio com amônia.",
         "chaves": [
          "não"
         ]
@@ -16647,7 +16647,7 @@
        "tag": "Visibilidade tardia",
        "open": {
         "p": "A necrose miocárdica é visível a olho nu nos primeiros minutos?",
-        "r": "Não: lembrou que a necrose não é visível de imediato.",
+        "r": "Não. Só fica visível após horas.",
         "chaves": [
          "não"
         ]
@@ -17028,7 +17028,7 @@
        "tag": "Prova",
        "open": {
         "p": "Quantas somativas cobraram úlcera péptica?",
-        "r": "5 de 6: lembrou a importância em prova.",
+        "r": "5 das 6 somativas.",
         "chaves": [
          "5"
         ]
@@ -20095,7 +20095,7 @@
        }
       },
       {
-       "t": "Descreveu a morfologia da cardiopatia isquêmica crônica.",
+       "t": "Reconhece cardiomegalia, VE dilatado e fibrose na cardiopatia isquêmica crônica.",
        "tag": "Morfologia",
        "open": {
         "p": "Qual a morfologia da cardiopatia isquêmica crônica?",
@@ -20691,7 +20691,7 @@
        "tag": "T3",
        "open": {
         "p": "Qual o T do tumor que chega à subserosa?",
-        "r": "T3: estadiou T3 gástrico.",
+        "r": "T3 (invade a subserosa).",
         "chaves": [
          "T3"
         ]
@@ -21723,7 +21723,7 @@
     "ref": "aula2 — O que mais cai em prova: casos comentados e pegadinhas mais cobradas",
     "hab": [
      {
-      "t": "Listou pegadinhas sobre angina e troponina.",
+      "t": "Sabe que só o infarto eleva troponina; a angina não causa necrose.",
       "tag": "Angina e troponina",
       "open": {
        "p": "A angina eleva troponina?",
@@ -21734,7 +21734,7 @@
       }
      },
      {
-      "t": "Listou pegadinhas sobre o tempo das complicações.",
+      "t": "Situa a ruptura de parede pós-IAM entre 3 e 7 dias.",
       "tag": "Tempo das complicações",
       "open": {
        "p": "Quando ocorre a ruptura de parede pós-IAM?",
@@ -21782,7 +21782,7 @@
      "ref": "tgi2 — O que mais cai em prova",
      "hab": [
       {
-       "t": "Identificou o tema mais cobrado do estômago.",
+       "t": "Sabe que o adenocarcinoma gástrico é o tema mais cobrado do estômago.",
        "tag": "Mais cobrado",
        "open": {
         "p": "Qual o tema mais cobrado do estômago?",
@@ -22323,7 +22323,7 @@
     "ref": "tgi2 — O que mais cai em prova",
     "hab": [
      {
-      "t": "Listou os temas mais cobrados do estômago.",
+      "t": "Cita adenocarcinoma, úlcera, H. pylori e Correa como os mais cobrados.",
       "tag": "Temas",
       "open": {
        "p": "Quais os temas mais cobrados do estômago?",
@@ -23499,7 +23499,7 @@
        "tag": "Falso",
        "open": {
         "p": "O divertículo colônico é verdadeiro ou falso?",
-        "r": "Falso: corrigiu o tipo do divertículo colônico.",
+        "r": "Falso (pseudodivertículo).",
         "chaves": [
          "falso"
         ]
@@ -23659,7 +23659,7 @@
        }
       },
       {
-       "t": "Listou os três fenômenos da IC esquerda.",
+       "t": "Explica a IC esquerda por estase, represamento pulmonar e má perfusão.",
        "tag": "Três fenômenos",
        "open": {
         "p": "Quais fenômenos explicam a IC esquerda?",
@@ -24137,7 +24137,7 @@
     "ref": "aula3 — Insuficiência cardíaca esquerda",
     "hab": [
      {
-      "t": "Listou os três fenômenos da IC esquerda.",
+      "t": "Explica a IC esquerda por estase, represamento pulmonar e má perfusão.",
       "tag": "Três fenômenos",
       "open": {
        "p": "Quais os três fenômenos da IC esquerda?",
@@ -24968,7 +24968,7 @@
      "ref": "aula3 — Insuficiência cardíaca direita e cor pulmonale",
      "hab": [
       {
-       "t": "Ordenou a sequência do cor pulmonale crônico.",
+       "t": "Ordena hipertensão pulmonar, hipertrofia e dilatação do VD e congestão sistêmica.",
        "tag": "Sequência",
        "open": {
         "p": "Qual a sequência do cor pulmonale crônico?",
@@ -25904,7 +25904,7 @@
        "tag": "Distrator",
        "open": {
         "p": "A hipotensão causa infarto restrito ao reto?",
-        "r": "Não: corrigiu o distrator da prova.",
+        "r": "Não. A hipotensão causa necrose da mucosa.",
         "chaves": [
          "não"
         ]
@@ -27541,7 +27541,7 @@
      "ref": "aula3 — Doença de Chagas: fase crônica e forma cardíaca",
      "hab": [
       {
-       "t": "Descreveu a histologia da cardiopatia chagásica crônica.",
+       "t": "Reconhece miocardite linfocitária, fibrose extensa e parasitas raros.",
        "tag": "Histologia crônica",
        "open": {
         "p": "Como é a histologia da cardiopatia chagásica crônica?",
@@ -28103,7 +28103,7 @@
        "tag": "Úlcera",
        "open": {
         "p": "A úlcera péptica causa HDA ou HDB?",
-        "r": "HDA: classificou a úlcera péptica.",
+        "r": "HDA (acima do ângulo de Treitz).",
         "chaves": [
          "HDA"
         ]
@@ -28314,7 +28314,7 @@
        "tag": "Hematoquezia",
        "open": {
         "p": "Hematoquezia indica HDA ou HDB?",
-        "r": "HDB: corrigiu a origem da hematoquezia.",
+        "r": "HDB (abaixo do ângulo de Treitz).",
         "chaves": [
          "HDB"
         ]
@@ -28915,7 +28915,7 @@
      "ref": "aula3 — Forma digestiva da doença de Chagas e o caso clínico final",
      "hab": [
       {
-       "t": "Classificou o caso como forma mista.",
+       "t": "Classifica cardiopatia com megas como forma mista de Chagas.",
        "tag": "Forma mista",
        "open": {
         "p": "Como se classifica o paciente com cardiopatia e megas?",
@@ -29519,7 +29519,7 @@
        "tag": "Veia",
        "open": {
         "p": "Qual vaso colapsa primeiro na apendicite?",
-        "r": "A veia: corrigiu a ordem das compressões.",
+        "r": "A veia, de parede fina e baixa pressão.",
         "chaves": [
          "veia"
         ]
@@ -29779,7 +29779,7 @@
      "ref": "aula3 — O que mais cai em prova: pontos-chave e pegadinhas",
      "hab": [
       {
-       "t": "Revisou a IC como via final comum.",
+       "t": "Sabe que a IC é desfecho, a via final comum das cardiopatias.",
        "tag": "Via final",
        "open": {
         "p": "A IC é causa ou desfecho?",
@@ -29790,7 +29790,7 @@
        }
       },
       {
-       "t": "Revisou o diagnóstico da fase crônica de Chagas.",
+       "t": "Diagnostica Chagas crônico por sorologia.",
        "tag": "Sorologia",
        "open": {
         "p": "Como se diagnostica Chagas crônico?",
@@ -30490,7 +30490,7 @@
      "ref": "tgi3 — Doença diverticular do cólon",
      "hab": [
       {
-       "t": "Revisou os fatos fixos da doença diverticular.",
+       "t": "Fixa a doença diverticular: adquirida, idosos, sigmoide, borda mesentérica e pouca fibra.",
        "tag": "Fatos",
        "open": {
         "p": "Quais os fatos da doença diverticular?",
@@ -30505,7 +30505,7 @@
        "tag": "Camadas",
        "open": {
         "p": "O pseudodivertículo tem muscular?",
-        "r": "Não: corrigiu a presença de muscular.",
+        "r": "Não. Só tem mucosa e submucosa.",
         "chaves": [
          "não"
         ]
@@ -31105,7 +31105,7 @@
        "tag": "Infiltrado",
        "open": {
         "p": "O tipo de infiltrado entra na micro?",
-        "r": "Sim: valorizou o infiltrado na micro.",
+        "r": "Sim, o tipo de infiltrado entra na descrição.",
         "chaves": [
          "sim"
         ]
@@ -31329,7 +31329,7 @@
        "tag": "Mucosa",
        "open": {
         "p": "Neutrófilos só na mucosa bastam?",
-        "r": "Não: evitou o diagnóstico pela mucosa.",
+        "r": "Não. Precisa de neutrófilos na muscular própria.",
         "chaves": [
          "não"
         ]
@@ -33066,7 +33066,7 @@
        "tag": "Microbiota",
        "open": {
         "p": "Animais livres de bactérias têm colite?",
-        "r": "Não: corrigiu o papel da microbiota.",
+        "r": "Não. Sem bactérias não há colite.",
         "chaves": [
          "não"
         ]
@@ -33077,7 +33077,7 @@
        "tag": "Tripé",
        "open": {
         "p": "Os três pés da DII precisam estar presentes?",
-        "r": "Sim: explicou o tripé.",
+        "r": "Sim: microbiota, barreira e imunidade.",
         "chaves": [
          "sim"
         ]
@@ -34110,7 +34110,7 @@
        "tag": "RCU",
        "open": {
         "p": "Que DII só acomete o intestino grosso?",
-        "r": "A RCU: atribuiu o grosso exclusivo à RCU.",
+        "r": "A retocolite ulcerativa.",
         "chaves": [
          "RCU"
         ]
@@ -34584,7 +34584,7 @@
      "ref": "aula4 — Lesões valvares degenerativas",
      "hab": [
       {
-       "t": "Reconheceu a morfologia da estenose aórtica calcificada.",
+       "t": "Reconhece cálcio nas bases das cúspides com comissuras livres.",
        "tag": "Morfologia",
        "open": {
         "p": "Como é a valva na estenose aórtica calcificada?",
@@ -35258,7 +35258,7 @@
        "tag": "Não separa",
        "open": {
         "p": "O microabscesso separa Crohn de RCU?",
-        "r": "Não: concluiu que não separa as DII.",
+        "r": "Não. Ocorre nas duas DII.",
         "chaves": [
          "não"
         ]
@@ -35314,7 +35314,7 @@
        "tag": "Opcional",
        "open": {
         "p": "A ausência de granuloma exclui Crohn?",
-        "r": "Não: corrigiu a obrigatoriedade do granuloma.",
+        "r": "Não. Só cerca de 35% das Crohn têm granuloma.",
         "chaves": [
          "não"
         ]
@@ -35470,7 +35470,7 @@
        "tag": "Sem granuloma",
        "open": {
         "p": "A ausência de granuloma exclui Crohn?",
-        "r": "Não: interpretou biópsia sem granuloma.",
+        "r": "Não. Só cerca de 35% das Crohn têm granuloma.",
         "chaves": [
          "não"
         ]
@@ -36510,7 +36510,7 @@
        "tag": "Granulomas",
        "open": {
         "p": "A RCU tem granulomas?",
-        "r": "Não: lembrou a ausência de granulomas.",
+        "r": "Não. A RCU não tem granulomas.",
         "chaves": [
          "não"
         ]
@@ -36620,7 +36620,7 @@
        "tag": "Câncer",
        "open": {
         "p": "A RCU aumenta o risco de câncer colorretal?",
-        "r": "Sim: lembrou o risco de câncer.",
+        "r": "Sim, a RCU aumenta o risco de câncer colorretal.",
         "chaves": [
          "sim"
         ]
@@ -36732,7 +36732,7 @@
        "tag": "Displasia",
        "open": {
         "p": "O pseudopólipo tem displasia?",
-        "r": "Não: lembrou a ausência de displasia.",
+        "r": "Não. É regeneração, sem displasia.",
         "chaves": [
          "não"
         ]
@@ -37761,7 +37761,7 @@
        "tag": "CEP",
        "open": {
         "p": "Que DII se associa à colangite esclerosante?",
-        "r": "A RCU: associou CEP à RCU.",
+        "r": "A retocolite ulcerativa.",
         "chaves": [
          "RCU"
         ]
@@ -37816,7 +37816,7 @@
        "tag": "Câncer",
        "open": {
         "p": "Qual DII tem maior risco de câncer segundo o slide?",
-        "r": "A RCU: comparou o risco de câncer nas DII.",
+        "r": "A retocolite ulcerativa.",
         "chaves": [
          "RCU"
         ]
@@ -37885,7 +37885,7 @@
        "tag": "Granuloma",
        "open": {
         "p": "Sem granuloma, a Crohn é excluída?",
-        "r": "Não: não excluiu Crohn sem granuloma.",
+        "r": "Não. Só cerca de 35% das Crohn têm granuloma.",
         "chaves": [
          "não"
         ]
@@ -37940,7 +37940,7 @@
        "tag": "Ambas",
        "open": {
         "p": "As duas DII aumentam o risco?",
-        "r": "Sim: reconheceu risco nas duas.",
+        "r": "Sim, as duas aumentam o risco.",
         "chaves": [
          "sim"
         ]
@@ -38973,7 +38973,7 @@
        "tag": "STK11",
        "open": {
         "p": "Qual o gene de Peutz-Jeghers?",
-        "r": "STK11: citou o gene.",
+        "r": "STK11 (LKB1).",
         "chaves": [
          "STK11"
         ]
@@ -39028,7 +39028,7 @@
        "tag": "Separação",
        "open": {
         "p": "O pseudopólipo é neoplásico?",
-        "r": "Não: separou de outros pólipos.",
+        "r": "Não. É regeneração inflamatória.",
         "chaves": [
          "não"
         ]
@@ -39461,7 +39461,7 @@
        "tag": "Sem bactérias",
        "open": {
         "p": "O nódulo de Aschoff tem bactérias?",
-        "r": "Não: lembrou a ausência de bactérias.",
+        "r": "Não. É lesão imunomediada, sem bactérias.",
         "chaves": [
          "não"
         ]
@@ -40117,7 +40117,7 @@
        "tag": "Potencial",
        "open": {
         "p": "O adenoma pode virar câncer?",
-        "r": "Sim: afirmou o potencial maligno.",
+        "r": "Sim, o adenoma pode evoluir para carcinoma.",
         "chaves": [
          "sim"
         ]
@@ -40172,7 +40172,7 @@
        "tag": "APC",
        "open": {
         "p": "Qual o gene da PAF?",
-        "r": "O APC: citou o gene da PAF.",
+        "r": "O gene APC.",
         "chaves": [
          "APC"
         ]
@@ -40328,7 +40328,7 @@
        "tag": "Definição",
        "open": {
         "p": "Existe adenoma sem displasia?",
-        "r": "Não: corrigiu a definição de adenoma.",
+        "r": "Não. Todo adenoma tem displasia.",
         "chaves": [
          "não"
         ]
@@ -40339,7 +40339,7 @@
        "tag": "Hiperplásico",
        "open": {
         "p": "O que o hiperplásico não tem?",
-        "r": "Atipia: separou adenoma de hiperplásico.",
+        "r": "Atipia (displasia).",
         "chaves": [
          "atipia"
         ]
@@ -41412,7 +41412,7 @@
        "tag": "CEA",
        "open": {
         "p": "Que marcador se usa no câncer colorretal?",
-        "r": "O CEA: identificou o CEA.",
+        "r": "O CEA (antígeno carcinoembrionário).",
         "chaves": [
          "CEA"
         ]
@@ -42078,7 +42078,7 @@
        "tag": "Abscesso",
        "open": {
         "p": "O abscesso de cripta separa as DII?",
-        "r": "Não: não usou o abscesso para separar.",
+        "r": "Não. Ocorre nas duas DII.",
         "chaves": [
          "não"
         ]
@@ -42122,7 +42122,7 @@
        "tag": "Risco",
        "open": {
         "p": "Qual DII tem maior risco segundo o slide?",
-        "r": "A RCU: corrigiu o risco de câncer nas DII.",
+        "r": "A retocolite ulcerativa.",
         "chaves": [
          "RCU"
         ]
@@ -42133,7 +42133,7 @@
        "tag": "Ambas",
        "open": {
         "p": "A Crohn também aumenta o risco?",
-        "r": "Sim: reconheceu risco em ambas.",
+        "r": "Sim, a doença de Crohn também aumenta o risco.",
         "chaves": [
          "sim"
         ]
@@ -44475,7 +44475,7 @@
        "tag": "Saída",
        "open": {
         "p": "A IC direita bloqueia entrada ou saída?",
-        "r": "Saída: classificou a IC direita.",
+        "r": "A saída venosa (pós-hepática).",
         "chaves": [
          "saída"
         ]
@@ -46914,11 +46914,11 @@
      "ref": "tgi5 — Doença hepática: provas de função e síndromes",
      "hab": [
       {
-       "t": "Não cai na pegadinha da queda das transaminases.",
+       "t": "Sabe que transaminases caindo podem indicar falta de hepatócitos.",
        "tag": "Pegadinha",
        "open": {
         "p": "Queda das transaminases sempre é boa?",
-        "r": "Não: corrigiu a pegadinha das transaminases.",
+        "r": "Não. Pode indicar falta de hepatócitos.",
         "chaves": [
          "não"
         ]
@@ -47631,7 +47631,7 @@
        "tag": "Difusa",
        "open": {
         "p": "A cirrose é focal ou difusa?",
-        "r": "Difusa: destacou o caráter difuso.",
+        "r": "Sempre difusa.",
         "chaves": [
          "difusa"
         ]
@@ -47675,7 +47675,7 @@
        "tag": "Piparote",
        "open": {
         "p": "O que indica o sinal do piparote?",
-        "r": "Ascite: interpretou o piparote.",
+        "r": "Ascite volumosa.",
         "chaves": [
          "ascite"
         ]
@@ -47910,7 +47910,7 @@
        "tag": "Esquistossomose",
        "open": {
         "p": "A esquistossomose é cirrose?",
-        "r": "Não: excluiu a esquistossomose.",
+        "r": "Não. É fibrose portal, sem nódulos.",
         "chaves": [
          "não"
         ]
@@ -48132,7 +48132,7 @@
        "tag": "Lesões",
        "open": {
         "p": "Faltando nódulos, é cirrose?",
-        "r": "Não: exigiu as três lesões.",
+        "r": "Não. Cirrose exige fibrose, nódulos e subversão.",
         "chaves": [
          "não"
         ]
@@ -48388,7 +48388,7 @@
        "tag": "IL-8",
        "open": {
         "p": "Que citocina recruta neutrófilos no DAD?",
-        "r": "IL-8: associou IL-8 ao recrutamento de neutrófilos.",
+        "r": "A interleucina 8 (IL-8).",
         "chaves": [
          "IL-8"
         ]
@@ -48679,7 +48679,7 @@
        "tag": "Causas",
        "open": {
         "p": "Ventilação mecânica e sepse podem causar SARA?",
-        "r": "Sim: lembrou que ventilação e sepse causam SARA.",
+        "r": "Sim, as duas podem causar SARA.",
         "chaves": [
          "sim"
         ]
@@ -49320,7 +49320,7 @@
        "tag": "Funcional",
        "open": {
         "p": "Há lesão estrutural renal na hepatorrenal?",
-        "r": "Não: corrigiu a lesão renal.",
+        "r": "Não. Os rins são estruturalmente normais.",
         "chaves": [
          "não"
         ]
@@ -51268,7 +51268,7 @@
        "tag": "Não é cirrose",
        "open": {
         "p": "A esquistossomose é cirrose?",
-        "r": "Não: excluiu a cirrose na esquistossomose.",
+        "r": "Não. É fibrose portal, sem nódulos.",
         "chaves": [
          "não"
         ]
@@ -51491,7 +51491,7 @@
        "tag": "TH2",
        "open": {
         "p": "Que resposta predomina na fase crônica?",
-        "r": "TH2: identificou a resposta TH2.",
+        "r": "A resposta TH2.",
         "chaves": [
          "TH2"
         ]
@@ -51557,7 +51557,7 @@
        "tag": "Nódulos",
        "open": {
         "p": "Há nódulos regenerativos?",
-        "r": "Não: excluiu os nódulos.",
+        "r": "Não. Não há nódulos regenerativos.",
         "chaves": [
          "não"
         ]
@@ -52043,7 +52043,7 @@
        "tag": "Rins",
        "open": {
         "p": "Há lesão renal?",
-        "r": "Não: afirmou que os rins são normais.",
+        "r": "Não. Os rins são estruturalmente normais.",
         "chaves": [
          "não"
         ]
@@ -52098,7 +52098,7 @@
        "tag": "Não é cirrose",
        "open": {
         "p": "Esquistossomose é cirrose?",
-        "r": "Não: corrigiu a esquistossomose.",
+        "r": "Não. É fibrose portal, sem nódulos.",
         "chaves": [
          "não"
         ]
@@ -52142,7 +52142,7 @@
        "tag": "TH2",
        "open": {
         "p": "Que resposta predomina na esquistossomose crônica?",
-        "r": "TH2: respondeu a resposta imune crônica.",
+        "r": "A resposta TH2.",
         "chaves": [
          "TH2"
         ]
@@ -53009,7 +53009,7 @@
        "tag": "DNA",
        "open": {
         "p": "Qual o vírus hepatotrópico de DNA?",
-        "r": "O HBV: identificou o vírus de DNA.",
+        "r": "O vírus da hepatite B.",
         "chaves": [
          "HBV"
         ]
@@ -53064,7 +53064,7 @@
        "tag": "HDV",
        "open": {
         "p": "Que vírus depende do HBV?",
-        "r": "O HDV: identificou o HDV.",
+        "r": "O HDV (vírus delta).",
         "chaves": [
          "HDV"
         ]
@@ -53232,7 +53232,7 @@
        "tag": "HCV",
        "open": {
         "p": "Qual vírus cronifica na maioria e não tem vacina?",
-        "r": "O HCV: identificou o HCV.",
+        "r": "O vírus da hepatite C.",
         "chaves": [
          "HCV"
         ]
@@ -53243,7 +53243,7 @@
        "tag": "HBV",
        "open": {
         "p": "O HBV tem vacina?",
-        "r": "Sim: comparou com o HBV.",
+        "r": "Sim, existe vacina contra o HBV.",
         "chaves": [
          "sim"
         ]
@@ -53298,7 +53298,7 @@
        "tag": "Vacina",
        "open": {
         "p": "O HCV tem vacina?",
-        "r": "Não: corrigiu a vacina do HCV.",
+        "r": "Não. Não existe vacina contra o HCV.",
         "chaves": [
          "não"
         ]
@@ -53520,7 +53520,7 @@
        "tag": "Necroinflamatória",
        "open": {
         "p": "A hepatite é necroinflamatória?",
-        "r": "Sim: lembrou o caráter necroinflamatório.",
+        "r": "Sim, une necrose de hepatócitos e inflamação.",
         "chaves": [
          "sim"
         ]
@@ -54264,7 +54264,7 @@
        "tag": "Não cronifica",
        "open": {
         "p": "A hepatite A cronifica?",
-        "r": "Não: afirmou que o HAV não cronifica.",
+        "r": "Não. A hepatite A nunca cronifica.",
         "chaves": [
          "não"
         ]
@@ -54664,7 +54664,7 @@
        "tag": "Crônica",
        "open": {
         "p": "Existe hepatite A crônica?",
-        "r": "Não: afirmou a ausência de crônica.",
+        "r": "Não. A hepatite A não tem fase crônica.",
         "chaves": [
          "não"
         ]
@@ -55580,7 +55580,7 @@
        "tag": "Vertical",
        "open": {
         "p": "O recém-nascido infectado cronifica mais?",
-        "r": "Sim: previu cronificação no recém-nascido.",
+        "r": "Sim, cronifica na maioria dos casos.",
         "chaves": [
          "sim"
         ]
@@ -55701,7 +55701,7 @@
        "tag": "Vacina",
        "open": {
         "p": "O HBV tem vacina?",
-        "r": "Sim: corrigiu a vacina.",
+        "r": "Sim, existe vacina contra o HBV.",
         "chaves": [
          "sim"
         ]
@@ -55756,7 +55756,7 @@
        "tag": "Letras",
        "open": {
         "p": "O que significa o c do HBcAg?",
-        "r": "Core: usou o truque das letras.",
+        "r": "Core (núcleo do vírus).",
         "chaves": [
          "core"
         ]
@@ -56010,7 +56010,7 @@
        "tag": "Recuo elástico",
        "open": {
         "p": "Como está o recuo elástico no enfisema?",
-        "r": "Baixo: associou enfisema a recuo elástico baixo.",
+        "r": "Baixo, pela destruição dos septos.",
         "chaves": [
          "baixo"
         ]
@@ -56021,7 +56021,7 @@
        "tag": "Bronquite",
        "open": {
         "p": "Como está o recuo elástico na bronquite predominante?",
-        "r": "Normal: associou bronquite a recuo normal.",
+        "r": "Normal, preservado.",
         "chaves": [
          "normal"
         ]
@@ -57391,7 +57391,7 @@
        "tag": "CFTR",
        "open": {
         "p": "Qual gene está mutado na fibrose cística?",
-        "r": "O CFTR: associou fibrose cística ao CFTR.",
+        "r": "O gene CFTR.",
         "chaves": [
          "CFTR"
         ]
@@ -57447,7 +57447,7 @@
        "tag": "Não obstrutiva",
        "open": {
         "p": "A bronquiectasia por tração é obstrutiva?",
-        "r": "Não: classificou-a como não obstrutiva.",
+        "r": "Não; é não obstrutiva (tração por cicatriz).",
         "chaves": [
          "não"
         ]
@@ -58036,7 +58036,7 @@
        "tag": "Não protetor",
        "open": {
         "p": "O anti-HCV protege?",
-        "r": "Não: afirmou que o anti-HCV não protege.",
+        "r": "Não. O anti-HCV só indica contato.",
         "chaves": [
          "não"
         ]
@@ -58201,7 +58201,7 @@
        "tag": "B × C",
        "open": {
         "p": "Qual vírus cronifica mais?",
-        "r": "O HCV: comparou a cronificação de B e C.",
+        "r": "O HCV (80 a 90%).",
         "chaves": [
          "HCV"
         ]
@@ -58313,7 +58313,7 @@
        "tag": "Sem vacina",
        "open": {
         "p": "Existe vacina contra o HCV?",
-        "r": "Não: corrigiu a vacina do HCV.",
+        "r": "Não. Não existe vacina contra o HCV.",
         "chaves": [
          "não"
         ]
@@ -59298,7 +59298,7 @@
        "tag": "Interface",
        "open": {
         "p": "Há hepatite de interface na aguda?",
-        "r": "Não: excluiu a interface.",
+        "r": "Não. A interface é da hepatite crônica.",
         "chaves": [
          "não"
         ]
@@ -59520,7 +59520,7 @@
        "tag": "Neutrófilos",
        "open": {
         "p": "Neutrófilos predominam?",
-        "r": "Não: afastou os neutrófilos.",
+        "r": "Não. Predominam linfócitos.",
         "chaves": [
          "não"
         ]
@@ -60496,7 +60496,7 @@
        "tag": "Nódulos",
        "open": {
         "p": "Há nódulos regenerativos?",
-        "r": "Não: excluiu nódulos.",
+        "r": "Não. Não há nódulos regenerativos.",
         "chaves": [
          "não"
         ]
@@ -61027,7 +61027,7 @@
        "tag": "Vidro fosco",
        "open": {
         "p": "Que vírus dá hepatócitos em vidro fosco?",
-        "r": "O HBV: associou vidro fosco ao HBV.",
+        "r": "O vírus da hepatite B.",
         "chaves": [
          "HBV"
         ]
@@ -61262,7 +61262,7 @@
        "tag": "HAV",
        "open": {
         "p": "A hepatite A cronifica?",
-        "r": "Não: lembrou que A não cronifica.",
+        "r": "Não. A hepatite A nunca cronifica.",
         "chaves": [
          "não"
         ]
@@ -61306,7 +61306,7 @@
        "tag": "Interface",
        "open": {
         "p": "A interface indica progressão?",
-        "r": "Sim: corrigiu o papel da interface.",
+        "r": "Sim, indica atividade e progressão.",
         "chaves": [
          "sim"
         ]
@@ -61691,7 +61691,7 @@
        "tag": "Irreversível",
        "open": {
         "p": "A cirrose regride?",
-        "r": "Não: corrigiu a cirrose.",
+        "r": "Não. A cirrose é irreversível.",
         "chaves": [
          "não"
         ]
@@ -61858,7 +61858,7 @@
        "tag": "Cirrose",
        "open": {
         "p": "A cirrose regride com abstinência?",
-        "r": "Não: afirmou a irreversibilidade da cirrose.",
+        "r": "Não. A cirrose é irreversível.",
         "chaves": [
          "não"
         ]
@@ -62109,7 +62109,7 @@
        "tag": "MASLD",
        "open": {
         "p": "Qual o novo nome da DHGNA?",
-        "r": "MASLD: atualizou a nomenclatura.",
+        "r": "MASLD (doença hepática esteatótica associada à disfunção metabólica).",
         "chaves": [
          "MASLD"
         ]
@@ -62120,7 +62120,7 @@
        "tag": "MASH",
        "open": {
         "p": "Qual o novo nome da NASH?",
-        "r": "MASH: atualizou a NASH.",
+        "r": "MASH (esteato-hepatite associada à disfunção metabólica).",
         "chaves": [
          "MASH"
         ]
@@ -62288,7 +62288,7 @@
        "tag": "Álcool",
        "open": {
         "p": "A DHGNA exige álcool?",
-        "r": "Não: corrigiu o álcool.",
+        "r": "Não. A DHGNA exige consumo baixo ou nulo de álcool.",
         "chaves": [
          "não"
         ]
@@ -62510,7 +62510,7 @@
        "tag": "Fibrose",
        "open": {
         "p": "A DHGNA pode virar cirrose?",
-        "r": "Sim: lembrou que pode fibrosar.",
+        "r": "Sim, pode fibrosar e evoluir para cirrose.",
         "chaves": [
          "sim"
         ]
@@ -62818,7 +62818,7 @@
        "tag": "HCV",
        "open": {
         "p": "Qual vírus mais cronifica?",
-        "r": "O HCV: respondeu o vírus que mais cronifica.",
+        "r": "O HCV (80 a 90%).",
         "chaves": [
          "HCV"
         ]
@@ -62884,7 +62884,7 @@
        "tag": "HAV",
        "open": {
         "p": "O HAV cronifica?",
-        "r": "Não: corrigiu o HAV.",
+        "r": "Não. A hepatite A não cronifica.",
         "chaves": [
          "não"
         ]
@@ -63095,7 +63095,7 @@
        "tag": "Anti-HCV",
        "open": {
         "p": "O anti-HCV protege?",
-        "r": "Não: corrigiu o anti-HCV.",
+        "r": "Não. O anti-HCV só indica contato.",
         "chaves": [
          "não"
         ]
@@ -63428,7 +63428,7 @@
        "tag": "Sem antibiótico",
        "open": {
         "p": "Colonização exige antibiótico?",
-        "r": "Não: lembrou que colonização não exige tratamento.",
+        "r": "Não. Colonização não se trata.",
         "chaves": [
          "não"
         ]
@@ -64519,7 +64519,7 @@
        "tag": "Destruição",
        "open": {
         "p": "Há destruição dos septos na broncopneumonia?",
-        "r": "Sim: lembrou a destruição septal.",
+        "r": "Sim, a broncopneumonia destrói septos.",
         "chaves": [
          "sim"
         ]
@@ -64745,7 +64745,7 @@
        "tag": "Lobar",
        "open": {
         "p": "A pneumonia lobar destrói septos?",
-        "r": "Não: lembrou a preservação septal da lobar.",
+        "r": "Não. A lobar preserva os septos.",
         "chaves": [
          "não"
         ]
@@ -64913,7 +64913,7 @@
        "tag": "Exsudato",
        "open": {
         "p": "Ambas têm exsudato?",
-        "r": "Sim: lembrou o exsudato em ambas.",
+        "r": "Sim, as duas têm exsudato alveolar.",
         "chaves": [
          "sim"
         ]
@@ -65613,7 +65613,7 @@
        "tag": "Sem consolidação",
        "open": {
         "p": "A pneumonia viral causa consolidação?",
-        "r": "Não: lembrou a ausência de consolidação.",
+        "r": "Não. É intersticial, sem consolidação.",
         "chaves": [
          "não"
         ]
@@ -66116,7 +66116,7 @@
        "tag": "Radiografia",
        "open": {
         "p": "A radiografia na pneumonia viral pode ser normal?",
-        "r": "Sim: lembrou a radiografia possivelmente normal.",
+        "r": "Sim, a radiografia pode ser normal.",
         "chaves": [
          "sim"
         ]
@@ -66808,7 +66808,7 @@
        "tag": "Lobar",
        "open": {
         "p": "A pneumonia lobar destrói septos?",
-        "r": "Não: corrigiu a destruição septal na pneumonia lobar.",
+        "r": "Não. A lobar preserva os septos.",
         "chaves": [
          "não"
         ]
@@ -66874,7 +66874,7 @@
        "tag": "Não estéreis",
        "open": {
         "p": "As vias aéreas inferiores são estéreis?",
-        "r": "Não: lembrou que as vias inferiores não são estéreis.",
+        "r": "Não. Têm microbiota própria.",
         "chaves": [
          "não"
         ]
@@ -67318,7 +67318,7 @@
        }
       },
       {
-       "t": "Define empiema.",
+       "t": "Define empiema como pus no espaço pleural.",
        "tag": "Empiema",
        "open": {
         "p": "O que é empiema?",
@@ -67574,7 +67574,7 @@
      "ref": "aula8 — Introdução e etiopatogênese",
      "hab": [
       {
-       "t": "Revisou dados epidemiológicos do câncer de pulmão.",
+       "t": "Sabe que cerca de 95% dos tumores pulmonares são malignos.",
        "tag": "Epidemiologia",
        "open": {
         "p": "Que proporção dos tumores pulmonares é maligna?",
@@ -67810,7 +67810,7 @@
        "tag": "Metástases",
        "open": {
         "p": "O pulmão é sítio frequente de metástases?",
-        "r": "Sim: reconheceu o pulmão como sítio de metástases.",
+        "r": "Sim, é sítio frequente de metástases.",
         "chaves": [
          "sim"
         ]
@@ -68524,7 +68524,7 @@
        "tag": "Atipia",
        "open": {
         "p": "A displasia tem atipia?",
-        "r": "Sim: lembrou que a displasia tem atipia.",
+        "r": "Sim, a displasia é atipia sem invasão.",
         "chaves": [
          "sim"
         ]
@@ -70218,7 +70218,7 @@
        "tag": "Não generalizar",
        "open": {
         "p": "Fumantes só têm carcinoma escamoso?",
-        "r": "Não: evitou generalizar tipo por hábito.",
+        "r": "Não. O adenocarcinoma também é comum em fumantes.",
         "chaves": [
          "não"
         ]
@@ -71365,7 +71365,7 @@
        "tag": "Histologia",
        "open": {
         "p": "O diagnóstico de câncer de pulmão dispensa biópsia?",
-        "r": "Não: lembrou a necessidade de histologia.",
+        "r": "Não. Exige biópsia com histologia.",
         "chaves": [
          "não"
         ]
@@ -72387,7 +72387,7 @@
      "ref": "aula8 — O que mais cai em prova",
      "hab": [
       {
-       "t": "Revisou os quatro tipos de câncer de pulmão.",
+       "t": "Separa adeno (periférico), escamoso (central, pérolas), pequenas (neuroendócrino) e grandes.",
        "tag": "Quatro tipos",
        "open": {
         "p": "Quais as características principais de cada tipo?",
@@ -72513,7 +72513,7 @@
        "tag": "p40",
        "open": {
         "p": "Que marcador é do escamoso?",
-        "r": "p40: associou p40 ao escamoso.",
+        "r": "O p40 (e o p63).",
         "chaves": [
          "p40"
         ]
@@ -72623,7 +72623,7 @@
        "tag": "Reversível",
        "open": {
         "p": "A metaplasia pode regredir?",
-        "r": "Sim: lembrou a reversibilidade.",
+        "r": "Sim, regride se a agressão cessar.",
         "chaves": [
          "sim"
         ]
@@ -73356,7 +73356,7 @@
     "ref": "tgi7 — Drenagem biliar e metabolismo da bilirrubina",
     "hab": [
      {
-      "t": "Explicou o ciclo da bilirrubina.",
+      "t": "Situa a conjugação da bilirrubina no hepatócito, pela UGT-1A1.",
       "tag": "Ciclo",
       "open": {
        "p": "Onde a bilirrubina é conjugada?",
@@ -73869,7 +73869,7 @@
        }
       },
       {
-       "t": "Não cai na pegadinha de que hepatite eleva só a indireta.",
+       "t": "Sabe que a hepatite costuma elevar as duas frações da bilirrubina.",
        "tag": "Hepatite",
        "open": {
         "p": "Hepatite eleva só a indireta?",
@@ -73952,7 +73952,7 @@
     "ref": "tgi7 — Icterícia: patogênese e causas",
     "hab": [
      {
-      "t": "Listou as cinco falhas da icterícia.",
+      "t": "Sabe que produção, captação e conjugação falhas elevam a indireta.",
       "tag": "5 falhas",
       "open": {
        "p": "Quais falhas elevam a indireta?",
@@ -74188,7 +74188,7 @@
        }
       },
       {
-       "t": "Não cai na pegadinha de que a luz converte indireta em direta.",
+       "t": "Sabe que a fototerapia torna a indireta hidrossolúvel, sem convertê-la em direta.",
        "tag": "Pegadinha",
        "open": {
         "p": "A fototerapia transforma indireta em direta?",
@@ -74548,7 +74548,7 @@
     "ref": "tgi7 — Icterícia neonatal fisiológica e síndrome de Gilbert",
     "hab": [
      {
-      "t": "Explicou a icterícia do recém-nascido.",
+      "t": "Explica a icterícia do RN pela UGT-1A1 imatura, com indireta transitória.",
       "tag": "Neonatal",
       "open": {
        "p": "Por que o RN fica ictérico?",
@@ -74559,7 +74559,7 @@
       }
      },
      {
-      "t": "Caracterizou a síndrome de Gilbert.",
+      "t": "Liga a icterícia de Gilbert a jejum, estresse e exercício vigoroso.",
       "tag": "Gilbert",
       "open": {
        "p": "O que dispara a icterícia em Gilbert?",
@@ -75144,7 +75144,7 @@
     "ref": "tgi7 — Colestase",
     "hab": [
      {
-      "t": "Definiu a colestase com precisão.",
+      "t": "Sabe que na colestase refluem todos os componentes da bile.",
       "tag": "Conceito",
       "open": {
        "p": "O que reflui na colestase?",
@@ -75155,7 +75155,7 @@
       }
      },
      {
-      "t": "Explicou os achados clínicos.",
+      "t": "Atribui o prurido da colestase aos sais biliares acumulados.",
       "tag": "Clínica",
       "open": {
        "p": "O que causa o prurido da colestase?",
@@ -75740,7 +75740,7 @@
     "ref": "tgi7 — Lesões tumorais do fígado e hiperplasia nodular focal",
     "hab": [
      {
-      "t": "Montou o mapa das lesões hepáticas.",
+      "t": "Sabe que o hemangioma vem do vaso sanguíneo, não do hepatócito.",
       "tag": "Mapa",
       "open": {
        "p": "De que célula vem o hemangioma?",
@@ -75751,7 +75751,7 @@
       }
      },
      {
-      "t": "Explicou a patogênese da HNF.",
+      "t": "Explica a cicatriz da HNF pela fibrose da hipoperfusão da artéria anômala.",
       "tag": "HNF",
       "open": {
        "p": "O que forma a cicatriz da HNF?",
@@ -76336,7 +76336,7 @@
     "ref": "tgi7 — Hemangioma cavernoso",
     "hab": [
      {
-      "t": "Descreveu o hemangioma cavernoso.",
+      "t": "Sabe que o hemangioma cavernoso é o tumor benigno mais comum do fígado.",
       "tag": "Hemangioma",
       "open": {
        "p": "Qual o tumor benigno mais comum do fígado?",
@@ -76932,7 +76932,7 @@
     "ref": "tgi7 — Adenoma hepatocelular",
     "hab": [
      {
-      "t": "Descreveu o adenoma hepatocelular.",
+      "t": "Liga o adenoma hepatocelular ao estrógeno e ao contraceptivo oral.",
       "tag": "Adenoma",
       "open": {
        "p": "Qual o fator de risco do adenoma em mulheres?",
@@ -77528,7 +77528,7 @@
     "ref": "tgi7 — Colangiocarcinoma",
     "hab": [
      {
-      "t": "Relacionou localização e clínica.",
+      "t": "Liga icterícia precoce ao colangiocarcinoma peri-hilar (Klatskin) e distal.",
       "tag": "Localização",
       "open": {
        "p": "Qual colangiocarcinoma dá icterícia precoce?",
@@ -77539,7 +77539,7 @@
       }
      },
      {
-      "t": "Descreveu a histologia do tumor.",
+      "t": "Reconhece o colangiocarcinoma: adenocarcinoma com estroma desmoplásico.",
       "tag": "Histologia",
       "open": {
        "p": "Qual a histologia do colangiocarcinoma?",
@@ -78124,7 +78124,7 @@
     "ref": "tgi7 — CHC: epidemiologia e etiopatogênese",
     "hab": [
      {
-      "t": "Listou os fatores de risco do CHC.",
+      "t": "Aponta a cirrose como principal terreno do CHC.",
       "tag": "Fatores",
       "open": {
        "p": "Qual o principal terreno do CHC?",
@@ -78135,7 +78135,7 @@
       }
      },
      {
-      "t": "Explicou a sequência patogênica.",
+      "t": "Sabe que mutações e lesões displásicas precedem o CHC.",
       "tag": "Patogênese",
       "open": {
        "p": "O que vem antes do CHC na sequência?",
@@ -78720,7 +78720,7 @@
     "ref": "tgi7 — CHC: morfologia, estadiamento, clínica e evolução",
     "hab": [
      {
-      "t": "Descreveu a morfologia do CHC.",
+      "t": "Descreve o CHC trabecular: trabéculas espessas de hepatócitos atípicos.",
       "tag": "Morfologia",
       "open": {
        "p": "Qual o padrão trabecular do CHC?",
@@ -78731,7 +78731,7 @@
       }
      },
      {
-      "t": "Aplicou o estadiamento TNM.",
+      "t": "Sabe que a invasão vascular só muda o T do CHC acima de 2 cm.",
       "tag": "TNM",
       "open": {
        "p": "Quando a invasão vascular muda o T?",
@@ -79316,7 +79316,7 @@
     "ref": "tgi7 — Metástases hepáticas",
     "hab": [
      {
-      "t": "Descreveu as metástases hepáticas.",
+      "t": "Aponta o adenocarcinoma de cólon como fonte mais comum de metástase hepática.",
       "tag": "Metástases",
       "open": {
        "p": "Qual a fonte mais comum de metástase hepática?",

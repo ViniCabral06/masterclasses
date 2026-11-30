@@ -16,7 +16,7 @@
         }
       },
       {
-        "t": "Interpretou contagem por ApoB a partir dos dados da questão.",
+        "t": "Interpreta contagem por ApoB: a ApoB estima o número de partículas aterogênicas, enquanto LDL-C mede o colesterol transportado.",
         "tag": "Contagem por ApoB",
         "open": {
           "p": "Um paciente com triglicerídeos altos apresenta LDL-C aparentemente aceitável. Qual medida investiga discordância no número de partículas?",
@@ -31,7 +31,7 @@
     ],
     "a276a592": [
       {
-        "t": "Interpretou intervalo individual a partir dos dados da questão.",
+        "t": "Interpreta intervalo individual: ajuda a identificar mudanças relevantes para aquela pessoa, mesmo que ambos os valores estejam dentro do intervalo populacional.",
         "tag": "Intervalo individual",
         "open": {
           "p": "O que uma série de resultados basais do mesmo paciente acrescenta à referência populacional?",
@@ -44,7 +44,7 @@
         }
       },
       {
-        "t": "Interpretou calibração do método a partir dos dados da questão.",
+        "t": "Interpreta calibração do método: estabelecer a relação entre a resposta instrumental e a concentração do analito.",
         "tag": "Calibração do método",
         "open": {
           "p": "Qual é a finalidade de comparar o sinal da amostra com um calibrador de valor conhecido?",
@@ -100,7 +100,7 @@
         }
       },
       {
-        "t": "Interpretou risco já estabelecido a partir dos dados da questão.",
+        "t": "Interpreta risco já estabelecido: a doença aterosclerótica clínica já o coloca em prevenção secundária.",
         "tag": "Risco já estabelecido",
         "open": {
           "p": "Um adulto com infarto documentado solicita cálculo para saber se está em prevenção primária. Como interpretar o achado?",
@@ -115,7 +115,7 @@
     ],
     "7a3eb4cb": [
       {
-        "t": "Interpretou persistência da lesão a partir dos dados da questão.",
+        "t": "Interpreta persistência da lesão: confirmar persistência por ao menos três meses e considerar causas transitórias.",
         "tag": "Persistência da lesão",
         "open": {
           "p": "Um primeiro exame mostra albuminúria durante doença aguda. O que é necessário para caracterizar cronicidade?",
@@ -128,7 +128,7 @@
         }
       },
       {
-        "t": "Interpretou cilindro hemático a partir dos dados da questão.",
+        "t": "Interpreta cilindro hemático: cilindros hemáticos sustentam origem renal, particularmente glomerular.",
         "tag": "Cilindro hemático",
         "open": {
           "p": "Hemácias dismórficas acompanham moldes tubulares com hemácias em paciente com edema e proteinúria. Como interpretar o achado?",
@@ -143,7 +143,7 @@
     ],
     "874c68d2": [
       {
-        "t": "Interpretou confirmação em assintomático a partir dos dados da questão.",
+        "t": "Interpreta confirmação em assintomático: na ausência de hiperglicemia inequívoca, é necessário confirmar por novo resultado diagnóstico.",
         "tag": "Confirmação em assintomático",
         "open": {
           "p": "Em exame de rotina, a glicemia de jejum é 132 mg/dL e não há sintomas. Que etapa precede firmar o diagnóstico?",
@@ -156,7 +156,7 @@
         }
       },
       {
-        "t": "Interpretou dois resultados concordantes a partir dos dados da questão.",
+        "t": "Interpreta dois resultados concordantes: dois testes diagnósticos diferentes alterados podem fornecer confirmação.",
         "tag": "Dois resultados concordantes",
         "open": {
           "p": "Glicemia de jejum e HbA1c estão ambas acima dos pontos de corte na mesma coleta, sem interferentes. Como interpretar o achado?",
@@ -184,7 +184,7 @@
         }
       },
       {
-        "t": "Interpretou referência obstétrica a partir dos dados da questão.",
+        "t": "Interpreta referência obstétrica: os limites diagnósticos da gestação diferem dos usados em adultos não gestantes.",
         "tag": "Referência obstétrica",
         "open": {
           "p": "Por que a referência geral de jejum para adultos é insuficiente para interpretar glicemia de 98 mg/dL na gestante do caso?",
@@ -199,7 +199,7 @@
     ],
     "9665f50b": [
       {
-        "t": "Interpretou estabilidade da urina a partir dos dados da questão.",
+        "t": "Interpreta estabilidade da urina: os elementos do sedimento podem se degradar, prejudicando sua identificação e quantificação.",
         "tag": "Estabilidade da urina",
         "open": {
           "p": "O que pode ocorrer com células e cilindros após demora prolongada para analisar a amostra à temperatura ambiente?",
@@ -212,7 +212,7 @@
         }
       },
       {
-        "t": "Interpretou urina armazenada a partir dos dados da questão.",
+        "t": "Interpreta urina armazenada: o pH tende a aumentar e a glicose a diminuir, comprometendo a interpretação da amostra.",
         "tag": "Urina armazenada",
         "open": {
           "p": "Qual a direção esperada da alteração de pH e glicose no exemplo de urina mantida por horas à temperatura ambiente?",
@@ -240,7 +240,7 @@
         }
       },
       {
-        "t": "Interpretou diapedese leucocitária a partir dos dados da questão.",
+        "t": "Interpreta diapedese leucocitária: ela permite o recrutamento de células circulantes ao local da resposta.",
         "tag": "Diapedese leucocitária",
         "open": {
           "p": "Como se chama a passagem de leucócitos através da parede vascular em direção aos tecidos?",
@@ -255,7 +255,7 @@
     ],
     "4bd8e06a": [
       {
-        "t": "Interpretou volume corpuscular médio a partir dos dados da questão.",
+        "t": "Interpreta volume corpuscular médio: o VCM é calculado dividindo o hematócrito pela contagem em milhões e multiplicando por dez.",
         "tag": "Volume corpuscular médio",
         "open": {
           "p": "O hematócrito é 28% e há quatro milhões de hemácias por microlitro. Qual índice resulta em 70 fL?",
@@ -283,7 +283,7 @@
     ],
     "995b816e": [
       {
-        "t": "Interpretou elevação sobre basal a partir dos dados da questão.",
+        "t": "Interpreta elevação sobre basal: o valor dobrou em relação ao basal, preenchendo critério de lesão renal aguda apesar do número absoluto.",
         "tag": "Elevação sobre basal",
         "open": {
           "p": "A creatinina sobe de 0,5 para 1,0 mg/dL em três dias. Por que a faixa de referência pode enganar?",
@@ -311,7 +311,7 @@
     ],
     "463f4a0b": [
       {
-        "t": "Interpretou analisador hematológico a partir dos dados da questão.",
+        "t": "Interpreta analisador hematológico: essas propriedades permitem classificar inicialmente as células e sinalizar populações que exigem revisão.",
         "tag": "Analisador hematológico",
         "open": {
           "p": "Por que medidas de volume e características celulares ajudam a separar populações no hemograma automatizado?",
@@ -367,7 +367,7 @@
     ],
     "60e51ccf": [
       {
-        "t": "Interpretou geração de creatinina a partir dos dados da questão.",
+        "t": "Interpreta geração de creatinina: ela deriva do metabolismo de creatina e fosfocreatina e varia com a massa muscular.",
         "tag": "Geração de creatinina",
         "open": {
           "p": "De que depende a produção basal de creatinina no organismo?",
@@ -380,7 +380,7 @@
         }
       },
       {
-        "t": "Interpretou filtração de creatinina a partir dos dados da questão.",
+        "t": "Interpreta filtração de creatinina: predomina a filtração glomerular, com contribuição de secreção tubular.",
         "tag": "Filtração de creatinina",
         "open": {
           "p": "Quais processos renais participam da eliminação de creatinina?",
@@ -395,7 +395,7 @@
     ],
     "c9d87460": [
       {
-        "t": "Interpretou elevação sobre basal a partir dos dados da questão.",
+        "t": "Interpreta elevação sobre basal: o valor dobrou em relação ao basal, preenchendo critério de lesão renal aguda apesar do número absoluto.",
         "tag": "Elevação sobre basal",
         "open": {
           "p": "A creatinina sobe de 0,5 para 1,0 mg/dL em três dias. Por que a faixa de referência pode enganar?",
@@ -408,7 +408,7 @@
         }
       },
       {
-        "t": "Interpretou filtração de creatinina a partir dos dados da questão.",
+        "t": "Interpreta filtração de creatinina: predomina a filtração glomerular, com contribuição de secreção tubular.",
         "tag": "Filtração de creatinina",
         "open": {
           "p": "Quais processos renais participam da eliminação de creatinina?",
@@ -423,7 +423,7 @@
     ],
     "c4ce781b": [
       {
-        "t": "Interpretou mudança de referência a partir dos dados da questão.",
+        "t": "Interpreta mudança de referência: a variação biológica intraindividual e a imprecisão analítica contribuem para o valor de mudança de referência.",
         "tag": "Mudança de referência",
         "open": {
           "p": "Que componentes entram na avaliação da diferença esperada entre duas medidas de uma pessoa estável?",
@@ -436,7 +436,7 @@
         }
       },
       {
-        "t": "Interpretou intervalo individual a partir dos dados da questão.",
+        "t": "Interpreta intervalo individual: ajuda a identificar mudanças relevantes para aquela pessoa, mesmo que ambos os valores estejam dentro do intervalo populacional.",
         "tag": "Intervalo individual",
         "open": {
           "p": "O que uma série de resultados basais do mesmo paciente acrescenta à referência populacional?",
@@ -464,7 +464,7 @@
         }
       },
       {
-        "t": "Interpretou colesterol não HDL a partir dos dados da questão.",
+        "t": "Interpreta colesterol não HDL: o não HDL agrega o colesterol presente nas lipoproteínas aterogênicas.",
         "tag": "Colesterol não HDL",
         "open": {
           "p": "No mesmo perfil, que medida corresponde ao colesterol total menos o HDL?",
@@ -492,7 +492,7 @@
         }
       },
       {
-        "t": "Interpretou persistência da lesão a partir dos dados da questão.",
+        "t": "Interpreta persistência da lesão: confirmar persistência por ao menos três meses e considerar causas transitórias.",
         "tag": "Persistência da lesão",
         "open": {
           "p": "Um primeiro exame mostra albuminúria durante doença aguda. O que é necessário para caracterizar cronicidade?",
@@ -507,7 +507,7 @@
     ],
     "dd61c7f5": [
       {
-        "t": "Interpretou linfócitos reativos a partir dos dados da questão.",
+        "t": "Interpreta linfócitos reativos: podem representar resposta linfocitária reativa.",
         "tag": "Linfócitos reativos",
         "open": {
           "p": "Como interpretar linfócitos atípicos em um hemograma com linfocitose e síndrome viral aguda?",
@@ -520,7 +520,7 @@
         }
       },
       {
-        "t": "Interpretou interpretação absoluta a partir dos dados da questão.",
+        "t": "Interpreta interpretação absoluta: multiplicar a fração pelo total permite conhecer a contagem absoluta da série.",
         "tag": "Interpretação absoluta",
         "open": {
           "p": "A porcentagem de neutrófilos parece alta, mas o total de leucócitos está muito reduzido. Que cálculo é necessário?",
@@ -548,7 +548,7 @@
         }
       },
       {
-        "t": "Interpretou neutropenia grave a partir dos dados da questão.",
+        "t": "Interpreta neutropenia grave: a contagem absoluta é 360 por microlitro, abaixo de 500, com alto risco infeccioso.",
         "tag": "Neutropenia grave",
         "open": {
           "p": "Há 1.200 leucócitos por microlitro e 30% são neutrófilos totais. Qual interpretação importa em paciente febril?",
@@ -563,7 +563,7 @@
     ],
     "e6a814b1": [
       {
-        "t": "Interpretou calibração do método a partir dos dados da questão.",
+        "t": "Interpreta calibração do método: estabelecer a relação entre a resposta instrumental e a concentração do analito.",
         "tag": "Calibração do método",
         "open": {
           "p": "Qual é a finalidade de comparar o sinal da amostra com um calibrador de valor conhecido?",
@@ -576,7 +576,7 @@
         }
       },
       {
-        "t": "Interpretou mudança de referência a partir dos dados da questão.",
+        "t": "Interpreta mudança de referência: a variação biológica intraindividual e a imprecisão analítica contribuem para o valor de mudança de referência.",
         "tag": "Mudança de referência",
         "open": {
           "p": "Que componentes entram na avaliação da diferença esperada entre duas medidas de uma pessoa estável?",
@@ -647,7 +647,7 @@
     ],
     "2ed50f43": [
       {
-        "t": "Interpretou desvio à esquerda a partir dos dados da questão.",
+        "t": "Interpreta desvio à esquerda: a liberação de formas jovens revela resposta granulocítica.",
         "tag": "Desvio à esquerda",
         "open": {
           "p": "Febre acompanha neutrofilia com aumento de bastonetes e metamielócitos. Como interpretar o achado?",
@@ -660,7 +660,7 @@
         }
       },
       {
-        "t": "Interpretou reserva granulocítica a partir dos dados da questão.",
+        "t": "Interpreta reserva granulocítica: a demanda mobiliza a reserva medular e libera formas jovens na circulação.",
         "tag": "Reserva granulocítica",
         "open": {
           "p": "Por que aparecem bastonetes e ocasionalmente metamielócitos na resposta a uma infecção aguda?",
@@ -675,7 +675,7 @@
     ],
     "fc11fcc6": [
       {
-        "t": "Interpretou linfócitos reativos a partir dos dados da questão.",
+        "t": "Interpreta linfócitos reativos: podem representar resposta linfocitária reativa.",
         "tag": "Linfócitos reativos",
         "open": {
           "p": "Como interpretar linfócitos atípicos em um hemograma com linfocitose e síndrome viral aguda?",
@@ -688,7 +688,7 @@
         }
       },
       {
-        "t": "Interpretou interpretação absoluta a partir dos dados da questão.",
+        "t": "Interpreta interpretação absoluta: multiplicar a fração pelo total permite conhecer a contagem absoluta da série.",
         "tag": "Interpretação absoluta",
         "open": {
           "p": "A porcentagem de neutrófilos parece alta, mas o total de leucócitos está muito reduzido. Que cálculo é necessário?",
@@ -703,7 +703,7 @@
     ],
     "389b0038": [
       {
-        "t": "Interpretou intervalo de referência a partir dos dados da questão.",
+        "t": "Interpreta intervalo de referência: uma parcela dos saudáveis fica fora por construção, logo o limite isolado não define doença.",
         "tag": "Intervalo de referência",
         "open": {
           "p": "O laudo usa os 95% centrais dos resultados de uma população saudável. Como interpretar um valor discretamente fora?",
@@ -716,7 +716,7 @@
         }
       },
       {
-        "t": "Interpretou solicitação orientada a partir dos dados da questão.",
+        "t": "Interpreta solicitação orientada: o teste responde a uma pergunta clínica e deve contribuir para uma decisão.",
         "tag": "Solicitação orientada",
         "open": {
           "p": "Antes de selecionar exames, a médica formula uma hipótese a partir da anamnese e do exame físico. Como interpretar o achado?",
@@ -731,7 +731,7 @@
     ],
     "8e2bf9f2": [
       {
-        "t": "Interpretou variação da CK a partir dos dados da questão.",
+        "t": "Interpreta variação da CK: a diferença pode decorrer da variabilidade esperada e deve ser integrada ao contexto.",
         "tag": "Variação da CK",
         "open": {
           "p": "Na questão, a CK tem valor de mudança de referência de 53,9%. Uma variação de 40% supera esse limite?",
@@ -744,7 +744,7 @@
         }
       },
       {
-        "t": "Interpretou mudança de referência a partir dos dados da questão.",
+        "t": "Interpreta mudança de referência: a variação biológica intraindividual e a imprecisão analítica contribuem para o valor de mudança de referência.",
         "tag": "Mudança de referência",
         "open": {
           "p": "Que componentes entram na avaliação da diferença esperada entre duas medidas de uma pessoa estável?",
@@ -759,7 +759,7 @@
     ],
     "9d4f1dd7": [
       {
-        "t": "Interpretou volume corpuscular médio a partir dos dados da questão.",
+        "t": "Interpreta volume corpuscular médio: o VCM é calculado dividindo o hematócrito pela contagem em milhões e multiplicando por dez.",
         "tag": "Volume corpuscular médio",
         "open": {
           "p": "O hematócrito é 28% e há quatro milhões de hemácias por microlitro. Qual índice resulta em 70 fL?",
@@ -787,7 +787,7 @@
     ],
     "f2a8bdfc": [
       {
-        "t": "Interpretou neutropenia leve a partir dos dados da questão.",
+        "t": "Interpreta neutropenia leve: sintomas, fármacos, contagens prévias e controle do hemograma orientam a avaliação.",
         "tag": "Neutropenia leve",
         "open": {
           "p": "Um adulto estável apresenta 1.300 neutrófilos por microlitro, sem febre. Como classificar e acompanhar o achado no caso?",
@@ -800,7 +800,7 @@
         }
       },
       {
-        "t": "Interpretou interpretação absoluta a partir dos dados da questão.",
+        "t": "Interpreta interpretação absoluta: multiplicar a fração pelo total permite conhecer a contagem absoluta da série.",
         "tag": "Interpretação absoluta",
         "open": {
           "p": "A porcentagem de neutrófilos parece alta, mas o total de leucócitos está muito reduzido. Que cálculo é necessário?",
@@ -815,7 +815,7 @@
     ],
     "d5af9449": [
       {
-        "t": "Interpretou predição após positivo a partir dos dados da questão.",
+        "t": "Interpreta predição após positivo: na população com maior prevalência, aumenta a proporção de verdadeiros positivos entre os reagentes.",
         "tag": "Predição após positivo",
         "open": {
           "p": "Uma região endêmica e outra de baixa prevalência aplicam o mesmo teste. Onde um positivo tende a ser mais confiável?",
@@ -856,7 +856,7 @@
         }
       },
       {
-        "t": "Interpretou estimativa por cistatina a partir dos dados da questão.",
+        "t": "Interpreta estimativa por cistatina: a cistatina C sofre menor influência direta da massa muscular.",
         "tag": "Estimativa por cistatina",
         "open": {
           "p": "Em paciente com pouca massa muscular, deseja-se complementar a estimativa baseada em creatinina. Como interpretar o achado?",
@@ -871,7 +871,7 @@
     ],
     "e0af31a6": [
       {
-        "t": "Interpretou painel de rastreio a partir dos dados da questão.",
+        "t": "Interpreta painel de rastreio: aproximadamente 64%, pois 1 − 0,95²⁰ ≈ 0,64.",
         "tag": "Painel de rastreio",
         "open": {
           "p": "Com vinte exames independentes cujos intervalos abrangem 95% dos saudáveis, qual a chance de ao menos um ficar fora?",
@@ -884,7 +884,7 @@
         }
       },
       {
-        "t": "Interpretou intervalo de referência a partir dos dados da questão.",
+        "t": "Interpreta intervalo de referência: uma parcela dos saudáveis fica fora por construção, logo o limite isolado não define doença.",
         "tag": "Intervalo de referência",
         "open": {
           "p": "O laudo usa os 95% centrais dos resultados de uma população saudável. Como interpretar um valor discretamente fora?",
@@ -912,7 +912,7 @@
         }
       },
       {
-        "t": "Interpretou persistência da lesão a partir dos dados da questão.",
+        "t": "Interpreta persistência da lesão: confirmar persistência por ao menos três meses e considerar causas transitórias.",
         "tag": "Persistência da lesão",
         "open": {
           "p": "Um primeiro exame mostra albuminúria durante doença aguda. O que é necessário para caracterizar cronicidade?",
@@ -927,7 +927,7 @@
     ],
     "b4ab7e25": [
       {
-        "t": "Interpretou colesterol não HDL a partir dos dados da questão.",
+        "t": "Interpreta colesterol não HDL: o não HDL agrega o colesterol presente nas lipoproteínas aterogênicas.",
         "tag": "Colesterol não HDL",
         "open": {
           "p": "No mesmo perfil, que medida corresponde ao colesterol total menos o HDL?",
@@ -940,7 +940,7 @@
         }
       },
       {
-        "t": "Interpretou contagem por ApoB a partir dos dados da questão.",
+        "t": "Interpreta contagem por ApoB: a ApoB estima o número de partículas aterogênicas, enquanto LDL-C mede o colesterol transportado.",
         "tag": "Contagem por ApoB",
         "open": {
           "p": "Um paciente com triglicerídeos altos apresenta LDL-C aparentemente aceitável. Qual medida investiga discordância no número de partículas?",
@@ -968,7 +968,7 @@
         }
       },
       {
-        "t": "Interpretou estimativa por cistatina a partir dos dados da questão.",
+        "t": "Interpreta estimativa por cistatina: a cistatina C sofre menor influência direta da massa muscular.",
         "tag": "Estimativa por cistatina",
         "open": {
           "p": "Em paciente com pouca massa muscular, deseja-se complementar a estimativa baseada em creatinina. Como interpretar o achado?",
@@ -983,7 +983,7 @@
     ],
     "fb1a8fe1": [
       {
-        "t": "Interpretou assincronia maturativa a partir dos dados da questão.",
+        "t": "Interpreta assincronia maturativa: o defeito de síntese de DNA atrasa divisão e maturação do núcleo.",
         "tag": "Assincronia maturativa",
         "open": {
           "p": "A falta de B12 ou folato compromete a maturação nuclear mais que a citoplasmática. O que explica a megaloblastose?",
@@ -1024,7 +1024,7 @@
         }
       },
       {
-        "t": "Interpretou saturação da transferrina a partir dos dados da questão.",
+        "t": "Interpreta saturação da transferrina: a saturação relaciona o ferro circulante à capacidade total de ligação.",
         "tag": "Saturação da transferrina",
         "open": {
           "p": "Deseja-se estimar que fração dos sítios disponíveis na transferrina transporta ferro. Que índice consultar?",
@@ -1080,7 +1080,7 @@
         }
       },
       {
-        "t": "Interpretou predição após positivo a partir dos dados da questão.",
+        "t": "Interpreta predição após positivo: na população com maior prevalência, aumenta a proporção de verdadeiros positivos entre os reagentes.",
         "tag": "Predição após positivo",
         "open": {
           "p": "Uma região endêmica e outra de baixa prevalência aplicam o mesmo teste. Onde um positivo tende a ser mais confiável?",
@@ -1108,7 +1108,7 @@
         }
       },
       {
-        "t": "Interpretou estimativa por cistatina a partir dos dados da questão.",
+        "t": "Interpreta estimativa por cistatina: a cistatina C sofre menor influência direta da massa muscular.",
         "tag": "Estimativa por cistatina",
         "open": {
           "p": "Em paciente com pouca massa muscular, deseja-se complementar a estimativa baseada em creatinina. Como interpretar o achado?",
@@ -1192,7 +1192,7 @@
         }
       },
       {
-        "t": "Interpretou janela sorológica a partir dos dados da questão.",
+        "t": "Interpreta janela sorológica: pode ainda não ter ocorrido produção detectável de anticorpos.",
         "tag": "Janela sorológica",
         "open": {
           "p": "Uma IgM é negativa no segundo dia de febre. Por que isso não exclui a hipótese?",
@@ -1207,7 +1207,7 @@
     ],
     "38effc5f": [
       {
-        "t": "Interpretou persistência do HBsAg a partir dos dados da questão.",
+        "t": "Interpreta persistência do HBsAg: a persistência estabelece infecção crônica por HBV; atividade depende de outros marcadores.",
         "tag": "Persistência do HBsAg",
         "open": {
           "p": "O antígeno de superfície continua detectável por mais de seis meses. Que classificação temporal é sustentada?",
@@ -1220,7 +1220,7 @@
         }
       },
       {
-        "t": "Interpretou replicação do HBV a partir dos dados da questão.",
+        "t": "Interpreta replicação do HBV: o HBV-DNA auxilia a avaliar replicação e atividade, junto à ALT e aos demais dados clínicos.",
         "tag": "Replicação do HBV",
         "open": {
           "p": "No HBsAg persistente com ALT aumentada, que exame quantifica replicação viral?",
@@ -1263,7 +1263,7 @@
     ],
     "b3286d41": [
       {
-        "t": "Interpretou confirmação laboratorial a partir dos dados da questão.",
+        "t": "Interpreta confirmação laboratorial: é necessária a sequência de confirmação prevista para o método utilizado antes de emitir conclusão definitiva.",
         "tag": "Confirmação laboratorial",
         "open": {
           "p": "Um único imunoensaio reagente chega ao consultório sem resultado complementar. Qual é o limite dessa informação?",
@@ -1304,7 +1304,7 @@
         }
       },
       {
-        "t": "Interpretou lesão miocárdica crônica a partir dos dados da questão.",
+        "t": "Interpreta lesão miocárdica crônica: elevação persistente indica lesão miocárdica.",
         "tag": "Lesão miocárdica crônica",
         "open": {
           "p": "Em pessoa com DRC estável, a troponina permanece elevada sem variação significativa ou sinais de isquemia. Como interpretar o achado?",
@@ -1319,7 +1319,7 @@
     ],
     "1d2e8185": [
       {
-        "t": "Interpretou entrada EULAR/ACR a partir dos dados da questão.",
+        "t": "Interpreta entrada EULAR/ACR: pelo menos 1:80, documentado ao menos uma vez, ou teste equivalente positivo.",
         "tag": "Entrada EULAR/ACR",
         "open": {
           "p": "Qual título do FAN por imunofluorescência em HEp-2 atende ao critério de entrada EULAR/ACR 2019 para classificação de lúpus?",
@@ -1332,7 +1332,7 @@
         }
       },
       {
-        "t": "Interpretou triagem pelo FAN a partir dos dados da questão.",
+        "t": "Interpreta triagem pelo FAN: ele é frequente no lúpus e também ocorre em outras condições e em pessoas saudáveis.",
         "tag": "Triagem pelo FAN",
         "open": {
           "p": "Na suspeita de lúpus, por que o FAN tem valor como teste sensível, mas exige correlação clínica?",
@@ -1360,7 +1360,7 @@
         }
       },
       {
-        "t": "Interpretou tolerância periférica a partir dos dados da questão.",
+        "t": "Interpreta tolerância periférica: esses mecanismos controlam a autorreatividade que escapou da seleção central.",
         "tag": "Tolerância periférica",
         "open": {
           "p": "Um clone autorreativo maduro é contido por anergia e por células T reguladoras fora dos órgãos primários. Como interpretar o achado?",
@@ -1403,7 +1403,7 @@
     ],
     "fef7107f": [
       {
-        "t": "Interpretou datação da hepatite a partir dos dados da questão.",
+        "t": "Interpreta datação da hepatite: a sorologia indica exposição e deve ser integrada à história, a resultados prévios e à pesquisa de RNA.",
         "tag": "Datação da hepatite",
         "open": {
           "p": "O anti-HCV reagente permite datar a aquisição da infecção em quem nunca foi testado?",
@@ -1431,7 +1431,7 @@
     ],
     "2ca67b50": [
       {
-        "t": "Interpretou teste treponêmico a partir dos dados da questão.",
+        "t": "Interpreta teste treponêmico: anticorpos treponêmicos podem persistir após tratamento e não servem isoladamente para monitorar resposta.",
         "tag": "Teste treponêmico",
         "open": {
           "p": "Uma pessoa tratada adequadamente mantém teste treponêmico reagente. O que esse resultado documenta?",
@@ -1444,7 +1444,7 @@
         }
       },
       {
-        "t": "Interpretou queda de títulos a partir dos dados da questão.",
+        "t": "Interpreta queda de títulos: a queda é de duas diluições, equivalente a redução de quatro vezes.",
         "tag": "Queda de títulos",
         "open": {
           "p": "O VDRL passa de 1:32 para 1:8. Qual a magnitude da variação?",
@@ -1459,7 +1459,7 @@
     ],
     "bcbb5b3c": [
       {
-        "t": "Interpretou anticorpo anti-CCP a partir dos dados da questão.",
+        "t": "Interpreta anticorpo anti-CCP: anti-CCP positivo aumenta a probabilidade de artrite reumatoide no contexto compatível.",
         "tag": "Anticorpo anti-CCP",
         "open": {
           "p": "Há sinovite persistente de pequenas articulações e FR negativo. Que marcador mais específico pode apoiar a hipótese?",
@@ -1472,7 +1472,7 @@
         }
       },
       {
-        "t": "Interpretou fator reumatoide a partir dos dados da questão.",
+        "t": "Interpreta fator reumatoide: o anticorpo também ocorre em infecções, outras doenças e indivíduos saudáveis.",
         "tag": "Fator reumatoide",
         "open": {
           "p": "O fator reumatoide está positivo em pessoa sem sinovite. Por que esse achado isolado não confirma artrite reumatoide?",
@@ -1487,7 +1487,7 @@
     ],
     "420d7905": [
       {
-        "t": "Interpretou lesão hepatocelular a partir dos dados da questão.",
+        "t": "Interpreta lesão hepatocelular: as aminotransferases indicam lesão celular e não medem diretamente capacidade de síntese.",
         "tag": "Lesão hepatocelular",
         "open": {
           "p": "AST e ALT estão muito elevadas. Qual aspecto do hepatócito esses marcadores informam diretamente?",
@@ -1500,7 +1500,7 @@
         }
       },
       {
-        "t": "Interpretou reserva de síntese a partir dos dados da questão.",
+        "t": "Interpreta reserva de síntese: albumina e fatores de coagulação são produzidos no fígado, com diferenças de meia-vida.",
         "tag": "Reserva de síntese",
         "open": {
           "p": "O médico solicita albumina e TP/INR para complementar o perfil enzimático. Que função está sendo examinada?",
@@ -1528,7 +1528,7 @@
         }
       },
       {
-        "t": "Interpretou compensação clínica a partir dos dados da questão.",
+        "t": "Interpreta compensação clínica: a velocidade da perda e a repercussão clínica pesam na decisão de transfundir.",
         "tag": "Compensação clínica",
         "open": {
           "p": "Dois pacientes têm a mesma hemoglobina, mas um sangra rapidamente e o outro tem anemia estável há meses. Como interpretar o achado?",
@@ -1543,7 +1543,7 @@
     ],
     "cc3530bb": [
       {
-        "t": "Interpretou quarta geração a partir dos dados da questão.",
+        "t": "Interpreta quarta geração: a detecção de antígeno encurta a janela em relação a testes que pesquisam apenas anticorpos.",
         "tag": "Quarta geração",
         "open": {
           "p": "Um ensaio inclui p24 e anticorpos anti-HIV-1/2. Qual benefício resulta dessa combinação?",
@@ -1571,7 +1571,7 @@
     ],
     "265f0e5b": [
       {
-        "t": "Interpretou antígeno NS1 a partir dos dados da questão.",
+        "t": "Interpreta antígeno NS1: o antígeno NS1 é alvo de teste direto nos primeiros dias.",
         "tag": "Antígeno NS1",
         "open": {
           "p": "No terceiro dia de síndrome compatível com dengue, qual proteína detectável pode apoiar confirmação precoce?",
@@ -1584,7 +1584,7 @@
         }
       },
       {
-        "t": "Interpretou sorologia mais tardia a partir dos dados da questão.",
+        "t": "Interpreta sorologia mais tardia: a IgM costuma ganhar utilidade após os primeiros dias, devendo ser interpretada no contexto.",
         "tag": "Sorologia mais tardia",
         "open": {
           "p": "No sétimo dia de sintomas, qual classe de anticorpo pode apoiar o diagnóstico recente conforme o protocolo da aula?",
@@ -1599,7 +1599,7 @@
     ],
     "ad5d09b3": [
       {
-        "t": "Interpretou PCR e complemento a partir dos dados da questão.",
+        "t": "Interpreta PCR e complemento: ao reconhecer determinados ligantes, a PCR pode participar da ativação do complemento.",
         "tag": "PCR e complemento",
         "open": {
           "p": "Além de marcar inflamação, que função imune a proteína C reativa pode exercer?",
@@ -1612,7 +1612,7 @@
         }
       },
       {
-        "t": "Interpretou sinalização por IL-6 a partir dos dados da questão.",
+        "t": "Interpreta sinalização por IL-6: a IL-6 estimula a produção de PCR e de outras proteínas positivas de fase aguda.",
         "tag": "Sinalização por IL-6",
         "open": {
           "p": "Que citocina participa da comunicação entre o foco de inflamação e a síntese hepática de proteínas de fase aguda?",
@@ -1640,7 +1640,7 @@
         }
       },
       {
-        "t": "Interpretou colesterol não HDL a partir dos dados da questão.",
+        "t": "Interpreta colesterol não HDL: o não HDL agrega o colesterol presente nas lipoproteínas aterogênicas.",
         "tag": "Colesterol não HDL",
         "open": {
           "p": "No mesmo perfil, que medida corresponde ao colesterol total menos o HDL?",
@@ -1668,7 +1668,7 @@
         }
       },
       {
-        "t": "Interpretou monitoramento virológico a partir dos dados da questão.",
+        "t": "Interpreta monitoramento virológico: a carga viral quantifica RNA circulante e monitora resposta ao tratamento.",
         "tag": "Monitoramento virológico",
         "open": {
           "p": "Após iniciar terapia antirretroviral, qual medida acompanha a queda da replicação viral?",
@@ -1683,7 +1683,7 @@
     ],
     "d45d2fb": [
       {
-        "t": "Interpretou esterase leucocitária a partir dos dados da questão.",
+        "t": "Interpreta esterase leucocitária: a esterase indica piúria, mas não confirma infecção isoladamente.",
         "tag": "Esterase leucocitária",
         "open": {
           "p": "A fita aponta atividade enzimática compatível com leucócitos no trato urinário. Como interpretar o achado?",
@@ -1696,7 +1696,7 @@
         }
       },
       {
-        "t": "Interpretou nitrito urinário a partir dos dados da questão.",
+        "t": "Interpreta nitrito urinário: alguns agentes não convertem nitrato em nitrito e o resultado também depende do tempo na bexiga.",
         "tag": "Nitrito urinário",
         "open": {
           "p": "Uma paciente com disúria tem teste de nitrito negativo. Por que isso não basta para afastar infecção?",
@@ -1724,7 +1724,7 @@
         }
       },
       {
-        "t": "Interpretou protocolo de troponina a partir dos dados da questão.",
+        "t": "Interpreta protocolo de troponina: ensaios de alta sensibilidade detectam mudanças mais precoces.",
         "tag": "Protocolo de troponina",
         "open": {
           "p": "Por que o intervalo das coletas de troponina deve considerar o ensaio utilizado?",
@@ -1739,7 +1739,7 @@
     ],
     "e888a98d": [
       {
-        "t": "Interpretou padronização da leitura a partir dos dados da questão.",
+        "t": "Interpreta padronização da leitura: critérios uniformes reduzem variação entre observadores e permitem comparar resultados de diferentes serviços.",
         "tag": "Padronização da leitura",
         "open": {
           "p": "Por que a microscopia diagnóstica precisa de critérios documentados de leitura e liberação?",
@@ -1767,7 +1767,7 @@
     ],
     "c29d9d23": [
       {
-        "t": "Interpretou diplococos intracelulares a partir dos dados da questão.",
+        "t": "Interpreta diplococos intracelulares: a morfologia e o sítio favorecem infecção gonocócica.",
         "tag": "Diplococos intracelulares",
         "open": {
           "p": "Em corrimento uretral típico, observam-se diplococos Gram-negativos em neutrófilos. Qual hipótese deve ser investigada?",
@@ -1808,7 +1808,7 @@
         }
       },
       {
-        "t": "Interpretou limitação da cultura a partir dos dados da questão.",
+        "t": "Interpreta limitação da cultura: mycobacterium leprae não é recuperado em meios de cultura convencionais.",
         "tag": "Limitação da cultura",
         "open": {
           "p": "Por que a cultura bacteriana convencional não é o exame usado para confirmar hanseníase?",
@@ -1823,7 +1823,7 @@
     ],
     "b4fb37d5": [
       {
-        "t": "Interpretou positivo incidental a partir dos dados da questão.",
+        "t": "Interpreta positivo incidental: a baixa probabilidade pré-teste diminui o valor preditivo positivo do achado.",
         "tag": "Positivo incidental",
         "open": {
           "p": "Uma pessoa assintomática pede painel extenso e recebe FAN positivo em baixo título. Como interpretar o achado?",
@@ -1836,7 +1836,7 @@
         }
       },
       {
-        "t": "Interpretou fator reumatoide a partir dos dados da questão.",
+        "t": "Interpreta fator reumatoide: o anticorpo também ocorre em infecções, outras doenças e indivíduos saudáveis.",
         "tag": "Fator reumatoide",
         "open": {
           "p": "O fator reumatoide está positivo em pessoa sem sinovite. Por que esse achado isolado não confirma artrite reumatoide?",
@@ -1851,7 +1851,7 @@
     ],
     "f9b1d666": [
       {
-        "t": "Interpretou monitoramento pelo VDRL a partir dos dados da questão.",
+        "t": "Interpreta monitoramento pelo VDRL: títulos de testes não treponêmicos, como VDRL, são comparados com valores anteriores.",
         "tag": "Monitoramento pelo VDRL",
         "open": {
           "p": "Qual exame permite seguir quantitativamente a resposta ao tratamento da sífilis ao longo do tempo?",
@@ -1864,7 +1864,7 @@
         }
       },
       {
-        "t": "Interpretou queda de títulos a partir dos dados da questão.",
+        "t": "Interpreta queda de títulos: a queda é de duas diluições, equivalente a redução de quatro vezes.",
         "tag": "Queda de títulos",
         "open": {
           "p": "O VDRL passa de 1:32 para 1:8. Qual a magnitude da variação?",
@@ -1892,7 +1892,7 @@
         }
       },
       {
-        "t": "Interpretou interpretação absoluta a partir dos dados da questão.",
+        "t": "Interpreta interpretação absoluta: multiplicar a fração pelo total permite conhecer a contagem absoluta da série.",
         "tag": "Interpretação absoluta",
         "open": {
           "p": "A porcentagem de neutrófilos parece alta, mas o total de leucócitos está muito reduzido. Que cálculo é necessário?",
@@ -1920,7 +1920,7 @@
         }
       },
       {
-        "t": "Interpretou datação da hepatite a partir dos dados da questão.",
+        "t": "Interpreta datação da hepatite: a sorologia indica exposição e deve ser integrada à história, a resultados prévios e à pesquisa de RNA.",
         "tag": "Datação da hepatite",
         "open": {
           "p": "O anti-HCV reagente permite datar a aquisição da infecção em quem nunca foi testado?",
@@ -1935,7 +1935,7 @@
     ],
     "aaa48ccf": [
       {
-        "t": "Interpretou sífilis oral a partir dos dados da questão.",
+        "t": "Interpreta sífilis oral: treponemas comensais orais podem ser confundidos com o agente.",
         "tag": "Sífilis oral",
         "open": {
           "p": "Por que a microscopia de campo escuro de uma lesão oral pode ter baixa especificidade para sífilis?",
@@ -1948,7 +1948,7 @@
         }
       },
       {
-        "t": "Interpretou teste treponêmico a partir dos dados da questão.",
+        "t": "Interpreta teste treponêmico: anticorpos treponêmicos podem persistir após tratamento e não servem isoladamente para monitorar resposta.",
         "tag": "Teste treponêmico",
         "open": {
           "p": "Uma pessoa tratada adequadamente mantém teste treponêmico reagente. O que esse resultado documenta?",
@@ -1963,7 +1963,7 @@
     ],
     "70ef0a4c": [
       {
-        "t": "Interpretou persistência da lesão a partir dos dados da questão.",
+        "t": "Interpreta persistência da lesão: confirmar persistência por ao menos três meses e considerar causas transitórias.",
         "tag": "Persistência da lesão",
         "open": {
           "p": "Um primeiro exame mostra albuminúria durante doença aguda. O que é necessário para caracterizar cronicidade?",
@@ -1976,7 +1976,7 @@
         }
       },
       {
-        "t": "Interpretou cilindro hialino a partir dos dados da questão.",
+        "t": "Interpreta cilindro hialino: pequena quantidade de cilindros hialinos pode ocorrer sem doença estrutural renal.",
         "tag": "Cilindro hialino",
         "open": {
           "p": "Em indivíduo hígido desidratado, aparecem raros cilindros transparentes sem células. Como interpretar o achado?",
@@ -1991,7 +1991,7 @@
     ],
     "2118ce59": [
       {
-        "t": "Interpretou razão de ritis a partir dos dados da questão.",
+        "t": "Interpreta razão de ritis: a ALT predomina e a razão AST/ALT é aproximadamente 0,76.",
         "tag": "Razão de Ritis",
         "open": {
           "p": "Se AST é 520 e ALT é 680 U/L, qual enzima predomina e qual é a razão aproximada?",
@@ -2004,7 +2004,7 @@
         }
       },
       {
-        "t": "Interpretou lesão hepatocelular a partir dos dados da questão.",
+        "t": "Interpreta lesão hepatocelular: as aminotransferases indicam lesão celular e não medem diretamente capacidade de síntese.",
         "tag": "Lesão hepatocelular",
         "open": {
           "p": "AST e ALT estão muito elevadas. Qual aspecto do hepatócito esses marcadores informam diretamente?",
@@ -2047,7 +2047,7 @@
     ],
     "3a5be348": [
       {
-        "t": "Interpretou anticorpo anti-CCP a partir dos dados da questão.",
+        "t": "Interpreta anticorpo anti-CCP: anti-CCP positivo aumenta a probabilidade de artrite reumatoide no contexto compatível.",
         "tag": "Anticorpo anti-CCP",
         "open": {
           "p": "Há sinovite persistente de pequenas articulações e FR negativo. Que marcador mais específico pode apoiar a hipótese?",
@@ -2060,7 +2060,7 @@
         }
       },
       {
-        "t": "Interpretou fator reumatoide a partir dos dados da questão.",
+        "t": "Interpreta fator reumatoide: o anticorpo também ocorre em infecções, outras doenças e indivíduos saudáveis.",
         "tag": "Fator reumatoide",
         "open": {
           "p": "O fator reumatoide está positivo em pessoa sem sinovite. Por que esse achado isolado não confirma artrite reumatoide?",
@@ -2075,7 +2075,7 @@
     ],
     "f9b34ea6": [
       {
-        "t": "Interpretou datação da hepatite a partir dos dados da questão.",
+        "t": "Interpreta datação da hepatite: a sorologia indica exposição e deve ser integrada à história, a resultados prévios e à pesquisa de RNA.",
         "tag": "Datação da hepatite",
         "open": {
           "p": "O anti-HCV reagente permite datar a aquisição da infecção em quem nunca foi testado?",
@@ -2116,7 +2116,7 @@
         }
       },
       {
-        "t": "Interpretou tempo da HbA1c a partir dos dados da questão.",
+        "t": "Interpreta tempo da HbA1c: a glicação integra a exposição das últimas semanas a meses.",
         "tag": "Tempo da HbA1c",
         "open": {
           "p": "Por que a HbA1c obtida uma semana após mudar o tratamento ainda reflete em grande parte o período anterior?",
@@ -2131,7 +2131,7 @@
     ],
     "ee42aeb2": [
       {
-        "t": "Interpretou cilindro hialino a partir dos dados da questão.",
+        "t": "Interpreta cilindro hialino: pequena quantidade de cilindros hialinos pode ocorrer sem doença estrutural renal.",
         "tag": "Cilindro hialino",
         "open": {
           "p": "Em indivíduo hígido desidratado, aparecem raros cilindros transparentes sem células. Como interpretar o achado?",
@@ -2144,7 +2144,7 @@
         }
       },
       {
-        "t": "Interpretou cilindro hemático a partir dos dados da questão.",
+        "t": "Interpreta cilindro hemático: cilindros hemáticos sustentam origem renal, particularmente glomerular.",
         "tag": "Cilindro hemático",
         "open": {
           "p": "Hemácias dismórficas acompanham moldes tubulares com hemácias em paciente com edema e proteinúria. Como interpretar o achado?",
@@ -2159,7 +2159,7 @@
     ],
     "3ee66c95": [
       {
-        "t": "Interpretou persistência do HBsAg a partir dos dados da questão.",
+        "t": "Interpreta persistência do HBsAg: a persistência estabelece infecção crônica por HBV; atividade depende de outros marcadores.",
         "tag": "Persistência do HBsAg",
         "open": {
           "p": "O antígeno de superfície continua detectável por mais de seis meses. Que classificação temporal é sustentada?",
@@ -2172,7 +2172,7 @@
         }
       },
       {
-        "t": "Interpretou replicação do HBV a partir dos dados da questão.",
+        "t": "Interpreta replicação do HBV: o HBV-DNA auxilia a avaliar replicação e atividade, junto à ALT e aos demais dados clínicos.",
         "tag": "Replicação do HBV",
         "open": {
           "p": "No HBsAg persistente com ALT aumentada, que exame quantifica replicação viral?",
@@ -2187,7 +2187,7 @@
     ],
     "3c611853": [
       {
-        "t": "Interpretou imunidade após infecção a partir dos dados da questão.",
+        "t": "Interpreta imunidade após infecção: indica contato natural prévio com HBV, com perfil de infecção resolvida.",
         "tag": "Imunidade após infecção",
         "open": {
           "p": "HBsAg é negativo, mas anti-HBc total e anti-HBs são positivos. Qual é o significado da presença de anti-HBc?",
@@ -2200,7 +2200,7 @@
         }
       },
       {
-        "t": "Interpretou imunidade vacinal a partir dos dados da questão.",
+        "t": "Interpreta imunidade vacinal: a vacinação induz anti-HBs sem anticorpo contra o antígeno do core.",
         "tag": "Imunidade vacinal",
         "open": {
           "p": "HBsAg e anti-HBc total estão negativos com anti-HBs positivo. Qual origem da imunidade é mais compatível?",
@@ -2215,7 +2215,7 @@
     ],
     "bf260109": [
       {
-        "t": "Interpretou dois resultados concordantes a partir dos dados da questão.",
+        "t": "Interpreta dois resultados concordantes: dois testes diagnósticos diferentes alterados podem fornecer confirmação.",
         "tag": "Dois resultados concordantes",
         "open": {
           "p": "Glicemia de jejum e HbA1c estão ambas acima dos pontos de corte na mesma coleta, sem interferentes. Como interpretar o achado?",
@@ -2228,7 +2228,7 @@
         }
       },
       {
-        "t": "Interpretou sobrecarga oral a partir dos dados da questão.",
+        "t": "Interpreta sobrecarga oral: o TTGO avalia a glicemia após carga padronizada de glicose.",
         "tag": "Sobrecarga oral",
         "open": {
           "p": "O jejum é pouco alterado, mas há suspeita de intolerância após ingestão de carboidrato. Qual exame testa essa resposta?",
@@ -2256,7 +2256,7 @@
         }
       },
       {
-        "t": "Interpretou colesterol não HDL a partir dos dados da questão.",
+        "t": "Interpreta colesterol não HDL: o não HDL agrega o colesterol presente nas lipoproteínas aterogênicas.",
         "tag": "Colesterol não HDL",
         "open": {
           "p": "No mesmo perfil, que medida corresponde ao colesterol total menos o HDL?",
@@ -2271,7 +2271,7 @@
     ],
     "b13e598c": [
       {
-        "t": "Interpretou persistência da lesão a partir dos dados da questão.",
+        "t": "Interpreta persistência da lesão: confirmar persistência por ao menos três meses e considerar causas transitórias.",
         "tag": "Persistência da lesão",
         "open": {
           "p": "Um primeiro exame mostra albuminúria durante doença aguda. O que é necessário para caracterizar cronicidade?",
@@ -2284,7 +2284,7 @@
         }
       },
       {
-        "t": "Interpretou cilindro hialino a partir dos dados da questão.",
+        "t": "Interpreta cilindro hialino: pequena quantidade de cilindros hialinos pode ocorrer sem doença estrutural renal.",
         "tag": "Cilindro hialino",
         "open": {
           "p": "Em indivíduo hígido desidratado, aparecem raros cilindros transparentes sem células. Como interpretar o achado?",
@@ -2312,7 +2312,7 @@
         }
       },
       {
-        "t": "Interpretou compensação clínica a partir dos dados da questão.",
+        "t": "Interpreta compensação clínica: a velocidade da perda e a repercussão clínica pesam na decisão de transfundir.",
         "tag": "Compensação clínica",
         "open": {
           "p": "Dois pacientes têm a mesma hemoglobina, mas um sangra rapidamente e o outro tem anemia estável há meses. Como interpretar o achado?",
@@ -2340,7 +2340,7 @@
         }
       },
       {
-        "t": "Interpretou protocolo de troponina a partir dos dados da questão.",
+        "t": "Interpreta protocolo de troponina: ensaios de alta sensibilidade detectam mudanças mais precoces.",
         "tag": "Protocolo de troponina",
         "open": {
           "p": "Por que o intervalo das coletas de troponina deve considerar o ensaio utilizado?",
@@ -2355,7 +2355,7 @@
     ],
     "96f3698e": [
       {
-        "t": "Interpretou doença renal aguda a partir dos dados da questão.",
+        "t": "Interpreta doença renal aguda: há aumento de 60% em menos de três meses, compatível com doença renal aguda.",
         "tag": "Doença renal aguda",
         "open": {
           "p": "A creatinina passou de 1,0 para 1,6 mg/dL em um intervalo documentado de dois meses. Esse dado estabelece a janela de sete dias de LRA?",
@@ -2368,7 +2368,7 @@
         }
       },
       {
-        "t": "Interpretou elevação sobre basal a partir dos dados da questão.",
+        "t": "Interpreta elevação sobre basal: o valor dobrou em relação ao basal, preenchendo critério de lesão renal aguda apesar do número absoluto.",
         "tag": "Elevação sobre basal",
         "open": {
           "p": "A creatinina sobe de 0,5 para 1,0 mg/dL em três dias. Por que a faixa de referência pode enganar?",
@@ -2383,7 +2383,7 @@
     ],
     "62f4d329": [
       {
-        "t": "Interpretou razão de ritis a partir dos dados da questão.",
+        "t": "Interpreta razão de ritis: a ALT predomina e a razão AST/ALT é aproximadamente 0,76.",
         "tag": "Razão de Ritis",
         "open": {
           "p": "Se AST é 520 e ALT é 680 U/L, qual enzima predomina e qual é a razão aproximada?",
@@ -2396,7 +2396,7 @@
         }
       },
       {
-        "t": "Interpretou lesão hepatocelular a partir dos dados da questão.",
+        "t": "Interpreta lesão hepatocelular: as aminotransferases indicam lesão celular e não medem diretamente capacidade de síntese.",
         "tag": "Lesão hepatocelular",
         "open": {
           "p": "AST e ALT estão muito elevadas. Qual aspecto do hepatócito esses marcadores informam diretamente?",
@@ -2424,7 +2424,7 @@
         }
       },
       {
-        "t": "Interpretou tolerância periférica a partir dos dados da questão.",
+        "t": "Interpreta tolerância periférica: esses mecanismos controlam a autorreatividade que escapou da seleção central.",
         "tag": "Tolerância periférica",
         "open": {
           "p": "Um clone autorreativo maduro é contido por anergia e por células T reguladoras fora dos órgãos primários. Como interpretar o achado?",
@@ -2439,7 +2439,7 @@
     ],
     "282ab6e7": [
       {
-        "t": "Interpretou cilindro hialino a partir dos dados da questão.",
+        "t": "Interpreta cilindro hialino: pequena quantidade de cilindros hialinos pode ocorrer sem doença estrutural renal.",
         "tag": "Cilindro hialino",
         "open": {
           "p": "Em indivíduo hígido desidratado, aparecem raros cilindros transparentes sem células. Como interpretar o achado?",
@@ -2452,7 +2452,7 @@
         }
       },
       {
-        "t": "Interpretou cilindro hemático a partir dos dados da questão.",
+        "t": "Interpreta cilindro hemático: cilindros hemáticos sustentam origem renal, particularmente glomerular.",
         "tag": "Cilindro hemático",
         "open": {
           "p": "Hemácias dismórficas acompanham moldes tubulares com hemácias em paciente com edema e proteinúria. Como interpretar o achado?",
@@ -2480,7 +2480,7 @@
         }
       },
       {
-        "t": "Interpretou colesterol não HDL a partir dos dados da questão.",
+        "t": "Interpreta colesterol não HDL: o não HDL agrega o colesterol presente nas lipoproteínas aterogênicas.",
         "tag": "Colesterol não HDL",
         "open": {
           "p": "No mesmo perfil, que medida corresponde ao colesterol total menos o HDL?",
@@ -2536,7 +2536,7 @@
         }
       },
       {
-        "t": "Interpretou referência obstétrica a partir dos dados da questão.",
+        "t": "Interpreta referência obstétrica: os limites diagnósticos da gestação diferem dos usados em adultos não gestantes.",
         "tag": "Referência obstétrica",
         "open": {
           "p": "Por que a referência geral de jejum para adultos é insuficiente para interpretar glicemia de 98 mg/dL na gestante do caso?",
@@ -2564,7 +2564,7 @@
         }
       },
       {
-        "t": "Interpretou tempo da HbA1c a partir dos dados da questão.",
+        "t": "Interpreta tempo da HbA1c: a glicação integra a exposição das últimas semanas a meses.",
         "tag": "Tempo da HbA1c",
         "open": {
           "p": "Por que a HbA1c obtida uma semana após mudar o tratamento ainda reflete em grande parte o período anterior?",
@@ -2579,7 +2579,7 @@
     ],
     "cb05d0b7": [
       {
-        "t": "Interpretou sífilis oral a partir dos dados da questão.",
+        "t": "Interpreta sífilis oral: treponemas comensais orais podem ser confundidos com o agente.",
         "tag": "Sífilis oral",
         "open": {
           "p": "Por que a microscopia de campo escuro de uma lesão oral pode ter baixa especificidade para sífilis?",
@@ -2592,7 +2592,7 @@
         }
       },
       {
-        "t": "Interpretou teste treponêmico a partir dos dados da questão.",
+        "t": "Interpreta teste treponêmico: anticorpos treponêmicos podem persistir após tratamento e não servem isoladamente para monitorar resposta.",
         "tag": "Teste treponêmico",
         "open": {
           "p": "Uma pessoa tratada adequadamente mantém teste treponêmico reagente. O que esse resultado documenta?",
@@ -2607,7 +2607,7 @@
     ],
     "60796f77": [
       {
-        "t": "Interpretou integração do escore a partir dos dados da questão.",
+        "t": "Interpreta integração do escore: número e tipo de articulações, duração dos sintomas e reagentes de fase aguda integram a avaliação.",
         "tag": "Integração do escore",
         "open": {
           "p": "Além da sorologia, que dimensões entram na classificação clínica da artrite reumatoide?",
@@ -2620,7 +2620,7 @@
         }
       },
       {
-        "t": "Interpretou anticorpo anti-CCP a partir dos dados da questão.",
+        "t": "Interpreta anticorpo anti-CCP: anti-CCP positivo aumenta a probabilidade de artrite reumatoide no contexto compatível.",
         "tag": "Anticorpo anti-CCP",
         "open": {
           "p": "Há sinovite persistente de pequenas articulações e FR negativo. Que marcador mais específico pode apoiar a hipótese?",

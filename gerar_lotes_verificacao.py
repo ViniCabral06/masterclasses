@@ -66,9 +66,9 @@ Gere o JSON de questões e habilidades para os segmentos anexados de **{materia}
   - `porque`: lista de 4 strings (vazia `""` na correta; nas 3 erradas, explique o erro e o certo **sem começar com "Errada/Incorreta/Falsa"** e sem repetir entre si).
   - `trecho`: lista de 4 strings (vazia `""` na correta; nas 3 erradas, o trecho **literal exato** copiado da alternativa que a torna falsa, 2 a 8 palavras).
   - `hab`: lista de **2 a 3 habilidades** de raciocínio exigidas pela questão, cada uma com:
-    - `t`: frase curta no pretérito descrevendo o passo de raciocínio.
+    - `t`: **habilidade concreta e bem desenvolvida** (regra do site): uma frase na 3ª pessoa, de 40 a 140 caracteres, que já traz o conteúdo — o conceito **e** o que se sabe dele (dado, mecanismo, número, critério ou relação). Lida sozinha, ela ensina. Certo: "Sabe que HAV, HCV, HDV e HEV são vírus de RNA."; "Define toxicidade seletiva: lesar o micro-organismo sem lesar o hospedeiro."; "Explica a dor só ao esforço pelo esgotamento da reserva de fluxo." Errado: "Lembrou os de RNA."; "Definiu toxicidade seletiva."; "Identificou X a partir dos dados descritos."; "Reconheceu o significado de X na situação clínica."; "Explicou os achados clínicos."; "Identifiquei…" (1ª pessoa). Nada de "lembrou/recordou/revisou", de molde repetido nem de rótulo sem conteúdo.
     - `tag`: rótulo curto do conceito (2–4 palavras).
-    - `open`: `{"p": "Pergunta aberta curta e direta (1–2 linhas) testando só esse conceito", "r": "Resposta direta esperada (1–3 linhas)", "chaves": ["termo1", "termo2"]}`.
+    - `open`: `{"p": "Pergunta aberta curta e direta (1–2 linhas) testando só esse conceito", "r": "Resposta direta esperada (1–3 linhas)", "chaves": ["termo1", "termo2"]}`. O `t` e o `open.p` testam **a mesma coisa**. O `open.r` é só a resposta, completa (mín. 8 caracteres), sem texto da habilidade vazado ("Sim: lembrou que…", "O HDV: identificou o HDV.").
 
 Após gravar em `_tema/questoes/{chave}.json` e `_tema/habilidades/{chave}.json`, valide com `py auditar_verificacao.py {chave} --detalhes` (0 erros).
 """

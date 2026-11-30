@@ -54,6 +54,39 @@ def checar_comprimento(alts, gab):
     return None
 
 
+"""Regra "habilidade concreta e bem desenvolvida" (CLAUDE.md, item 7; skill masterclass-medica, seção E):
+o texto da habilidade traz o conteúdo (conceito + o que se sabe dele), na 3ª pessoa, sem molde nem rótulo vazio."""
+H_MOLDE = re.compile(r"a partir dos dados (descritos|da questão)|^Reconheceu o significado de .+ na situação clínica", re.I)
+H_LEMBROU = re.compile(r"^(Lembrou|Recordou|Revisou)\b")
+# verbo que só nomeia a tarefa ("Definiu X.", "Explicou os achados.") sem dizer o conteúdo
+H_ROTULO = re.compile(r"^(Definiu|Explicou|Descreveu|Comparou|Listou|Ordenou|Caracterizou|Classificou|Interpretou|Identificou|"
+                      r"Reconheceu|Diferenciou|Relacionou|Aplicou|Usou|Integrou|Montou|Resumiu|Revisou|Analisou)\b")
+# objeto genérico que esconde o conteúdo ("os dois lados", "os fatores", "o tema mais cobrado", "os achados")
+H_GENERICO = re.compile(r"\b(os|as|o|a) (dois|duas|três|quatro|cinco|seis|principais|tipos|fatores|temas?|achados|atores|padrões|"
+                        r"lados|etapas|fases|critérios|dados|pegadinhas?|fatos|características|achado|quadro|caso|conceito|"
+                        r"definição|mecanismo|sequência|ciclo|mapa|clínica|morfologia|histologia|patogênese|perfil|tratamento|"
+                        r"diagnóstico|prognóstico|epidemiologia)( [\wÀ-ÿ]+){0,4}\.?$", re.I)
+H_1PESSOA = re.compile(r"^[A-ZÀ-Ú][a-zà-ú]{3,}ei\b|\b(identifiquei|relacionei|associei|reconheci|expliquei|priorizei|apliquei|usei)\b", re.I)
+_STOP = set("o a os as de do da dos das e em no na nos nas ao à aos um uma que com por para pelo pela se sua seu é".split())
+R_VAZADA = re.compile(r"^[^:;]{1,60}[:;]\s*(identificou|lembrou|corrigiu|associou|afirmou|atualizou|classificou|comparou|respondeu|"
+                      r"reconheceu|excluiu|evitou|separou|citou|interpretou|valorizou|priorizou|concluiu|estadiou|destacou|"
+                      r"atribuiu|exigiu|afastou|previu|recordou|aplicou|usou)\b", re.I)
+
+
+def habilidade_vaga(t):
+    if H_MOLDE.search(t):
+        return "em molde genérico (escreva o conceito e o que se sabe dele)"
+    if H_1PESSOA.search(t):
+        return "na 1ª pessoa (use a 3ª pessoa)"
+    palavras = [w for w in re.findall(r"[\wÀ-ÿ\-]+", t)[1:] if w.lower() not in _STOP]
+    if H_LEMBROU.match(t) and len(t) < 60:
+        return "vaga ('lembrou/recordou/revisou' sem o conteúdo)"
+    rotulo = H_ROTULO.match(t) and ":" not in t and " que " not in t and len(t) < 62 and H_GENERICO.search(t)
+    if len(palavras) <= 1 or rotulo:
+        return "vaga (rótulo sem conteúdo: diga o que se sabe do conceito)"
+    return None
+
+
 def checar_habilidades(habs, contexto, erros):
     if not isinstance(habs, list) or not (1 <= len(habs) <= 4):
         erros.append(f"{contexto}: precisa de 2 a 3 habilidades (achado: {len(habs) if isinstance(habs, list) else 0})")
@@ -67,6 +100,9 @@ def checar_habilidades(habs, contexto, erros):
         t = str(h.get("t") or "").strip()
         if len(t) < 15:
             erros.append(f"{contexto} hab[{idx}]: texto da habilidade curto demais")
+        vaga = habilidade_vaga(t)
+        if vaga:
+            erros.append(f"{contexto} hab[{idx}]: habilidade {vaga}: '{t}'")
         op = h.get("open")
         if not isinstance(op, dict):
             erros.append(f"{contexto} hab[{idx}]: falta micro-questão aberta 'open'")
@@ -75,6 +111,8 @@ def checar_habilidades(habs, contexto, erros):
             erros.append(f"{contexto} hab[{idx}]: micro-pergunta 'open.p' curta demais")
         if len(str(op.get("r") or "").strip()) < 8:
             erros.append(f"{contexto} hab[{idx}]: resposta esperada 'open.r' curta demais")
+        if R_VAZADA.match(str(op.get("r") or "").strip()):
+            erros.append(f"{contexto} hab[{idx}]: 'open.r' com texto da habilidade vazado: '{op.get('r')}'")
         chaves = op.get("chaves")
         if not isinstance(chaves, list) or len(chaves) < 1:
             erros.append(f"{contexto} hab[{idx}]: falta 'open.chaves' (termos-chave)")

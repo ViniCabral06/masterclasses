@@ -338,7 +338,7 @@
   ],
   "18e2f544": [
    {
-    "t": "Associou flagelos à motilidade bacteriana.",
+    "t": "Sabe que o flagelo dá motilidade às bactérias.",
     "tag": "Flagelo e motilidade",
     "open": {
      "p": "Qual estrutura dá motilidade às bactérias?",
@@ -500,7 +500,7 @@
     }
    },
    {
-    "t": "Relacionou o glicocálice à adesão em cateteres.",
+    "t": "Liga o glicocálice à adesão bacteriana a cateteres.",
     "tag": "Glicocálice e adesão",
     "open": {
      "p": "Qual a consequência clínica do glicocálice?",
@@ -799,7 +799,7 @@
     }
    },
    {
-    "t": "Lembrou outras espiroquetas de importância médica.",
+    "t": "Cita Borrelia e Leptospira como espiroquetas de importância médica.",
     "tag": "Espiroquetas",
     "open": {
      "p": "Cite outras duas espiroquetas de importância médica.",
@@ -874,7 +874,7 @@
     }
    },
    {
-    "t": "Associou a forma em vírgula ao vibrião.",
+    "t": "Reconhece o Vibrio cholerae pela forma de vírgula.",
     "tag": "Vibrião",
     "open": {
      "p": "Qual bactéria tem forma de vírgula?",
@@ -887,7 +887,7 @@
   ],
   "c44f3b9d": [
    {
-    "t": "Reconheceu o arranjo em paliçada do Corynebacterium.",
+    "t": "Reconhece o arranjo em paliçada do Corynebacterium.",
     "tag": "Paliçada",
     "open": {
      "p": "Que arranjo lembra palitos de fósforo lado a lado?",
@@ -898,7 +898,7 @@
     }
    },
    {
-    "t": "Associou difteria ao Corynebacterium diphtheriae.",
+    "t": "Sabe que o Corynebacterium diphtheriae causa a difteria.",
     "tag": "Agente da difteria",
     "open": {
      "p": "Qual o agente da difteria?",
@@ -911,7 +911,7 @@
   ],
   "dcc3cf41": [
    {
-    "t": "Associou diplococos Gram-negativos a Neisseria.",
+    "t": "Reconhece Neisseria pelos diplococos Gram-negativos.",
     "tag": "Diplococos Gram-negativos",
     "open": {
      "p": "Que gênero forma cocos Gram-negativos aos pares?",
@@ -1023,7 +1023,7 @@
     }
    },
    {
-    "t": "Associou parede de quitina aos fungos.",
+    "t": "Sabe que a parede fúngica tem quitina, glicanos e mananas.",
     "tag": "Quitina fúngica",
     "open": {
      "p": "Que componente de parede é típico dos fungos?",
@@ -1124,7 +1124,7 @@
     }
    },
    {
-    "t": "Associou levedura intramacrofágica ao Histoplasma.",
+    "t": "Reconhece o Histoplasma como levedura dentro de macrófagos.",
     "tag": "Histoplasma",
     "open": {
      "p": "Qual fungo dimórfico aparece como levedura dentro de macrófagos?",
@@ -1137,7 +1137,7 @@
   ],
   "5602f035": [
    {
-    "t": "Lembrou que vírus não se replicam por fissão binária.",
+    "t": "Sabe que vírus se replicam dentro de células vivas, sem fissão binária.",
     "tag": "Replicação viral",
     "open": {
      "p": "Como os vírus se multiplicam?",
@@ -1312,7 +1312,7 @@
   ],
   "1aa79c19": [
    {
-    "t": "Reconheceu o antibiograma por disco-difusão.",
+    "t": "Sabe que o disco-difusão mostra a sensibilidade aos antibióticos testados.",
     "tag": "Disco-difusão",
     "open": {
      "p": "O que avalia a técnica de discos de antibiótico em ágar?",
@@ -1337,7 +1337,7 @@
   ],
   "4a5f9479": [
    {
-    "t": "Lembrou que IRAS não é sinônimo de infecção hospitalar.",
+    "t": "Sabe que infecção hospitalar é só uma das IRAS.",
     "tag": "IRAS × hospitalar",
     "open": {
      "p": "IRAS e infecção hospitalar são sinônimos?",
@@ -1421,7 +1421,7 @@
     }
    },
    {
-    "t": "Situou E. faecium na lista ESKAPEE.",
+    "t": "Sabe que o primeiro E do ESKAPEE é o Enterococcus faecium.",
     "tag": "E. faecium no ESKAPEE",
     "open": {
      "p": "Qual letra do ESKAPEE corresponde ao Enterococcus faecium?",
@@ -1520,7 +1520,7 @@
     }
    },
    {
-    "t": "Lembrou o tratamento da tuberculose com múltiplos fármacos.",
+    "t": "Sabe que o esquema da tuberculose começa com quatro fármacos.",
     "tag": "Esquema da TB",
     "open": {
      "p": "Com quantos fármacos começa o esquema da tuberculose?",
@@ -1619,7 +1619,7 @@
     }
    },
    {
-    "t": "Relacionou resistência adquirida a plasmídeos.",
+    "t": "Liga a resistência adquirida à transferência por plasmídeo.",
     "tag": "Via do plasmídeo",
     "open": {
      "p": "Por qual elemento genético a resistência adquirida costuma passar?",
@@ -1643,7 +1643,7 @@
     }
    },
    {
-    "t": "Definiu toxicidade seletiva.",
+    "t": "Define toxicidade seletiva: lesar o micro-organismo sem lesar o hospedeiro.",
     "tag": "Toxicidade seletiva",
     "open": {
      "p": "O que é toxicidade seletiva?",
@@ -1742,7 +1742,7 @@
     }
    },
    {
-    "t": "Associou AmpC a Enterobacter.",
+    "t": "Liga a AmpC ao Enterobacter.",
     "tag": "AmpC e Enterobacter",
     "open": {
      "p": "Que gênero do ESKAPEE se associa à AmpC?",
@@ -1766,7 +1766,7 @@
     }
    },
    {
-    "t": "Diferenciou efluxo de perda de porina.",
+    "t": "Separa efluxo (expulsa o fármaco) de perda de porina (impede a entrada).",
     "tag": "Efluxo × porina",
     "open": {
      "p": "Qual a diferença entre bomba de efluxo e perda de porinas?",
@@ -1952,11 +1952,11 @@
   ],
   "3f34cb79": [
    {
-    "t": "Lembrou que a ceftriaxona não cobre Pseudomonas.",
+    "t": "Sabe que a ceftriaxona não tem ação antipseudomonas.",
     "tag": "Ceftriaxona e Pseudomonas",
     "open": {
      "p": "A ceftriaxona cobre Pseudomonas aeruginosa?",
-     "r": "Não: lembrou que a ceftriaxona não cobre Pseudomonas.",
+     "r": "Não. A ceftriaxona não tem ação antipseudomonas.",
      "chaves": [
       "não"
      ]
@@ -1987,7 +1987,7 @@
     }
    },
    {
-    "t": "Diferenciou as indicações comunitárias e hospitalares.",
+    "t": "Sabe que piperacilina-tazobactam é a associação hospitalar antipseudomonas.",
     "tag": "Indicações distintas",
     "open": {
      "p": "Qual das duas associações é de uso hospitalar, com cobertura de Pseudomonas?",
@@ -2024,7 +2024,7 @@
   ],
   "7e62b15d": [
    {
-    "t": "Indicou ampicilina na meningite por Listeria.",
+    "t": "Indica ampicilina na meningite por Listeria.",
     "tag": "Listeria e ampicilina",
     "open": {
      "p": "Qual antibiótico trata meningite por Listeria?",
@@ -2084,7 +2084,7 @@
     }
    },
    {
-    "t": "Lembrou a nefrotoxicidade das polimixinas.",
+    "t": "Sabe que a nefrotoxicidade é a principal toxicidade da polimixina.",
     "tag": "Toxicidade da polimixina",
     "open": {
      "p": "Qual a principal toxicidade da polimixina?",
@@ -2097,7 +2097,7 @@
   ],
   "874a3142": [
    {
-    "t": "Indicou vancomicina para MRSA.",
+    "t": "Indica vancomicina na pneumonia por MRSA.",
     "tag": "Vancomicina e MRSA",
     "open": {
      "p": "Qual é o antibiótico de referência para pneumonia por MRSA?",
@@ -2121,7 +2121,7 @@
   ],
   "6f5dc204": [
    {
-    "t": "Lembrou que o ertapenem não cobre Pseudomonas.",
+    "t": "Sabe que o ertapenem não cobre Pseudomonas.",
     "tag": "Ertapenem",
     "open": {
      "p": "Qual carbapenêmico não cobre Pseudomonas aeruginosa?",
@@ -2132,7 +2132,7 @@
     }
    },
    {
-    "t": "Indicou carbapenêmicos com cobertura antipseudomonas.",
+    "t": "Sabe que meropenem e imipenem cobrem Pseudomonas.",
     "tag": "Carbapenêmicos antipseudomonas",
     "open": {
      "p": "Quais carbapenêmicos cobrem Pseudomonas?",
@@ -2184,7 +2184,7 @@
     }
    },
    {
-    "t": "Lembrou que vancomicina só cobre Gram-positivos.",
+    "t": "Sabe que a vancomicina só cobre Gram-positivos.",
     "tag": "Espectro da vancomicina",
     "open": {
      "p": "A vancomicina cobre Pseudomonas?",
@@ -2208,7 +2208,7 @@
     }
    },
    {
-    "t": "Lembrou que a daptomicina não serve para pneumonia.",
+    "t": "Sabe que a daptomicina é inativada pelo surfactante e falha na pneumonia.",
     "tag": "Daptomicina e pulmão",
     "open": {
      "p": "Por que a daptomicina não é usada em pneumonia?",
@@ -2232,7 +2232,7 @@
     }
    },
    {
-    "t": "Aplicou a escada ESBL → KPC.",
+    "t": "Sabe que quem quebra carbapenêmico também quebra penicilinas e cefalosporinas.",
     "tag": "Escada de resistência",
     "open": {
      "p": "Quem quebra o carbapenêmico também quebra quais fármacos?",
@@ -2246,7 +2246,7 @@
   ],
   "81aba56f": [
    {
-    "t": "Indicou linezolida para VRE.",
+    "t": "Indica linezolida no enterococo resistente à vancomicina (VRE).",
     "tag": "Linezolida e VRE",
     "open": {
      "p": "Qual fármaco é opção para Enterococcus resistente à vancomicina?",
@@ -2257,7 +2257,7 @@
     }
    },
    {
-    "t": "Lembrou que a linezolida tem via oral.",
+    "t": "Sabe que a linezolida tem apresentação oral.",
     "tag": "Linezolida oral",
     "open": {
      "p": "Qual a vantagem prática da linezolida?",
@@ -2331,11 +2331,11 @@
     }
    },
    {
-    "t": "Lembrou a baixa toxicidade dos macrolídeos.",
+    "t": "Sabe que os macrolídeos têm baixa toxicidade.",
     "tag": "Perfil dos macrolídeos",
     "open": {
      "p": "Como é a toxicidade dos macrolídeos?",
-     "r": "Baixa: lembrou a baixa toxicidade dos macrolídeos.",
+     "r": "Baixa; são antibióticos bem tolerados.",
      "chaves": [
       "baixa"
      ]
@@ -2405,7 +2405,7 @@
     }
    },
    {
-    "t": "Lembrou o mecanismo das quinolonas.",
+    "t": "Sabe que as quinolonas inibem DNA-girase e topoisomerase IV.",
     "tag": "Mecanismo das quinolonas",
     "open": {
      "p": "Qual o alvo das quinolonas?",
@@ -2430,7 +2430,7 @@
     }
    },
    {
-    "t": "Lembrou a oto e nefrotoxicidade dos aminoglicosídeos.",
+    "t": "Sabe que os aminoglicosídeos são oto e nefrotóxicos.",
     "tag": "Toxicidade dos aminoglicosídeos",
     "open": {
      "p": "Quais toxicidades os aminoglicosídeos causam?",
@@ -2456,7 +2456,7 @@
     }
    },
    {
-    "t": "Indicou macrolídeo na faringite do alérgico.",
+    "t": "Indica macrolídeo na faringite estreptocócica do alérgico a betalactâmico.",
     "tag": "Faringite do alérgico",
     "open": {
      "p": "Qual classe trata faringite estreptocócica em alérgico a betalactâmico?",
@@ -2480,7 +2480,7 @@
     }
    },
    {
-    "t": "Relacionou Acinetobacter a perfil extremo de resistência.",
+    "t": "Sabe que o Acinetobacter resiste a múltiplos antibióticos, com cepas pan-resistentes.",
     "tag": "Resistência do Acinetobacter",
     "open": {
      "p": "Por que o Acinetobacter é tão temido no hospital?",
@@ -2506,7 +2506,7 @@
     }
    },
    {
-    "t": "Relacionou quinolonas à indução de mutações.",
+    "t": "Sabe que o estresse das quinolonas induz mutação e persistência.",
     "tag": "Quinolona e mutação",
     "open": {
      "p": "Que efeito das quinolonas favorece resistência?",
@@ -2544,7 +2544,7 @@
   ],
   "28fec9f8": [
    {
-    "t": "Associou Listeria à ampicilina.",
+    "t": "Indica ampicilina contra Listeria monocytogenes.",
     "tag": "Ampicilina",
     "open": {
      "p": "Qual antibiótico trata Listeria monocytogenes?",
@@ -2555,7 +2555,7 @@
     }
    },
    {
-    "t": "Lembrou a resistência da Listeria às cefalosporinas.",
+    "t": "Sabe que a Listeria tem resistência intrínseca às cefalosporinas.",
     "tag": "Listeria e cefalosporinas",
     "open": {
      "p": "A Listeria responde a cefalosporinas?",
@@ -2653,7 +2653,7 @@
     }
    },
    {
-    "t": "Lembrou os agentes habituais da pneumonia comunitária.",
+    "t": "Aponta o pneumococo como principal agente da pneumonia comunitária.",
     "tag": "Agentes da PAC",
     "open": {
      "p": "Qual é o principal agente da pneumonia comunitária?",
@@ -2777,7 +2777,7 @@
     }
    },
    {
-    "t": "Ordenou catalase e coagulase na identificação.",
+    "t": "Identifica o S. aureus por catalase (gênero) e depois coagulase (espécie).",
     "tag": "Sequência de provas",
     "open": {
      "p": "Qual a ordem das provas para identificar S. aureus?",
@@ -2802,7 +2802,7 @@
     }
    },
    {
-    "t": "Lembrou que enterococos também são catalase-negativos.",
+    "t": "Sabe que enterococos são catalase-negativos.",
     "tag": "Enterococo catalase",
     "open": {
      "p": "Enterococos são catalase-positivos ou negativos?",
@@ -2850,7 +2850,7 @@
     }
    },
    {
-    "t": "Lembrou a resistência ambiental dos estafilococos.",
+    "t": "Sabe que estafilococos resistem a calor, ressecamento e sal.",
     "tag": "Resistência ambiental",
     "open": {
      "p": "A que fatores ambientais os estafilococos resistem bem?",
@@ -2923,7 +2923,7 @@
     }
    },
    {
-    "t": "Recordou a frequência de portadores de S. aureus.",
+    "t": "Sabe que cerca de 30% da população porta S. aureus.",
     "tag": "30% de portadores",
     "open": {
      "p": "Que proporção da população é portadora de S. aureus?",
@@ -2996,7 +2996,7 @@
     }
    },
    {
-    "t": "Associou fibrinolisina à dissolução do coágulo.",
+    "t": "Sabe que a fibrinolisina (estafiloquinase) dissolve coágulos.",
     "tag": "Fibrinolisina",
     "open": {
      "p": "Qual enzima dissolve coágulos de fibrina?",
@@ -3020,7 +3020,7 @@
     }
    },
    {
-    "t": "Antecipou o risco de focos profundos.",
+    "t": "Prevê endocardite e osteomielite após bacteremia por S. aureus.",
     "tag": "Risco de focos profundos",
     "open": {
      "p": "Que complicações podem seguir a bacteremia por S. aureus?",
@@ -3034,7 +3034,7 @@
   ],
   "adc8cfc2": [
    {
-    "t": "Relacionou a cápsula à resistência à fagocitose.",
+    "t": "Explica a cápsula como fator antifagocítico.",
     "tag": "Cápsula",
     "open": {
      "p": "Por que cepa com cápsula é mais difícil de fagocitar?",
@@ -3083,7 +3083,7 @@
   ],
   "b9ceb44d": [
    {
-    "t": "Explicou a transmissão por mãos e fômites.",
+    "t": "Sabe que o S. aureus passa pelas mãos e por fômites.",
     "tag": "Mãos e fômites",
     "open": {
      "p": "Como o S. aureus passa de profissional para paciente?",
@@ -3168,7 +3168,7 @@
     }
    },
    {
-    "t": "Ordenou as lesões por profundidade.",
+    "t": "Ordena foliculite, furúnculo e carbúnculo (o mais profundo).",
     "tag": "Profundidade",
     "open": {
      "p": "Qual a lesão mais profunda entre foliculite, furúnculo e carbúnculo?",
@@ -3193,7 +3193,7 @@
     }
    },
    {
-    "t": "Relacionou bacteremia a semeadura valvar.",
+    "t": "Explica a endocardite pela semeadura da valva pela corrente sanguínea.",
     "tag": "Bacteremia e valva",
     "open": {
      "p": "Como o S. aureus chega à valva cardíaca?",
@@ -3206,7 +3206,7 @@
   ],
   "885c6e20": [
    {
-    "t": "Diferenciou sepse de bacteremia.",
+    "t": "Separa sepse (disfunção orgânica) de bacteremia (bactéria no sangue).",
     "tag": "Sepse × bacteremia",
     "open": {
      "p": "Qual a diferença entre sepse e bacteremia?",
@@ -3222,7 +3222,7 @@
     "tag": "Bacteremia sem sepse",
     "open": {
      "p": "Toda bacteremia é sepse?",
-     "r": "Não: reconheceu que bacteremia pode ocorrer sem sepse.",
+     "r": "Não. Pode haver bacteremia sem resposta disfuncional (sepse).",
      "chaves": [
       "não"
      ]
@@ -3242,7 +3242,7 @@
     }
    },
    {
-    "t": "Lembrou as infecções osteoarticulares do S. aureus.",
+    "t": "Cita artrite séptica e osteomielite pelo S. aureus.",
     "tag": "Foco osteoarticular",
     "open": {
      "p": "Cite duas infecções osteoarticulares causadas pelo S. aureus.",
@@ -3366,7 +3366,7 @@
     }
    },
    {
-    "t": "Lembrou a descamação de palmas e plantas no choque tóxico.",
+    "t": "Liga a descamação de palmas e plantas ao choque tóxico.",
     "tag": "Descamação palmoplantar",
     "open": {
      "p": "Que achado cutâneo tardio é típico do choque tóxico?",
@@ -3405,7 +3405,7 @@
   ],
   "238a6015": [
    {
-    "t": "Explicou que a enterotoxina resiste ao calor.",
+    "t": "Explica que reaquecer não evita a intoxicação: a enterotoxina resiste ao calor.",
     "tag": "Toxina termoestável",
     "open": {
      "p": "Por que reaquecer o alimento não evita a intoxicação estafilocócica?",
@@ -3416,7 +3416,7 @@
     }
    },
    {
-    "t": "Lembrou a resistência da toxina às enzimas digestivas.",
+    "t": "Sabe que a enterotoxina resiste às enzimas gástricas.",
     "tag": "Resistência às enzimas",
     "open": {
      "p": "A enterotoxina é destruída no estômago?",
@@ -3429,7 +3429,7 @@
   ],
   "da9d9228": [
    {
-    "t": "Associou cada toxina à sua síndrome.",
+    "t": "Liga enterotoxina à intoxicação, esfoliativa à pele escaldada e superantígeno ao choque.",
     "tag": "Toxina e síndrome",
     "open": {
      "p": "Qual toxina causa cada quadro: intoxicação, pele escaldada e choque tóxico?",
@@ -3491,7 +3491,7 @@
     }
    },
    {
-    "t": "Associou enterotoxina à intoxicação alimentar.",
+    "t": "Liga a enterotoxina estafilocócica à intoxicação alimentar.",
     "tag": "Enterotoxina",
     "open": {
      "p": "Qual quadro a enterotoxina estafilocócica causa?",
@@ -3528,7 +3528,7 @@
   ],
   "db971e0": [
    {
-    "t": "Indicou vancomicina para MRSA hospitalar.",
+    "t": "Indica vancomicina para MRSA no CTI.",
     "tag": "Vancomicina",
     "open": {
      "p": "Qual antibiótico é referência para pneumonia por MRSA em CTI?",
@@ -3543,7 +3543,7 @@
     "tag": "MRSA",
     "open": {
      "p": "S. aureus resistente à oxacilina recebe que sigla?",
-     "r": "MRSA: interpretou resistência à oxacilina como MRSA.",
+     "r": "MRSA (S. aureus resistente à meticilina/oxacilina).",
      "chaves": [
       "MRSA"
      ]
@@ -3552,7 +3552,7 @@
   ],
   "65d67998": [
    {
-    "t": "Indicou mupirocina no impetigo localizado.",
+    "t": "Indica mupirocina tópica no impetigo localizado.",
     "tag": "Mupirocina",
     "open": {
      "p": "Qual o tratamento tópico do impetigo localizado?",
@@ -3639,7 +3639,7 @@
     }
    },
    {
-    "t": "Definiu o significado da sigla VISA.",
+    "t": "Define VISA: S. aureus com sensibilidade intermediária à vancomicina.",
     "tag": "VISA",
     "open": {
      "p": "O que significa VISA?",
@@ -3663,7 +3663,7 @@
     }
    },
    {
-    "t": "Relacionou prótese a biofilme de coagulase-negativo.",
+    "t": "Explica a falha do tratamento em prótese pelo biofilme do SCN.",
     "tag": "Prótese e SCN",
     "open": {
      "p": "Por que infecção de prótese por SCN é difícil de tratar?",
@@ -3692,7 +3692,7 @@
     "tag": "Não superestimar MRSA",
     "open": {
      "p": "Impetigo leve comunitário exige cobertura de MRSA?",
-     "r": "Não: evitou tratar MRSA sem indicação em infecção comunitária leve.",
+     "r": "Não. Impetigo leve comunitário não exige cobertura de MRSA.",
      "chaves": [
       "não"
      ]
@@ -3784,7 +3784,7 @@
     }
    },
    {
-    "t": "Lembrou a necessidade de remover ou trocar a prótese.",
+    "t": "Indica remover ou trocar o dispositivo infectado.",
     "tag": "Troca da prótese",
     "open": {
      "p": "Que conduta costuma ser necessária?",
@@ -3798,7 +3798,7 @@
   ],
   "fa536a40": [
    {
-    "t": "Ordenou as etapas do biofilme.",
+    "t": "Ordena adesão, multiplicação, êxodo, maturação e dispersão.",
     "tag": "Etapas do biofilme",
     "open": {
      "p": "Qual a sequência de formação do biofilme?",
@@ -3811,7 +3811,7 @@
     }
    },
    {
-    "t": "Relacionou a dispersão à disseminação da infecção.",
+    "t": "Sabe que a dispersão do biofilme espalha a infecção.",
     "tag": "Dispersão",
     "open": {
      "p": "Qual a importância clínica da fase de dispersão?",
@@ -3860,7 +3860,7 @@
     }
    },
    {
-    "t": "Aplicou a lógica do MRSA ao SCN.",
+    "t": "Sabe que o SCN resistente à oxacilina perde os betalactâmicos como o MRSA.",
     "tag": "Mesmo raciocínio",
     "open": {
      "p": "Por que o SCN resistente à oxacilina segue o raciocínio do MRSA?",
@@ -3884,7 +3884,7 @@
     }
    },
    {
-    "t": "Situou o S. epidermidis na pele.",
+    "t": "Sabe que o S. epidermidis vem da pele e das mucosas.",
     "tag": "Origem do epidermidis",
     "open": {
      "p": "De que microbioma vem o S. epidermidis?",
@@ -3897,7 +3897,7 @@
   ],
   "e6e0e883": [
    {
-    "t": "Interpretou cocos em cadeia catalase-negativos.",
+    "t": "Lê cocos em cadeia catalase-negativos como Streptococcus ou Enterococcus.",
     "tag": "Cadeias catalase-negativas",
     "open": {
      "p": "Cocos Gram-positivos em cadeias e catalase-negativos sugerem quais gêneros?",
@@ -3934,7 +3934,7 @@
     }
    },
    {
-    "t": "Diferenciou hemólise alfa e gama.",
+    "t": "Separa hemólise alfa (parcial, verde) de gama (ausente).",
     "tag": "Alfa e gama",
     "open": {
      "p": "O que são hemólise alfa e gama?",
@@ -3959,7 +3959,7 @@
     }
    },
    {
-    "t": "Lembrou exemplos de grupos de Lancefield.",
+    "t": "Liga o grupo A ao S. pyogenes e o B ao S. agalactiae.",
     "tag": "Grupos A e B",
     "open": {
      "p": "Quais espécies correspondem aos grupos A e B?",
@@ -3984,7 +3984,7 @@
     }
    },
    {
-    "t": "Relacionou o aspecto mucoide à cápsula.",
+    "t": "Explica a colônia mucoide do pneumococo pela cápsula.",
     "tag": "Cápsula e colônia",
     "open": {
      "p": "Por que a colônia do pneumococo é mucoide?",
@@ -3997,7 +3997,7 @@
   ],
   "d910653f": [
    {
-    "t": "Lembrou que pneumococo e viridans não são grupáveis.",
+    "t": "Sabe que pneumococo e viridans não são grupáveis por Lancefield.",
     "tag": "Não grupáveis",
     "open": {
      "p": "Todo estreptococo pertence a um grupo de Lancefield?",
@@ -4058,7 +4058,7 @@
     }
    },
    {
-    "t": "Associou enterococo a ITU hospitalar.",
+    "t": "Liga o Enterococcus à ITU hospitalar.",
     "tag": "Enterococo e ITU",
     "open": {
      "p": "Qual coco Gram-positivo catalase-negativo é comum em ITU hospitalar?",
@@ -4160,7 +4160,7 @@
     }
    },
    {
-    "t": "Relacionou profundidade à gravidade.",
+    "t": "Aponta a fasciíte necrosante como a lesão mais grave.",
     "tag": "Gravidade",
     "open": {
      "p": "Qual dessas lesões é a mais grave?",
@@ -4208,7 +4208,7 @@
     }
    },
    {
-    "t": "Considerou grave a celulite periorbital.",
+    "t": "Trata como grave a celulite periorbital pelo risco de órbita e SNC.",
     "tag": "Celulite periorbital",
     "open": {
      "p": "Por que a celulite periorbital é sempre grave?",
@@ -4270,7 +4270,7 @@
   ],
   "b2e2e4ca": [
    {
-    "t": "Considerou mononucleose no diferencial da faringite.",
+    "t": "Pensa em mononucleose no diferencial da faringite estreptocócica.",
     "tag": "Mononucleose",
     "open": {
      "p": "Qual o principal diferencial da faringite estreptocócica?",
@@ -4332,7 +4332,7 @@
     }
    },
    {
-    "t": "Lembrou que S. pyogenes segue sensível à penicilina.",
+    "t": "Sabe que o S. pyogenes segue sensível à penicilina.",
     "tag": "Sensibilidade à penicilina",
     "open": {
      "p": "O S. pyogenes costuma ser resistente à penicilina?",
@@ -4345,7 +4345,7 @@
   ],
   "1f6e9eaa": [
    {
-    "t": "Indicou macrolídeo na anafilaxia à penicilina.",
+    "t": "Indica azitromicina na faringite com anafilaxia à penicilina.",
     "tag": "Alternativa ao betalactâmico",
     "open": {
      "p": "Qual a alternativa principal na faringite estreptocócica com anafilaxia à penicilina?",
@@ -4356,7 +4356,7 @@
     }
    },
    {
-    "t": "Evitou betalactâmicos após anafilaxia.",
+    "t": "Evita cefalosporina após anafilaxia pela reação cruzada.",
     "tag": "Anafilaxia",
     "open": {
      "p": "Por que evitar cefalosporinas após anafilaxia à penicilina?",
@@ -4431,7 +4431,7 @@
     }
    },
    {
-    "t": "Entendeu o papel retrospectivo da sorologia.",
+    "t": "Usa o ASLO para provar estreptococo prévio com cultura negativa.",
     "tag": "Diagnóstico retrospectivo",
     "open": {
      "p": "Por que o ASLO é útil na febre reumática?",
@@ -4532,7 +4532,7 @@
     }
    },
    {
-    "t": "Lembrou a janela de 35 a 37 semanas para o rastreio.",
+    "t": "Rastreia o EGB entre a 35ª e a 37ª semana.",
     "tag": "Momento do rastreio",
     "open": {
      "p": "Em que semanas se faz o rastreio do EGB?",
@@ -4557,7 +4557,7 @@
     }
    },
    {
-    "t": "Lembrou o tempo mínimo de 4 horas antes do parto.",
+    "t": "Inicia a profilaxia do EGB pelo menos 4 horas antes do parto.",
     "tag": "Tempo da profilaxia",
     "open": {
      "p": "Quanto tempo antes do parto a profilaxia deve começar para ser eficaz?",
@@ -4606,7 +4606,7 @@
     }
    },
    {
-    "t": "Lembrou EGB e E. coli como agentes da meningite neonatal.",
+    "t": "Aponta S. agalactiae e E. coli na meningite neonatal.",
     "tag": "Meningite neonatal",
     "open": {
      "p": "Quais os principais agentes da meningite neonatal?",
@@ -4657,7 +4657,7 @@
     }
    },
    {
-    "t": "Entendeu que a colonização pelo EGB é transitória.",
+    "t": "Sabe que o rastreio negativo não zera o risco: a colonização é transitória.",
     "tag": "Colonização transitória",
     "open": {
      "p": "Por que o rastreio negativo não exclui totalmente o risco?",
@@ -4670,7 +4670,7 @@
   ],
   "38760d8d": [
    {
-    "t": "Reconheceu sepse puerperal por EGB.",
+    "t": "Reconhece a sepse puerperal (endometrite e bacteremia) por EGB.",
     "tag": "Sepse puerperal",
     "open": {
      "p": "Qual quadro o EGB pode causar na puérpera?",
@@ -4681,7 +4681,7 @@
     }
    },
    {
-    "t": "Lembrou as infecções do EGB na gestante.",
+    "t": "Cita ITU, bacteremia e sepse puerperal pelo EGB na gestante.",
     "tag": "EGB na gestante",
     "open": {
      "p": "Cite infecções por EGB em gestantes.",
@@ -4695,7 +4695,7 @@
   ],
   "ba50420a": [
    {
-    "t": "Reconheceu a pneumonia pneumocócica clássica.",
+    "t": "Reconhece pneumococo pelo escarro ferruginoso e dor pleurítica.",
     "tag": "Pneumonia pneumocócica",
     "open": {
      "p": "Qual agente causa pneumonia com escarro ferruginoso e dor pleurítica em idoso?",
@@ -4706,7 +4706,7 @@
     }
    },
    {
-    "t": "Associou pneumococo à pneumonia comunitária.",
+    "t": "Sabe que o pneumococo causa cerca de 80% das pneumonias bacterianas comunitárias.",
     "tag": "PAC",
     "open": {
      "p": "Qual a participação do pneumococo nas pneumonias bacterianas comunitárias?",
@@ -4730,7 +4730,7 @@
     }
    },
    {
-    "t": "Relacionou a cápsula aos sorotipos.",
+    "t": "Sabe que o pneumococo tem mais de 90 sorotipos capsulares.",
     "tag": "Sorotipos",
     "open": {
      "p": "Quantos sorotipos capsulares o pneumococo tem?",
@@ -4802,7 +4802,7 @@
     }
    },
    {
-    "t": "Indicou ceftriaxona na meningite pneumocócica.",
+    "t": "Indica ceftriaxona na meningite pneumocócica.",
     "tag": "Ceftriaxona",
     "open": {
      "p": "Qual a escolha inicial na meningite pneumocócica?",
@@ -4826,7 +4826,7 @@
     }
    },
    {
-    "t": "Diferenciou resistência por enzima e por alvo.",
+    "t": "Separa resistência por betalactamase de resistência por PBP alterada.",
     "tag": "Enzima × alvo",
     "open": {
      "p": "Quais os dois grandes mecanismos de resistência aos betalactâmicos?",
@@ -4913,7 +4913,7 @@
   ],
   "ab6cac2b": [
    {
-    "t": "Diferenciou E. faecalis e E. faecium pela frequência.",
+    "t": "Sabe que o E. faecalis causa 80 a 90% das infecções enterocócicas.",
     "tag": "faecalis e faecium",
     "open": {
      "p": "Qual enterococo causa 80 a 90% das infecções?",
@@ -4924,7 +4924,7 @@
     }
    },
    {
-    "t": "Associou E. faecium à maior resistência.",
+    "t": "Liga o E. faecium à resistência preocupante (VRE).",
     "tag": "faecium resistente",
     "open": {
      "p": "Qual enterococo é o de resistência preocupante?",
@@ -4937,7 +4937,7 @@
   ],
   "c2ace93f": [
    {
-    "t": "Lembrou a criação do gênero Enterococcus em 1984.",
+    "t": "Sabe que em 1984 o grupo D virou o gênero Enterococcus.",
     "tag": "Mudança de 1984",
     "open": {
      "p": "O que mudou na classificação em 1984?",
@@ -4962,7 +4962,7 @@
   ],
   "490cf55a": [
    {
-    "t": "Indicou linezolida para VRE.",
+    "t": "Indica linezolida na ITU por E. faecium resistente à vancomicina.",
     "tag": "Linezolida",
     "open": {
      "p": "Qual fármaco trata ITU por E. faecium resistente à vancomicina?",
@@ -4998,7 +4998,7 @@
     }
    },
    {
-    "t": "Diferenciou resistência intrínseca de adquirida.",
+    "t": "Define resistência intrínseca: própria da espécie, antes da exposição.",
     "tag": "Intrínseca × adquirida",
     "open": {
      "p": "O que caracteriza a resistência intrínseca?",
@@ -5024,7 +5024,7 @@
     }
    },
    {
-    "t": "Comparou VanA e VanB.",
+    "t": "Sabe que o VanA resiste à teicoplanina e o VanB não.",
     "tag": "VanA × VanB",
     "open": {
      "p": "Qual a diferença entre VanA e VanB?",
@@ -5077,7 +5077,7 @@
     "tag": "Não é só enterococo",
     "open": {
      "p": "Todo coco Gram-positivo resistente à vancomicina é enterococo?",
-     "r": "Não: evitou concluir enterococo só pela resistência à vancomicina.",
+     "r": "Não. A resistência à vancomicina sozinha não define enterococo.",
      "chaves": [
       "não"
      ]
@@ -5097,7 +5097,7 @@
     }
    },
    {
-    "t": "Situou a E. coli na família Enterobacteriaceae.",
+    "t": "Sabe que a E. coli pertence às Enterobacteriaceae.",
     "tag": "Família da E. coli",
     "open": {
      "p": "A que família pertence a E. coli?",
@@ -5110,7 +5110,7 @@
   ],
   "c49b1ea0": [
    {
-    "t": "Reconheceu o perfil bioquímico das Enterobacterales.",
+    "t": "Reconhece as Enterobacterales: fermentam glicose, catalase + e oxidase −.",
     "tag": "Perfil das Enterobacterales",
     "open": {
      "p": "Qual o perfil bioquímico típico das Enterobacterales?",
@@ -5136,7 +5136,7 @@
   ],
   "47a166b": [
    {
-    "t": "Localizou o antígeno O no LPS.",
+    "t": "Localiza o antígeno O na cadeia lateral do LPS.",
     "tag": "Antígeno O",
     "open": {
      "p": "Em que estrutura está o antígeno O?",
@@ -5173,7 +5173,7 @@
     }
    },
    {
-    "t": "Usou a lactose para separar enterobactérias.",
+    "t": "Cita Salmonella, Shigella e Proteus como não fermentadores de lactose.",
     "tag": "Lactose",
     "open": {
      "p": "Dê um exemplo de enterobactéria que não fermenta lactose.",
@@ -5223,7 +5223,7 @@
     }
    },
    {
-    "t": "Relacionou E. coli à meningite neonatal.",
+    "t": "Liga a E. coli à meningite neonatal.",
     "tag": "Meningite neonatal",
     "open": {
      "p": "Qual enterobactéria é agente clássico de meningite neonatal?",
@@ -5260,7 +5260,7 @@
   ],
   "e33eee32": [
    {
-    "t": "Diferenciou endotoxina (LPS) de exotoxinas.",
+    "t": "Separa endotoxina (LPS de todas) de exotoxina (de cepas específicas).",
     "tag": "Endotoxina × exotoxina",
     "open": {
      "p": "Qual a diferença entre endotoxina e exotoxina nas Enterobacterales?",
@@ -5310,7 +5310,7 @@
   ],
   "a037b5b3": [
    {
-    "t": "Associou diarreia do viajante à ETEC.",
+    "t": "Liga a diarreia do viajante à ETEC.",
     "tag": "ETEC",
     "open": {
      "p": "Qual grupo de E. coli causa a diarreia do viajante?",
@@ -5321,7 +5321,7 @@
     }
    },
    {
-    "t": "Explicou a diarreia secretória pela enterotoxina.",
+    "t": "Explica a diarreia da ETEC pela secreção de água e eletrólitos.",
     "tag": "Diarreia secretória",
     "open": {
      "p": "Como a enterotoxina da ETEC causa diarreia?",
@@ -5335,7 +5335,7 @@
   ],
   "21785e3d": [
    {
-    "t": "Associou toxina Shiga à EHEC.",
+    "t": "Liga a toxina Shiga à EHEC.",
     "tag": "Toxina Shiga",
     "open": {
      "p": "Qual grupo de E. coli produz toxina Shiga?",
@@ -5359,7 +5359,7 @@
   ],
   "ebad950e": [
    {
-    "t": "Evitou antibiótico na suspeita de EHEC.",
+    "t": "Evita antibiótico na EHEC pelo risco de liberar toxina e causar SHU.",
     "tag": "EHEC sem antibiótico",
     "open": {
      "p": "Por que evitar antibiótico na diarreia por EHEC?",
@@ -5371,7 +5371,7 @@
     }
    },
    {
-    "t": "Priorizou suporte e hidratação na EHEC.",
+    "t": "Trata a EHEC com hidratação e vigilância de SHU.",
     "tag": "Suporte",
     "open": {
      "p": "Qual o tratamento básico na diarreia por EHEC?",
@@ -5446,7 +5446,7 @@
     }
    },
    {
-    "t": "Relacionou o tempo de incubação ao mecanismo.",
+    "t": "Explica a incubação curta da intoxicação estafilocócica pela toxina pré-formada.",
     "tag": "Incubação",
     "open": {
      "p": "Por que a intoxicação estafilocócica começa antes que a diarreia por ETEC?",
@@ -5531,7 +5531,7 @@
   ],
   "ffbb7848": [
    {
-    "t": "Lembrou os dois agentes mais comuns da meningite neonatal.",
+    "t": "Aponta E. coli e estreptococo do grupo B na meningite do recém-nascido.",
     "tag": "Meningite neonatal",
     "open": {
      "p": "Quais os dois agentes mais comuns de meningite no recém-nascido?",
@@ -5646,7 +5646,7 @@
     }
    },
    {
-    "t": "Lembrou que a KPC é transferível por plasmídeo.",
+    "t": "Explica a KPC em várias enterobactérias pelo plasmídeo transferível.",
     "tag": "KPC plasmidial",
     "open": {
      "p": "Por que a KPC pode aparecer em várias enterobactérias?",
@@ -5689,7 +5689,7 @@
     "tag": "Urease",
     "open": {
      "p": "Qual enzima do Proteus explica o cálculo coraliforme?",
-     "r": "Urease: associou cálculo coraliforme e urina alcalina à urease do Proteus.",
+     "r": "A urease, que alcaliniza a urina e forma o cálculo coraliforme.",
      "chaves": [
       "urease"
      ]
@@ -5709,7 +5709,7 @@
   ],
   "607e6961": [
    {
-    "t": "Lembrou a resistência natural do Proteus à nitrofurantoína.",
+    "t": "Evita nitrofurantoína no Proteus pela resistência natural.",
     "tag": "Proteus e nitrofurantoína",
     "open": {
      "p": "Por que não usar nitrofurantoína na cistite por Proteus?",
@@ -5757,7 +5757,7 @@
   ],
   "90eaf184": [
    {
-    "t": "Indicou carbapenêmico para enterobactéria ESBL.",
+    "t": "Indica carbapenêmico na enterobactéria ESBL.",
     "tag": "ESBL e carbapenêmico",
     "open": {
      "p": "Qual a saída clássica para E. coli ESBL?",
@@ -5768,7 +5768,7 @@
     }
    },
    {
-    "t": "Lembrou o que a ESBL inativa.",
+    "t": "Sabe que a ESBL inativa penicilinas e cefalosporinas.",
     "tag": "Espectro da ESBL",
     "open": {
      "p": "Quais classes a ESBL inativa?",
@@ -5806,7 +5806,7 @@
   ],
   "b4967e42": [
    {
-    "t": "Explicou o risco da resistência plasmidial.",
+    "t": "Explica o perigo da resistência em plasmídeo, que passa entre bactérias.",
     "tag": "Resistência plasmidial",
     "open": {
      "p": "Por que resistência em plasmídeo é mais preocupante?",
@@ -5842,7 +5842,7 @@
     }
    },
    {
-    "t": "Associou AmpC a Enterobacter.",
+    "t": "Sabe que o Enterobacter é produtor clássico de AmpC.",
     "tag": "AmpC e Enterobacter",
     "open": {
      "p": "Qual gênero é clássico produtor de AmpC?",
@@ -5855,7 +5855,7 @@
   ],
   "b4be7e1b": [
    {
-    "t": "Listou fatores que favorecem resistência.",
+    "t": "Cita subdose, uso sem indicação e cateteres como fatores de resistência.",
     "tag": "Fatores de resistência",
     "open": {
      "p": "Cite fatores que favorecem resistência bacteriana.",
@@ -5905,7 +5905,7 @@
   ],
   "fd185f14": [
    {
-    "t": "Lembrou que S. Typhi tem reservatório só humano.",
+    "t": "Sabe que a Salmonella Typhi tem reservatório só humano.",
     "tag": "Reservatório da tifoide",
     "open": {
      "p": "Qual o reservatório da Salmonella Typhi?",
@@ -5989,7 +5989,7 @@
     }
    },
    {
-    "t": "Aplicou a grafia correta dos sorotipos.",
+    "t": "Escreve Salmonella Typhimurium com sorotipo maiúsculo e sem itálico.",
     "tag": "Grafia",
     "open": {
      "p": "Como se escreve corretamente?",
@@ -6062,7 +6062,7 @@
     }
    },
    {
-    "t": "Lembrou o motivo de evitar antibiótico na EHEC.",
+    "t": "Evita antibiótico na EHEC pela liberação de toxina Shiga e SHU.",
     "tag": "EHEC",
     "open": {
      "p": "Por que evitar antibiótico na EHEC?",
@@ -6137,7 +6137,7 @@
     }
    },
    {
-    "t": "Classificou a estreptomicina como aminoglicosídeo.",
+    "t": "Classifica a estreptomicina como aminoglicosídeo.",
     "tag": "Classe da estreptomicina",
     "open": {
      "p": "A que classe pertence a estreptomicina?",
@@ -6154,14 +6154,14 @@
     "tag": "Diarreia autolimitada",
     "open": {
      "p": "Diarreia bacteriana aguda que resolve em 3 a 5 dias requer antibiótico?",
-     "r": "Não: aplicou a regra de não tratar diarreia aguda autolimitada.",
+     "r": "Não. Diarreia aguda autolimitada não pede antibiótico.",
      "chaves": [
       "não"
      ]
     }
    },
    {
-    "t": "Priorizou hidratação na diarreia aguda.",
+    "t": "Sabe que a hidratação é o pilar da diarreia aguda.",
     "tag": "Hidratação",
     "open": {
      "p": "Qual o pilar do tratamento da diarreia aguda?",
@@ -6210,7 +6210,7 @@
     }
    },
    {
-    "t": "Relacionou a etiologia à decisão terapêutica.",
+    "t": "Decide antibiótico na diarreia com sangue pelo agente e pela gravidade.",
     "tag": "Etiologia decide",
     "open": {
      "p": "O que define o uso de antibiótico na diarreia com sangue?",
@@ -6239,7 +6239,7 @@
     "tag": "Gastroenterite viral",
     "open": {
      "p": "Gastroenterite por rotavírus se trata com antibiótico?",
-     "r": "Não: concluiu que nem toda gastroenterite pede antibiótico.",
+     "r": "Não. É viral; antibiótico não tem efeito.",
      "chaves": [
       "não"
      ]
@@ -6310,7 +6310,7 @@
     }
    },
    {
-    "t": "Associou ventilador mecânico a Pseudomonas.",
+    "t": "Explica a Pseudomonas em ventiladores pela umidade e pelo biofilme.",
     "tag": "Ventilador e Pseudomonas",
     "open": {
      "p": "Por que a Pseudomonas é isolada de ventiladores?",
@@ -6324,7 +6324,7 @@
   ],
   "c4abdf77": [
    {
-    "t": "Lembrou que BGNNF não são Enterobacterales.",
+    "t": "Sabe que Pseudomonas e demais BGNNF não são Enterobacterales.",
     "tag": "Não são Enterobacterales",
     "open": {
      "p": "A que grupo a professora se referia ao escrever não são Enterobacterales?",
@@ -6348,7 +6348,7 @@
   ],
   "c20cc07c": [
    {
-    "t": "Listou os BGNNF de pneumonia hospitalar.",
+    "t": "Cita Pseudomonas, Acinetobacter, Burkholderia e Stenotrophomonas.",
     "tag": "BGNNF na pneumonia",
     "open": {
      "p": "Quais BGNNF a professora pediu para lembrar na pneumonia hospitalar?",
@@ -6385,7 +6385,7 @@
     }
    },
    {
-    "t": "Lembrou que Enterobacterales são oxidase negativas.",
+    "t": "Sabe que as Enterobacterales são oxidase-negativas.",
     "tag": "Oxidase nas Enterobacterales",
     "open": {
      "p": "Qual o resultado da oxidase nas Enterobacterales?",
@@ -6459,7 +6459,7 @@
     }
    },
    {
-    "t": "Lembrou que alguns BGNNF são oxidase negativos.",
+    "t": "Cita Acinetobacter e Stenotrophomonas como BGNNF oxidase-negativos.",
     "tag": "Exceção",
     "open": {
      "p": "Cite um BGNNF oxidase negativo.",
@@ -6533,7 +6533,7 @@
     }
    },
    {
-    "t": "Relacionou biofilme a persistência em dispositivos.",
+    "t": "Liga o biofilme da Pseudomonas à persistência em dispositivos.",
     "tag": "Biofilme",
     "open": {
      "p": "Qual a consequência do biofilme da Pseudomonas?",
@@ -6607,7 +6607,7 @@
     }
    },
    {
-    "t": "Relacionou biofilme à persistência em superfícies.",
+    "t": "Explica a persistência em superfícies úmidas pelo biofilme.",
     "tag": "Persistência ambiental",
     "open": {
      "p": "Que propriedade explica a persistência em panos e superfícies úmidas?",
@@ -6683,7 +6683,7 @@
     }
    },
    {
-    "t": "Lembrou que é aeróbia obrigatória de ambientes úmidos.",
+    "t": "Sabe que a Pseudomonas vive em água e ambientes úmidos.",
     "tag": "Habitat",
     "open": {
      "p": "Qual o habitat típico da Pseudomonas?",
@@ -6707,7 +6707,7 @@
     }
    },
    {
-    "t": "Relacionou o pigmento à cor verde.",
+    "t": "Liga piocianina e pioverdina à cor verde da Pseudomonas.",
     "tag": "Pigmentos",
     "open": {
      "p": "Que pigmentos da Pseudomonas dão cor verde?",
@@ -6819,11 +6819,11 @@
   ],
   "8f55aefa": [
    {
-    "t": "Lembrou que ceftriaxona não é antipseudomonas.",
+    "t": "Sabe que a ceftriaxona não trata Pseudomonas.",
     "tag": "Ceftriaxona",
     "open": {
      "p": "A ceftriaxona trata Pseudomonas?",
-     "r": "Não: lembrou que ceftriaxona não é antipseudomonas.",
+     "r": "Não. A ceftriaxona não tem ação antipseudomonas.",
      "chaves": [
       "não"
      ]
@@ -6857,7 +6857,7 @@
     }
    },
    {
-    "t": "Relacionou a soma dos mecanismos à multirresistência.",
+    "t": "Explica a multirresistência da Pseudomonas pela soma de mecanismos.",
     "tag": "Soma de mecanismos",
     "open": {
      "p": "Por que a Pseudomonas é multirresistente?",
@@ -6931,7 +6931,7 @@
     }
    },
    {
-    "t": "Lembrou a semelhança morfológica com Neisseria.",
+    "t": "Sabe que a Moraxella imita Neisseria (diplococos Gram-negativos).",
     "tag": "Parecida com Neisseria",
     "open": {
      "p": "A Moraxella se parece com qual gênero ao Gram?",
@@ -6969,7 +6969,7 @@
   ],
   "caddc90b": [
    {
-    "t": "Orientou tratamento do A. baumannii pelo antibiograma.",
+    "t": "Escolhe o antibiótico do A. baumannii multirresistente pelo antibiograma.",
     "tag": "Guiar pelo antibiograma",
     "open": {
      "p": "Como escolher o antibiótico na infecção por A. baumannii multirresistente?",
@@ -6993,7 +6993,7 @@
   ],
   "85cc6099": [
    {
-    "t": "Listou opções comentadas para A. baumannii.",
+    "t": "Cita betalactâmicos, quinolonas e minociclina conforme o antibiograma.",
     "tag": "Opções para Acinetobacter",
     "open": {
      "p": "Quais opções terapêuticas a aula comentou para A. baumannii?",
@@ -7005,7 +7005,7 @@
     }
    },
    {
-    "t": "Lembrou a minociclina para cepas multirresistentes.",
+    "t": "Cita a minociclina para A. baumannii multirresistente.",
     "tag": "Minociclina",
     "open": {
      "p": "Qual tetraciclina é citada para A. baumannii multirresistente?",
@@ -7043,7 +7043,7 @@
   ],
   "4936d402": [
    {
-    "t": "Corrigiu que Moraxella é coco Gram-negativo.",
+    "t": "Sabe que a Moraxella catarrhalis é coco Gram-negativo.",
     "tag": "Moraxella é coco",
     "open": {
      "p": "A Moraxella catarrhalis é bacilo como a Pseudomonas?",
@@ -7068,7 +7068,7 @@
   ],
   "934be8b6": [
    {
-    "t": "Definiu pan-resistência.",
+    "t": "Chama de pan-resistência a resistência a todos os fármacos.",
     "tag": "Pan-resistência",
     "open": {
      "p": "Como se chama o perfil resistente a todos os fármacos disponíveis?",
@@ -7144,7 +7144,7 @@
   ],
   "fe4c48e3": [
    {
-    "t": "Considerou aspergilose associada à Covid-19.",
+    "t": "Pensa em aspergilose associada à Covid com nódulos e galactomanana positiva.",
     "tag": "CAPA",
     "open": {
      "p": "Que complicação fúngica considerar na Covid grave com nódulos e galactomanana positiva?",
@@ -7155,7 +7155,7 @@
     }
    },
    {
-    "t": "Associou galactomanana ao diagnóstico de aspergilose.",
+    "t": "Usa a galactomanana no diagnóstico de aspergilose invasiva.",
     "tag": "Galactomanana",
     "open": {
      "p": "Que exame laboratorial apoia o diagnóstico de aspergilose invasiva?",
@@ -7180,7 +7180,7 @@
     }
    },
    {
-    "t": "Associou mucormicose à cetoacidose e à hiperglicemia.",
+    "t": "Liga a mucormicose à hiperglicemia e à cetoacidose.",
     "tag": "Terreno da mucormicose",
     "open": {
      "p": "Qual o terreno metabólico que favorece mucormicose?",
@@ -7242,7 +7242,7 @@
   ],
   "8038742c": [
    {
-    "t": "Lembrou que Covid grave também aumenta o risco fúngico.",
+    "t": "Sabe que a Covid grave também aumenta o risco de aspergilose e mucormicose.",
     "tag": "Covid e fungos",
     "open": {
      "p": "Na Covid grave o risco se restringe a infecções bacterianas?",
@@ -7291,7 +7291,7 @@
   ],
   "86bab70e": [
    {
-    "t": "Descreveu o perfil das micoses nosocomiais.",
+    "t": "Descreve micoses nosocomiais: pouca inflamação e mortalidade de 40–80%.",
     "tag": "Micoses nosocomiais",
     "open": {
      "p": "Como se caracterizam as infecções fúngicas nosocomiais?",
@@ -7317,7 +7317,7 @@
   ],
   "c0591f61": [
    {
-    "t": "Lembrou a ausência de peptideoglicano nos fungos.",
+    "t": "Sabe que os fungos não têm peptideoglicano.",
     "tag": "Sem peptideoglicano",
     "open": {
      "p": "Qual componente da parede bacteriana falta nos fungos?",
@@ -7328,7 +7328,7 @@
     }
    },
    {
-    "t": "Descreveu a composição da parede fúngica.",
+    "t": "Sabe que a parede fúngica é de glicanos, mananas e quitina.",
     "tag": "Parede fúngica",
     "open": {
      "p": "De que é feita a parede fúngica?",
@@ -7353,7 +7353,7 @@
     }
    },
    {
-    "t": "Relacionou o ergosterol a alvo de antifúngicos.",
+    "t": "Sabe que azóis inibem a síntese e polienos se ligam ao ergosterol.",
     "tag": "Alvo antifúngico",
     "open": {
      "p": "Quais classes de antifúngicos agem sobre o ergosterol?",
@@ -7417,7 +7417,7 @@
   ],
   "9011f505": [
    {
-    "t": "Explicou a ineficácia do betalactâmico em fungos.",
+    "t": "Explica a falha do betalactâmico em fungos: falta o peptideoglicano.",
     "tag": "Betalactâmico sem alvo",
     "open": {
      "p": "Por que um betalactâmico não trata infecção fúngica?",
@@ -7442,7 +7442,7 @@
   ],
   "1769a3fa": [
    {
-    "t": "Descreveu o metabolismo heterotrófico dos fungos.",
+    "t": "Sabe que os fungos são heterotróficos, aeróbios ou anaeróbios facultativos.",
     "tag": "Metabolismo fúngico",
     "open": {
      "p": "Como é o metabolismo dos fungos?",
@@ -7453,7 +7453,7 @@
     }
    },
    {
-    "t": "Lembrou que fungos não fazem fotossíntese.",
+    "t": "Sabe que os fungos não fazem fotossíntese.",
     "tag": "Sem fotossíntese",
     "open": {
      "p": "Fungos fabricam matéria orgânica a partir de luz e CO2?",
@@ -7527,7 +7527,7 @@
     }
    },
    {
-    "t": "Lembrou o brotamento como reprodução das leveduras.",
+    "t": "Sabe que as leveduras se reproduzem por brotamento.",
     "tag": "Brotamento",
     "open": {
      "p": "Como as leveduras se reproduzem?",
@@ -7540,7 +7540,7 @@
   ],
   "e8e485e2": [
    {
-    "t": "Descreveu o comportamento dimórfico pela temperatura.",
+    "t": "Sabe que o dimórfico é filamentoso no ambiente e levedura a 37 °C.",
     "tag": "Dimorfismo",
     "open": {
      "p": "Como se comporta um fungo dimórfico?",
@@ -7552,7 +7552,7 @@
     }
    },
    {
-    "t": "Citou exemplos de fungos dimórficos.",
+    "t": "Cita Histoplasma, Paracoccidioides e Sporothrix como dimórficos.",
     "tag": "Exemplos de dimórficos",
     "open": {
      "p": "Cite dois fungos dimórficos.",
@@ -7577,7 +7577,7 @@
     }
    },
    {
-    "t": "Relacionou a cápsula à evasão da fagocitose.",
+    "t": "Sabe que a cápsula do Cryptococcus inibe a fagocitose.",
     "tag": "Cápsula e fagocitose",
     "open": {
      "p": "Qual a função da cápsula do Cryptococcus?",
@@ -7626,7 +7626,7 @@
     }
    },
    {
-    "t": "Reconheceu a roda de leme.",
+    "t": "Reconhece a roda de leme (múltiplos brotos) do Paracoccidioides.",
     "tag": "Roda de leme",
     "open": {
      "p": "Como se chama a forma de levedura com vários brotos ao redor?",
@@ -7639,7 +7639,7 @@
   ],
   "80fb5edf": [
    {
-    "t": "Listou os três mecanismos de patogenicidade fúngica.",
+    "t": "Cita micotoxinas, hipersensibilidade e invasão tecidual como agressão fúngica.",
     "tag": "Patogenicidade fúngica",
     "open": {
      "p": "Quais são os três mecanismos de agressão dos fungos?",
@@ -7676,7 +7676,7 @@
     }
    },
    {
-    "t": "Descreveu hifas e micélio dos filamentosos.",
+    "t": "Define micélio como o emaranhado de hifas.",
     "tag": "Hifas e micélio",
     "open": {
      "p": "O que é o micélio?",
@@ -7762,7 +7762,7 @@
   ],
   "7c40902b": [
    {
-    "t": "Listou os gêneros de dermatófitos.",
+    "t": "Cita Trichophyton, Microsporum e Epidermophyton como dermatófitos.",
     "tag": "Dermatófitos",
     "open": {
      "p": "Quais gêneros causam dermatofitoses?",
@@ -7775,7 +7775,7 @@
     }
    },
    {
-    "t": "Relacionou dermatófitos à queratina.",
+    "t": "Explica o tropismo dos dermatófitos pela digestão da queratina.",
     "tag": "Queratina",
     "open": {
      "p": "Por que dermatófitos atingem pele, pelos e unhas?",
@@ -7799,7 +7799,7 @@
     }
    },
    {
-    "t": "Relacionou imunossupressão a micose oportunista.",
+    "t": "Liga micose oportunista a HIV, câncer e imunossupressão.",
     "tag": "Terreno oportunista",
     "open": {
      "p": "Em que pacientes ocorrem as micoses oportunistas?",
@@ -7828,7 +7828,7 @@
     "tag": "Imunocompetentes",
     "open": {
      "p": "As micoses sistêmicas endêmicas atingem imunocompetentes?",
-     "r": "Sim: lembrou que micoses sistêmicas endêmicas atingem imunocompetentes.",
+     "r": "Sim, os fungos primários infectam até o hospedeiro hígido.",
      "chaves": [
       "sim"
      ]
@@ -7921,7 +7921,7 @@
     }
    },
    {
-    "t": "Relacionou cada gaveta ao seu tecido.",
+    "t": "Sabe que a micose cutânea acomete a queratina de pele, pelo e cabelo.",
     "tag": "Gavetas e tecidos",
     "open": {
      "p": "Que tecido a micose cutânea acomete?",
@@ -7969,7 +7969,7 @@
     }
    },
    {
-    "t": "Diferenciou fatores naturais de iatrogênicos.",
+    "t": "Cita diabetes, leucemia e aids como predisponentes naturais.",
     "tag": "Natural × iatrogênico",
     "open": {
      "p": "Cite um fator predisponente natural.",
@@ -7994,7 +7994,7 @@
     }
    },
    {
-    "t": "Valorizou a identificação da espécie de Candida.",
+    "t": "Identifica a espécie de Candida pelo perfil de sensibilidade.",
     "tag": "Espécie importa",
     "open": {
      "p": "Por que identificar a espécie de Candida?",
@@ -8109,7 +8109,7 @@
   ],
   "d0514abb": [
    {
-    "t": "Diagnosticou mucormicose em diabético com cetoacidose.",
+    "t": "Reconhece mucormicose rinocerebral: necrose negra no palato do diabético.",
     "tag": "Mucormicose",
     "open": {
      "p": "Qual diagnóstico sugere necrose negra no palato em diabético em cetoacidose?",
@@ -8120,7 +8120,7 @@
     }
    },
    {
-    "t": "Indicou anfotericina B na mucormicose.",
+    "t": "Indica anfotericina B com desbridamento na mucormicose.",
     "tag": "Anfotericina B",
     "open": {
      "p": "Qual o antifúngico de escolha na mucormicose?",
@@ -8158,7 +8158,7 @@
   ],
   "532c2328": [
    {
-    "t": "Identificou o mecanismo das equinocandinas.",
+    "t": "Sabe que as equinocandinas inibem a síntese de β-(1,3)-glucano.",
     "tag": "Equinocandinas",
     "open": {
      "p": "Qual o mecanismo da caspofungina?",
@@ -8170,7 +8170,7 @@
     }
    },
    {
-    "t": "Lembrou a via de uso das equinocandinas.",
+    "t": "Sabe que as equinocandinas são de uso intravenoso.",
     "tag": "Via venosa",
     "open": {
      "p": "Qual a via de administração das equinocandinas?",
@@ -8183,7 +8183,7 @@
   ],
   "aed19d6a": [
    {
-    "t": "Identificou o mecanismo dos azóis.",
+    "t": "Sabe que os azóis inibem a síntese de ergosterol.",
     "tag": "Azóis",
     "open": {
      "p": "Como agem os azóis?",
@@ -8207,7 +8207,7 @@
   ],
   "fd426386": [
    {
-    "t": "Associou anfotericina B à nefrotoxicidade.",
+    "t": "Liga a anfotericina B à nefrotoxicidade.",
     "tag": "Nefrotoxicidade",
     "open": {
      "p": "Qual a toxicidade clássica da anfotericina B?",
@@ -8231,7 +8231,7 @@
   ],
   "229bb0c0": [
    {
-    "t": "Listou hepato e nefrotoxicidade dos antifúngicos.",
+    "t": "Cita hepato e nefrotoxicidade como toxicidades dos antifúngicos.",
     "tag": "Toxicidade antifúngica",
     "open": {
      "p": "Quais as principais toxicidades dos antifúngicos?",
@@ -8256,7 +8256,7 @@
   ],
   "26eed394": [
    {
-    "t": "Interpretou o antifungigrama e escolheu o itraconazol.",
+    "t": "Lê CIM alta de terbinafina e baixa de itraconazol e escolhe o itraconazol.",
     "tag": "Leitura da CIM",
     "open": {
      "p": "Com terbinafina CIM ≥ 16 e itraconazol 0,064, qual antifúngico seguiu sensível?",
@@ -8292,7 +8292,7 @@
     }
    },
    {
-    "t": "Lembrou os alvos exclusivos disponíveis.",
+    "t": "Cita ergosterol e parede fúngica como alvos exclusivos.",
     "tag": "Alvos exclusivos",
     "open": {
      "p": "Quais alvos são exclusivos dos fungos?",
@@ -8356,7 +8356,7 @@
   ],
   "6cf8c3a6": [
    {
-    "t": "Definiu a cronicidade da meningite fúngica.",
+    "t": "Chama de crônica a meningite fúngica com 4 semanas ou mais.",
     "tag": "Meningite crônica",
     "open": {
      "p": "Que duração caracteriza a meningite fúngica como crônica?",
@@ -8391,7 +8391,7 @@
     }
    },
    {
-    "t": "Diferenciou de diplococos Gram-negativos.",
+    "t": "Reconhece Neisseria meningitidis pelos diplococos Gram-negativos.",
     "tag": "Meningococo",
     "open": {
      "p": "Que agente aparece como diplococos Gram-negativos?",
@@ -8439,7 +8439,7 @@
     }
    },
    {
-    "t": "Lembrou os pacientes de risco para Listeria.",
+    "t": "Cita neonatos, idosos, gestantes e imunossuprimidos para Listeria.",
     "tag": "Risco de Listeria",
     "open": {
      "p": "Quem tem maior risco de meningite por Listeria?",
@@ -8453,7 +8453,7 @@
   ],
   "f4abf102": [
    {
-    "t": "Lembrou S. agalactiae e E. coli na meningite neonatal.",
+    "t": "Aponta S. agalactiae e E. coli na meningite neonatal.",
     "tag": "Meningite neonatal",
     "open": {
      "p": "Quais os agentes predominantes na meningite neonatal?",
@@ -8515,7 +8515,7 @@
     }
    },
    {
-    "t": "Associou o halo ao Cryptococcus.",
+    "t": "Liga o halo claro no líquor ao Cryptococcus neoformans.",
     "tag": "Cryptococcus",
     "open": {
      "p": "Qual fungo mostra halo claro no líquor?",
@@ -8589,7 +8589,7 @@
     }
    },
    {
-    "t": "Exemplificou cada grupo.",
+    "t": "Exemplifica ptiríase versicolor (superficial) e dermatofitose (cutânea).",
     "tag": "Exemplos",
     "open": {
      "p": "Dê um exemplo de micose superficial e um de cutânea.",
@@ -8614,7 +8614,7 @@
     }
    },
    {
-    "t": "Lembrou micoses subcutâneas importantes.",
+    "t": "Cita esporotricose e cromoblastomicose como micoses subcutâneas.",
     "tag": "Subcutâneas importantes",
     "open": {
      "p": "Cite duas micoses subcutâneas.",
@@ -8738,7 +8738,7 @@
     }
    },
    {
-    "t": "Associou tinea a dermatófitos.",
+    "t": "Liga a tinea pedis a Trichophyton e Epidermophyton.",
     "tag": "Agente da tinea",
     "open": {
      "p": "Qual o agente da tinea pedis?",
@@ -8763,11 +8763,11 @@
     }
    },
    {
-    "t": "Lembrou que dermatófitos não invadem tecido profundo.",
+    "t": "Sabe que dermatófitos ficam na queratina, sem invadir o subcutâneo.",
     "tag": "Dermatófito superficial",
     "open": {
      "p": "Dermatófitos alcançam o subcutâneo?",
-     "r": "Não: lembrou que dermatófitos não invadem tecido profundo.",
+     "r": "Não. Dermatófitos ficam na queratina (pele, pelo e unha).",
      "chaves": [
       "não"
      ]
@@ -8776,7 +8776,7 @@
   ],
   "4800a8fe": [
    {
-    "t": "Definiu o dimorfismo do Sporothrix.",
+    "t": "Sabe que o Sporothrix é filamentoso a 25–30 °C e levedura a 35–37 °C.",
     "tag": "Dimorfismo do Sporothrix",
     "open": {
      "p": "O que significa o Sporothrix ser dimórfico?",
@@ -8788,7 +8788,7 @@
     }
    },
    {
-    "t": "Relacionou a forma de levedura ao parasitismo.",
+    "t": "Sabe que a levedura do Sporothrix é a forma parasitária.",
     "tag": "Forma parasitária",
     "open": {
      "p": "Qual forma do Sporothrix parasita o homem?",
@@ -8801,7 +8801,7 @@
   ],
   "7b4a46a1": [
    {
-    "t": "Identificou a via zoonótica da esporotricose.",
+    "t": "Liga a arranhadura de gato doente à via zoonótica da esporotricose.",
     "tag": "Via zoonótica",
     "open": {
      "p": "Qual via de transmissão ocorre após arranhadura de gato doente?",
@@ -8886,7 +8886,7 @@
     }
    },
    {
-    "t": "Relacionou arranhadura e mordida à inoculação.",
+    "t": "Sabe que o gato inocula o fungo por arranhadura e mordida.",
     "tag": "Inoculação pelo gato",
     "open": {
      "p": "Como o gato inocula o fungo?",
@@ -9025,7 +9025,7 @@
   ],
   "a3966037": [
    {
-    "t": "Nomeou o rosário esporotricótico.",
+    "t": "Reconhece o rosário esporotricótico: nódulos ao longo do membro.",
     "tag": "Rosário esporotricótico",
     "open": {
      "p": "Como se chama a cadeia de nódulos ao longo do membro?",
@@ -9036,7 +9036,7 @@
     }
    },
    {
-    "t": "Lembrou que os nódulos podem ulcerar.",
+    "t": "Sabe que os nódulos do rosário podem ulcerar.",
     "tag": "Ulceração",
     "open": {
      "p": "O que pode acontecer com os nódulos do rosário?",
@@ -9049,7 +9049,7 @@
   ],
   "ade3375c": [
    {
-    "t": "Lembrou a linfocutânea como forma mais frequente.",
+    "t": "Sabe que a forma linfocutânea é a mais frequente.",
     "tag": "Forma mais frequente",
     "open": {
      "p": "Qual a forma clínica mais frequente da esporotricose?",
@@ -9060,7 +9060,7 @@
     }
    },
    {
-    "t": "Listou as outras formas clínicas.",
+    "t": "Cita cutânea fixa, disseminada e extracutânea como outras formas.",
     "tag": "Outras formas",
     "open": {
      "p": "Cite outras formas clínicas da esporotricose.",
@@ -9075,7 +9075,7 @@
   ],
   "eaaf1083": [
    {
-    "t": "Associou forma disseminada à imunossupressão.",
+    "t": "Liga lesões múltiplas na aids à esporotricose cutânea disseminada.",
     "tag": "Forma disseminada",
     "open": {
      "p": "Que forma de esporotricose é provável em paciente com aids e lesões múltiplas?",
@@ -9100,7 +9100,7 @@
   ],
   "e3c818c7": [
    {
-    "t": "Listou os fatores determinantes da forma linfocutânea.",
+    "t": "Liga a forma da esporotricose a inóculo, profundidade, cepa e imunidade.",
     "tag": "Fatores determinantes",
     "open": {
      "p": "Quais fatores determinam a apresentação da esporotricose?",
@@ -9117,7 +9117,7 @@
     "tag": "Fator irrelevante",
     "open": {
      "p": "O grupo sanguíneo influencia a forma clínica?",
-     "r": "Não: excluiu fatores sem relação, como grupo sanguíneo.",
+     "r": "Não. O grupo sanguíneo não muda a forma clínica.",
      "chaves": [
       "não"
      ]
@@ -9130,14 +9130,14 @@
     "tag": "Não é diferencial",
     "open": {
      "p": "Tinea pedis é diagnóstico diferencial da esporotricose linfocutânea?",
-     "r": "Não: excluiu tinea pedis do diferencial da lesão linfocutânea.",
+     "r": "Não. A tinea pedis não faz o padrão linfocutâneo.",
      "chaves": [
       "não"
      ]
     }
    },
    {
-    "t": "Listou diferenciais verdadeiros.",
+    "t": "Cita leishmaniose e micobacteriose no diferencial linfocutâneo.",
     "tag": "Diferenciais",
     "open": {
      "p": "Cite diferenciais da esporotricose linfocutânea.",
@@ -9189,7 +9189,7 @@
     }
    },
    {
-    "t": "Diferenciou forma fixa de linfocutânea.",
+    "t": "Separa forma fixa (no ponto de inoculação) da linfocutânea (sobe pelos linfáticos).",
     "tag": "Fixa × linfocutânea",
     "open": {
      "p": "Qual a diferença entre a forma fixa e a linfocutânea?",
@@ -9214,7 +9214,7 @@
     }
    },
    {
-    "t": "Reconheceu o tempo de incubação de semanas.",
+    "t": "Sabe que a lesão surge semanas após o trauma.",
     "tag": "Incubação",
     "open": {
      "p": "Quanto tempo após o trauma surge a lesão da esporotricose?",
@@ -9227,7 +9227,7 @@
   ],
   "c48c4e62": [
    {
-    "t": "Indicou itraconazol na esporotricose linfocutânea.",
+    "t": "Indica itraconazol oral na esporotricose linfocutânea.",
     "tag": "Itraconazol",
     "open": {
      "p": "Qual o tratamento de escolha na esporotricose linfocutânea sem comorbidades?",
@@ -9238,11 +9238,11 @@
     }
    },
    {
-    "t": "Lembrou a via oral do tratamento ambulatorial.",
+    "t": "Trata a linfocutânea por via oral, em ambulatório.",
     "tag": "Via oral",
     "open": {
      "p": "O tratamento da forma linfocutânea é feito por qual via?",
-     "r": "Oral: lembrou a via oral do tratamento ambulatorial.",
+     "r": "Via oral, em tratamento ambulatorial (itraconazol).",
      "chaves": [
       "oral"
      ]
@@ -9251,7 +9251,7 @@
   ],
   "6c259fee": [
    {
-    "t": "Identificou o mecanismo do itraconazol.",
+    "t": "Sabe que o itraconazol inibe a síntese de ergosterol.",
     "tag": "Mecanismo do itraconazol",
     "open": {
      "p": "Como age o itraconazol?",
@@ -9262,11 +9262,11 @@
     }
    },
    {
-    "t": "Classificou o itraconazol como azol.",
+    "t": "Classifica o itraconazol como azol.",
     "tag": "Classe",
     "open": {
      "p": "A que classe pertence o itraconazol?",
-     "r": "Azóis: classificou o itraconazol como azol.",
+     "r": "Azóis (inibem a síntese de ergosterol).",
      "chaves": [
       "azóis"
      ]
@@ -9275,7 +9275,7 @@
   ],
   "23f9d54e": [
    {
-    "t": "Lembrou a duração do tratamento da esporotricose.",
+    "t": "Trata a esporotricose por 3 a 6 meses, até um ano.",
     "tag": "Duração",
     "open": {
      "p": "Quanto tempo dura o tratamento da esporotricose?",
@@ -9347,7 +9347,7 @@
   ],
   "6b9fd39d": [
    {
-    "t": "Indicou a cultura como padrão-ouro.",
+    "t": "Usa a cultura da lesão como padrão-ouro na esporotricose humana.",
     "tag": "Padrão-ouro",
     "open": {
      "p": "Qual o padrão-ouro no diagnóstico da esporotricose humana?",
@@ -9383,7 +9383,7 @@
     }
    },
    {
-    "t": "Aplicou o achado à rotina diagnóstica.",
+    "t": "Sabe que no gato a citologia da lesão costuma bastar.",
     "tag": "Implicação prática",
     "open": {
      "p": "No gato, qual exame já costuma bastar?",
@@ -9396,7 +9396,7 @@
   ],
   "3c83f70c": [
    {
-    "t": "Rejeitou iodeto de potássio na gestação.",
+    "t": "Contraindica iodeto de potássio na gestação.",
     "tag": "Iodeto de potássio",
     "open": {
      "p": "O iodeto de potássio pode ser usado na gestante?",
@@ -9431,7 +9431,7 @@
     }
    },
    {
-    "t": "Relacionou enterro à contaminação do solo.",
+    "t": "Não enterra o gato morto: o fungo contamina o solo.",
     "tag": "Solo contaminado",
     "open": {
      "p": "Por que não enterrar o gato?",
@@ -9455,7 +9455,7 @@
     }
    },
    {
-    "t": "Classificou a doença como cromoblastomicose.",
+    "t": "Liga a Fonsecaea à cromoblastomicose.",
     "tag": "Cromoblastomicose",
     "open": {
      "p": "Qual doença a Fonsecaea causa?",
@@ -9468,7 +9468,7 @@
   ],
   "d7a82b5": [
    {
-    "t": "Reconheceu corpos escleróticos no KOH.",
+    "t": "Reconhece corpos escleróticos (células muriformes castanhas).",
     "tag": "Corpos escleróticos",
     "open": {
      "p": "Como se chamam as células castanhas com septos em dois planos?",
@@ -9480,7 +9480,7 @@
     }
    },
    {
-    "t": "Associou corpos escleróticos à cromoblastomicose.",
+    "t": "Liga corpos escleróticos à cromoblastomicose.",
     "tag": "Marca da cromoblastomicose",
     "open": {
      "p": "Que doença os corpos escleróticos indicam?",
@@ -9493,7 +9493,7 @@
   ],
   "1609884a": [
    {
-    "t": "Definiu fungo demáceo pela melanina.",
+    "t": "Define fungo demáceo pela melanina na parede.",
     "tag": "Demáceo",
     "open": {
      "p": "O que caracteriza um fungo demáceo?",
@@ -9504,7 +9504,7 @@
     }
    },
    {
-    "t": "Relacionou a cor escura à melanina.",
+    "t": "Explica a cor acastanhada pela melanina da parede.",
     "tag": "Cor escura",
     "open": {
      "p": "Por que as estruturas aparecem acastanhadas sem coloração?",
@@ -9555,7 +9555,7 @@
     }
    },
    {
-    "t": "Lembrou crioterapia e cirurgia como adjuvantes.",
+    "t": "Associa crioterapia ou cirurgia ao antifúngico.",
     "tag": "Adjuvantes",
     "open": {
      "p": "Que medidas locais complementam o antifúngico?",
@@ -9607,7 +9607,7 @@
     }
    },
    {
-    "t": "Definiu o conceito de CIM.",
+    "t": "Define CIM: menor concentração que inibe o crescimento.",
     "tag": "CIM",
     "open": {
      "p": "O que é a CIM?",
@@ -9633,7 +9633,7 @@
     }
    },
    {
-    "t": "Associou corpos escleróticos à cromoblastomicose.",
+    "t": "Espera corpos escleróticos na biópsia da cromoblastomicose.",
     "tag": "Achado esperado",
     "open": {
      "p": "Que achado se espera na biópsia da cromoblastomicose?",
@@ -9683,7 +9683,7 @@
     }
    },
    {
-    "t": "Relacionou o pulmão ao foco primário.",
+    "t": "Sabe que o pulmão é o foco primário das micoses sistêmicas.",
     "tag": "Foco primário",
     "open": {
      "p": "Qual o foco primário dessas micoses?",
@@ -9708,7 +9708,7 @@
     }
    },
    {
-    "t": "Relacionou a temperatura à troca de forma.",
+    "t": "Sabe que os 37 °C do corpo fazem o dimórfico mudar de forma.",
     "tag": "Temperatura",
     "open": {
      "p": "O que faz o fungo mudar de forma no hospedeiro?",
@@ -9721,7 +9721,7 @@
   ],
   "bed3554e": [
    {
-    "t": "Excluiu Cryptococcus dos dimórficos endêmicos.",
+    "t": "Sabe que o Cryptococcus é levedura oportunista, não dimórfico endêmico.",
     "tag": "Cryptococcus",
     "open": {
      "p": "O Cryptococcus causa micose sistêmica endêmica por fungo dimórfico?",
@@ -9733,7 +9733,7 @@
     }
    },
    {
-    "t": "Listou os dimórficos endêmicos.",
+    "t": "Cita Paracoccidioides, Histoplasma e Coccidioides como dimórficos endêmicos.",
     "tag": "Dimórficos endêmicos",
     "open": {
      "p": "Quais fungos dimórficos causam micoses sistêmicas endêmicas?",
@@ -9760,7 +9760,7 @@
     }
    },
    {
-    "t": "Relacionou a forma infectante ao ambiente.",
+    "t": "Sabe que o conídio do Paracoccidioides está no solo.",
     "tag": "Forma infectante",
     "open": {
      "p": "Onde está a forma infectante do Paracoccidioides?",
@@ -9810,7 +9810,7 @@
     }
    },
    {
-    "t": "Relacionou falha imune à disseminação.",
+    "t": "Liga a disseminação à falha da imunidade celular.",
     "tag": "Falha imune",
     "open": {
      "p": "O que favorece a disseminação do fungo?",
@@ -9835,7 +9835,7 @@
     }
    },
    {
-    "t": "Citou exemplos de cada grupo.",
+    "t": "Exemplifica PCM (endêmica) e candidíase invasiva (oportunista).",
     "tag": "Exemplos",
     "open": {
      "p": "Cite uma micose endêmica e uma oportunista.",
@@ -9898,7 +9898,7 @@
   ],
   "2b590781": [
    {
-    "t": "Lembrou a PCM como principal micose sistêmica do Brasil.",
+    "t": "Sabe que a PCM é a principal micose sistêmica do Brasil.",
     "tag": "PCM no Brasil",
     "open": {
      "p": "Qual é a principal micose sistêmica do Brasil?",
@@ -9909,7 +9909,7 @@
     }
    },
    {
-    "t": "Relacionou a PCM à atividade agrícola.",
+    "t": "Liga a PCM à atividade agrícola e ao manejo do solo.",
     "tag": "Risco agrícola",
     "open": {
      "p": "Que atividade aumenta o risco de PCM?",
@@ -9958,7 +9958,7 @@
     }
    },
    {
-    "t": "Lembrou que o padrão poupa ápices e bases.",
+    "t": "Sabe que a PCM pulmonar poupa ápices e bases.",
     "tag": "Distribuição",
     "open": {
      "p": "Que regiões pulmonares a PCM costuma poupar?",
@@ -10033,7 +10033,7 @@
     }
    },
    {
-    "t": "Lembrou que tuberculose costuma acometer ápices.",
+    "t": "Sabe que a tuberculose pós-primária acomete os ápices.",
     "tag": "Tuberculose apical",
     "open": {
      "p": "Qual a localização típica da tuberculose pós-primária?",
@@ -10046,7 +10046,7 @@
   ],
   "ba4bd72a": [
    {
-    "t": "Lembrou a associação de 10–15% entre PCM e tuberculose.",
+    "t": "Sabe que PCM e tuberculose coexistem em 10 a 15%.",
     "tag": "Coexistência",
     "open": {
      "p": "Com que frequência PCM e tuberculose coexistem?",
@@ -10082,7 +10082,7 @@
     }
    },
    {
-    "t": "Lembrou o tropismo do Paracoccidioides pelas adrenais.",
+    "t": "Sabe que a PCM crônica pode destruir as suprarrenais.",
     "tag": "Adrenais",
     "open": {
      "p": "Que glândula a PCM crônica pode destruir?",
@@ -10131,7 +10131,7 @@
     }
    },
    {
-    "t": "Reconheceu o padrão roda de leme.",
+    "t": "Nomeia o multibrotamento de roda de leme.",
     "tag": "Roda de leme",
     "open": {
      "p": "Qual o nome do padrão de multibrotamento?",
@@ -10155,7 +10155,7 @@
     }
    },
    {
-    "t": "Lembrou a duração prolongada do tratamento.",
+    "t": "Trata a PCM por meses (9 a 18).",
     "tag": "Duração",
     "open": {
      "p": "Por quanto tempo se trata a PCM?",
@@ -10192,7 +10192,7 @@
   ],
   "ba04952f": [
    {
-    "t": "Lembrou o uso de sulfametoxazol-trimetoprima na PCM.",
+    "t": "Usa sulfametoxazol-trimetoprima também na PCM.",
     "tag": "SMX-TMP na PCM",
     "open": {
      "p": "Qual antibacteriano também trata a PCM?",
@@ -10252,7 +10252,7 @@
     }
    },
    {
-    "t": "Relacionou a forma filamentosa à infecção.",
+    "t": "Sabe que a forma filamentosa (conídios) é infectante.",
     "tag": "Forma infectante",
     "open": {
      "p": "Qual forma do fungo é infectante?",
@@ -10265,7 +10265,7 @@
   ],
   "5a35eef3": [
    {
-    "t": "Associou cada morfologia ao seu agente.",
+    "t": "Liga roda de leme, levedura em macrófago e halo a PCM, Histoplasma e Cryptococcus.",
     "tag": "Morfologia e agente",
     "open": {
      "p": "Quais agentes correspondem a levedura com vários brotos, levedura em macrófago e levedura com halo?",
@@ -10278,7 +10278,7 @@
     }
    },
    {
-    "t": "Relacionou o halo no nanquim à cápsula.",
+    "t": "Lê o halo claro no nanquim como cápsula do Cryptococcus.",
     "tag": "Halo",
     "open": {
      "p": "O que é o halo claro no nanquim?",
@@ -10291,7 +10291,7 @@
   ],
   "b6a4c43": [
    {
-    "t": "Usou a sorologia para acompanhar o tratamento.",
+    "t": "Acompanha a PCM pela queda do título na imunodifusão.",
     "tag": "Seguimento sorológico",
     "open": {
      "p": "Para que serve a imunodifusão além do diagnóstico da PCM?",
@@ -10327,7 +10327,7 @@
     }
    },
    {
-    "t": "Lembrou a anfotericina como escolha na forma grave.",
+    "t": "Indica anfotericina B na PCM grave.",
     "tag": "Escolha na grave",
     "open": {
      "p": "Qual a escolha habitual na PCM grave?",
@@ -10351,7 +10351,7 @@
     }
    },
    {
-    "t": "Diferenciou esférula de levedura.",
+    "t": "Sabe que o Coccidioides forma esférula, não levedura, no tecido.",
     "tag": "Esférula × levedura",
     "open": {
      "p": "O Coccidioides forma levedura no tecido?",
@@ -10400,7 +10400,7 @@
     }
    },
    {
-    "t": "Associou a caça de tatu à exposição.",
+    "t": "Liga a caça de tatu à exposição ao Coccidioides no Nordeste.",
     "tag": "Caça de tatu",
     "open": {
      "p": "Que atividade expõe ao Coccidioides no Nordeste?",
@@ -10448,7 +10448,7 @@
     }
    },
    {
-    "t": "Entendeu o espectro clínico da coccidioidomicose.",
+    "t": "Sabe que a coccidioidomicose vai do assintomático ao fatal.",
     "tag": "Espectro",
     "open": {
      "p": "Qual o espectro clínico da coccidioidomicose?",
@@ -10474,7 +10474,7 @@
     }
    },
    {
-    "t": "Planejou a fase oral com azol.",
+    "t": "Usa fluconazol ou itraconazol na fase oral.",
     "tag": "Fase oral",
     "open": {
      "p": "Qual azol pode ser usado na fase oral?",
@@ -10488,7 +10488,7 @@
   ],
   "578b9850": [
    {
-    "t": "Diferenciou o Coccidioides dos outros dimórficos.",
+    "t": "Reconhece o Coccidioides pelas esférulas com endosporos.",
     "tag": "Dimorfismo diferente",
     "open": {
      "p": "Como o Coccidioides difere dos outros dimórficos no tecido?",
@@ -10499,7 +10499,7 @@
     }
    },
    {
-    "t": "Lembrou a forma ambiental do Coccidioides.",
+    "t": "Sabe que no solo o Coccidioides tem artroconídios em barril.",
     "tag": "Forma ambiental",
     "open": {
      "p": "Como é o Coccidioides no solo?",
@@ -10523,7 +10523,7 @@
     }
    },
    {
-    "t": "Indicou manipulação em cabine de biossegurança.",
+    "t": "Manipula Coccidioides só em cabine de biossegurança.",
     "tag": "Biossegurança",
     "open": {
      "p": "Como manipular culturas suspeitas de Coccidioides?",
@@ -10536,7 +10536,7 @@
   ],
   "d89c9e01": [
    {
-    "t": "Descreveu o ciclo da esférula no tecido.",
+    "t": "Descreve a esférula que enche de endosporos, rompe e se multiplica.",
     "tag": "Ciclo da esférula",
     "open": {
      "p": "Qual o ciclo do Coccidioides no tecido?",
@@ -10597,7 +10597,7 @@
     }
    },
    {
-    "t": "Associou o tamanho pequeno ao Histoplasma.",
+    "t": "Reconhece a levedura pequena do Histoplasma.",
     "tag": "Levedura pequena",
     "open": {
      "p": "Como é o tamanho da levedura do Histoplasma?",
@@ -10645,7 +10645,7 @@
     }
    },
    {
-    "t": "Associou galinheiro à exposição ao Histoplasma.",
+    "t": "Liga a limpeza de galinheiro às fezes de aves com Histoplasma.",
     "tag": "Galinheiro",
     "open": {
      "p": "Por que limpar galinheiro expõe ao Histoplasma?",
@@ -10694,7 +10694,7 @@
     }
    },
    {
-    "t": "Indicou itraconazol na manutenção.",
+    "t": "Usa itraconazol na manutenção.",
     "tag": "Manutenção",
     "open": {
      "p": "Qual antifúngico se usa na manutenção?",
@@ -10707,7 +10707,7 @@
   ],
   "d3a7222d": [
    {
-    "t": "Explicou a pancitopenia pela ocupação da medula.",
+    "t": "Explica a pancitopenia pelo fungo nos macrófagos da medula.",
     "tag": "Pancitopenia",
     "open": {
      "p": "Por que a histoplasmose disseminada causa pancitopenia?",
@@ -10732,7 +10732,7 @@
   ],
   "efe7b2cc": [
    {
-    "t": "Reconheceu a semelhança com choque séptico.",
+    "t": "Sabe que a histoplasmose disseminada imita choque séptico.",
     "tag": "Mimetiza sepse",
     "open": {
      "p": "Que síndrome a histoplasmose disseminada aguda pode lembrar?",
@@ -10767,7 +10767,7 @@
     }
    },
    {
-    "t": "Reconheceu os dois agentes intramacrofágicos.",
+    "t": "Cita Histoplasma e Leishmania como corpúsculos intramacrofágicos.",
     "tag": "Corpúsculos em macrófagos",
     "open": {
      "p": "Que agentes aparecem como pequenos corpúsculos ovais dentro de macrófagos?",
@@ -10805,7 +10805,7 @@
   ],
   "3f78bec4": [
    {
-    "t": "Localizou o Cryptococcus nas fezes de pombos.",
+    "t": "Liga o Cryptococcus neoformans às fezes de pombos.",
     "tag": "Fezes de pombos",
     "open": {
      "p": "Onde o Cryptococcus neoformans é encontrado no ambiente?",
@@ -10816,7 +10816,7 @@
     }
    },
    {
-    "t": "Explicou por que as fezes favorecem o fungo.",
+    "t": "Explica as fezes de pombo: secas, alcalinas e ricas em nitrogênio.",
     "tag": "Meio favorável",
     "open": {
      "p": "Por que as fezes de pombo favorecem o Cryptococcus?",
@@ -10829,7 +10829,7 @@
   ],
   "50f4cf37": [
    {
-    "t": "Lembrou que o Cryptococcus não é dimórfico.",
+    "t": "Sabe que o Cryptococcus é levedura nas duas temperaturas.",
     "tag": "Não dimórfico",
     "open": {
      "p": "O Cryptococcus é dimórfico?",
@@ -10840,7 +10840,7 @@
     }
    },
    {
-    "t": "Diferenciou Cryptococcus dos dimórficos endêmicos.",
+    "t": "Sabe que o Cryptococcus não tem fase filamentosa, ao contrário do Histoplasma.",
     "tag": "Diferente dos dimórficos",
     "open": {
      "p": "Por que o Cryptococcus difere do Histoplasma?",
@@ -10853,7 +10853,7 @@
   ],
   "fd92cace": [
    {
-    "t": "Identificou a cápsula como antifagocítica.",
+    "t": "Sabe que a cápsula do Cryptococcus é antifagocítica.",
     "tag": "Cápsula",
     "open": {
      "p": "Qual a função da cápsula do Cryptococcus?",
@@ -10864,7 +10864,7 @@
     }
    },
    {
-    "t": "Lembrou a composição da cápsula.",
+    "t": "Sabe que a cápsula é de glucuronoxilomanana.",
     "tag": "Glucuronoxilomanana",
     "open": {
      "p": "De que é feita a cápsula do Cryptococcus?",
@@ -10889,7 +10889,7 @@
     }
    },
    {
-    "t": "Lembrou as fases seguintes do tratamento.",
+    "t": "Usa fluconazol na consolidação e na manutenção.",
     "tag": "Consolidação e manutenção",
     "open": {
      "p": "Qual fármaco se usa na consolidação e manutenção?",
@@ -10902,7 +10902,7 @@
   ],
   "fbc989f3": [
    {
-    "t": "Lembrou a urease positiva do Cryptococcus.",
+    "t": "Sabe que o Cryptococcus é urease-positivo.",
     "tag": "Urease",
     "open": {
      "p": "Qual teste bioquímico é característico do Cryptococcus?",
@@ -10913,7 +10913,7 @@
     }
    },
    {
-    "t": "Relacionou outros marcadores do Cryptococcus.",
+    "t": "Cita a fenoloxidase como marcador de virulência do Cryptococcus.",
     "tag": "Fenoloxidase",
     "open": {
      "p": "Que outra enzima do Cryptococcus é marcador de virulência?",
@@ -10926,7 +10926,7 @@
   ],
   "6c5b05c4": [
    {
-    "t": "Explicou a hipertensão intracraniana pela cápsula.",
+    "t": "Explica a hipertensão intracraniana pela cápsula que bloqueia a reabsorção.",
     "tag": "Pressão intracraniana",
     "open": {
      "p": "Por que a meningite criptocócica eleva a pressão intracraniana?",
@@ -10937,7 +10937,7 @@
     }
    },
    {
-    "t": "Indicou punção lombar de alívio.",
+    "t": "Indica punção lombar de alívio para reduzir a pressão intracraniana.",
     "tag": "Punção de alívio",
     "open": {
      "p": "Qual a função da punção lombar de alívio?",
@@ -10950,7 +10950,7 @@
   ],
   "e595acd2": [
    {
-    "t": "Indicou manutenção com fluconazol e TARV.",
+    "t": "Mantém fluconazol e TARV após indução e consolidação no HIV.",
     "tag": "Manutenção e TARV",
     "open": {
      "p": "Após indução e consolidação, qual a conduta no paciente com HIV?",
@@ -10962,7 +10962,7 @@
     }
    },
    {
-    "t": "Relacionou a TARV à prevenção de recidiva.",
+    "t": "Explica que a TARV recupera a imunidade e evita recidiva.",
     "tag": "Prevenir recidiva",
     "open": {
      "p": "Por que a TARV é essencial após a criptococose?",
@@ -10976,7 +10976,7 @@
   ],
   "9fb2330e": [
    {
-    "t": "Comparou nanquim e antígeno criptocócico.",
+    "t": "Sabe que o antígeno criptocócico é mais sensível que o nanquim.",
     "tag": "Nanquim × antígeno",
     "open": {
      "p": "Qual a vantagem do antígeno criptocócico sobre o nanquim?",
@@ -11013,7 +11013,7 @@
     }
    },
    {
-    "t": "Lembrou que o influenza é vírus RNA segmentado.",
+    "t": "Explica a variabilidade do influenza pelo RNA segmentado.",
     "tag": "RNA segmentado",
     "open": {
      "p": "Que característica genética explica a variabilidade do influenza?",
@@ -11038,7 +11038,7 @@
     }
    },
    {
-    "t": "Localizou as leveduras intracelulares em macrófagos.",
+    "t": "Localiza as leveduras do Histoplasma dentro dos macrófagos.",
     "tag": "Levedura intracelular",
     "open": {
      "p": "Onde estão as leveduras do Histoplasma na medula?",
@@ -11088,7 +11088,7 @@
     }
    },
    {
-    "t": "Citou exemplos de efeito citopático.",
+    "t": "Reconhece efeito citopático: arredondamento, sincícios e destacamento.",
     "tag": "Exemplos",
     "open": {
      "p": "Cite alterações que caracterizam efeito citopático.",
@@ -11165,7 +11165,7 @@
     }
    },
    {
-    "t": "Associou escarlatina ao S. pyogenes.",
+    "t": "Liga a escarlatina ao S. pyogenes.",
     "tag": "Agente",
     "open": {
      "p": "Qual o agente da escarlatina?",
@@ -11190,7 +11190,7 @@
     }
    },
    {
-    "t": "Justificou o macrolídeo para cobertura de atípicos.",
+    "t": "Associa macrolídeo ao betalactâmico na PAC para cobrir atípicos.",
     "tag": "Cobrir atípicos",
     "open": {
      "p": "Por que associar macrolídeo ao betalactâmico na PAC?",
@@ -11313,7 +11313,7 @@
     }
    },
    {
-    "t": "Lembrou que a maioria dos adultos elimina o vírus.",
+    "t": "Sabe que a maioria dos adultos elimina o HBV.",
     "tag": "Evolução",
     "open": {
      "p": "A maioria dos adultos infectados pelo HBV cronifica?",
@@ -11356,7 +11356,7 @@
     "tag": "Raiva",
     "open": {
      "p": "Qual doença causa hidrofobia e espasmos após mordida de morcego?",
-     "r": "Raiva: reconheceu raiva por hidrofobia após mordida de morcego.",
+     "r": "Raiva (vírus rábico).",
      "chaves": [
       "raiva"
      ]
@@ -11412,7 +11412,7 @@
     }
    },
    {
-    "t": "Relacionou o desequilíbrio da microbiota à doença.",
+    "t": "Explica o C. difficile pelo desequilíbrio da microbiota por antibiótico.",
     "tag": "Microbiota",
     "open": {
      "p": "Por que o antibiótico favorece o C. difficile?",
@@ -11460,7 +11460,7 @@
     }
    },
    {
-    "t": "Indicou quinolona no tratamento da tifoide.",
+    "t": "Usa quinolona na febre tifoide conforme a sensibilidade local.",
     "tag": "Tratamento",
     "open": {
      "p": "Qual classe pode tratar a febre tifoide?",
@@ -11484,7 +11484,7 @@
     }
    },
    {
-    "t": "Lembrou o mecanismo do itraconazol.",
+    "t": "Sabe que o itraconazol inibe a síntese de ergosterol.",
     "tag": "Mecanismo",
     "open": {
      "p": "Como age o itraconazol?",
@@ -11633,7 +11633,7 @@
     }
    },
    {
-    "t": "Relacionou imunossupressão à disseminação.",
+    "t": "Explica a disseminação pela falta de imunidade celular no pulmão.",
     "tag": "Imunossupressão",
     "open": {
      "p": "Por que essas micoses disseminam em imunossuprimidos?",
@@ -11682,7 +11682,7 @@
     }
    },
    {
-    "t": "Lembrou que pode causar forma precoce ou tardia.",
+    "t": "Sabe que a meningite neonatal por E. coli pode ser precoce ou tardia.",
     "tag": "Precoce ou tardia",
     "open": {
      "p": "A meningite neonatal por E. coli é só precoce?",
@@ -11708,7 +11708,7 @@
     }
    },
    {
-    "t": "Lembrou o perfil do paciente da forma crônica.",
+    "t": "Reconhece a PCM crônica: homem de 30 a 60 anos, lavrador e fumante.",
     "tag": "Perfil",
     "open": {
      "p": "Qual o perfil típico da forma crônica?",
@@ -11759,7 +11759,7 @@
     }
    },
    {
-    "t": "Relacionou os caroços ao trajeto linfático.",
+    "t": "Lê os caroços subindo pelo antebraço como nódulos no trajeto linfático.",
     "tag": "Nódulos ascendentes",
     "open": {
      "p": "O que são os caroços que sobem pelo antebraço?",
@@ -11833,7 +11833,7 @@
     }
    },
    {
-    "t": "Reconheceu sinais de pielonefrite.",
+    "t": "Reconhece pielonefrite: febre, dor lombar e Giordano positivo.",
     "tag": "Sinais de pielonefrite",
     "open": {
      "p": "Que achados sugerem pielonefrite?",
@@ -11857,7 +11857,7 @@
     }
    },
    {
-    "t": "Descreveu o pneumococo ao Gram.",
+    "t": "Reconhece o pneumococo: diplococo Gram-positivo lanceolado com cápsula.",
     "tag": "Gram do pneumococo",
     "open": {
      "p": "Como o pneumococo aparece no Gram do escarro?",
@@ -11882,7 +11882,7 @@
     }
    },
    {
-    "t": "Lembrou a localização dos corpúsculos de Negri.",
+    "t": "Localiza os corpúsculos de Negri no hipocampo e no cerebelo.",
     "tag": "Localização",
     "open": {
      "p": "Onde se encontram os corpúsculos de Negri?",
@@ -11908,7 +11908,7 @@
     }
    },
    {
-    "t": "Explicou a função do KOH.",
+    "t": "Sabe que o KOH clarifica a queratina e mostra o fungo.",
     "tag": "Função do KOH",
     "open": {
      "p": "Para que serve o KOH no exame direto?",
@@ -11957,7 +11957,7 @@
     }
    },
    {
-    "t": "Justificou a quinolona pela penetração renal.",
+    "t": "Escolhe ciprofloxacina na pielonefrite pela penetração renal.",
     "tag": "Penetração renal",
     "open": {
      "p": "Por que a ciprofloxacina serve para pielonefrite?",
@@ -11970,7 +11970,7 @@
   ],
   "382f7707": [
    {
-    "t": "Definiu patógeno estrito.",
+    "t": "Define patógeno estrito: sempre causa doença e não é da microbiota.",
     "tag": "Patógeno estrito",
     "open": {
      "p": "O que caracteriza um patógeno estrito?",
@@ -11981,7 +11981,7 @@
     }
    },
    {
-    "t": "Diferenciou patógeno estrito de oportunista.",
+    "t": "Separa estrito de oportunista, que é da microbiota e aproveita a queda da defesa.",
     "tag": "Estrito × oportunista",
     "open": {
      "p": "Qual a diferença entre patógeno estrito e oportunista?",
@@ -12006,7 +12006,7 @@
     }
    },
    {
-    "t": "Reconheceu o dimorfismo e o leme de navio.",
+    "t": "Reconhece o Paracoccidioides dimórfico com levedura em leme de navio.",
     "tag": "Leme de navio",
     "open": {
      "p": "Qual a característica do Paracoccidioides?",
@@ -12081,7 +12081,7 @@
     }
    },
    {
-    "t": "Citou vírus oncogênicos.",
+    "t": "Cita HPV de alto risco, hepatite B e HTLV-1 como vírus oncogênicos.",
     "tag": "Vírus oncogênicos",
     "open": {
      "p": "Cite três vírus associados a câncer.",
@@ -12108,7 +12108,7 @@
     }
    },
    {
-    "t": "Indicou estreptomicina no tratamento.",
+    "t": "Indica estreptomicina na peste bubônica.",
     "tag": "Estreptomicina",
     "open": {
      "p": "Qual o tratamento da peste bubônica?",
@@ -12194,7 +12194,7 @@
   ],
   "e367d58e": [
    {
-    "t": "Explicou E6 e E7 do HPV 16.",
+    "t": "Explica o HPV: E6 degrada a p53 e E7 inativa a pRb.",
     "tag": "Oncoproteínas do HPV",
     "open": {
      "p": "Qual o mecanismo oncogênico de E6 e E7 do HPV?",
@@ -12230,7 +12230,7 @@
     }
    },
    {
-    "t": "Lembrou que dermatófitos não atingem tecidos profundos.",
+    "t": "Sabe que dermatófitos ficam nas áreas queratinizadas.",
     "tag": "Superficialidade",
     "open": {
      "p": "Dermatófitos invadem tecidos profundos?",
@@ -12279,7 +12279,7 @@
     }
    },
    {
-    "t": "Guiou o tratamento pelo antibiograma.",
+    "t": "Guia o tratamento dos BGNNF pelo antibiograma.",
     "tag": "Antibiograma",
     "open": {
      "p": "O que deve guiar a escolha em BGNNF?",
@@ -12303,7 +12303,7 @@
     }
    },
    {
-    "t": "Explicou a alcalinização pela urease.",
+    "t": "Explica a urina alcalina pela urease do Proteus (ureia em amônia).",
     "tag": "Urease",
     "open": {
      "p": "Como o Proteus alcaliniza a urina?",
@@ -12328,7 +12328,7 @@
     }
    },
    {
-    "t": "Justificou isolamento e rastreio de contatos.",
+    "t": "Isola pacientes com C. auris pela transmissão e persistência em superfícies.",
     "tag": "Controle",
     "open": {
      "p": "Por que isolar pacientes com C. auris?",
@@ -12354,7 +12354,7 @@
     }
    },
    {
-    "t": "Diferenciou-os pelo Gram.",
+    "t": "Separa meningococo (Gram-negativo) de pneumococo (Gram-positivo).",
     "tag": "Gram",
     "open": {
      "p": "Como meningococo e pneumococo aparecem no Gram?",
@@ -12392,7 +12392,7 @@
   ],
   "5f915380": [
    {
-    "t": "Explicou a falha do betalactâmico em atípicos.",
+    "t": "Explica a falha do betalactâmico em Mycoplasma e Chlamydia sem peptideoglicano.",
     "tag": "Atípicos",
     "open": {
      "p": "Por que betalactâmicos falham contra Mycoplasma e Chlamydia?",
@@ -12403,7 +12403,7 @@
     }
    },
    {
-    "t": "Indicou doxiciclina ou azitromicina.",
+    "t": "Indica doxiciclina ou azitromicina na pneumonia atípica.",
     "tag": "Tratamento",
     "open": {
      "p": "Qual o tratamento da pneumonia atípica?",
@@ -12417,7 +12417,7 @@
   ],
   "765033e5": [
    {
-    "t": "Lembrou que só uma minoria dos adultos cronifica o HBV.",
+    "t": "Sabe que só até cerca de 10% dos adultos cronificam o HBV.",
     "tag": "Cronificação do HBV",
     "open": {
      "p": "Qual a taxa de cronificação do HBV no adulto imunocompetente?",
@@ -12428,7 +12428,7 @@
     }
    },
    {
-    "t": "Contrastou com a alta cronificação no recém-nascido.",
+    "t": "Sabe que o HBV cronifica mais no recém-nascido por via vertical.",
     "tag": "Idade e cronificação",
     "open": {
      "p": "Em quem a hepatite B mais cronifica?",
@@ -12452,7 +12452,7 @@
     }
    },
    {
-    "t": "Relacionou determinantes sociais à fome.",
+    "t": "Cita distribuição desigual e conflitos como determinantes da fome.",
     "tag": "Determinantes",
     "open": {
      "p": "Cite determinantes da fome no mundo.",
@@ -12478,7 +12478,7 @@
     }
    },
    {
-    "t": "Explicou a sensibilidade dos vírus envelopados.",
+    "t": "Explica a sensibilidade dos envelopados pelo envelope lipídico frágil.",
     "tag": "Vírus envelopados",
     "open": {
      "p": "Por que vírus envelopados são sensíveis a desinfetantes?",
@@ -12502,7 +12502,7 @@
     }
    },
    {
-    "t": "Relacionou transplante a reativação do CMV.",
+    "t": "Liga o CMV pós-transplante à imunossupressão.",
     "tag": "CMV no transplante",
     "open": {
      "p": "Por que o CMV é comum após transplante?",
@@ -12515,7 +12515,7 @@
   ],
   "ea5bbbe2": [
    {
-    "t": "Diagnosticou mucormicose em diabético com cetoacidose.",
+    "t": "Reconhece mucormicose no diabético em cetoacidose com necrose no palato.",
     "tag": "Mucormicose",
     "open": {
      "p": "Qual diagnóstico em diabético em cetoacidose com necrose negra no palato?",
@@ -12526,7 +12526,7 @@
     }
    },
    {
-    "t": "Indicou anfotericina B.",
+    "t": "Indica anfotericina B com desbridamento.",
     "tag": "Anfotericina",
     "open": {
      "p": "Qual o antifúngico de escolha?",
@@ -12551,7 +12551,7 @@
     }
    },
    {
-    "t": "Lembrou a via parenteral e sexual do HBV.",
+    "t": "Cita as vias sexual, parenteral e vertical da hepatite B.",
     "tag": "Transmissão do HBV",
     "open": {
      "p": "Como se transmite a hepatite B?",
@@ -12576,7 +12576,7 @@
     }
    },
    {
-    "t": "Lembrou o mecanismo das equinocandinas.",
+    "t": "Sabe que as equinocandinas inibem o β-(1,3)-glucano da parede.",
     "tag": "Mecanismo",
     "open": {
      "p": "Como agem as equinocandinas?",
@@ -12601,7 +12601,7 @@
     }
    },
    {
-    "t": "Diferenciou agentes comunitários de hospitalares.",
+    "t": "Cita Pseudomonas, Acinetobacter, Klebsiella e MRSA na pneumonia hospitalar.",
     "tag": "Comunitária × hospitalar",
     "open": {
      "p": "Cite agentes típicos de pneumonia hospitalar.",
@@ -12626,7 +12626,7 @@
     }
    },
    {
-    "t": "Indicou sulfametoxazol-trimetoprima.",
+    "t": "Indica sulfametoxazol-trimetoprima como empírico.",
     "tag": "SMX-TMP",
     "open": {
      "p": "Qual o tratamento empírico de escolha?",
@@ -12650,7 +12650,7 @@
     }
    },
    {
-    "t": "Relacionou-o à resistência à terbinafina.",
+    "t": "Liga o T. indotineae à resistência à terbinafina.",
     "tag": "Resistência",
     "open": {
      "p": "A que fármaco o T. indotineae costuma resistir?",
@@ -12674,7 +12674,7 @@
     }
    },
    {
-    "t": "Evitou itraconazol na gestação.",
+    "t": "Evita itraconazol na gestante.",
     "tag": "Contraindicação",
     "open": {
      "p": "Por que não usar itraconazol na gestante?",
@@ -12737,7 +12737,7 @@
   ],
   "5841ba36": [
    {
-    "t": "Associou olho de coruja ao CMV.",
+    "t": "Liga a inclusão em olho de coruja ao citomegalovírus.",
     "tag": "Olho de coruja",
     "open": {
      "p": "Qual agente forma inclusões intranucleares em olho de coruja?",
@@ -12748,7 +12748,7 @@
     }
    },
    {
-    "t": "Relacionou imunossupressão à doença por CMV.",
+    "t": "Sabe que o CMV é grave em transplantados e pessoas com aids.",
     "tag": "Imunossupressão",
     "open": {
      "p": "Em que pacientes o CMV causa doença grave?",
@@ -12761,7 +12761,7 @@
   ],
   "f912f6c0": [
    {
-    "t": "Comparou as fontes da histoplasmose e da PCM.",
+    "t": "Separa a fonte da histoplasmose (fezes de aves/morcegos) da PCM (lavoura).",
     "tag": "Fontes",
     "open": {
      "p": "De onde se adquire a histoplasmose e a PCM?",
@@ -12774,7 +12774,7 @@
     }
    },
    {
-    "t": "Lembrou a inalação como via comum.",
+    "t": "Sabe que histoplasmose e PCM se adquirem por inalação de conídios.",
     "tag": "Via comum",
     "open": {
      "p": "Qual a via de aquisição das duas micoses?",
@@ -12823,11 +12823,11 @@
     }
    },
    {
-    "t": "Associou-a à notificação compulsória.",
+    "t": "Sabe que a esporotricose humana é de notificação compulsória.",
     "tag": "Notificação",
     "open": {
      "p": "A esporotricose humana é de notificação compulsória?",
-     "r": "Sim: associou-a à notificação compulsória.",
+     "r": "Sim, a esporotricose humana é de notificação compulsória.",
      "chaves": [
       "sim"
      ]
@@ -12848,7 +12848,7 @@
     }
    },
    {
-    "t": "Relacionou HBeAg à replicação viral.",
+    "t": "Lê HBeAg positivo como replicação ativa e alta infectividade.",
     "tag": "HBeAg",
     "open": {
      "p": "O que o HBeAg positivo indica?",
@@ -12872,7 +12872,7 @@
     }
    },
    {
-    "t": "Explicou a reativação do VZV latente.",
+    "t": "Explica o herpes-zóster pela reativação do VZV no gânglio sensorial.",
     "tag": "Reativação",
     "open": {
      "p": "Qual o mecanismo do herpes-zóster?",
@@ -12897,7 +12897,7 @@
     }
    },
    {
-    "t": "Localizou os corpúsculos em hipocampo e cerebelo.",
+    "t": "Localiza os corpúsculos de Negri no hipocampo e no cerebelo.",
     "tag": "Localização",
     "open": {
      "p": "Onde se encontram os corpúsculos de Negri?",
@@ -12922,11 +12922,11 @@
     }
    },
    {
-    "t": "Lembrou a ausência de transmissão inter-humana sustentada.",
+    "t": "Sabe que o hantavírus não tem transmissão inter-humana sustentada.",
     "tag": "Sem transmissão sustentada",
     "open": {
      "p": "O hantavírus se transmite de forma sustentada entre pessoas?",
-     "r": "Não: lembrou a ausência de transmissão inter-humana sustentada.",
+     "r": "Não. Não há transmissão inter-humana sustentada.",
      "chaves": [
       "não"
      ]
@@ -12935,7 +12935,7 @@
   ],
   "d656b37e": [
    {
-    "t": "Listou carbapenemases clássicas.",
+    "t": "Cita KPC, NDM e OXA-48 como carbapenemases.",
     "tag": "Carbapenemases",
     "open": {
      "p": "Cite três carbapenemases clássicas.",
@@ -12948,7 +12948,7 @@
     }
    },
    {
-    "t": "Lembrou a NDM como metalo-betalactamase.",
+    "t": "Sabe que a NDM é metalo-betalactamase.",
     "tag": "NDM",
     "open": {
      "p": "A que grupo pertence a NDM?",
@@ -12972,7 +12972,7 @@
     }
    },
    {
-    "t": "Lembrou o habitat do Fusarium.",
+    "t": "Sabe que o Fusarium vive no solo e em plantas.",
     "tag": "Habitat",
     "open": {
      "p": "Onde vive o Fusarium?",
@@ -12986,7 +12986,7 @@
   ],
   "93a89232": [
    {
-    "t": "Descreveu o Cryptococcus ao Gram do líquor.",
+    "t": "Reconhece o Cryptococcus no Gram do líquor pelo halo da cápsula.",
     "tag": "Cryptococcus no Gram",
     "open": {
      "p": "Como o Cryptococcus aparece no Gram do líquor?",
@@ -13011,7 +13011,7 @@
   ],
   "8801afd": [
    {
-    "t": "Associou anfotericina B ao ergosterol.",
+    "t": "Sabe que a anfotericina B se liga ao ergosterol da membrana.",
     "tag": "Anfotericina",
     "open": {
      "p": "Qual o alvo da anfotericina B?",
@@ -13022,7 +13022,7 @@
     }
    },
    {
-    "t": "Associou equinocandinas ao glucano.",
+    "t": "Sabe que as equinocandinas agem no β-1,3-D-glucano.",
     "tag": "Equinocandinas",
     "open": {
      "p": "Qual o alvo das equinocandinas?",
@@ -13035,7 +13035,7 @@
   ],
   "4876d925": [
    {
-    "t": "Separou fermentadores de não fermentadores.",
+    "t": "Sabe que Serratia e Enterobacter fermentam glicose e Stenotrophomonas não.",
     "tag": "Fermentação",
     "open": {
      "p": "Serratia, Enterobacter e Stenotrophomonas fermentam glicose?",
@@ -13047,11 +13047,11 @@
     }
    },
    {
-    "t": "Classificou Stenotrophomonas como BGNNF.",
+    "t": "Classifica a Stenotrophomonas como BGNNF.",
     "tag": "BGNNF",
     "open": {
      "p": "Stenotrophomonas é Enterobacterales ou BGNNF?",
-     "r": "BGNNF: classificou Stenotrophomonas como BGNNF.",
+     "r": "BGNNF (bacilo Gram-negativo não fermentador).",
      "chaves": [
       "BGNNF"
      ]
@@ -13060,7 +13060,7 @@
   ],
   "7c8577a0": [
    {
-    "t": "Classificou vírus pelo material genético.",
+    "t": "Sabe que herpesvírus e HPV são DNA e influenza é RNA.",
     "tag": "DNA × RNA",
     "open": {
      "p": "Herpesvírus, HPV e influenza têm DNA ou RNA?",
@@ -13072,7 +13072,7 @@
     }
    },
    {
-    "t": "Relacionou RNA a maior variabilidade.",
+    "t": "Explica que vírus RNA mutam mais pela polimerase sem revisão.",
     "tag": "Variabilidade",
     "open": {
      "p": "Por que vírus RNA mutam mais?",
@@ -13097,7 +13097,7 @@
     }
    },
    {
-    "t": "Lembrou a vantagem de baixo custo.",
+    "t": "Sabe que o nanquim é rápido e barato.",
     "tag": "Vantagens",
     "open": {
      "p": "Quais as vantagens do nanquim?",
@@ -13111,7 +13111,7 @@
   ],
   "2305f604": [
    {
-    "t": "Associou caverna com morcegos ao Histoplasma.",
+    "t": "Liga espeleólogo com infiltrado difuso ao Histoplasma capsulatum.",
     "tag": "Histoplasma",
     "open": {
      "p": "Qual agente em espeleólogos com infiltrado difuso?",
@@ -13196,7 +13196,7 @@
     }
    },
    {
-    "t": "Reconheceu a roda de leme.",
+    "t": "Reconhece o padrão em roda de leme.",
     "tag": "Roda de leme",
     "open": {
      "p": "Como se chama esse padrão?",
@@ -13220,7 +13220,7 @@
     }
    },
    {
-    "t": "Relacionou persistência em superfícies a surtos.",
+    "t": "Explica os surtos de C. auris pela persistência em superfícies.",
     "tag": "Persistência",
     "open": {
      "p": "Por que a C. auris causa surtos?",
@@ -13233,7 +13233,7 @@
   ],
   "89d3eb4e": [
    {
-    "t": "Diagnosticou aspergilose associada à COVID-19.",
+    "t": "Reconhece aspergilose associada à Covid grave com galactomanana positiva.",
     "tag": "CAPA",
     "open": {
      "p": "Qual complicação em COVID grave com nódulos e galactomanana positiva?",
@@ -13244,7 +13244,7 @@
     }
    },
    {
-    "t": "Associou galactomanana ao Aspergillus.",
+    "t": "Liga a galactomanana ao Aspergillus.",
     "tag": "Galactomanana",
     "open": {
      "p": "A galactomanana é marcador de qual fungo?",
@@ -13346,7 +13346,7 @@
     }
    },
    {
-    "t": "Indicou anfotericina B.",
+    "t": "Indica anfotericina B com desbridamento na mucormicose.",
     "tag": "Anfotericina B",
     "open": {
      "p": "Qual o tratamento antifúngico da mucormicose?",
@@ -13371,7 +13371,7 @@
     }
    },
    {
-    "t": "Explicou o cálculo pela urease.",
+    "t": "Explica os cálculos de estruvita pela urease do Proteus.",
     "tag": "Urease",
     "open": {
      "p": "Que enzima do Proteus leva aos cálculos de estruvita?",
@@ -13422,7 +13422,7 @@
     }
    },
    {
-    "t": "Concluiu a resistência natural aos betalactâmicos.",
+    "t": "Explica a resistência natural dos atípicos: falta o peptideoglicano.",
     "tag": "Resistência natural",
     "open": {
      "p": "Por que os atípicos são naturalmente resistentes aos betalactâmicos?",
@@ -13499,7 +13499,7 @@
     }
    },
    {
-    "t": "Indicou sulfametoxazol-trimetoprima.",
+    "t": "Indica sulfametoxazol-trimetoprima na Stenotrophomonas maltophilia.",
     "tag": "SMX-TMP",
     "open": {
      "p": "Qual o tratamento da Stenotrophomonas maltophilia?",
@@ -13512,7 +13512,7 @@
   ],
   "4a15ea27": [
    {
-    "t": "Listou os grupos de carbapenemases.",
+    "t": "Cita KPC, NDM (metalo) e OXA-48 como grupos de carbapenemases.",
     "tag": "Grupos de carbapenemases",
     "open": {
      "p": "Quais grupos enzimáticos de carbapenemases existem?",
@@ -13539,7 +13539,7 @@
   ],
   "194b15ac": [
    {
-    "t": "Associou Fusarium a neoplasias hematológicas.",
+    "t": "Liga o Fusarium à neoplasia hematológica com neutropenia.",
     "tag": "Fusarium",
     "open": {
      "p": "Que fungo oportunista se associa a neoplasias hematológicas com neutropenia?",
@@ -13550,7 +13550,7 @@
     }
    },
    {
-    "t": "Definiu fungo oportunista.",
+    "t": "Define fungo oportunista: fraco no hígido, grave no imunossuprimido.",
     "tag": "Fungo oportunista",
     "open": {
      "p": "O que caracteriza um fungo oportunista?",
@@ -13575,7 +13575,7 @@
     }
    },
    {
-    "t": "Usou o Gram para orientar o tratamento inicial da meningite.",
+    "t": "Usa o Gram do líquor para diferenciar o agente e iniciar o tratamento.",
     "tag": "Gram orienta",
     "open": {
      "p": "Por que o Gram do líquor é útil na meningite?",
@@ -13689,7 +13689,7 @@
   ],
   "ef2d7c33": [
    {
-    "t": "Lembrou que antibiótico na EHEC aumenta o risco de SHU.",
+    "t": "Sabe que antibiótico na EHEC aumenta toxina Shiga e risco de SHU.",
     "tag": "Antibiótico na EHEC",
     "open": {
      "p": "O que o antibiótico pode causar na infecção por E. coli entero-hemorrágica?",
@@ -13879,7 +13879,7 @@
     }
    },
    {
-    "t": "Antecipou a seleção de mutantes desreprimidos.",
+    "t": "Prevê mutantes com AmpC desreprimida após falha da cefalosporina.",
     "tag": "Mutantes desreprimidos",
     "open": {
      "p": "O que surge na nova hemocultura após falha?",
@@ -13892,7 +13892,7 @@
   ],
   "f1482326": [
    {
-    "t": "Definiu transbordamento zoonótico.",
+    "t": "Define spillover: agente que passa entre espécies e infecta o homem.",
     "tag": "Spillover",
     "open": {
      "p": "O que é transbordamento (spillover) de um agente?",
@@ -13943,7 +13943,7 @@
   ],
   "644262e1": [
    {
-    "t": "Rejeitou ceftriaxona para Pseudomonas.",
+    "t": "Rejeita ceftriaxona na PAV por Pseudomonas.",
     "tag": "Ceftriaxona e Pseudomonas",
     "open": {
      "p": "Trocar por ceftriaxona é adequado em PAV por Pseudomonas?",
@@ -13955,7 +13955,7 @@
     }
    },
    {
-    "t": "Indicou opções antipseudomonas para descalonar.",
+    "t": "Descalona a Pseudomonas sensível para ceftazidima ou cefepime.",
     "tag": "Descalonar certo",
     "open": {
      "p": "Para qual fármaco descalonar na Pseudomonas sensível?",
@@ -14004,7 +14004,7 @@
     }
    },
    {
-    "t": "Lembrou o risco materno-fetal da listeriose.",
+    "t": "Liga a listeriose na gestação a aborto e sepse neonatal.",
     "tag": "Risco fetal",
     "open": {
      "p": "Qual o risco da listeriose na gestação?",
@@ -14030,7 +14030,7 @@
     }
    },
    {
-    "t": "Relacionou a microbiota do cólon aos agentes.",
+    "t": "Explica os agentes pós-cirurgia de cólon pela microbiota intestinal.",
     "tag": "Microbiota do cólon",
     "open": {
      "p": "Por que esses agentes aparecem após cirurgia de cólon?",
@@ -14232,7 +14232,7 @@
     }
    },
    {
-    "t": "Citou espécies de Candida resistentes.",
+    "t": "Cita C. krusei, C. glabrata e C. auris como resistentes a azóis.",
     "tag": "Espécies resistentes",
     "open": {
      "p": "Cite espécies de Candida com resistência a azóis.",
@@ -14397,7 +14397,7 @@
   ],
   "28032b4b": [
    {
-    "t": "Indicou polimixina contra KPC.",
+    "t": "Indica polimixina na Klebsiella KPC.",
     "tag": "Polimixina",
     "open": {
      "p": "Que classe de antibiótico é opção para Klebsiella KPC?",
@@ -14434,7 +14434,7 @@
     }
    },
    {
-    "t": "Indicou oxacilina no tratamento.",
+    "t": "Indica oxacilina na pele escaldada (vancomicina se MRSA).",
     "tag": "Oxacilina",
     "open": {
      "p": "Qual antibiótico trata a síndrome da pele escaldada?",
@@ -14556,7 +14556,7 @@
     }
    },
    {
-    "t": "Lembrou que a E. coli responde pela maioria das ITUs.",
+    "t": "Sabe que a E. coli causa 70 a 80% das ITUs comunitárias.",
     "tag": "E. coli",
     "open": {
      "p": "Qual agente causa cerca de 70% a 80% das ITUs comunitárias?",

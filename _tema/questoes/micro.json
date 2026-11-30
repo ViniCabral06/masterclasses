@@ -1023,7 +1023,7 @@
      "ref": "Aula 2 · Segmento 2 — ESKAPEE, lista da OMS e níveis de resistência",
      "hab": [
       {
-       "t": "Recordou a sequência ESKAPEE e o patógeno de cada letra.",
+       "t": "Nomeia o ESKAPEE: E. faecium, S. aureus, Klebsiella, Acinetobacter, Pseudomonas, Enterobacter e E. coli.",
        "tag": "Lista ESKAPEE",
        "open": {
         "p": "Quais bactérias compõem a sigla ESKAPEE?",
@@ -1581,7 +1581,7 @@
        }
       },
       {
-       "t": "Lembrou que o ertapenem não cobre Pseudomonas.",
+       "t": "Sabe que o ertapenem é o carbapenêmico que não cobre Pseudomonas.",
        "tag": "Lacuna do ertapenem",
        "open": {
         "p": "Qual carbapenêmico não cobre Pseudomonas aeruginosa?",
@@ -1895,7 +1895,7 @@
      "ref": "Aula 2 · Segmento 7 — Guia de escolha terapêutica e descalonamento",
      "hab": [
       {
-       "t": "Associou Listeria monocytogenes à ampicilina.",
+       "t": "Indica ampicilina na meningite por Listeria monocytogenes.",
        "tag": "Listeria e ampicilina",
        "open": {
         "p": "Qual é o antibiótico de escolha para meningite por Listeria?",
@@ -2220,7 +2220,7 @@
        }
       },
       {
-       "t": "Diferenciou colonização de infecção estafilocócica.",
+       "t": "Sabe que portador nasal assintomático de S. aureus está colonizado, não infectado.",
        "tag": "Colonização não é doença",
        "open": {
         "p": "Um portador nasal de S. aureus sem sintomas está infectado?",
@@ -2679,7 +2679,7 @@
      "ref": "Aula 3 · Segmento 5 — Resistência (MRSA, VISA, VRSA) e escolha do tratamento",
      "hab": [
       {
-       "t": "Diferenciou MRSA, VISA e VRSA.",
+       "t": "Separa VISA (vancomicina intermediária) de VRSA (resistente à vancomicina).",
        "tag": "Siglas de resistência",
        "open": {
         "p": "O que significam VISA e VRSA?",
@@ -2876,7 +2876,7 @@
     "ref": "Aula 3 · Segmento 6 — Coagulase-negativos: S. epidermidis e S. saprophyticus",
     "hab": [
      {
-      "t": "Ordenou as etapas de formação do biofilme.",
+      "t": "Ordena o biofilme: adesão, multiplicação, êxodo, maturação e dispersão.",
       "tag": "Etapas do biofilme",
       "open": {
        "p": "Quais são as etapas de formação do biofilme?",
@@ -3006,7 +3006,7 @@
        }
       },
       {
-       "t": "Lembrou que enterococos também são catalase-negativos.",
+       "t": "Sabe que a catalase não separa estreptococo de enterococo: ambos são negativos.",
        "tag": "Limite da catalase",
        "open": {
         "p": "A catalase diferencia estreptococos de enterococos?",
@@ -3461,7 +3461,7 @@
      "ref": "Aula 4 · Segmento 4 — S. agalactiae e a meningite",
      "hab": [
       {
-       "t": "Recordou EGB e E. coli como agentes da meningite neonatal.",
+       "t": "Aponta S. agalactiae (grupo B) e E. coli na meningite neonatal.",
        "tag": "Meningite neonatal",
        "open": {
         "p": "Quais são os agentes predominantes de meningite bacteriana neonatal?",
@@ -3887,7 +3887,7 @@
        }
       },
       {
-       "t": "Localizou Yersinia na família Yersiniaceae.",
+       "t": "Sabe que Yersinia pertence à família Yersiniaceae.",
        "tag": "Família de Yersinia",
        "open": {
         "p": "A que família pertence o gênero Yersinia?",
@@ -4130,7 +4130,7 @@
     "ref": "Aula 5 · Segmento 2 — E. coli: epidemiologia e gastroenterite",
     "hab": [
      {
-      "t": "Definiu o comportamento oportunista da E. coli.",
+      "t": "Cita peritonite por perfuração e ITU como infecções oportunistas por E. coli.",
       "tag": "E. coli oportunista",
       "open": {
        "p": "Dê dois exemplos de infecção oportunista por E. coli.",
@@ -4504,7 +4504,7 @@
      "ref": "Aula 5 · Segmento 5 — Salmonella e Shigella",
      "hab": [
       {
-       "t": "Reconheceu o quadro clínico da febre tifoide.",
+       "t": "Sabe que a febre tifoide é causada pelos sorotipos Typhi e Paratyphi.",
        "tag": "Febre tifoide",
        "open": {
         "p": "Quais sorotipos de Salmonella causam febre tifoide?",
@@ -4560,7 +4560,7 @@
      "ref": "Aula 5 · Segmento 5 — Salmonella e Shigella",
      "hab": [
       {
-       "t": "Aplicou a nomenclatura de sorotipos de Salmonella.",
+       "t": "Escreve sorotipos com inicial maiúscula e sem itálico: Salmonella Typhi.",
        "tag": "Sorotipos de Salmonella",
        "open": {
         "p": "Como se escreve o nome de um sorotipo de Salmonella?",
@@ -5224,7 +5224,7 @@
     "ref": "Aula 6 · Segmento 3 — Pseudomonas: clínica, diagnóstico e tratamento",
     "hab": [
      {
-      "t": "Listou infecções comunitárias por Pseudomonas.",
+      "t": "Cita otite externa do nadador e ceratite por lente como Pseudomonas comunitária.",
       "tag": "Pseudomonas comunitária",
       "open": {
        "p": "Cite duas infecções comunitárias por Pseudomonas.",
@@ -5236,7 +5236,7 @@
       }
      },
      {
-      "t": "Listou infecções hospitalares por Pseudomonas.",
+      "t": "Cita pneumonia da ventilação e queimaduras como Pseudomonas hospitalar.",
       "tag": "Pseudomonas hospitalar",
       "open": {
        "p": "Cite duas infecções hospitalares por Pseudomonas.",
@@ -5296,7 +5296,7 @@
        }
       },
       {
-       "t": "Diferenciou multirresistente de pan-resistente.",
+       "t": "Define pan-resistente: resistente a todos os antimicrobianos testados.",
        "tag": "Pan-resistência",
        "open": {
         "p": "O que significa uma cepa pan-resistente?",
@@ -5667,7 +5667,7 @@
        }
       },
       {
-       "t": "Lembrou o ergosterol como esterol da membrana fúngica.",
+       "t": "Sabe que o ergosterol é o esterol da membrana fúngica.",
        "tag": "Ergosterol",
        "open": {
         "p": "Qual esterol está na membrana dos fungos?",
@@ -5982,7 +5982,7 @@
        }
       },
       {
-       "t": "Diferenciou fungo primário de oportunista.",
+       "t": "Separa fungo primário (infecta o hígido) de oportunista (precisa de brecha).",
        "tag": "Primário × oportunista",
        "open": {
         "p": "Qual a diferença entre fungo primário e oportunista?",
@@ -6460,7 +6460,7 @@
        }
       },
       {
-       "t": "Interpretou a celularidade do líquor na meningite.",
+       "t": "Sabe que neutrófilos predominam no líquor da meningite bacteriana.",
        "tag": "Celularidade do líquor",
        "open": {
         "p": "Qual célula predomina no líquor da meningite bacteriana?",
@@ -7415,7 +7415,7 @@
        }
       },
       {
-       "t": "Lembrou que o Cryptococcus não é dimórfico.",
+       "t": "Sabe que o Cryptococcus não é dimórfico: é levedura a 25 °C e a 37 °C.",
        "tag": "Cryptococcus não dimórfico",
        "open": {
         "p": "O Cryptococcus é dimórfico?",
@@ -7574,7 +7574,7 @@
        }
       },
       {
-       "t": "Lembrou que a PCM não se transmite entre pessoas.",
+       "t": "Sabe que a PCM vem de conídios do solo e não passa entre pessoas.",
        "tag": "Sem transmissão inter-humana",
        "open": {
         "p": "A paracoccidioidomicose é transmitida de pessoa a pessoa?",
@@ -7975,7 +7975,7 @@
      "ref": "Aula 9 · Segmento 5 — Histoplasmose: cavernas, aves, morcegos e macrófagos",
      "hab": [
       {
-       "t": "Associou cavernas com morcegos à histoplasmose.",
+       "t": "Liga cavernas, galinheiros e fezes de morcego à histoplasmose.",
        "tag": "Histoplasmose e cavernas",
        "open": {
         "p": "Que ambientes se associam à histoplasmose?",
@@ -8211,7 +8211,7 @@
        }
       },
       {
-       "t": "Indicou fluconazol na consolidação e na manutenção.",
+       "t": "Usa fluconazol na consolidação e na manutenção.",
        "tag": "Fluconazol",
        "open": {
         "p": "Qual antifúngico se usa na consolidação e na manutenção?",
@@ -8251,7 +8251,7 @@
       }
      },
      {
-      "t": "Relacionou a fenoloxidase ao tropismo pelo SNC.",
+      "t": "Liga a fenoloxidase (melanina) ao tropismo do Cryptococcus pelo SNC.",
       "tag": "Fenoloxidase",
       "open": {
        "p": "Que enzima do Cryptococcus ajuda a explicar o tropismo pelo SNC?",
