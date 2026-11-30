@@ -5786,7 +5786,7 @@
         }
       },
       {
-        "t": "Recordou a regra clínica de instituir o bloqueio α antes do bloqueio β no manejo do feocromocitoma.",
+        "t": "Sabe que no feocromocitoma o bloqueio α vem antes do β, para não deixar a vasoconstrição sem oposição.",
         "tag": "Precedência do bloqueio α",
         "open": {
           "p": "Qual deve ser a ordem de introdução dos bloqueadores adrenérgicos no tratamento do feocromocitoma?",
@@ -6035,7 +6035,7 @@
     ],
     "e1beb30a": [
       {
-        "t": "Lembrou que a liberação fisiológica de noradrenalina exige potencial de ação e influxo de cálcio para exocitose.",
+        "t": "Sabe que a liberação fisiológica de noradrenalina depende de potencial de ação e influxo de cálcio para a exocitose.",
         "tag": "Exocitose dependente de cálcio",
         "open": {
           "p": "Do que depende a liberação fisiológica clássica de noradrenalina na varicosidade adrenérgica?",
@@ -6063,7 +6063,7 @@
     ],
     "54571135": [
       {
-        "t": "Recordou que a reserpina esgota os estoques vesiculares de noradrenalina nos terminais simpáticos.",
+        "t": "Sabe que a reserpina bloqueia a VMAT e esgota os estoques vesiculares de noradrenalina nos terminais simpáticos.",
         "tag": "Depleção vesicular pela reserpina",
         "open": {
           "p": "O que o pré-tratamento com reserpina provoca nas reservas de noradrenalina do terminal adrenérgico?",
@@ -12476,7 +12476,7 @@
         }
       },
       {
-        "t": "Lembrou os cuidados farmacotécnicos e toxicológicos próprios do nitroprussiato IV.",
+        "t": "Sabe que o nitroprussiato IV exige proteção da luz e tempo limitado de uso, pelo risco de acúmulo de cianeto.",
         "tag": "Fotossensibilidade e cianeto",
         "open": {
           "p": "Quais duas características do nitroprussiato intravenoso exigem cuidado na preparação e monitorização?",
@@ -12887,7 +12887,7 @@
         }
       },
       {
-        "t": "Lembrou os cinco domínios da IASP para direcionar intervenções específicas.",
+        "t": "Usa os cinco domínios da dor da IASP para escolher a intervenção adequada a cada componente do quadro.",
         "tag": "Domínios da IASP",
         "open": {
           "p": "Quais são os cinco domínios da dor descritos pela IASP que orientam intervenções distintas?",
@@ -13166,7 +13166,7 @@
         }
       },
       {
-        "t": "Lembrou que o neurônio secundário cruza na medula, gerando perda contralateral abaixo da lesão.",
+        "t": "Sabe que o neurônio secundário cruza na medula, de modo que a perda de dor e temperatura é contralateral à lesão.",
         "tag": "Cruzamento na medula",
         "open": {
           "p": "Em uma lesão do trato espinotalâmico esquerdo na medula torácica, em qual lado ocorre a perda sensitiva e por quê?",
@@ -13342,7 +13342,7 @@
         }
       },
       {
-        "t": "Lembrou a sequência clínica de perda na raquianestesia: dor e temperatura, depois tato e pressão, por último motricidade.",
+        "t": "Sabe que na raquianestesia some primeiro dor e temperatura, depois tato e pressão e por último a motricidade.",
         "tag": "Sequência clínica na raquianestesia",
         "open": {
           "p": "Qual é a ordem geral de desaparecimento das funções sensitivas e motoras na raquianestesia?",
@@ -13792,7 +13792,7 @@
         }
       },
       {
-        "t": "Recordou as demais ações atribuídas ao receptor κ além dos efeitos disfóricos.",
+        "t": "Atribui ao receptor κ, além da disforia, analgesia espinhal, sedação e miose, sem depressão respiratória marcante.",
         "tag": "Perfil funcional do κ",
         "open": {
           "p": "Além de disforia e alucinações, quais outros efeitos funcionais a ativação do receptor κ produz?",
@@ -13986,7 +13986,7 @@
         }
       },
       {
-        "t": "Recordou que a depressão respiratória da buprenorfina é pouco revertida pela naloxona.",
+        "t": "Sabe que a alta afinidade da buprenorfina pelo receptor μ faz a naloxona reverter mal a depressão respiratória.",
         "tag": "Buprenorfina e naloxona",
         "open": {
           "p": "Qual particularidade existe na reversão da depressão respiratória causada pela buprenorfina?",
@@ -14126,7 +14126,7 @@
         }
       },
       {
-        "t": "Lembrou que a petidina possui riscos específicos além da depressão respiratória, como neurotoxicidade.",
+        "t": "Associa a petidina ao acúmulo de norpetidina, metabólito neurotóxico que causa tremor e convulsão.",
         "tag": "Riscos da petidina",
         "open": {
           "p": "Além da interação com IMAO, que outros riscos específicos a petidina apresenta?",
@@ -14349,7 +14349,7 @@
         }
       },
       {
-        "t": "Lembrou os demais receptores bloqueados pelos tricíclicos e seus efeitos adversos correspondentes.",
+        "t": "Liga o bloqueio muscarínico, α₁ e H₁ dos tricíclicos à boca seca, à hipotensão postural e à sedação.",
         "tag": "Perfil receptorial tricíclico",
         "open": {
           "p": "Além dos muscarínicos, quais outros receptores os tricíclicos bloqueiam e quais efeitos isso gera?",
@@ -16089,7 +16089,7 @@
     ],
     "44f68f5d": [
       {
-        "t": "Lembrou o perfil de reduções eletrolíticas típicas dos diuréticos tiazídicos.",
+        "t": "Associa os tiazídicos à queda de potássio, sódio e magnésio, com retenção de cálcio e de ácido úrico.",
         "tag": "Depleção eletrolítica tiazídica",
         "open": {
           "p": "Quais eletrólitos tendem a cair nos exames com o uso de diuréticos tiazídicos?",
@@ -16901,7 +16901,7 @@
         }
       },
       {
-        "t": "Lembrou da interação medicamentosa grave do alopurinol ao bloquear a metabolização de tiopurinas.",
+        "t": "Sabe que o alopurinol inibe a xantina oxidase e eleva os níveis de azatioprina e mercaptopurina, com risco de mielotoxicidade.",
         "tag": "Interação com tiopurinas",
         "open": {
           "p": "Com quais dois fármacos o alopurinol apresenta interação farmacológica relevante mediada pela xantina oxidase?",
@@ -19248,7 +19248,7 @@
     ],
     "e7a2a478": [
       {
-        "t": "Recordou que a proteína PCSK9 promove a degradação dos receptores hepáticos de LDL.",
+        "t": "Sabe que a PCSK9 leva o receptor hepático de LDL à degradação, em vez de permitir sua reciclagem.",
         "tag": "Função da proteína PCSK9",
         "open": {
           "p": "Qual é a função fisiológica da PCSK9 sobre o receptor de LDL?",
@@ -19396,7 +19396,7 @@
         }
       },
       {
-        "t": "Recordou o volume exato de 30 mL padronizado no roteiro para a cubeta de ensaio.",
+        "t": "Sabe que a cubeta do banho de órgãos é padronizada em 30 mL, volume usado para calcular as concentrações.",
         "tag": "Volume padrão da cubeta",
         "open": {
           "p": "Qual é o volume exato de solução fisiológica padronizado pelo roteiro para o preenchimento da cubeta?",
@@ -19674,7 +19674,7 @@
         }
       },
       {
-        "t": "Recordou a concentração padrão de glicose no Ringer em torno de 2 g/L (cerca de 11,1 mM).",
+        "t": "Sabe que o Ringer do ensaio leva cerca de 2 g/L de glicose (perto de 11,1 mM) como substrato energético do tecido.",
         "tag": "Concentração de glicose",
         "open": {
           "p": "Qual é a concentração aproximada de glicose utilizada no Ringer padrão (em g/L e em mM)?",
@@ -21055,7 +21055,7 @@
     ],
     "c3666bf3": [
       {
-        "t": "Lembrou que o omeprazol só inibe covalentemente a H⁺/K⁺-ATPase quando a bomba está ativa.",
+        "t": "Sabe que o omeprazol só se liga de forma covalente à H⁺/K⁺-ATPase quando a bomba está ativa, daí tomá-lo antes da refeição.",
         "tag": "Bloqueio da bomba ativa",
         "open": {
           "p": "Em qual estado funcional a bomba de prótons (H⁺/K⁺-ATPase) é inibida pelo omeprazol?",
@@ -21432,7 +21432,7 @@
         }
       },
       {
-        "t": "Revisou as demais alterações metabólicas e eletrolíticas clássicas induzidas pelos diuréticos de alça.",
+        "t": "Associa os diuréticos de alça à perda de potássio, magnésio e cálcio, com alcalose metabólica e hiperuricemia.",
         "tag": "Diuréticos de alça",
         "open": {
           "p": "Além de hipocalemia e ototoxicidade, que outras quatro alterações ocorrem com os diuréticos de alça?",

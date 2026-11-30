@@ -3053,7 +3053,7 @@
         }
       },
       {
-        "t": "Recordou que a notificação de violência ao SINAN é obrigatória para qualquer faixa etária suspeita ou confirmada.",
+        "t": "Sabe que a violência é notificada ao SINAN em qualquer faixa etária, no caso suspeito ou confirmado.",
         "tag": "Notificação compulsória de violência",
         "open": {
           "p": "Em quais casos e faixas etárias a notificação de violência ao SINAN é obrigatória no Brasil?",
@@ -4173,7 +4173,7 @@
         }
       },
       {
-        "t": "Lembrou que a Anvisa proíbe a venda e a importação de cigarros eletrônicos no Brasil.",
+        "t": "Sabe que a Anvisa mantém proibida a venda, a importação e a propaganda de cigarros eletrônicos no Brasil.",
         "tag": "Regulação da Anvisa",
         "open": {
           "p": "Qual é a situação regulatória da venda e importação de cigarros eletrônicos no Brasil pela Anvisa?",

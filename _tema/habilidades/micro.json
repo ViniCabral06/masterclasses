@@ -182,7 +182,7 @@
   ],
   "184008b1": [
    {
-    "t": "Recordou que o nucleóide bacteriano é um cromossomo circular único (sem membrana nuclear e sem histonas verdadeiras).",
+    "t": "Sabe que o nucleoide bacteriano é um cromossomo circular único, sem membrana nuclear e sem histonas verdadeiras.",
     "tag": "Nucleóide bacteriano",
     "open": {
      "p": "Como é organizado o cromossomo principal no nucleóide de uma bactéria típica?",
@@ -526,7 +526,7 @@
     }
    },
    {
-    "t": "Lembrou que o LPS está na membrana externa da Gram-negativa.",
+    "t": "Sabe que o LPS fica na membrana externa da Gram-negativa e é o disparador da resposta inflamatória da sepse.",
     "tag": "Local do LPS",
     "open": {
      "p": "Onde fica o LPS?",
@@ -715,7 +715,7 @@
   ],
   "9a111b4d": [
    {
-    "t": "Lembrou que o peptideoglicano não existe em humanos e animais.",
+    "t": "Sabe que o peptideoglicano não existe em células humanas, o que dá toxicidade seletiva aos betalactâmicos.",
     "tag": "Peptideoglicano exclusivo",
     "open": {
      "p": "O peptideoglicano existe em células humanas?",
@@ -1891,7 +1891,7 @@
     }
    },
    {
-    "t": "Lembrou que a oxacilina resiste às betalactamases estafilocócicas.",
+    "t": "Sabe que a oxacilina resiste à betalactamase do estafilococo e é a escolha no S. aureus sensível à meticilina.",
     "tag": "Oxacilina e betalactamase",
     "open": {
      "p": "Por que a oxacilina funciona contra S. aureus produtor de betalactamase?",
@@ -2035,7 +2035,7 @@
     }
    },
    {
-    "t": "Lembrou a resistência intrínseca da Listeria às cefalosporinas.",
+    "t": "Sabe que a Listeria é intrinsecamente resistente às cefalosporinas, por isso a ampicilina entra no esquema.",
     "tag": "Listeria e cefalosporinas",
     "open": {
      "p": "Por que cefalosporinas não tratam Listeria?",
@@ -2281,7 +2281,7 @@
     }
    },
    {
-    "t": "Lembrou o espectro restrito do aztreonam a aeróbios Gram-negativos.",
+    "t": "Sabe que o aztreonam cobre só aeróbios Gram-negativos e pode ser usado no alérgico a penicilina.",
     "tag": "Espectro do aztreonam",
     "open": {
      "p": "Qual é o espectro do aztreonam?",
@@ -2494,7 +2494,7 @@
   ],
   "495a7df4": [
    {
-    "t": "Lembrou que quinolonas não são primeira escolha na cistite comunitária.",
+    "t": "Sabe que as quinolonas não são primeira escolha na cistite comunitária, por resistência e efeitos adversos.",
     "tag": "Quinolona na cistite",
     "open": {
      "p": "Quinolonas são primeira escolha na cistite não complicada?",
@@ -2728,7 +2728,7 @@
     }
    },
    {
-    "t": "Lembrou quem forma esporos entre as bactérias de interesse médico.",
+    "t": "Sabe que os esporos de interesse médico vêm de Bacillus e Clostridium, ambos Gram-positivos.",
     "tag": "Quem esporula",
     "open": {
      "p": "Quais gêneros formam esporos?",
@@ -3515,7 +3515,7 @@
     }
    },
    {
-    "t": "Lembrou que a oxacilina resiste à betalactamase estafilocócica.",
+    "t": "Sabe que a cadeia lateral da oxacilina impede a hidrólise pela betalactamase do estafilococo.",
     "tag": "Resistência à betalactamase",
     "open": {
      "p": "Por que a oxacilina funciona no produtor de betalactamase?",
@@ -3736,7 +3736,7 @@
     }
    },
    {
-    "t": "Lembrou o perfil epidemiológico da ITU por S. saprophyticus.",
+    "t": "Associa o S. saprophyticus à infecção urinária de mulheres jovens sexualmente ativas.",
     "tag": "Perfil da ITU",
     "open": {
      "p": "Quem é o paciente típico da ITU por S. saprophyticus?",
@@ -3909,7 +3909,7 @@
     }
    },
    {
-    "t": "Lembrou que a catalase não separa estreptococo de enterococo.",
+    "t": "Sabe que estreptococo e enterococo são catalase-negativos, e a prova da catalase não os separa.",
     "tag": "Limite da catalase",
     "open": {
      "p": "A catalase diferencia Streptococcus de Enterococcus?",
@@ -5061,7 +5061,7 @@
   ],
   "b8f7f21": [
    {
-    "t": "Lembrou Leuconostoc e Pediococcus como intrinsecamente resistentes à vancomicina.",
+    "t": "Sabe que Leuconostoc e Pediococcus são intrinsecamente resistentes à vancomicina, ao contrário do enterococo VRE.",
     "tag": "Outros resistentes",
     "open": {
      "p": "Quais cocos Gram-positivos, além do enterococo, são intrinsecamente resistentes à vancomicina?",
@@ -6224,7 +6224,7 @@
   ],
   "e9dcb5c7": [
    {
-    "t": "Lembrou o rotavírus como causa viral de gastroenterite no lactente.",
+    "t": "Aponta o rotavírus como principal causa viral de gastroenterite no lactente, prevenida por vacina oral.",
     "tag": "Rotavírus",
     "open": {
      "p": "Qual vírus é causa comum de gastroenterite em lactentes?",
@@ -6435,7 +6435,7 @@
     }
    },
    {
-    "t": "Lembrou a resistência intrínseca da Stenotrophomonas aos carbapenêmicos.",
+    "t": "Sabe que a Stenotrophomonas é intrinsecamente resistente aos carbapenêmicos e é tratada com sulfametoxazol-trimetoprima.",
     "tag": "Stenotrophomonas e carbapenêmicos",
     "open": {
      "p": "A Stenotrophomonas responde a carbapenêmicos?",
@@ -7379,7 +7379,7 @@
     }
    },
    {
-    "t": "Lembrou que esporos fúngicos podem ser sexuados ou assexuados.",
+    "t": "Sabe que o fungo forma esporos sexuados ou assexuados, ao contrário do esporo bacteriano, que é de resistência.",
     "tag": "Tipos de esporo",
     "open": {
      "p": "Os esporos fúngicos são sexuados ou assexuados?",
@@ -7824,7 +7824,7 @@
     }
    },
    {
-    "t": "Lembrou que micoses sistêmicas endêmicas atingem imunocompetentes.",
+    "t": "Sabe que as micoses sistêmicas endêmicas atingem também imunocompetentes, ao contrário das oportunistas.",
     "tag": "Imunocompetentes",
     "open": {
      "p": "As micoses sistêmicas endêmicas atingem imunocompetentes?",
@@ -7896,7 +7896,7 @@
     }
    },
    {
-    "t": "Lembrou que dermatófitos ficam na queratina, sem tecido profundo.",
+    "t": "Sabe que os dermatófitos ficam restritos à queratina da pele, dos pelos e das unhas, sem invadir tecido profundo.",
     "tag": "Superficialidade",
     "open": {
      "p": "Dermatófitos invadem tecidos profundos?",
@@ -7983,7 +7983,7 @@
   ],
   "f12d76d3": [
    {
-    "t": "Lembrou a resistência intrínseca da Candida krusei ao fluconazol.",
+    "t": "Sabe que a Candida krusei é intrinsecamente resistente ao fluconazol, o que exige equinocandina ou anfotericina.",
     "tag": "Candida krusei",
     "open": {
      "p": "Qual Candida tem resistência intrínseca ao fluconazol?",
@@ -8826,7 +8826,7 @@
   ],
   "230d6ca1": [
    {
-    "t": "Lembrou a esporotricose como primeira micose de notificação compulsória.",
+    "t": "Sabe que a esporotricose humana entrou na lista de notificação compulsória, pela transmissão zoonótica por gatos.",
     "tag": "Notificação compulsória",
     "open": {
      "p": "Qual marca inédita a esporotricose recebeu no Brasil?",
@@ -10437,7 +10437,7 @@
   ],
   "1209940a": [
    {
-    "t": "Lembrou que 60% das infecções por Coccidioides são assintomáticas.",
+    "t": "Sabe que cerca de 60% das infecções por Coccidioides são assintomáticas, detectadas só por inquérito.",
     "tag": "Assintomáticas",
     "open": {
      "p": "Que proporção das infecções por Coccidioides é assintomática?",
@@ -10610,7 +10610,7 @@
   ],
   "6d19da6c": [
    {
-    "t": "Lembrou a forma pulmonar aguda autolimitada como a mais comum.",
+    "t": "Sabe que a forma pulmonar aguda, autolimitada, é a apresentação mais comum nessa micose endêmica.",
     "tag": "Forma mais comum",
     "open": {
      "p": "Qual a forma mais comum de histoplasmose no imunocompetente?",
@@ -11264,7 +11264,7 @@
     }
    },
    {
-    "t": "Lembrou que piperacilina-tazobactam cobre anaeróbios e Pseudomonas.",
+    "t": "Sabe que a piperacilina-tazobactam cobre anaeróbios e Pseudomonas, útil na infecção intra-abdominal grave.",
     "tag": "Espectro da pip-tazo",
     "open": {
      "p": "Que grupos a piperacilina-tazobactam cobre?",
@@ -11302,7 +11302,7 @@
   ],
   "4b6e20fb": [
    {
-    "t": "Lembrou que a hepatite B no adulto é assintomática na maioria.",
+    "t": "Sabe que a hepatite B aguda no adulto costuma ser assintomática, e a maioria evolui para cura espontânea.",
     "tag": "Hepatite B no adulto",
     "open": {
      "p": "Como costuma ser a infecção aguda pelo HBV no adulto imunocompetente?",
@@ -11363,7 +11363,7 @@
     }
    },
    {
-    "t": "Lembrou que a raiva é viral, encefalítica e quase sempre letal.",
+    "t": "Sabe que a raiva é encefalite viral quase sempre letal depois de instalada, o que torna a profilaxia urgente.",
     "tag": "Letalidade",
     "open": {
      "p": "Qual a evolução da raiva sintomática?",
@@ -12812,7 +12812,7 @@
   ],
   "7b0f1d40": [
    {
-    "t": "Lembrou a esporotricose como micose de implantação mais prevalente.",
+    "t": "Aponta a esporotricose como a micose de implantação mais prevalente, adquirida por trauma com material contaminado.",
     "tag": "Esporotricose no Brasil",
     "open": {
      "p": "Qual a micose de implantação mais prevalente no Brasil?",
@@ -14095,7 +14095,7 @@
   ],
   "23a82750": [
    {
-    "t": "Lembrou a colonização transitória por estafilococos em narinas e pele.",
+    "t": "Sabe que cerca de 30% dos adultos sadios têm colonização transitória das narinas por S. aureus.",
     "tag": "Portadores",
     "open": {
      "p": "Qual a frequência de portadores de estafilococos em narinas e pele?",
@@ -14594,7 +14594,7 @@
   ],
   "81f520f5": [
    {
-    "t": "Lembrou que aminoglicosídeos são injetáveis para Gram-negativos graves.",
+    "t": "Sabe que os aminoglicosídeos são injetáveis, reservados a Gram-negativos graves pela nefro e ototoxicidade.",
     "tag": "Aminoglicosídeos",
     "open": {
      "p": "Qual o uso típico dos aminoglicosídeos?",
@@ -14632,7 +14632,7 @@
     }
    },
    {
-    "t": "Lembrou a notificação compulsória da violência contra crianças e adolescentes.",
+    "t": "Sabe que a violência contra criança e adolescente é de notificação compulsória, mesmo em caso suspeito.",
     "tag": "Notificação compulsória",
     "open": {
      "p": "A violência contra adolescente é de notificação compulsória?",
