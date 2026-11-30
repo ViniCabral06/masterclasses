@@ -14,7 +14,7 @@
     }
    },
    {
-    "t": "Associou cocaína ao vasoespasmo coronariano.",
+    "t": "Associa a cocaína ao vasoespasmo coronariano.",
     "tag": "Cocaína",
     "open": {
      "p": "Como a cocaína causa isquemia miocárdica?",
@@ -27,7 +27,7 @@
   ],
   "d5ea90a8": [
    {
-    "t": "Diferenciou angina estável de instável.",
+    "t": "Separa estável (esforço, placa fixa) de instável (repouso, trombo).",
     "tag": "Estável × instável",
     "open": {
      "p": "Qual a diferença entre angina estável e instável?",
@@ -52,7 +52,7 @@
   ],
   "cd0ebb4d": [
    {
-    "t": "Reconheceu angina estável pelo esforço.",
+    "t": "Reconhece a angina estável: dor ao esforço que cede com repouso.",
     "tag": "Angina estável",
     "open": {
      "p": "Qual o quadro da angina estável?",
@@ -77,7 +77,7 @@
   ],
   "3d5e6e2f": [
    {
-    "t": "Reconheceu infradesnivelamento de ST na isquemia.",
+    "t": "Liga a crise de angina estável ao infradesnível de ST.",
     "tag": "Infra de ST",
     "open": {
      "p": "Que alteração de ECG pode surgir na angina estável?",
@@ -88,7 +88,7 @@
     }
    },
    {
-    "t": "Separou angina de infarto pelo marcador.",
+    "t": "Separa angina de infarto pelos marcadores de necrose.",
     "tag": "Marcadores",
     "open": {
      "p": "O que diferencia angina de infarto?",
@@ -101,7 +101,7 @@
   ],
   "93bb251b": [
    {
-    "t": "Descreveu a dor típica da angina.",
+    "t": "Descreve a dor anginosa: aperto retroesternal aliviado por nitrato.",
     "tag": "Dor anginosa",
     "open": {
      "p": "Como é a dor típica da angina?",
@@ -112,7 +112,7 @@
     }
    },
    {
-    "t": "Corrigiu o alívio por analgésico comum.",
+    "t": "Sabe que repouso e nitrato aliviam a angina.",
     "tag": "Alívio",
     "open": {
      "p": "O que alivia a dor anginosa?",
@@ -160,7 +160,7 @@
     }
    },
    {
-    "t": "Interpretou troponina normal.",
+    "t": "Lê troponina normal na angina como ausência de necrose.",
     "tag": "Troponina",
     "open": {
      "p": "O que troponina normal indica na angina?",
@@ -173,7 +173,7 @@
   ],
   "23411638": [
    {
-    "t": "Diagnosticou angina estável pela coronariografia.",
+    "t": "Liga obstrução fixa de 80% com dor ao esforço à angina estável.",
     "tag": "Coronariografia",
     "open": {
      "p": "O que indica obstrução fixa de 80% com dor ao esforço?",
@@ -184,7 +184,7 @@
     }
    },
    {
-    "t": "Explicou isquemia ao esforço.",
+    "t": "Explica a dor ao esforço pela demanda maior que a oferta.",
     "tag": "Demanda",
     "open": {
      "p": "Por que a dor surge ao esforço?",
@@ -208,7 +208,7 @@
     }
    },
    {
-    "t": "Relacionou esforço e alívio ao repouso.",
+    "t": "Sabe que a angina estável surge ao esforço e cede com repouso.",
     "tag": "Esforço",
     "open": {
      "p": "Quando a angina estável aparece?",
@@ -232,7 +232,7 @@
     }
    },
    {
-    "t": "Relacionou derivações à parede.",
+    "t": "Localiza o infarto inferior em DII, DIII e aVF.",
     "tag": "ECG",
     "open": {
      "p": "Que derivações mostram infarto inferior?",
@@ -245,7 +245,7 @@
   ],
   "8c9f9b6f": [
    {
-    "t": "Reconheceu apresentação atípica do infarto.",
+    "t": "Sabe que o infarto inferior pode dar dor abdominal.",
     "tag": "Atípico",
     "open": {
      "p": "O infarto pode se apresentar com dor abdominal?",
@@ -256,7 +256,7 @@
     }
    },
    {
-    "t": "Ligou morte súbita à arritmia.",
+    "t": "Aponta a arritmia ventricular como causa de morte súbita no IAM.",
     "tag": "Morte súbita",
     "open": {
      "p": "Qual a causa principal de morte súbita no infarto?",
@@ -269,7 +269,7 @@
   ],
   "912616fd": [
    {
-    "t": "Reconheceu necrose em bandas de contração.",
+    "t": "Liga a reperfusão à necrose em bandas de contração.",
     "tag": "Bandas de contração",
     "open": {
      "p": "Que lesão surge após reperfusão do infarto?",
@@ -280,7 +280,7 @@
     }
    },
    {
-    "t": "Explicou pela reperfusão.",
+    "t": "Explica as bandas de contração pela entrada súbita de cálcio.",
     "tag": "Reperfusão",
     "open": {
      "p": "Por que surgem bandas de contração?",
@@ -293,7 +293,7 @@
   ],
   "873840c4": [
    {
-    "t": "Datou o infarto pelo tecido de granulação.",
+    "t": "Situa colágeno frouxo e neovasos em 1 a 2 semanas.",
     "tag": "Granulação",
     "open": {
      "p": "Quando há colágeno frouxo, neovasos e macrófagos no infarto?",
@@ -304,7 +304,7 @@
     }
    },
    {
-    "t": "Ordenou a evolução do infarto.",
+    "t": "Ordena necrose, neutrófilos, macrófagos, granulação e cicatriz.",
     "tag": "Evolução",
     "open": {
      "p": "Qual a sequência do infarto?",
@@ -318,7 +318,7 @@
   ],
   "d9102605": [
    {
-    "t": "Ordenou as fases morfológicas do infarto.",
+    "t": "Ordena as alterações do infarto do início à cicatriz.",
     "tag": "Fases",
     "open": {
      "p": "Qual a ordem das alterações do infarto?",
@@ -330,7 +330,7 @@
     }
    },
    {
-    "t": "Relacionou tempo e achado.",
+    "t": "Situa os neutrófilos do infarto entre 12 e 72 horas.",
     "tag": "Tempo",
     "open": {
      "p": "Quando surgem os neutrófilos?",
@@ -354,7 +354,7 @@
     }
    },
    {
-    "t": "Explicou o mecanismo.",
+    "t": "Explica as bandas pela hipercontração por cálcio.",
     "tag": "Cálcio",
     "open": {
      "p": "O que causa as bandas de contração?",
@@ -367,7 +367,7 @@
   ],
   "d8c62d46": [
    {
-    "t": "Reconheceu a cardiopatia hipertensiva.",
+    "t": "Liga a HAS à hipertrofia concêntrica do VE.",
     "tag": "Hipertensiva",
     "open": {
      "p": "Qual a lesão do coração na hipertensão?",
@@ -378,7 +378,7 @@
     }
    },
    {
-    "t": "Relacionou à insuficiência cardíaca.",
+    "t": "Sabe que a hipertrofia evolui para dilatação e IC.",
     "tag": "IC",
     "open": {
      "p": "Como a hipertrofia evolui?",
@@ -391,7 +391,7 @@
   ],
   "436c525b": [
    {
-    "t": "Integrou angina prévia e infarto.",
+    "t": "Explica a evolução para infarto pela ruptura da placa.",
     "tag": "Evolução",
     "open": {
      "p": "Como a angina estável evolui para infarto?",
@@ -402,7 +402,7 @@
     }
    },
    {
-    "t": "Reconheceu a sobrecarga de VE.",
+    "t": "Liga a HAS à hipertrofia e sobrecarga do VE.",
     "tag": "Sobrecarga",
     "open": {
      "p": "O que a hipertensão faz no VE?",
@@ -426,7 +426,7 @@
     }
    },
    {
-    "t": "Valorizou o ECG na localização.",
+    "t": "Usa o ECG para localizar o infarto e orientar o prognóstico.",
     "tag": "ECG",
     "open": {
      "p": "Para que serve o ECG no infarto?",
@@ -439,7 +439,7 @@
   ],
   "f0fbe3dc": [
    {
-    "t": "Reconheceu a tromboembolia pulmonar na necropsia.",
+    "t": "Suspeita de TEP no paciente com fibrose e trombos.",
     "tag": "TEP",
     "open": {
      "p": "Que causa de morte se suspeita em paciente com fibrose pulmonar e trombos?",
@@ -450,7 +450,7 @@
     }
    },
    {
-    "t": "Relacionou à imobilidade e doença crônica.",
+    "t": "Cita imobilidade, doença crônica e estase como risco de TEP.",
     "tag": "Fatores",
     "open": {
      "p": "Que fatores favorecem TEP?",
@@ -474,7 +474,7 @@
     }
    },
    {
-    "t": "Ligou fibrose à angina antiga.",
+    "t": "Explica a fibrose da angina antiga por perdas repetidas de miócitos.",
     "tag": "Isquemia crônica",
     "open": {
      "p": "Por que há fibrose na angina antiga?",
@@ -487,7 +487,7 @@
   ],
   "3ed07e5": [
    {
-    "t": "Diagnosticou angina de Prinzmetal.",
+    "t": "Reconhece Prinzmetal: dor em repouso, supra transitório, coronárias normais.",
     "tag": "Prinzmetal",
     "open": {
      "p": "Qual o diagnóstico de dor em repouso com supra transitório e coronárias normais?",
@@ -498,7 +498,7 @@
     }
    },
    {
-    "t": "Explicou a resposta ao nitrato.",
+    "t": "Explica o alívio pelo nitrato desfazendo o espasmo.",
     "tag": "Nitrato",
     "open": {
      "p": "Por que o nitrato alivia?",
@@ -511,7 +511,7 @@
   ],
   "29dedf51": [
    {
-    "t": "Localizou o infarto pela coronária.",
+    "t": "Liga a parede inferior à coronária direita.",
     "tag": "Coronária direita",
     "open": {
      "p": "Que artéria irriga a parede inferior?",
@@ -522,7 +522,7 @@
     }
    },
    {
-    "t": "Relacionou a apresentação noturna.",
+    "t": "Explica os infartos matinais pelo pico simpático.",
     "tag": "Madrugada",
     "open": {
      "p": "Por que infartos ocorrem de madrugada?",
@@ -535,7 +535,7 @@
   ],
   "4b1f1533": [
    {
-    "t": "Reconheceu a pneumonia lobar pneumocócica.",
+    "t": "Liga a pneumonia lobar ao pneumococo.",
     "tag": "Pneumococo",
     "open": {
      "p": "Qual o agente da pneumonia lobar?",
@@ -546,7 +546,7 @@
     }
    },
    {
-    "t": "Explicou a preservação da parede alveolar.",
+    "t": "Sabe que a lobar enche alvéolos sem destruir a parede.",
     "tag": "Parede",
     "open": {
      "p": "A pneumonia lobar destrói a parede alveolar?",
@@ -559,7 +559,7 @@
   ],
   "a1d5250f": [
    {
-    "t": "Reconheceu a hepatização cinzenta.",
+    "t": "Descreve a hepatização cinzenta: parda, firme e com fibrina.",
     "tag": "Hepatização cinzenta",
     "open": {
      "p": "Como é a hepatização cinzenta?",
@@ -570,7 +570,7 @@
     }
    },
    {
-    "t": "Ordenou as fases da pneumonia lobar.",
+    "t": "Ordena as fases da pneumonia lobar.",
     "tag": "Fases",
     "open": {
      "p": "Quais as fases da pneumonia lobar?",
@@ -583,7 +583,7 @@
   ],
   "365069f9": [
    {
-    "t": "Diferenciou pneumonia lobar de broncopneumonia.",
+    "t": "Separa lobar (lobo homogêneo) de bronco (focos peribrônquicos).",
     "tag": "Lobar × bronco",
     "open": {
      "p": "Qual a diferença entre pneumonia lobar e broncopneumonia?",
@@ -595,7 +595,7 @@
     }
    },
    {
-    "t": "Explicou a destruição na broncopneumonia.",
+    "t": "Sabe que a broncopneumonia pode destruir e abscedar.",
     "tag": "Destruição",
     "open": {
      "p": "A broncopneumonia destrói o parênquima?",
@@ -608,7 +608,7 @@
   ],
   "5b23e2d8": [
    {
-    "t": "Reconheceu o abscesso pulmonar.",
+    "t": "Lê cavidade com nível hidroaéreo como abscesso.",
     "tag": "Abscesso",
     "open": {
      "p": "O que é cavidade com nível hidroaéreo após pneumonia?",
@@ -619,7 +619,7 @@
     }
    },
    {
-    "t": "Explicou a formação da cavidade.",
+    "t": "Explica o abscesso pela destruição com acúmulo de pus.",
     "tag": "Neocavidade",
     "open": {
      "p": "Como se forma o abscesso?",
@@ -643,7 +643,7 @@
     }
    },
    {
-    "t": "Associou perfis aos tipos histológicos.",
+    "t": "Liga a mulher não fumante ao adenocarcinoma.",
     "tag": "Perfis",
     "open": {
      "p": "Que tipo histológico predomina em mulheres não fumantes?",
@@ -667,7 +667,7 @@
     }
    },
    {
-    "t": "Definiu o perfil do adenocarcinoma.",
+    "t": "Reconhece o adeno: TTF-1 positivo e p40 negativo.",
     "tag": "TTF-1",
     "open": {
      "p": "Qual o perfil IHQ do adenocarcinoma pulmonar?",
@@ -691,7 +691,7 @@
     }
    },
    {
-    "t": "Associou p40 ao escamoso.",
+    "t": "Usa p40 e p63 para carcinoma escamoso.",
     "tag": "p40",
     "open": {
      "p": "Que marcador indica carcinoma escamoso?",
@@ -715,7 +715,7 @@
     }
    },
    {
-    "t": "Explicou o bom prognóstico glótico.",
+    "t": "Explica a pouca metástase glótica pela falta de linfáticos.",
     "tag": "Glótico",
     "open": {
      "p": "Por que o glótico pouco metastatiza?",
@@ -728,7 +728,7 @@
   ],
   "97851d28": [
    {
-    "t": "Reconheceu o carcinoma glótico.",
+    "t": "Sabe que a glote é o local mais comum do câncer de laringe.",
     "tag": "Glótico",
     "open": {
      "p": "Qual a localização mais comum do câncer de laringe?",
@@ -739,7 +739,7 @@
     }
    },
    {
-    "t": "Explicou o diagnóstico precoce.",
+    "t": "Explica o diagnóstico precoce glótico pela rouquidão.",
     "tag": "Rouquidão",
     "open": {
      "p": "Por que o glótico é diagnosticado cedo?",
@@ -752,7 +752,7 @@
   ],
   "ec8bf49": [
    {
-    "t": "Explicou o melhor prognóstico glótico.",
+    "t": "Explica o bom prognóstico glótico.",
     "tag": "Prognóstico",
     "open": {
      "p": "Por que o carcinoma glótico tem melhor prognóstico?",
@@ -763,7 +763,7 @@
     }
    },
    {
-    "t": "Comparou com supraglote.",
+    "t": "Explica a metástase supraglótica pelos linfáticos ricos.",
     "tag": "Supraglote",
     "open": {
      "p": "Por que o supraglótico metastatiza mais?",
@@ -776,7 +776,7 @@
   ],
   "2335129f": [
    {
-    "t": "Relacionou a supraglote aos carcinógenos ingeridos.",
+    "t": "Liga a supraglote aos carcinógenos ingeridos.",
     "tag": "Supraglote",
     "open": {
      "p": "A que carcinógenos a supraglote se expõe mais?",
@@ -787,7 +787,7 @@
     }
    },
    {
-    "t": "Relacionou a infraglote aos inalados.",
+    "t": "Liga a infraglote aos carcinógenos inalados.",
     "tag": "Infraglote",
     "open": {
      "p": "A que se expõe mais a infraglote?",
@@ -812,7 +812,7 @@
     }
    },
    {
-    "t": "Evitou o tiazídico no paciente com gota.",
+    "t": "Evita tiazídico na gota porque ele eleva o ácido úrico.",
     "tag": "Tiazídico × gota",
     "open": {
      "p": "Por que evitar diurético tiazídico em paciente com artrite gotosa?",
@@ -826,7 +826,7 @@
   ],
   "e91cb899": [
    {
-    "t": "Lembrou que a aterosclerose acomete artérias de grande e médio calibre.",
+    "t": "Sabe que a aterosclerose acomete artérias de grande e médio calibre.",
     "tag": "Calibre do vaso",
     "open": {
      "p": "Que tipo de vaso a aterosclerose acomete predominantemente?",
@@ -1035,7 +1035,7 @@
   ],
   "bde80385": [
    {
-    "t": "Lembrou o grau de obstrução a partir do qual a placa fica clinicamente relevante.",
+    "t": "Sabe que a placa pesa clinicamente a partir de ~70% da luz.",
     "tag": "Grau de obstrução",
     "open": {
      "p": "A partir de que grau de obstrução a placa costuma dar sintomas?",
@@ -1356,7 +1356,7 @@
     }
    },
    {
-    "t": "Lembrou que o SRAA e o simpático são ativados, não inibidos, na sobrecarga.",
+    "t": "Sabe que o SRAA e o simpático são ativados, não inibidos, na sobrecarga.",
     "tag": "Ativação neuro-hormonal",
     "open": {
      "p": "Na sobrecarga cardíaca, o SRAA é ativado ou inibido?",
@@ -1586,7 +1586,7 @@
     }
    },
    {
-    "t": "Lembrou que a forma indeterminada de Chagas é assintomática.",
+    "t": "Sabe que a forma indeterminada de Chagas é assintomática.",
     "tag": "Forma indeterminada",
     "open": {
      "p": "O que define a forma indeterminada da doença de Chagas?",
@@ -2129,7 +2129,7 @@
     }
    },
    {
-    "t": "Diferenciou abscesso pulmonar de empiema.",
+    "t": "Separa abscesso (parênquima) de empiema (pleura).",
     "tag": "Abscesso × empiema",
     "open": {
      "p": "Qual a diferença entre abscesso pulmonar e empiema?",
@@ -2307,7 +2307,7 @@
     }
    },
    {
-    "t": "Descreveu o desbalanço ventilação-perfusão do TEP.",
+    "t": "Reconhece o espaço morto do TEP: ventila sem perfundir.",
     "tag": "V/Q no TEP",
     "open": {
      "p": "Qual o desbalanço V/Q no tromboembolismo pulmonar?",
@@ -2423,7 +2423,7 @@
   ],
   "fd021b8b": [
    {
-    "t": "Explicou por que o infarto pulmonar é hemorrágico.",
+    "t": "Explica o infarto pulmonar hemorrágico pela circulação brônquica.",
     "tag": "Infarto hemorrágico",
     "open": {
      "p": "Por que o infarto pulmonar é tipicamente hemorrágico?",
@@ -2789,7 +2789,7 @@
     }
    },
    {
-    "t": "Lembrou que o enfisema tem fibrose mínima.",
+    "t": "Sabe que o enfisema tem fibrose mínima.",
     "tag": "Fibrose no enfisema",
     "open": {
      "p": "Há fibrose significativa no enfisema?",
@@ -2914,7 +2914,7 @@
     }
    },
    {
-    "t": "Diferenciou padrão obstrutivo de restritivo.",
+    "t": "Liga a fibrose intersticial ao padrão restritivo.",
     "tag": "Obstrutivo × restritivo",
     "open": {
      "p": "Fibrose intersticial causa que padrão espirométrico?",
@@ -3342,7 +3342,7 @@
     }
    },
    {
-    "t": "Lembrou que a pancitoqueratina só confirma origem epitelial.",
+    "t": "Sabe que a pancitoqueratina só confirma origem epitelial.",
     "tag": "Pancitoqueratina",
     "open": {
      "p": "O que a positividade para pancitoqueratina (AE1/AE3) indica?",
@@ -3380,7 +3380,7 @@
   ],
   "2494b5bf": [
    {
-    "t": "Listou os componentes da barreira antirrefluxo.",
+    "t": "Cita EEI, ligamento frenoesofágico e ângulo de His.",
     "tag": "Barreira antirrefluxo",
     "open": {
      "p": "Quais estruturas formam a barreira antirrefluxo?",
@@ -3619,7 +3619,7 @@
     }
    },
    {
-    "t": "Lembrou que o tabagismo reduz o tônus do EEI.",
+    "t": "Sabe que o tabagismo reduz o tônus do EEI.",
     "tag": "Tabagismo e EEI",
     "open": {
      "p": "O tabagismo aumenta ou reduz o tônus do esfíncter inferior?",
@@ -3644,7 +3644,7 @@
     }
    },
    {
-    "t": "Definiu hérnia hiatal por deslizamento.",
+    "t": "Define hérnia hiatal por deslizamento: JEG sobe pelo hiato.",
     "tag": "Hérnia por deslizamento",
     "open": {
      "p": "O que é hérnia hiatal por deslizamento?",
@@ -3671,7 +3671,7 @@
     }
    },
    {
-    "t": "Relacionou o relaxamento do EEI à pirose.",
+    "t": "Explica a pirose pelo refluxo ácido com EEI relaxado.",
     "tag": "EEI e pirose",
     "open": {
      "p": "Por que o relaxamento do EEI causa pirose?",
@@ -3842,7 +3842,7 @@
     }
    },
    {
-    "t": "Lembrou que o diagnóstico de Barrett é histopatológico.",
+    "t": "Sabe que o diagnóstico de Barrett é histopatológico.",
     "tag": "Diagnóstico histológico",
     "open": {
      "p": "O diagnóstico de Barrett é endoscópico ou histológico?",
@@ -3892,7 +3892,7 @@
     }
    },
    {
-    "t": "Diferenciou Barrett de esofagite eosinofílica.",
+    "t": "Reconhece esofagite eosinofílica: eosinófilos em todo o esôfago.",
     "tag": "Esofagite eosinofílica",
     "open": {
      "p": "Qual o achado típico da esofagite eosinofílica?",
@@ -3996,7 +3996,7 @@
     }
    },
    {
-    "t": "Lembrou que o T do estadiamento é a profundidade de invasão.",
+    "t": "Sabe que o T do estadiamento é a profundidade de invasão.",
     "tag": "Estadiamento T",
     "open": {
      "p": "O que define o T no estadiamento do câncer de esôfago?",
@@ -4009,7 +4009,7 @@
   ],
   "30ea2eba": [
    {
-    "t": "Descreveu a histologia do adenocarcinoma do esôfago.",
+    "t": "Reconhece glândulas colunares atípicas no adenocarcinoma esofágico.",
     "tag": "Histologia",
     "open": {
      "p": "Como é a biópsia do adenocarcinoma do esôfago?",
@@ -4125,7 +4125,7 @@
     }
    },
    {
-    "t": "Lembrou que o H. pylori fica no muco, sem invadir a mucosa.",
+    "t": "Sabe que o H. pylori fica no muco, sem invadir a mucosa.",
     "tag": "Local da bactéria",
     "open": {
      "p": "Onde o H. pylori fica na mucosa gástrica?",
@@ -4150,7 +4150,7 @@
     }
    },
    {
-    "t": "Lembrou a importância da pesquisa da bactéria na biópsia.",
+    "t": "Pesquisa o H. pylori na biópsia para confirmar a causa.",
     "tag": "Pesquisa do H. pylori",
     "open": {
      "p": "Por que pesquisar o H. pylori na biópsia mesmo com urease positiva?",
@@ -4188,7 +4188,7 @@
   ],
   "db84bee4": [
    {
-    "t": "Lembrou que a urease converte ureia em amônia.",
+    "t": "Sabe que a urease converte ureia em amônia.",
     "tag": "Reação da urease",
     "open": {
      "p": "O que a urease do H. pylori faz?",
@@ -4266,7 +4266,7 @@
   ],
   "feccc6d3": [
    {
-    "t": "Lembrou o diagnóstico diferencial obrigatório da úlcera gástrica com neoplasia.",
+    "t": "Biópsia a úlcera gástrica porque pode ser neoplasia ulcerada.",
     "tag": "Úlcera gástrica × câncer",
     "open": {
      "p": "Por que toda úlcera gástrica precisa de biópsia?",
@@ -4676,7 +4676,7 @@
     }
    },
    {
-    "t": "Associou sinal de Murphy à colecistite.",
+    "t": "Liga o sinal de Murphy à colecistite aguda.",
     "tag": "Sinal de Murphy",
     "open": {
      "p": "Sinal de Murphy positivo sugere o quê?",
@@ -4763,7 +4763,7 @@
   ],
   "22fd6f80": [
    {
-    "t": "Ordenou a sequência fisiopatológica da apendicite.",
+    "t": "Ordena obstrução, muco, bactérias, distensão e dor.",
     "tag": "Sequência",
     "open": {
      "p": "Qual a sequência fisiopatológica da apendicite?",
@@ -4801,7 +4801,7 @@
     }
    },
    {
-    "t": "Listou as complicações da diverticulite.",
+    "t": "Cita abscesso, obstrução, perfuração e fístula na diverticulite.",
     "tag": "Complicações",
     "open": {
      "p": "Quais as complicações da diverticulite?",
@@ -4953,7 +4953,7 @@
     }
    },
    {
-    "t": "Lembrou que granuloma não é obrigatório para diagnosticar Crohn.",
+    "t": "Sabe que granuloma não é obrigatório para diagnosticar Crohn.",
     "tag": "Granuloma opcional",
     "open": {
      "p": "A ausência de granulomas afasta Crohn?",
@@ -4978,7 +4978,7 @@
     }
    },
    {
-    "t": "Descreveu os componentes do granuloma tuberculoso.",
+    "t": "Lista as células do granuloma tuberculoso.",
     "tag": "Granuloma",
     "open": {
      "p": "Quais células formam o granuloma da tuberculose?",
@@ -5004,7 +5004,7 @@
     }
    },
    {
-    "t": "Lembrou a eficácia limitada da BCG na tuberculose pulmonar do adulto.",
+    "t": "Sabe que a BCG protege pouco contra TB pulmonar do adulto.",
     "tag": "BCG no adulto",
     "open": {
      "p": "A BCG protege bem contra a tuberculose pulmonar do adulto?",
@@ -5055,7 +5055,7 @@
     }
    },
    {
-    "t": "Lembrou que a RCU não acomete o delgado nem causa fístulas.",
+    "t": "Sabe que a RCU não acomete o delgado nem causa fístulas.",
     "tag": "Limites da RCU",
     "open": {
      "p": "A retocolite causa má absorção ou fístulas?",
@@ -5156,7 +5156,7 @@
     }
    },
    {
-    "t": "Lembrou que criptite pode ocorrer também no Crohn.",
+    "t": "Sabe que criptite pode ocorrer também no Crohn.",
     "tag": "Criptite não exclusiva",
     "open": {
      "p": "A criptite é exclusiva da retocolite?",
@@ -5206,7 +5206,7 @@
     }
    },
    {
-    "t": "Lembrou que todo adenoma tem displasia por definição.",
+    "t": "Sabe que todo adenoma tem displasia por definição.",
     "tag": "Adenoma = displasia",
     "open": {
      "p": "Todo adenoma tem displasia?",
@@ -5269,7 +5269,7 @@
   ],
   "3acad338": [
    {
-    "t": "Lembrou que adenomas têm displasia com atipia nuclear por definição.",
+    "t": "Sabe que adenomas têm displasia com atipia nuclear por definição.",
     "tag": "Atipia nuclear",
     "open": {
      "p": "O que todo adenoma tem por definição?",
@@ -5306,7 +5306,7 @@
     }
    },
    {
-    "t": "Lembrou que o estadiamento depende da profundidade de invasão.",
+    "t": "Sabe que o estadiamento depende da profundidade de invasão.",
     "tag": "Profundidade",
     "open": {
      "p": "O que pesa mais no estadiamento do câncer colorretal: diâmetro ou profundidade?",
@@ -5331,7 +5331,7 @@
     }
    },
    {
-    "t": "Lembrou que o grau de diferenciação interfere no prognóstico.",
+    "t": "Sabe que o grau de diferenciação interfere no prognóstico.",
     "tag": "Diferenciação",
     "open": {
      "p": "O grau de diferenciação do adenocarcinoma colorretal influencia o prognóstico?",
@@ -5517,7 +5517,7 @@
   ],
   "3dd273a4": [
    {
-    "t": "Lembrou que só a bilirrubina direta é eliminada na urina.",
+    "t": "Sabe que só a bilirrubina direta é eliminada na urina.",
     "tag": "Colúria",
     "open": {
      "p": "Qual bilirrubina causa colúria?",
@@ -5567,7 +5567,7 @@
   ],
   "8ac3b261": [
    {
-    "t": "Lembrou que a cirrose é sempre difusa.",
+    "t": "Sabe que a cirrose é sempre difusa.",
     "tag": "Cirrose difusa",
     "open": {
      "p": "A cirrose pode ser focal?",
@@ -5842,7 +5842,7 @@
   ],
   "7ded2e7e": [
    {
-    "t": "Classificou a forma hepatoesplênica compensada.",
+    "t": "Define a hepatoesplênica compensada: hipertensão portal sem falência.",
     "tag": "Hepatoesplênica compensada",
     "open": {
      "p": "O que define a forma hepatoesplênica compensada?",
@@ -5854,7 +5854,7 @@
     }
    },
    {
-    "t": "Lembrou que o sangramento sozinho não define descompensação.",
+    "t": "Sabe que o sangramento sozinho não define descompensação.",
     "tag": "Descompensação",
     "open": {
      "p": "O que define a forma hepatoesplênica descompensada?",
@@ -5903,7 +5903,7 @@
     }
    },
    {
-    "t": "Lembrou que a fibrose em haste de cachimbo não evolui para cirrose.",
+    "t": "Sabe que a fibrose em haste de cachimbo não evolui para cirrose.",
     "tag": "Sem cirrose",
     "open": {
      "p": "A fibrose em haste de cachimbo evolui para cirrose?",
@@ -5978,7 +5978,7 @@
     }
    },
    {
-    "t": "Lembrou que não há vacina para a hepatite C.",
+    "t": "Sabe que não há vacina para a hepatite C.",
     "tag": "Sem vacina para HCV",
     "open": {
      "p": "Existe vacina contra a hepatite C?",
@@ -6164,7 +6164,7 @@
   ],
   "266aa26d": [
    {
-    "t": "Descreveu a tríade da esteato-hepatite alcoólica.",
+    "t": "Reconhece balonização, neutrófilos e hialino de Mallory.",
     "tag": "Esteato-hepatite",
     "open": {
      "p": "Quais os achados histológicos da esteato-hepatite alcoólica?",
@@ -6228,7 +6228,7 @@
     }
    },
    {
-    "t": "Lembrou que a vasopressina retém água na IC.",
+    "t": "Sabe que a vasopressina retém água na IC.",
     "tag": "Vasopressina",
     "open": {
      "p": "Na insuficiência cardíaca, a vasopressina promove diurese?",
@@ -6358,7 +6358,7 @@
     }
    },
    {
-    "t": "Lembrou que a maioria dos êmbolos pulmonares não causa infarto.",
+    "t": "Sabe que a maioria dos êmbolos pulmonares não causa infarto.",
     "tag": "Embolia sem infarto",
     "open": {
      "p": "Toda embolia pulmonar causa infarto?",
@@ -6384,7 +6384,7 @@
     }
    },
    {
-    "t": "Diferenciou atelectasia de consolidação pelo frêmito.",
+    "t": "Separa frêmito aumentado (consolidação) de abolido (atelectasia).",
     "tag": "Frêmito",
     "open": {
      "p": "Como fica o frêmito tóraco-vocal na consolidação e na atelectasia obstrutiva?",
@@ -6410,7 +6410,7 @@
     }
    },
    {
-    "t": "Diferenciou abscesso pulmonar de empiema.",
+    "t": "Separa abscesso pulmonar de empiema pela localização do pus.",
     "tag": "Abscesso × empiema",
     "open": {
      "p": "Qual a diferença entre abscesso pulmonar e empiema?",
@@ -6499,7 +6499,7 @@
   ],
   "bf2db98": [
    {
-    "t": "Lembrou que o câncer de laringe é quase sempre escamoso.",
+    "t": "Sabe que o câncer de laringe é quase sempre escamoso.",
     "tag": "Histologia da laringe",
     "open": {
      "p": "O câncer de laringe costuma ser adenocarcinoma ou carcinoma escamoso?",
@@ -6544,6 +6544,41 @@
      "chaves": [
       "pré-renal",
       "hipoperfusão"
+     ]
+    }
+   }
+  ],
+  "fe819cc7": [
+   {
+    "t": "Reconhece o hemangioma pelo realce periférico e enchimento centrípeto.",
+    "tag": "Imagem típica",
+    "open": {
+     "p": "Que padrão de imagem indica hemangioma hepático?",
+     "r": "Realce periférico nodular e preenchimento centrípeto; nódulo hiperecogênico na ultrassonografia.",
+     "chaves": [
+      "centrípeto"
+     ]
+    }
+   },
+   {
+    "t": "Contraindica a biópsia do hemangioma pelo risco de hemorragia.",
+    "tag": "Biópsia",
+    "open": {
+     "p": "Por que não se biopsia o hemangioma?",
+     "r": "É muito vascularizado: a biópsia pode causar hemorragia.",
+     "chaves": [
+      "hemorragia"
+     ]
+    }
+   },
+   {
+    "t": "Sabia que o hemangioma é o benigno mais comum.",
+    "tag": "Mais comum",
+    "open": {
+     "p": "Qual o tumor benigno mais comum do fígado?",
+     "r": "O hemangioma cavernoso (cerca de 5% da população).",
+     "chaves": [
+      "hemangioma"
      ]
     }
    }

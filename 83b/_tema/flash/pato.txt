@@ -1,5 +1,5 @@
 @titulo Flashcards · Patologia Médica I
-@sub 14 aulas separadas (Cardiovascular, Respiratório e TGI/Fígado) + Pegadinhas — adicione aula por aula à sua lista da disciplina ou libere tudo de uma vez.
+@sub 15 aulas separadas (Cardiovascular, Respiratório e TGI/Fígado) + Pegadinhas — adicione aula por aula à sua lista da disciplina ou libere tudo de uma vez.
 
 # aula1 | 🫀 Cardio 1 · Ateroma e HAS
 Qual é a sequência da **aterosclerose**, da lesão à placa? :: Lesão endotelial (HAS, tabaco, LDL, DM) → LDL entra na íntima e **oxida** → monócitos viram **macrófagos espumosos** → **estria lipídica** → músculo liso migra e faz matriz: **placa fibrogordurosa** → complicação.
@@ -102,6 +102,23 @@ Interprete os marcadores de **Hepatite B**: HBsAg, anti-HBc IgM, HBeAg, anti-HBs
 **Pancreatite aguda:** a sequência fisiopatológica? :: **Cálculo ou álcool** → obstrução e pressão alta no ducto → edema e isquemia acinar → **enzimas ativadas dentro do pâncreas** → **necrose gordurosa e hemorragia** (necro-hemorrágica).
 **Colecistite aguda calculosa** e **cálculo mais comum**? :: **Cálculo no cístico**; inflamação **química primeiro**, infecção depois. Cálculo mais comum: **colesterol**.
 **Tumor benigno mais comum do fígado?** :: **Hemangioma cavernoso**: imagem típica; **não se biopsia** (risco de sangramento).
+
+# tgi7 | 🎗️ TGI 7 · Patologia Hepática III (pós-somativa)
+Cadeia da bilirrubina que o professor mandou **saber**? :: Heme → **bilirrubina indireta** (macrófago) → **UGT-1A1 no hepatócito** → **bilirrubina direta** → urobilinogênio → **estercobilina** (fezes).
+Bilirrubina **indireta × direta**: solubilidade, albumina e urina? :: **Indireta:** insolúvel, **presa à albumina**, não sai na urina; a livre é tóxica (**kernicterus**).
+**Direta:** hidrossolúvel, **sai na urina (colúria)**, atóxica. :: Caiu em 1 somativa
+As 5 falhas que causam icterícia: quais elevam a {{indireta}} e quais a direta? :: **Indireta:** produção excessiva, captação reduzida, conjugação prejudicada.
+**Direta:** excreção hepatocelular reduzida e **fluxo biliar prejudicado (colestase)**.
+**Icterícia neonatal fisiológica:** bilirrubina, prazo e tratamento? :: **Indireta**, discreta e transitória, **até 2 semanas**; piora com a amamentação (β-glicuronidase). **Fototerapia** torna a indireta **hidrossolúvel**; **não suspender o leite**. :: Caiu em 2 somativas
+**Síndrome de Gilbert:** enzima, herança e gatilhos? :: **Deficiência parcial da UGT-1A1**, autossômica recessiva, até 5% da população; indireta discreta e intermitente com **jejum, estresse e exercício**; **sem consequências clínicas**.
+**Colestase:** por que prurido, xantomas, acolia e TP alargado? :: **Prurido:** sais biliares. **Xantomas:** colesterol. **Acolia:** sem estercobilina. **TP alargado:** falta de **vitamina K** (lipossolúvel). Sobem **FA e GGT**.
+**Hiperplasia nodular focal:** marca, patogênese e risco? :: **Cicatriz estrelada central**; **artéria anômala** (hipoperfusão → fibrose; hiperperfusão → hiperplasia); **não maligniza**.
+**Hemangioma cavernoso:** o que a prova cobra? :: **Tumor benigno mais comum** do fígado; imagem típica confirma; **biópsia contraindicada** (hemorragia). :: Caiu em 1 somativa
+**Adenoma hepatocelular:** quem, por quê e riscos? :: Mulher jovem com **ACO** (homem: **anabolizantes**); hepatócitos sem atipia, trabéculas finas, **sem tratos portais**; **sangra e pode malignizar** → suspender ACO.
+**Colangiocarcinoma:** localização × clínica? :: **Peri-hilar (Klatskin, 60%) e distal (30%):** icterícia obstrutiva precoce. **Intra-hepático (10%):** silencioso, diagnóstico tardio. Adenocarcinoma com **estroma desmoplásico**.
+**CHC:** fatores de risco e mecanismo? :: **Cirrose** (regeneração ↑), **HBV** (DNA integrado), HCV, álcool, síndrome metabólica, **aflatoxina** (Aspergillus) → inflamação e estresse oxidativo → mutações (TP53) → displasia → CHC. :: Caiu em 1 somativa
+Cirrótico com nódulo > {{2 cm}} e alfafetoproteína alta: o que pensar e qual a histologia? :: **CHC**: hepatócitos **atípicos** em **trabéculas espessas**, reticulina perdida, invasão vascular. :: Caiu em 1 somativa
+**Metástases hepáticas:** frequência, origem e aspecto? :: **Mais comuns** que os primários; **cólon** (veia porta), mama, pulmão, estômago, pâncreas; **nódulos múltiplos** em fígado **não cirrótico**.
 
 # pega | ⚠️ Pegadinhas que mais caem
 Quais temas caíram em **5 ou 6 somativas** de Patologia? :: **Doença diverticular** (6), **adenomas colônicos** (5) e **Budd-Chiari** (5). :: Caiu em 6 somativas
