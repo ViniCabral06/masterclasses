@@ -774,6 +774,846 @@
           ]
         }
       }
+    ],
+    "f997240d": [
+      {
+        "t": "Sabe que a Resolução CFM nº 2.381/2024 exige identificação do médico (nome, CRM) e endereço profissional ou residencial no atestado.",
+        "tag": "Elementos obrigatórios do atestado",
+        "open": {
+          "p": "Quais dados do médico são indispensáveis para a validade de um atestado segundo a Resolução CFM nº 2.381/2024?",
+          "r": "Identificação completa do médico com nome, número de inscrição no CRM e endereço profissional ou residencial.",
+          "chaves": [
+            "nome",
+            "CRM",
+            "endereço"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia requisitos mínimos legais do atestado de dados dispensáveis como local de trabalho, endereço do paciente ou conduta.",
+        "tag": "Itens dispensáveis no atestado",
+        "open": {
+          "p": "Local de trabalho do paciente e descrição detalhada da conduta terapêutica são obrigatórios no atestado médico?",
+          "r": "Não; esses itens não constituem requisitos mínimos legais para a validade do atestado médico.",
+          "chaves": [
+            "não",
+            "requisitos",
+            "obrigatórios"
+          ]
+        }
+      }
+    ],
+    "8244537d": [
+      {
+        "t": "Reconhece que o sumário de alta visa garantir a transição segura e a continuidade do cuidado após a saída hospitalar.",
+        "tag": "Finalidade do sumário de alta",
+        "open": {
+          "p": "Qual é o principal objetivo do sumário de alta elaborado ao término de uma internação hospitalar?",
+          "r": "Garantir a transição segura das informações clínicas e a continuidade do cuidado para o profissional que acompanhará o paciente.",
+          "chaves": [
+            "transição segura",
+            "continuidade",
+            "cuidado"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que o sumário de alta sintetiza diagnósticos, condutas e evolução, mas não substitui evoluções diárias nem faturamento.",
+        "tag": "Limites do sumário de alta",
+        "open": {
+          "p": "O sumário de alta substitui os registros diários de evolução no prontuário ou serve para listar custos hospitalares?",
+          "r": "Não; ele apenas sintetiza os eventos clínicos relevantes da internação para o seguimento, sem substituir evoluções diárias nem faturamento.",
+          "chaves": [
+            "sintetiza",
+            "não substitui",
+            "evolução"
+          ]
+        }
+      }
+    ],
+    "8bc8a6d7": [
+      {
+        "t": "Aplica a Resolução CFM nº 2.381/2024: o diagnóstico ou CID só entra no atestado por justa causa, dever legal ou pedido do paciente.",
+        "tag": "CID e sigilo no atestado",
+        "open": {
+          "p": "Em quais situações o médico pode incluir o código CID ou diagnóstico em um atestado médico?",
+          "r": "Apenas por justa causa, em exercício de dever legal ou por solicitação do próprio paciente ou de seu representante legal.",
+          "chaves": [
+            "justa causa",
+            "dever legal",
+            "solicitação"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a concordância do paciente para inclusão do CID deve constar expressamente no atestado e ser registrada no prontuário.",
+        "tag": "Autorização expressa do CID",
+        "open": {
+          "p": "Qual erro ético-legal ocorre ao colocar o CID no atestado sem registrar a autorização do paciente?",
+          "r": "Viola a Resolução CFM nº 2.381/2024, pois a concordância do paciente deve estar expressa no próprio atestado e registrada em prontuário.",
+          "chaves": [
+            "concordância",
+            "expressa",
+            "prontuário"
+          ]
+        }
+      }
+    ],
+    "3ede05ab": [
+      {
+        "t": "Sabe que a via amarela da Declaração de Óbito é entregue aos familiares para emissão da certidão de óbito no cartório.",
+        "tag": "Destino da via amarela da DO",
+        "open": {
+          "p": "Qual é o destino correto da via amarela da Declaração de Óbito?",
+          "r": "Deve ser entregue aos familiares para que a apresentem no cartório de registro civil visando à emissão da certidão de óbito e sepultamento.",
+          "chaves": [
+            "familiares",
+            "cartório",
+            "certidão"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia a via amarela (família/cartório) das demais vias destinadas à Secretaria de Saúde (branca) e ao prontuário (rosa).",
+        "tag": "Três vias da Declaração de Óbito",
+        "open": {
+          "p": "Por que a via amarela da DO não deve ficar retida no prontuário nem ser enviada diretamente à Secretaria de Saúde?",
+          "r": "Porque ela é a via da família/cartório para registro civil; a secretaria recebe a via branca e o estabelecimento arquiva a via rosa.",
+          "chaves": [
+            "cartório",
+            "branca",
+            "rosa"
+          ]
+        }
+      }
+    ],
+    "a2866715": [
+      {
+        "t": "Emite declaração de comparecimento quando o paciente faz consulta de rotina sem doença ou incapacidade que justifique afastamento.",
+        "tag": "Declaração de comparecimento",
+        "open": {
+          "p": "Qual documento emitir quando o paciente comparece à consulta de rotina sem sintomas nem condição incapacitante?",
+          "r": "Declaração de comparecimento, que apenas comprova a presença do paciente no atendimento naquele período.",
+          "chaves": [
+            "declaração",
+            "comparecimento",
+            "atendimento"
+          ]
+        }
+      },
+      {
+        "t": "Recusa emitir atestado de afastamento sem condição clínica justificável, mesmo sem CID, pois o atestado certifica estado de saúde.",
+        "tag": "Uso indevido de atestado",
+        "open": {
+          "p": "Por que não se deve emitir atestado médico sem diagnóstico para justificar falta ao trabalho em consulta de rotina saudável?",
+          "r": "Porque o atestado médico certifica condição de saúde capaz de justificar afastamento, o que não existe em consulta de rotina sem doença.",
+          "chaves": [
+            "afastamento",
+            "condição de saúde",
+            "doença"
+          ]
+        }
+      }
+    ],
+    "9806e170": [
+      {
+        "t": "Reconhece que usar linguagem simples, exemplos cotidianos e pedir repetição (teach-back) promove o letramento em saúde.",
+        "tag": "Estratégias de letramento em saúde",
+        "open": {
+          "p": "Qual é o efeito de explicar o tratamento com linguagem simples, exemplos cotidianos e pedir ao paciente que repita as orientações?",
+          "r": "Promove o letramento em saúde, verificando a compreensão real e facilitando a aplicação correta do tratamento no dia a dia.",
+          "chaves": [
+            "letramento",
+            "compreensão",
+            "linguagem simples"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que orientações verbais acessíveis e checagem de entendimento complementam, mas não substituem, a prescrição escrita.",
+        "tag": "Comunicação e prescrição escrita",
+        "open": {
+          "p": "Explicar o tratamento de forma clara com repetição pelo paciente dispensa a prescrição médica escrita?",
+          "r": "Não; a comunicação clara promove letramento e adesão, mas não substitui o documento formal da prescrição escrita.",
+          "chaves": [
+            "não substitui",
+            "prescrição",
+            "escrita"
+          ]
+        }
+      }
+    ],
+    "391b565c": [
+      {
+        "t": "Sabe que o prontuário médico pertence ao paciente, cabendo à instituição de saúde ou ao médico sua guarda e sigilo.",
+        "tag": "Propriedade e guarda do prontuário",
+        "open": {
+          "p": "A quem pertence o prontuário médico e qual é a responsabilidade da instituição ou do médico sobre ele?",
+          "r": "O prontuário pertence ao paciente, cabendo à instituição de saúde ou ao médico apenas sua guarda, organização e manutenção do sigilo.",
+          "chaves": [
+            "paciente",
+            "guarda",
+            "sigilo"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que o paciente tem direito de acesso e cópia do prontuário, pois o documento não pertence ao médico ou hospital.",
+        "tag": "Direito de acesso ao prontuário",
+        "open": {
+          "p": "O médico assistente ou o hospital podem limitar o acesso do paciente ao prontuário por critérios administrativos internos?",
+          "r": "Não; como o prontuário pertence ao paciente, é garantido a ele o direito de acesso e cópia das informações nele registradas.",
+          "chaves": [
+            "acesso",
+            "cópias",
+            "paciente"
+          ]
+        }
+      }
+    ],
+    "3ff1152": [
+      {
+        "t": "Aplica a tríade do letramento em saúde (saber, saber fazer e querer fazer), reconhecendo ensinar a ler rótulos como habilidade.",
+        "tag": "Tríade do letramento em saúde",
+        "open": {
+          "p": "Qual componente da tríade do letramento em saúde é trabalhado ao ensinar pacientes diabéticos a ler rótulos de alimentos?",
+          "r": "O 'saber fazer' (habilidades), que conecta o conhecimento sobre a doença à atitude prática de mudar o consumo alimentar.",
+          "chaves": [
+            "habilidades",
+            "saber fazer",
+            "rótulos"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia ações meramente informativas (estatísticas, fórmulas, fotos) de intervenções que desenvolvem habilidades práticas.",
+        "tag": "Informação vs. habilidade prática",
+        "open": {
+          "p": "Por que divulgar apenas estatísticas ou a fórmula química da insulina é insuficiente para promover letramento efetivo?",
+          "r": "Porque fornece apenas informação teórica sem desenvolver a habilidade prática (saber fazer) necessária para aplicar o cuidado no cotidiano.",
+          "chaves": [
+            "habilidade",
+            "prática",
+            "cotidiano"
+          ]
+        }
+      }
+    ],
+    "4df1c9c0": [
+      {
+        "t": "Aplica a norma do MS na DO: usar letra de forma, caneta azul ou preta e evitar rasuras; se houver, fazer ressalva assinada.",
+        "tag": "Preenchimento e rasura na DO",
+        "open": {
+          "p": "Qual é a conduta correta se ocorrer erro ao preencher um campo da Declaração de Óbito?",
+          "r": "Evitar rasuras; caso ocorra erro, fazer ressalva assinada pelo próprio médico, mantendo letra de forma e caneta azul ou preta.",
+          "chaves": [
+            "ressalva",
+            "assinada",
+            "rasuras"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que na Declaração de Óbito campos sem informação devem receber 'ignorado' ou traço, nunca sendo deixados em branco.",
+        "tag": "Campos sem dados na DO",
+        "open": {
+          "p": "Como preencher na Declaração de Óbito um campo cuja informação não está disponível?",
+          "r": "Deve-se marcar como 'ignorado' ou preencher com um traço, evitando deixar campos em branco ou rasuras sem ressalva.",
+          "chaves": [
+            "ignorado",
+            "traço",
+            "em branco"
+          ]
+        }
+      }
+    ],
+    "4c1ed5b1": [
+      {
+        "t": "Redige a Queixa Principal (QP) de forma sucinta, registrando o motivo da consulta preferencialmente com palavras do paciente.",
+        "tag": "Redação da Queixa Principal",
+        "open": {
+          "p": "Como deve ser redigido o campo da Queixa Principal em um relatório de anamnese?",
+          "r": "De maneira breve e sucinta, indicando o motivo que levou o paciente à consulta, preferencialmente com as próprias palavras do paciente.",
+          "chaves": [
+            "sucinta",
+            "motivo",
+            "próprias palavras"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia a Queixa Principal (motivo breve da consulta) da História da Doença Atual (evolução detalhada) e do exame físico.",
+        "tag": "QP vs. HDA na anamnese",
+        "open": {
+          "p": "Por que a Queixa Principal não deve conter parágrafo detalhado da evolução da doença nem tradução obrigatória em jargão?",
+          "r": "Porque a evolução cronológica detalhada pertence à HDA; a QP limita-se ao motivo imediato da procura, preservando a expressão do paciente.",
+          "chaves": [
+            "HDA",
+            "evolução",
+            "motivo"
+          ]
+        }
+      }
+    ],
+    "65d65d07": [
+      {
+        "t": "Redige a posologia na prescrição de forma clara, completa e por extenso, evitando abreviações e termos ambíguos.",
+        "tag": "Boas práticas na posologia",
+        "open": {
+          "p": "Como deve ser escrita a posologia na prescrição médica para atender pacientes com diferentes níveis de letramento?",
+          "r": "De forma clara, completa e por extenso, sem abreviações nem termos que possam gerar ambiguidade no modo de usar.",
+          "chaves": [
+            "por extenso",
+            "abreviações",
+            "ambiguidade"
+          ]
+        }
+      },
+      {
+        "t": "Evita jargão técnico, abreviações médicas ou orientações só verbais na posologia por elevarem o risco de erro terapêutico.",
+        "tag": "Riscos na redação da posologia",
+        "open": {
+          "p": "Por que abreviações padronizadas entre médicos ou prescrições sintéticas com orientação só verbal são inadequadas na receita?",
+          "r": "Porque dificultam a compreensão do paciente com menor letramento em saúde e aumentam o risco de erro na administração do medicamento.",
+          "chaves": [
+            "letramento",
+            "erro",
+            "abreviações"
+          ]
+        }
+      }
+    ],
+    "c577c13c": [
+      {
+        "t": "Identifica que morte desencadeada por causa externa (agressão/TCE) exige Declaração de Óbito assinada pelo médico do IML.",
+        "tag": "DO por causa externa no IML",
+        "open": {
+          "p": "Quem deve assinar a Declaração de Óbito de um paciente que morre por sepse após internação por TCE decorrente de agressão?",
+          "r": "O médico do Instituto Médico Legal (IML), pois a causa básica da morte foi uma causa externa (violência/trauma).",
+          "chaves": [
+            "IML",
+            "causa externa",
+            "causa básica"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que complicações hospitalares tardias (pneumonia, sepse) não transformam morte por causa externa em morte natural.",
+        "tag": "Causa básica vs. complicação",
+        "open": {
+          "p": "Por que o intensivista ou o neurocirurgião não assinam a DO quando o óbito ocorre dias depois por sepse após trauma violento?",
+          "r": "Porque médicos assistentes só emitem DO em mortes naturais; pneumonia e sepse foram complicações da causa básica externa, exigindo IML.",
+          "chaves": [
+            "morte natural",
+            "complicações",
+            "IML"
+          ]
+        }
+      }
+    ],
+    "fb17204b": [
+      {
+        "t": "Reconhece a paráfrase quando o médico reformula a fala do paciente ('se eu entendi bem...') para confirmar compreensão e vínculo.",
+        "tag": "Técnica da paráfrase",
+        "open": {
+          "p": "Qual técnica de comunicação o médico usa ao reformular com suas palavras o relato do paciente perguntando se entendeu corretamente?",
+          "r": "Paráfrase, utilizada para validar a compreensão do conteúdo relatado e demonstrar escuta ativa ao paciente.",
+          "chaves": [
+            "paráfrase",
+            "compreensão",
+            "ouvido"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia paráfrase (checagem de conteúdo relatado) de reflexão de sentimentos (emoção implícita) e pergunta fechada.",
+        "tag": "Paráfrase vs. outras técnicas",
+        "open": {
+          "p": "Como distinguir paráfrase de reflexão de sentimentos e de pergunta fechada na entrevista clínica?",
+          "r": "A paráfrase verifica o conteúdo expresso pelo paciente; reflexão foca na emoção implícita e pergunta fechada busca dado pontual rápido.",
+          "chaves": [
+            "conteúdo",
+            "emoção",
+            "pergunta fechada"
+          ]
+        }
+      }
+    ],
+    "9e8eb0ce": [
+      {
+        "t": "Diferencia atestado médico (certifica condição de saúde e eventual afastamento) de declaração de comparecimento (comprova presença).",
+        "tag": "Atestado vs. declaração",
+        "open": {
+          "p": "Qual é a diferença funcional entre atestado médico e declaração de comparecimento?",
+          "r": "O atestado certifica uma condição de saúde que pode justificar afastamento; a declaração apenas registra que o paciente compareceu ao atendimento.",
+          "chaves": [
+            "condição de saúde",
+            "afastamento",
+            "presença"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que declaração de comparecimento não afirma incapacidade laboral nem possui a mesma finalidade administrativa do atestado.",
+        "tag": "Limites da declaração",
+        "open": {
+          "p": "A declaração de comparecimento serve para justificar afastamento prolongado por doença ou equivale ao atestado médico?",
+          "r": "Não; ela comprova somente a presença no serviço de saúde durante o atendimento, sem certificar doença ou incapacidade laboral.",
+          "chaves": [
+            "incapacidade",
+            "presença",
+            "finalidade"
+          ]
+        }
+      }
+    ],
+    "30ed4383": [
+      {
+        "t": "Associa prescrição com letra ilegível ao risco de erro de dispensação ou administração, ferindo a segurança do paciente e o CEM.",
+        "tag": "Risco de prescrição ilegível",
+        "open": {
+          "p": "Qual é a principal consequência de uma prescrição médica ilegível segundo a segurança do paciente e o Código de Ética Médica?",
+          "r": "Aumento do risco de interpretação equivocada, erro na entrega ou administração do medicamento e eventos adversos evitáveis.",
+          "chaves": [
+            "erro",
+            "administração",
+            "segurança"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a legibilidade da prescrição é dever ético do médico e não pode ser compensada por suposição de validação farmacêutica.",
+        "tag": "Dever ético de legibilidade",
+        "open": {
+          "p": "A conferência pelo farmacêutico elimina os riscos éticos e assistenciais de uma prescrição médica ilegível?",
+          "r": "Não; o Código de Ética Médica impõe ao médico o dever de prescrever de forma clara e legível para prevenir danos evitáveis.",
+          "chaves": [
+            "legível",
+            "Código de Ética",
+            "dever"
+          ]
+        }
+      }
+    ],
+    "a547473a": [
+      {
+        "t": "Identifica o sumário de alta como o documento final que sintetiza diagnóstico, procedimentos, evolução e condições de alta.",
+        "tag": "Identificação do sumário de alta",
+        "open": {
+          "p": "Quais informações caracterizam um documento médico como sumário de alta?",
+          "r": "Síntese do período de internação contendo diagnóstico, procedimentos realizados, evolução clínica, condutas terapêuticas e condições de alta.",
+          "chaves": [
+            "internação",
+            "evolução",
+            "alta"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia sumário de alta de prontuário (registro completo), prescrição (terapêutica) e relatório de anamnese (história clínica).",
+        "tag": "Sumário vs. outros documentos",
+        "open": {
+          "p": "Como diferenciar o sumário de alta do prontuário médico e do relatório de anamnese?",
+          "r": "O prontuário reúne todos os registros contínuos e a anamnese traz a história inicial; o sumário de alta sintetiza toda a internação ao seu término.",
+          "chaves": [
+            "prontuário",
+            "anamnese",
+            "sintetiza"
+          ]
+        }
+      }
+    ],
+    "3c049bb3": [
+      {
+        "t": "Reconhece que omitir queixa, exame físico e hipótese diagnóstica no prontuário fragiliza a continuidade do cuidado e a defesa legal.",
+        "tag": "Omissão no prontuário médico",
+        "open": {
+          "p": "Quais são as principais consequências de registrar apenas a conduta no prontuário, omitindo anamnese, exame físico e hipótese?",
+          "r": "Compromete a continuidade da assistência por outros profissionais e fragiliza a defesa ética e jurídica do médico em questionamentos.",
+          "chaves": [
+            "continuidade",
+            "defesa",
+            "omissão"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que registrar menos informações no prontuário aumenta a vulnerabilidade ética e jurídica, em vez de reduzir a responsabilidade.",
+        "tag": "Valor probatório do prontuário",
+        "open": {
+          "p": "Registrar apenas a conduta no prontuário diminui a responsabilidade profissional por conter menos dados?",
+          "r": "Não; sem o raciocínio clínico documentado, o médico perde o principal instrumento de comprovação e defesa de sua conduta.",
+          "chaves": [
+            "responsabilidade",
+            "defesa",
+            "comprovação"
+          ]
+        }
+      }
+    ],
+    "5de1fce8": [
+      {
+        "t": "Associa a postura empática na consulta médica ao fortalecimento do vínculo, maior adesão terapêutica e melhor desfecho clínico.",
+        "tag": "Impacto da empatia na consulta",
+        "open": {
+          "p": "Qual impacto direto a postura empática do médico produz na consulta e no tratamento?",
+          "r": "Fortalece a relação médico-paciente, favorece relatos mais precisos e aumenta a adesão e o sucesso terapêutico.",
+          "chaves": [
+            "adesão",
+            "sucesso terapêutico",
+            "vínculo"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a empatia aprimora a comunicação clínica sem substituir a anamnese técnica nem o exame físico detalhado.",
+        "tag": "Empatia e rigor técnico",
+        "open": {
+          "p": "Uma postura empática reduz a necessidade de exame físico detalhado ou substitui a anamnese técnica?",
+          "r": "Não; a empatia complementa e potencializa os preceitos técnicos da consulta, sem dispensar anamnese nem exame físico.",
+          "chaves": [
+            "anamnese",
+            "exame físico",
+            "não substitui"
+          ]
+        }
+      }
+    ],
+    "388eb275": [
+      {
+        "t": "Classifica relato de doenças crônicas prévias, internações, cirurgias e afecções da infância na História Patológica Pregressa (HPP).",
+        "tag": "História Patológica Pregressa",
+        "open": {
+          "p": "Em qual seção da anamnese registrar negação de doenças crônicas, cirurgias prévias e rinite na infância?",
+          "r": "Na História Patológica Pregressa (HPP), que reúne doenças passadas, condições crônicas e procedimentos médicos anteriores do paciente.",
+          "chaves": [
+            "patológica pregressa",
+            "doenças",
+            "cirurgias"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia HPP (antecedentes do próprio paciente) de História Familiar, Queixa Principal e Revisão por Sistemas.",
+        "tag": "Seções da anamnese",
+        "open": {
+          "p": "Por que antecedentes de cirurgias e rinite na infância pertencem à HPP e não à Revisão por Sistemas ou História Familiar?",
+          "r": "Porque tratam do histórico médico prévio do próprio paciente, enquanto a Revisão por Sistemas investiga sintomas atuais e a História Familiar foca parentes.",
+          "chaves": [
+            "próprio paciente",
+            "sistemas",
+            "familiar"
+          ]
+        }
+      }
+    ],
+    "469cd13": [
+      {
+        "t": "Sabe que a história pessoal e social investiga hábitos, lazer, moradia e alimentação para avaliar seu impacto no processo saúde-doença.",
+        "tag": "Objetivo da história social",
+        "open": {
+          "p": "Qual é o objetivo principal de investigar moradia, alimentação e lazer na história pessoal e social da anamnese?",
+          "r": "Identificar como o estilo de vida e o meio social repercutem no desenvolvimento, manutenção ou restabelecimento da saúde do paciente.",
+          "chaves": [
+            "estilo de vida",
+            "meio social",
+            "saúde"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia o papel clínico-preventivo da história social de um mero preenchimento burocrático ou padronizado do prontuário.",
+        "tag": "História social além da burocracia",
+        "open": {
+          "p": "A coleta da história social serve apenas como exigência burocrática do CFM para completar o prontuário?",
+          "r": "Não; ela integra o raciocínio clínico ao revelar determinantes sociais e comportamentais que influenciam diretamente o adoecimento e o cuidado.",
+          "chaves": [
+            "burocrática",
+            "hábitos",
+            "saúde"
+          ]
+        }
+      }
+    ],
+    "a7561997": [
+      {
+        "t": "Define a função primordial do laudo médico (Res. CFM 2.235/2019) como apresentar achados técnicos, conclusões e parecer de exame.",
+        "tag": "Função do laudo médico",
+        "open": {
+          "p": "Qual é a função primordial do laudo médico segundo a Resolução CFM nº 2.235/2019?",
+          "r": "Apresentar de forma técnica e estruturada os achados, as conclusões e o parecer profissional de uma avaliação ou exame.",
+          "chaves": [
+            "achados",
+            "conclusões",
+            "parecer"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia laudo médico (parecer técnico de exame) de anamnese, solicitação de exames e evolução diária de internação.",
+        "tag": "Laudo vs. outros registros",
+        "open": {
+          "p": "O laudo médico substitui a anamnese ou registra a evolução diária do paciente internado?",
+          "r": "Não; o laudo traz o resultado e o parecer de um exame ou avaliação, servindo de apoio à decisão clínica sem substituir anamnese nem evolução.",
+          "chaves": [
+            "não substitui",
+            "anamnese",
+            "evolução"
+          ]
+        }
+      }
+    ],
+    "e2aa8348": [
+      {
+        "t": "Associa o baixo letramento em saúde à dificuldade de compreender orientações, usar medicamentos e controlar doenças crônicas.",
+        "tag": "Impactos do baixo letramento",
+        "open": {
+          "p": "Quais consequências clínicas decorrem do baixo letramento em saúde?",
+          "r": "Dificuldade na compreensão de orientações médicas, erros no uso de medicamentos e pior controle de doenças crônicas.",
+          "chaves": [
+            "orientações",
+            "medicamentos",
+            "doenças crônicas"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que o baixo letramento em saúde não se restringe a pessoas com baixa escolaridade, podendo ocorrer em vários níveis educacionais.",
+        "tag": "Letramento vs. escolaridade",
+        "open": {
+          "p": "O baixo letramento em saúde ocorre exclusivamente em pessoas com baixa escolaridade formal?",
+          "r": "Não; embora mais grave em populações vulneráveis, pode afetar indivíduos de diferentes níveis educacionais e classes sociais.",
+          "chaves": [
+            "baixa escolaridade",
+            "diferentes níveis",
+            "não"
+          ]
+        }
+      }
+    ],
+    "6db28ef2": [
+      {
+        "t": "Preenche a Parte II da Declaração de Óbito com condições contribuintes que não integram a cadeia causal direta (ex.: obesidade e DM2).",
+        "tag": "Parte II da Declaração de Óbito",
+        "open": {
+          "p": "Quais doenças entram na Parte II do campo V da DO em paciente obeso e diabético que morre de insuficiência respiratória por COVID-19?",
+          "r": "Obesidade e diabetes mellitus tipo II, pois são condições contribuintes fora da cadeia causal direta da morte.",
+          "chaves": [
+            "obesidade",
+            "diabetes",
+            "contribuintes"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia Parte I da DO (cadeia causal: COVID-19 levando à insuficiência respiratória aguda) da Parte II (fatores contribuintes).",
+        "tag": "Parte I vs. Parte II na DO",
+        "open": {
+          "p": "Por que COVID-19 e insuficiência respiratória aguda não entram na Parte II da Declaração de Óbito?",
+          "r": "Porque compõem a cadeia causal direta que levou ao óbito e devem ser registradas na Parte I, reservando-se a Parte II às comorbidades contribuintes.",
+          "chaves": [
+            "Parte I",
+            "cadeia causal",
+            "contribuintes"
+          ]
+        }
+      }
+    ],
+    "ad10d923": [
+      {
+        "t": "Identifica incompatibilidade entre forma farmacêutica (ampola/comprimido), via (oral/IM) e orientação como grave risco de erro.",
+        "tag": "Inconsistência na prescrição",
+        "open": {
+          "p": "Qual erro crítico ocorre quando uma receita mistura ampola, comprimido, via oral e uso intramuscular para o mesmo item?",
+          "r": "Incompatibilidade entre forma farmacêutica, via de administração e orientação, gerando risco direto de erro de administração do medicamento.",
+          "chaves": [
+            "incompatibilidade",
+            "via",
+            "erro"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que clareza e coerência interna entre forma, via e posologia são requisitos indispensáveis de segurança na prescrição.",
+        "tag": "Coerência da prescrição médica",
+        "open": {
+          "p": "Por que contradições entre forma farmacêutica e via de administração não podem ser tratadas como falha menor sem risco?",
+          "r": "Porque induzem manipulação ou uso pela via errada, comprometendo diretamente a segurança do paciente com risco de dano evitável.",
+          "chaves": [
+            "segurança",
+            "via",
+            "dano"
+          ]
+        }
+      }
+    ],
+    "551da0ca": [
+      {
+        "t": "Atribui ao médico assistente a emissão da DO em morte por causa natural sem indício de violência ou causa externa.",
+        "tag": "Responsável pela DO em morte natural",
+        "open": {
+          "p": "Quem deve preencher a Declaração de Óbito em morte por doença respiratória aguda após síndrome gripal sem causa externa?",
+          "r": "A médica assistente, pois trata-se de morte por causa natural, não havendo indicação de encaminhamento ao IML nem emissão pelo SAMU.",
+          "chaves": [
+            "assistente",
+            "causa natural",
+            "IML"
+          ]
+        }
+      },
+      {
+        "t": "Registra na linha (a) da Parte I da DO a causa imediata do óbito (insuficiência respiratória aguda grave), não comorbidades.",
+        "tag": "Linha (a) da Parte I da DO",
+        "open": {
+          "p": "O que deve constar na linha (a) da Parte I da Declaração de Óbito em paciente que evolui com dispneia grave e cianose terminal?",
+          "r": "A causa imediata do óbito (insuficiência respiratória aguda grave), e não a causa básica inicial nem comorbidades antigas como AVE prévio.",
+          "chaves": [
+            "causa imediata",
+            "linha (a)",
+            "insuficiência respiratória"
+          ]
+        }
+      }
+    ],
+    "470d498f": [
+      {
+        "t": "Define o objetivo do letramento em saúde como capacitar o indivíduo a interpretar e aplicar informações para gerir sua própria saúde.",
+        "tag": "Objetivo do letramento em saúde",
+        "open": {
+          "p": "Qual é o principal objetivo do letramento em saúde na relação médico-paciente?",
+          "r": "Capacitar o paciente a compreender, avaliar e aplicar informações para tomar decisões e gerir sua própria saúde.",
+          "chaves": [
+            "capacitar",
+            "aplicar",
+            "própria saúde"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia letramento em saúde de mera alfabetização básica, memorização de jargão técnico ou substituição de consultas médicas.",
+        "tag": "O que não é letramento em saúde",
+        "open": {
+          "p": "Letramento em saúde significa alfabetizar formalmente o paciente ou fazê-lo decorar termos científicos?",
+          "r": "Não; trata-se da função social da linguagem aplicada à tomada de decisões em saúde, sem exigir jargão nem substituir consultas.",
+          "chaves": [
+            "alfabetizar",
+            "termos técnicos",
+            "decisões"
+          ]
+        }
+      }
+    ],
+    "ed214037": [
+      {
+        "t": "Conhece a Res. CFM nº 1.638/2002: prontuário é sigiloso e legal, exige itens mínimos obrigatórios, legibilidade, assinatura e CRM.",
+        "tag": "Normas da Res. CFM 1.638/2002",
+        "open": {
+          "p": "Quais requisitos obrigatórios a Resolução CFM nº 1.638/2002 estabelece para o conteúdo e o registro em papel do prontuário?",
+          "r": "Identificação do paciente, anamnese, exame físico, hipóteses, evolução e, em papel, legibilidade, identificação, assinatura e número do CRM.",
+          "chaves": [
+            "anamnese",
+            "legibilidade",
+            "CRM"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a responsabilidade pelo prontuário é compartilhada e que a Comissão de Revisão de Prontuários é obrigatória.",
+        "tag": "Comissão e responsabilidade",
+        "open": {
+          "p": "A responsabilidade pelo prontuário é exclusiva do médico e a Comissão de Revisão de Prontuários é facultativa?",
+          "r": "Não; a responsabilidade é compartilhada com equipe e hierarquia institucional, e a Comissão de Revisão de Prontuários é obrigatória.",
+          "chaves": [
+            "compartilhada",
+            "Comissão",
+            "obrigatória"
+          ]
+        }
+      }
+    ],
+    "47227f00": [
+      {
+        "t": "Reconhece o laudo médico como o documento formal que registra o parecer profissional após avaliação clínica, exames ou procedimentos.",
+        "tag": "Conceito de laudo médico",
+        "open": {
+          "p": "Qual documento médico registra formalmente o parecer profissional para o paciente e para o médico solicitante?",
+          "r": "O laudo médico, que comunica conclusões técnicas, diagnósticas ou periciais após exames ou avaliações.",
+          "chaves": [
+            "laudo médico",
+            "parecer",
+            "conclusões"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia laudo médico (parecer formal) de prontuário (registro contínuo), atestado de óbito e relatório de anamnese.",
+        "tag": "Diferenciação documental",
+        "open": {
+          "p": "Em que o laudo médico se diferencia do prontuário e do relatório de anamnese?",
+          "r": "O prontuário reúne o histórico contínuo do cuidado e a anamnese coleta a história clínica, enquanto o laudo formaliza o parecer técnico de avaliação ou exame.",
+          "chaves": [
+            "prontuário",
+            "anamnese",
+            "parecer"
+          ]
+        }
+      }
+    ],
+    "f5838952": [
+      {
+        "t": "Identifica no Guia da OMS que explicar uso contínuo versus 'se necessário' pertence à etapa de informações, instruções e advertências.",
+        "tag": "Etapa de instruir no Guia OMS",
+        "open": {
+          "p": "No Guia da OMS para Boa Prescrição, qual etapa falha quando o paciente não entende diferença entre uso contínuo e 'se necessário'?",
+          "r": "A etapa de fornecer informações, instruções e advertências claras e adequadas ao nível de letramento do paciente.",
+          "chaves": [
+            "informações",
+            "instruções",
+            "advertências"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia a etapa comunicacional de instruir o paciente das etapas clínicas de definir metas, individualizar ou monitorar.",
+        "tag": "Etapas da boa prescrição (OMS)",
+        "open": {
+          "p": "Por que a não adesão por incompreensão do esquema posológico caracteriza falha de instrução e não de definição de objetivos?",
+          "r": "Porque a falha foi comunicacional ao não traduzir o plano em instruções claras para o paciente, e não clínica na escolha da meta terapêutica.",
+          "chaves": [
+            "comunicacional",
+            "instruções",
+            "adesão"
+          ]
+        }
+      }
+    ],
+    "58c46e6c": [
+      {
+        "t": "Reconhece que abreviações não padronizadas, regionalismos e ilegibilidade no prontuário comprometem comunicação e segurança.",
+        "tag": "Qualidade do registro no prontuário",
+        "open": {
+          "p": "Qual é o impacto de abreviações não padronizadas, termos regionalistas e trechos ilegíveis no prontuário?",
+          "r": "Comprometem a comunicação multiprofissional, a continuidade do cuidado, a segurança do paciente e a defesa ético-jurídica.",
+          "chaves": [
+            "comunicação",
+            "segurança",
+            "ilegibilidade"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que o prontuário não é anotação pessoal do médico: precisa ser compreensível por toda a equipe multiprofissional e auditável.",
+        "tag": "Caráter multiprofissional do prontuário",
+        "open": {
+          "p": "Um registro ilegível ou com abreviações próprias é aceitável se o médico autor conseguir entender depois?",
+          "r": "Não; o prontuário é instrumento de comunicação multiprofissional e valor legal, exigindo linguagem padronizada e legível para toda a equipe.",
+          "chaves": [
+            "multiprofissional",
+            "padronizada",
+            "equipe"
+          ]
+        }
+      }
     ]
   }
 }

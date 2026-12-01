@@ -3528,6 +3528,398 @@
           ]
         }
       }
+    ],
+    "57adc96": [
+      {
+        "t": "Associa lesão hepática hipodensa, heterogênea e colecional a abscesso hepático diante de febre, leucocitose e CPRE recente.",
+        "tag": "Abscesso hepático na TC",
+        "open": {
+          "p": "Qual achado tomográfico hepático favorece abscesso após intervenção biliar com febre e leucocitose?",
+          "r": "Lesão focal hipodensa, heterogênea e de aspecto colecional, interpretada em correlação com o quadro infeccioso.",
+          "chaves": [
+            "hipodensa",
+            "heterogênea",
+            "colecional"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia abscesso hepático de cisto simples (conteúdo homogêneo e parede fina) e de cirrose (alteração difusa sem coleção).",
+        "tag": "Diagnóstico diferencial hepático",
+        "open": {
+          "p": "Como diferenciar na TC um abscesso hepático de um cisto simples e da cirrose?",
+          "r": "O cisto simples tem conteúdo homogêneo e parede fina sem complicação, e a cirrose cursa com alteração difusa do contorno sem coleção focal.",
+          "chaves": [
+            "cisto simples",
+            "homogêneo",
+            "cirrose"
+          ]
+        }
+      }
+    ],
+    "86d8bf36": [
+      {
+        "t": "Reconhece que no POCUS o derrame pleural aparece como coleção anecoica ou heterogênea entre pleuras, acima do diafragma.",
+        "tag": "POCUS no derrame pleural",
+        "open": {
+          "p": "Qual achado do POCUS pulmonar corresponde a derrame pleural ou hemotórax no trauma?",
+          "r": "Coleção anecoica ou heterogênea entre as pleuras, acima do diafragma, podendo comprimir o pulmão adjacente.",
+          "chaves": [
+            "anecoica",
+            "pleuras",
+            "diafragma"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia no POCUS derrame pleural de pneumotórax (sem deslizamento e ponto pulmonar) e consolidação (hepatização).",
+        "tag": "Diferenciais no POCUS",
+        "open": {
+          "p": "Que achados no POCUS distinguem pneumotórax e consolidação de um derrame pleural?",
+          "r": "Pneumotórax mostra ausência de deslizamento pleural, linhas A e ponto pulmonar; consolidação mostra aspecto hepático com broncogramas dinâmicos.",
+          "chaves": [
+            "ponto pulmonar",
+            "deslizamento",
+            "broncogramas"
+          ]
+        }
+      }
+    ],
+    "7aa4b132": [
+      {
+        "t": "Associa salivação excessiva em recém-nascido e interrupção do contraste no esôfago na radiografia a atresia esofágica.",
+        "tag": "Atresia esofágica",
+        "open": {
+          "p": "Qual achado radiográfico contrastado confirma atresia esofágica no recém-nascido com sialorreia?",
+          "r": "Interrupção abrupta do trajeto esofágico com fundo cego proximal impedindo a passagem do contraste.",
+          "chaves": [
+            "interrupção",
+            "trajeto esofágico",
+            "atresia"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia atresia esofágica neonatal de anel de Schatzki (esôfago distal em adultos) e divertículo de Zenker (sacular em idosos).",
+        "tag": "Diferenciais esofágicos",
+        "open": {
+          "p": "Por que anel de Schatzki e divertículo de Zenker não explicam obstrução esofágica neonatal?",
+          "r": "Anel de Schatzki é estreitamento distal em adultos e divertículo de Zenker é dilatação sacular faringoesofágica em idosos sem interrupção da luz.",
+          "chaves": [
+            "Schatzki",
+            "Zenker",
+            "interrupção"
+          ]
+        }
+      }
+    ],
+    "7331db77": [
+      {
+        "t": "Associa opacidade focal alveolar com febre e escarro purulento a consolidação bacteriana e leucocitose neutrofílica.",
+        "tag": "Consolidação e hemograma",
+        "open": {
+          "p": "Qual padrão radiográfico e alteração no hemograma são esperados na pneumonia bacteriana comunitária?",
+          "r": "Consolidação pulmonar focal associada a leucocitose neutrofílica e possível desvio à esquerda.",
+          "chaves": [
+            "consolidação",
+            "leucocitose",
+            "neutrofílica"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia consolidação de atelectasia (perda de volume), derrame pleural (menisco) e padrão septal (linhas interlobulares).",
+        "tag": "Padrões na radiografia torácica",
+        "open": {
+          "p": "Como distinguir consolidação pulmonar de atelectasia, derrame pleural e padrão septal na radiografia?",
+          "r": "Atelectasia cursa com perda de volume; derrame pleural mostra sinal do menisco e apagamento costofrênico; padrão septal exibe linhas interlobulares.",
+          "chaves": [
+            "atelectasia",
+            "menisco",
+            "septos"
+          ]
+        }
+      }
+    ],
+    "f2caa3e2": [
+      {
+        "t": "Reconhece que o enfisema na TC exibe áreas de baixa atenuação parenquimatosa sem parede definida e redução da trama vascular.",
+        "tag": "Enfisema na TC",
+        "open": {
+          "p": "Qual é o padrão tomográfico típico do enfisema pulmonar em paciente com DPOC?",
+          "r": "Áreas de baixa atenuação no parênquima sem parede definida, com redução da trama vascular e predomínio nos lobos superiores.",
+          "chaves": [
+            "baixa atenuação",
+            "sem parede",
+            "trama vascular"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia enfisema na TC de fibrose (reticular com faveolamento), bronquiolite (árvore em brotamento) e edema (vidro fosco).",
+        "tag": "Padrões tomográficos pulmonares",
+        "open": {
+          "p": "A quais condições correspondem faveolamento subpleural, árvore em brotamento e vidro fosco perihilar na TC?",
+          "r": "Faveolamento sugere fibrose pulmonar crônica; árvore em brotamento indica doença de pequenas vias aéreas; vidro fosco com septos sugere edema.",
+          "chaves": [
+            "fibrose",
+            "faveolamento",
+            "edema"
+          ]
+        }
+      }
+    ],
+    "2c41b8fc": [
+      {
+        "t": "Associa dor epigástrica súbita, irritação peritoneal e ar livre subdiafragmático (pneumoperitônio) a úlcera péptica perfurada.",
+        "tag": "Pneumoperitônio e úlcera",
+        "open": {
+          "p": "Qual hipótese principal explica dor epigástrica súbita com irritação peritoneal e pneumoperitônio na radiografia?",
+          "r": "Perfuração de víscera oca, tendo como causa principal a úlcera péptica perfurada.",
+          "chaves": [
+            "pneumoperitônio",
+            "víscera oca",
+            "úlcera"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia úlcera perfurada de pancreatite aguda (sem ar livre), obstrução intestinal (alças e níveis) e colangite (dor em HCD).",
+        "tag": "Diferenciais de abdome agudo",
+        "open": {
+          "p": "Por que pancreatite aguda e obstrução intestinal são menos prováveis diante de pneumoperitônio?",
+          "r": "Pancreatite aguda não costuma gerar ar livre subdiafragmático, e obstrução intestinal cursa com distensão de alças e níveis hidroaéreos.",
+          "chaves": [
+            "pancreatite",
+            "obstrução",
+            "ar livre"
+          ]
+        }
+      }
+    ],
+    "98984bb7": [
+      {
+        "t": "Reconhece que a colecistite aguda calculosa mostra na USG parede vesicular espessada, cálculos com sombra acústica e líquido.",
+        "tag": "USG na colecistite aguda",
+        "open": {
+          "p": "Quais achados ultrassonográficos sustentam o diagnóstico de colecistite aguda calculosa?",
+          "r": "Espessamento da parede vesicular, cálculos com sombra acústica posterior e possível líquido perivesicular, correlacionados ao sinal de Murphy.",
+          "chaves": [
+            "espessamento",
+            "sombra acústica",
+            "perivesicular"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia colecistite aguda de coledocolitíase (cálculo no colédoco dilatado sem inflamação vesicular) e abscesso hepático.",
+        "tag": "Diferenciais hepatobiliares na USG",
+        "open": {
+          "p": "Como diferenciar colecistite aguda de coledocolitíase isolada e abscesso hepático na ultrassonografia?",
+          "r": "Coledocolitíase mostra dilatação e cálculo no colédoco sem parede vesicular inflamada; abscesso aparece como coleção heterogênea no parênquima hepático.",
+          "chaves": [
+            "colédoco",
+            "abscesso",
+            "vesícula"
+          ]
+        }
+      }
+    ],
+    "5665091b": [
+      {
+        "t": "Indica TC de abdome com contraste (protocolo pancreático) na icterícia obstrutiva indolor com sinal de Courvoisier.",
+        "tag": "TC no tumor pancreático",
+        "open": {
+          "p": "Qual exame é mais indicado para investigar colestase indolor com vesícula palpável e perda ponderal?",
+          "r": "Tomografia computadorizada de abdome com contraste intravenoso e protocolo pancreático para caracterizar a lesão e relações vasculares.",
+          "chaves": [
+            "tomografia",
+            "contraste",
+            "pancreático"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a ultrassonografia detecta dilatação biliar, mas tem limitação para avaliar o pâncreas pela interposição gasosa.",
+        "tag": "Limitação da USG pancreática",
+        "open": {
+          "p": "Por que a ultrassonografia não é o exame definitivo para caracterizar massa da cabeça do pâncreas?",
+          "r": "Embora mostre dilatação biliar, a USG tem visualização limitada do pâncreas devido à interposição de gases intestinais.",
+          "chaves": [
+            "interposição",
+            "gases",
+            "dilatação"
+          ]
+        }
+      }
+    ],
+    "210f15bf": [
+      {
+        "t": "Indica TC de abdome e pelve com contraste na suspeita de diverticulite aguda, esperando espessamento do sigmoide e densificação.",
+        "tag": "TC na diverticulite aguda",
+        "open": {
+          "p": "Qual exame de imagem e quais achados confirmam diverticulite aguda do sigmoide?",
+          "r": "TC de abdome e pelve com contraste venoso mostrando divertículos, espessamento segmentar do sigmoide e densificação da gordura pericólica.",
+          "chaves": [
+            "tomografia",
+            "sigmoide",
+            "gordura"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia diverticulite (FIE na TC) de apendicite (estrutura tubular não compressível em FID) e nefrolitíase (TC sem contraste).",
+        "tag": "Diferenciais de dor em fossa ilíaca",
+        "open": {
+          "p": "Como diferenciar diverticulite aguda de apendicite e nefrolitíase pelos achados de imagem?",
+          "r": "Apendicite mostra estrutura tubular não compressível na FID à USG; nefrolitíase aparece como cálculo ureteral com dilatação na TC sem contraste.",
+          "chaves": [
+            "apendicite",
+            "tubular",
+            "cálculo"
+          ]
+        }
+      }
+    ],
+    "50c76466": [
+      {
+        "t": "Sabe que na pancreatite aguda a TC com contraste é indicada na dúvida diagnóstica ou ausência de melhora após 48–72 horas.",
+        "tag": "Indicação de TC na pancreatite",
+        "open": {
+          "p": "Quando está indicada a TC de abdome com contraste em um paciente com pancreatite aguda?",
+          "r": "Quando há dúvida diagnóstica ou ausência de melhora clínica após 48 a 72 horas, evitando realização precoce desnecessária na admissão.",
+          "chaves": [
+            "48",
+            "72 horas",
+            "dúvida"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia necrose pancreática estéril (hipocontrastação sem gás) de necrose infectada (presença de gás na coleção na TC).",
+        "tag": "Necrose pancreática na TC",
+        "open": {
+          "p": "Qual achado tomográfico diferencia necrose pancreática simples de suspeita de necrose infectada?",
+          "r": "A hipocontrastação do parênquima indica necrose; a infecção só é sugerida na TC pela presença de gás na coleção, não por febre isolada.",
+          "chaves": [
+            "hipocontrastação",
+            "necrose",
+            "gás"
+          ]
+        }
+      }
+    ],
+    "7d49123": [
+      {
+        "t": "Associa congestão venocapilar da ICC ao padrão intersticial septal com linhas B de Kerley, cefalização e hilos engurgitados.",
+        "tag": "Padrão septal na ICC",
+        "open": {
+          "p": "Qual padrão radiográfico pulmonar predomina na insuficiência cardíaca congestiva e quais são seus sinais?",
+          "r": "Padrão intersticial septal reversível, com linhas B de Kerley, redistribuição vascular apical, espessamento peribrônquico e hilos engurgitados.",
+          "chaves": [
+            "septal",
+            "Kerley",
+            "cefalização"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia padrão intersticial septal da ICC de consolidação alveolar (opacidades confluentes) e padrão reticular com faveolamento.",
+        "tag": "Diferenciais de padrões pulmonares",
+        "open": {
+          "p": "Como distinguir padrão septal congestivo de consolidação e fibrose com faveolamento na radiografia?",
+          "r": "Consolidação forma opacidades confluentes com broncograma aéreo e faveolamento reflete fibrose crônica irreversível, não congestão aguda.",
+          "chaves": [
+            "confluentes",
+            "broncograma",
+            "faveolamento"
+          ]
+        }
+      }
+    ],
+    "e96b595b": [
+      {
+        "t": "Reconhece que uma radiografia normal do ombro afasta alterações ósseas evidentes, mas não exclui lesões tendíneas.",
+        "tag": "Limitação da radiografia do ombro",
+        "open": {
+          "p": "Uma radiografia normal do ombro exclui lesão do manguito rotador em paciente com dor à elevação?",
+          "r": "Não, pois a radiografia tem baixa acurácia para partes moles e tendões, servindo principalmente para avaliar osso e alinhamento articular.",
+          "chaves": [
+            "tendíneas",
+            "não exclui",
+            "ósseas"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que osteoartrite requer esclerose subcondral ou osteófitos marginais contínuos ao osso, distintos de calcificação isolada.",
+        "tag": "Sinais de osteoartrite na RX",
+        "open": {
+          "p": "Como diferenciar um osteófito verdadeiro de uma pequena calcificação isolada na radiografia articular?",
+          "r": "O osteófito é uma projeção óssea marginal em continuidade direta com o osso, acompanhada na osteoartrite de esclerose subcondral.",
+          "chaves": [
+            "osteófito",
+            "continuidade",
+            "esclerose"
+          ]
+        }
+      }
+    ],
+    "10336752": [
+      {
+        "t": "Identifica pneumotórax na radiografia pela presença de linha pleural visceral visível e ausência de trama vascular periférica.",
+        "tag": "Sinais de pneumotórax na RX",
+        "open": {
+          "p": "Quais dois achados radiográficos confirmam pneumotórax em um paciente com dor torácica súbita?",
+          "r": "Visualização da linha pleural visceral separada da parede torácica e ausência de trama vascular periférica além dessa linha.",
+          "chaves": [
+            "linha pleural",
+            "trama vascular",
+            "periférica"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia pneumotórax de pneumonia do lobo médio (apagamento cardíaco direito), adenopatia hilar e massa mediastinal.",
+        "tag": "Diferenciais torácicos na RX",
+        "open": {
+          "p": "Que achados distinguiriam pneumonia do lobo médio direito e adenopatia hilar de um pneumotórax?",
+          "r": "Pneumonia do lobo médio causa consolidação com apagamento da borda cardíaca direita; adenopatia hilar amplia os hilos pulmonares.",
+          "chaves": [
+            "lobo médio",
+            "contorno cardíaco",
+            "hilos"
+          ]
+        }
+      }
+    ],
+    "aeecd60f": [
+      {
+        "t": "Localiza a veia cava superior à direita da aorta ascendente e associa sua compressão a edema cérvico-facial e circulação colateral.",
+        "tag": "Síndrome da veia cava superior",
+        "open": {
+          "p": "Qual vaso fica à direita da aorta ascendente e que síndrome surge quando uma massa mediastinal o comprime?",
+          "r": "A veia cava superior; sua compressão causa síndrome da VCS com edema cérvico-facial, turgência jugular sem pulsação e colaterais torácicas.",
+          "chaves": [
+            "veia cava superior",
+            "aorta",
+            "edema"
+          ]
+        }
+      },
+      {
+        "t": "Associa massa mediastinal anterior heterogênea com linfonodomegalias e sintomas B em adulto jovem a linfoma, diferenciando de timoma.",
+        "tag": "Linfoma vs. timoma mediastinal",
+        "open": {
+          "p": "Por que linfoma é mais provável que timoma ou teratoma em adulto jovem com massa anterior e sintomas B?",
+          "r": "Linfoma cursa com massa lobulada, linfonodomegalias e sintomas B em jovens; timoma ocorre após os 40 anos e teratoma exibe gordura e calcificações.",
+          "chaves": [
+            "linfoma",
+            "sintomas B",
+            "timoma"
+          ]
+        }
+      }
     ]
   }
 }

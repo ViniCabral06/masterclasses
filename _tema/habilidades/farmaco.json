@@ -22788,6 +22788,818 @@
           ]
         }
       }
+    ],
+    "c16894cb": [
+      {
+        "t": "Diferencia antiácidos (hidróxido de alumínio neutraliza HCl no lúmen) de antagonistas H2 (famotidina bloqueia secreção ácida).",
+        "tag": "Antiácido vs antagonista H2",
+        "open": {
+          "p": "Como diferem os mecanismos de ação do hidróxido de alumínio e da famotidina na redução da acidez gástrica?",
+          "r": "O hidróxido de alumínio neutraliza quimicamente o HCl já presente no estômago, enquanto a famotidina bloqueia receptores H2 parietais reduzindo a secreção ácida.",
+          "chaves": [
+            "neutraliza",
+            "H2",
+            "secreção"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que a famotidina bloqueia receptores H2 na célula parietal, sem inibir diretamente a bomba de prótons (H+/K+-ATPase).",
+        "tag": "Alvo da famotidina",
+        "open": {
+          "p": "Qual é o alvo molecular da famotidina nas células parietais e qual classe inibe diretamente a bomba de prótons?",
+          "r": "A famotidina antagoniza receptores histamínicos H2; a inibição direta da bomba de prótons (H+/K+-ATPase) é feita pelos IBPs.",
+          "chaves": [
+            "H2",
+            "bomba de prótons",
+            "IBPs"
+          ]
+        }
+      }
+    ],
+    "bb45060a": [
+      {
+        "t": "Reconhece que a metformina depende do transportador OCT1 para entrar no hepatócito, não atravessando a membrana por difusão simples.",
+        "tag": "Transporte da metformina",
+        "open": {
+          "p": "Como a metformina entra no hepatócito e por que ela não atravessa a membrana por difusão simples?",
+          "r": "Entra pelo transportador de cátions orgânicos OCT1, pois em pH fisiológico é um cátion orgânico incapaz de cruzar a membrana por difusão simples.",
+          "chaves": [
+            "OCT1",
+            "cátion",
+            "difusão simples"
+          ]
+        }
+      },
+      {
+        "t": "Prevê que mutações no transportador OCT1 reduzem a eficácia hipoglicemiante da metformina por impedir seu acesso ao alvo hepático.",
+        "tag": "Mutação OCT1 e metformina",
+        "open": {
+          "p": "Qual o impacto de uma mutação de perda de função no OCT1 sobre o efeito terapêutico da metformina?",
+          "r": "A metformina perde ou tem reduzido seu efeito hipoglicemiante porque não alcança o citoplasma dos hepatócitos para inibir gliconeogênese e glicogenólise.",
+          "chaves": [
+            "perde",
+            "hepatócitos",
+            "hipoglicemiante"
+          ]
+        }
+      }
+    ],
+    "da8a1176": [
+      {
+        "t": "Associa o dexlansoprazol (IBP) à inibição da H+/K+-ATPase parietal, bloqueando a etapa final da secreção de HCl de forma prolongada.",
+        "tag": "Mecanismo dos IBPs",
+        "open": {
+          "p": "Qual é o mecanismo de ação do dexlansoprazol na doença do refluxo gastroesofágico?",
+          "r": "Inibe a bomba de prótons (H+/K+-ATPase) das células parietais gástricas, bloqueando a etapa final da secreção de HCl com supressão ácida prolongada.",
+          "chaves": [
+            "H+/K+-ATPase",
+            "etapa final",
+            "prolongada"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia o mecanismo dos IBPs (bomba de prótons) dos antagonistas H2 (receptor de histamina) e dos antiácidos (neutralização direta).",
+        "tag": "Classes redutoras de acidez",
+        "open": {
+          "p": "Como o alvo dos IBPs se distingue do alvo dos antagonistas H2 e da ação dos antiácidos?",
+          "r": "Os IBPs inibem a H+/K+-ATPase, os antagonistas H2 bloqueiam receptores de histamina e os antiácidos neutralizam quimicamente o ácido no lúmen.",
+          "chaves": [
+            "H+/K+-ATPase",
+            "histamina",
+            "neutralizam"
+          ]
+        }
+      }
+    ],
+    "eb9d47a3": [
+      {
+        "t": "Associa a ondansetrona ao antagonismo de receptores 5-HT3 em aferências vagais e vias centrais para prevenir êmese por quimioterapia.",
+        "tag": "Ondansetrona na quimioterapia",
+        "open": {
+          "p": "Qual é o mecanismo de ação da ondansetrona na prevenção de náuseas e vômitos induzidos por quimioterapia?",
+          "r": "Antagoniza seletivamente receptores serotoninérgicos 5-HT3 em aferências vagais gastrointestinais e na zona de gatilho quimiorreceptora central.",
+          "chaves": [
+            "antagonista",
+            "5-HT3",
+            "vagais"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia o bloqueio 5-HT3 da ondansetrona do antagonismo H1 vestibular (cinetose) e do antagonismo D2 (metoclopramida).",
+        "tag": "Alvos dos antieméticos",
+        "open": {
+          "p": "Por que a ondansetrona difere dos anti-histamínicos H1 e da metoclopramida quanto ao receptor-alvo?",
+          "r": "A ondansetrona bloqueia receptores 5-HT3, enquanto anti-H1 bloqueiam receptores histamínicos vestibulares e a metoclopramida antagoniza receptores D2.",
+          "chaves": [
+            "5-HT3",
+            "H1",
+            "D2"
+          ]
+        }
+      }
+    ],
+    "41de8fb5": [
+      {
+        "t": "Indica escopolamina na cinetose pelo antagonismo muscarínico que reduz a transmissão colinérgica nas vias vestibulares.",
+        "tag": "Escopolamina na cinetose",
+        "open": {
+          "p": "Qual é o fármaco de escolha para prevenir cinetose entre os antieméticos e qual é o seu mecanismo?",
+          "r": "A escopolamina, que antagoniza receptores muscarínicos e reduz a transmissão colinérgica nas vias vestibulares ligadas ao movimento.",
+          "chaves": [
+            "escopolamina",
+            "muscarínicos",
+            "vestibulares"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia a cinetose (vias vestibulares M1/H1) de êmese por quimioterapia (5-HT3), evitando ondansetrona como escolha inicial.",
+        "tag": "Fisiopatologia da cinetose",
+        "open": {
+          "p": "Por que a ondansetrona não é a escolha preferencial para prevenção de cinetose?",
+          "r": "Porque a cinetose depende principalmente de vias vestibulares colinérgicas (muscarínicas) e histaminérgicas (H1), e não de aferências vagais 5-HT3.",
+          "chaves": [
+            "vestibulares",
+            "colinérgicas",
+            "histaminérgicas"
+          ]
+        }
+      }
+    ],
+    "46980545": [
+      {
+        "t": "Associa a metoclopramida na gastroparesia ao antagonismo D2 (antiemético) e agonismo 5-HT4 entérico (efeito procinético).",
+        "tag": "Metoclopramida na gastroparesia",
+        "open": {
+          "p": "Quais mecanismos explicam os efeitos antiemético e procinético da metoclopramida na gastroparesia diabética?",
+          "r": "Ela antagoniza receptores dopaminérgicos D2 (efeito antiemético) e atua como agonista de receptores 5-HT4 entéricos (acelerando o esvaziamento gástrico).",
+          "chaves": [
+            "antagonista D2",
+            "agonista 5-HT4",
+            "esvaziamento"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece o risco de sintomas extrapiramidais com a metoclopramida devido ao bloqueio de receptores D2 no sistema nervoso central.",
+        "tag": "Efeitos extrapiramidais da metoclopramida",
+        "open": {
+          "p": "Qual efeito adverso neurológico exige atenção no uso de metoclopramida e por que ele ocorre?",
+          "r": "Efeitos extrapiramidais (como distonia e parkinsonismo), causados pelo antagonismo de receptores dopaminérgicos D2 no sistema nervoso central.",
+          "chaves": [
+            "extrapiramidais",
+            "D2",
+            "central"
+          ]
+        }
+      }
+    ],
+    "48af403e": [
+      {
+        "t": "Reconhece que a hipoalbuminemia eleva a fração livre e ativa da varfarina, fármaco de alta ligação proteica, aumentando o INR.",
+        "tag": "Varfarina e hipoalbuminemia",
+        "open": {
+          "p": "Como a redução da albumina sérica altera a farmacocinética e o efeito anticoagulante da varfarina?",
+          "r": "Aumenta a fração livre da varfarina no plasma, elevando sua disponibilidade nos tecidos e podendo aumentar o INR mesmo sem mudança de dose.",
+          "chaves": [
+            "fração livre",
+            "albumina",
+            "INR"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que apenas a fração livre do fármaco alcança os tecidos e que a hepatopatia também reduz o metabolismo da varfarina.",
+        "tag": "Fração livre e hepatopatia",
+        "open": {
+          "p": "Qual fração plasmática do fármaco exerce efeito farmacológico e de que outra forma a doença hepática eleva o INR?",
+          "r": "Apenas a fração livre alcança os alvos teciduais; além disso, a hepatopatia compromete o metabolismo da varfarina e a síntese de fatores de coagulação.",
+          "chaves": [
+            "fração livre",
+            "metabolismo",
+            "hepatopatia"
+          ]
+        }
+      }
+    ],
+    "f55a05f0": [
+      {
+        "t": "Reconhece que a recirculação entero-hepática prolonga a meia-vida do fármaco ao reabsorver na luz intestinal o que saiu pela bile.",
+        "tag": "Recirculação entero-hepática",
+        "open": {
+          "p": "Como a recirculação entero-hepática influencia a meia-vida plasmática de um fármaco?",
+          "r": "Aumenta a meia-vida e prolonga a duração de ação, pois o fármaco excretado pela bile é reabsorvido no intestino e retorna à circulação sistêmica.",
+          "chaves": [
+            "aumenta",
+            "meia-vida",
+            "bile"
+          ]
+        }
+      },
+      {
+        "t": "Prevê que síndromes disabsortivas (como doença de Crohn) reduzem a recirculação entero-hepática e geram variabilidade farmacocinética.",
+        "tag": "Disabsorção e ciclo entero-hepático",
+        "open": {
+          "p": "Por que síndromes disabsortivas como a doença de Crohn alteram a recirculação entero-hepática?",
+          "r": "Porque prejudicam a reabsorção intestinal do fármaco excretado na bile, encurtando sua permanência sistêmica e aumentando a variabilidade interindividual.",
+          "chaves": [
+            "reabsorção",
+            "Crohn",
+            "variabilidade"
+          ]
+        }
+      }
+    ],
+    "f04d2480": [
+      {
+        "t": "Diferencia potência (menor EC50 indica maior potência) de eficácia (Emax indica a magnitude máxima da resposta obtida).",
+        "tag": "Potência versus eficácia",
+        "open": {
+          "p": "Como comparar potência e eficácia entre dois agonistas usando EC50 e resposta máxima (Emax)?",
+          "r": "A potência é inversamente proporcional à EC50 (menor EC50 = mais potente), enquanto a eficácia corresponde à magnitude máxima da resposta (Emax).",
+          "chaves": [
+            "EC50",
+            "potência",
+            "Emax"
+          ]
+        }
+      },
+      {
+        "t": "Identifica agonista parcial pelo Emax submáximo (60%), mesmo quando apresenta maior potência (menor EC50) que o agonista pleno.",
+        "tag": "Agonista parcial",
+        "open": {
+          "p": "Um fármaco com EC50 de 1 nM e Emax de 60% frente a outro com EC50 de 10 nM e Emax de 100% é mais potente ou mais eficaz?",
+          "r": "É mais potente (menor EC50), porém menos eficaz (menor Emax), comportando-se como um agonista parcial.",
+          "chaves": [
+            "mais potente",
+            "menos eficaz",
+            "agonista parcial"
+          ]
+        }
+      }
+    ],
+    "ca2c19a8": [
+      {
+        "t": "Associa a doxazosina (bloqueio α1 vascular) à hipotensão ortostática por prejudicar a vasoconstrição compensatória ao ortostatismo.",
+        "tag": "Hipotensão por doxazosina",
+        "open": {
+          "p": "Por qual mecanismo a doxazosina provoca hipotensão ortostática e risco de quedas?",
+          "r": "Bloqueia receptores α1-adrenérgicos na musculatura lisa vascular, impedindo a vasoconstrição mediada por noradrenalina ao se levantar.",
+          "chaves": [
+            "α1",
+            "vasoconstrição",
+            "ortostática"
+          ]
+        }
+      },
+      {
+        "t": "Aplica a conduta correta na hipotensão postural por doxazosina: reduzir a dose ou trocar o fármaco, evitando diurético de alça.",
+        "tag": "Conduta na hipotensão por α1",
+        "open": {
+          "p": "Qual é a conduta mais adequada diante de hipotensão ortostática sintomática após aumento de dose da doxazosina?",
+          "r": "Reavaliar o fármaco reduzindo a dose ou substituindo por opção com menor efeito hipotensor sistêmico, com medidas anti-queda e monitorização postural.",
+          "chaves": [
+            "reduzir",
+            "substituir",
+            "quedas"
+          ]
+        }
+      }
+    ],
+    "17a9aa2d": [
+      {
+        "t": "Indica losartana (antagonista AT1) como opção de primeira linha na HAS ao substituir doxazosina por hipotensão ortostática.",
+        "tag": "Substituição por losartana na HAS",
+        "open": {
+          "p": "Por que a losartana é uma opção adequada para substituir a doxazosina em um hipertenso com hipotensão ortostática?",
+          "r": "Porque é anti-hipertensivo de primeira linha (BRA) com bom perfil hemodinâmico e menor propensão à hipotensão postural quando não há indicação específica de α1-bloqueador.",
+          "chaves": [
+            "losartana",
+            "primeira linha",
+            "BRA"
+          ]
+        }
+      },
+      {
+        "t": "Explica a ação da losartana pelo bloqueio de receptores AT1, diminuindo a vasoconstrição e a secreção de aldosterona.",
+        "tag": "Mecanismo da losartana",
+        "open": {
+          "p": "Qual é o mecanismo farmacológico pelo qual a losartana reduz a pressão arterial?",
+          "r": "Antagoniza receptores AT1 da angiotensina II, reduzindo a resistência vascular periférica (vasoconstrição) e a secreção de aldosterona.",
+          "chaves": [
+            "AT1",
+            "vasoconstrição",
+            "aldosterona"
+          ]
+        }
+      }
+    ],
+    "2003a313": [
+      {
+        "t": "Sabe que betabloqueadores como metoprolol reduzem mortalidade na ICFER e não devem ser suspensos por bradicardia leve assintomática.",
+        "tag": "Betabloqueador na ICFER",
+        "open": {
+          "p": "Como manejar uma frequência cardíaca de 54 bpm sem tontura, hipotensão ou descompensação após iniciar metoprolol na ICFER?",
+          "r": "Manter ou ajustar a dose conforme tolerabilidade clínica, sem suspender automaticamente, pois betabloqueadores reduzem mortalidade na ICFER.",
+          "chaves": [
+            "manter",
+            "tolerabilidade",
+            "mortalidade"
+          ]
+        }
+      },
+      {
+        "t": "Evita substituir betabloqueador por verapamil na ICFER, pois BCC não di-hidropiridínicos deprimem a contratilidade miocárdica.",
+        "tag": "Verapamil na ICFER",
+        "open": {
+          "p": "Por que o verapamil não deve substituir o metoprolol na insuficiência cardíaca com fração de ejeção reduzida?",
+          "r": "Porque não oferece o benefício prognóstico dos betabloqueadores e tem efeito inotrópico negativo que pode piorar a insuficiência cardíaca.",
+          "chaves": [
+            "verapamil",
+            "inotrópico negativo",
+            "prognóstico"
+          ]
+        }
+      }
+    ],
+    "881834b2": [
+      {
+        "t": "Associa o rocurônio ao bloqueio competitivo de receptores nicotínicos Nm na placa motora, impedindo a despolarização muscular.",
+        "tag": "Mecanismo do rocurônio",
+        "open": {
+          "p": "Qual é o mecanismo pelo qual o rocurônio promove relaxamento da musculatura esquelética?",
+          "r": "Bloqueia competitivamente receptores nicotínicos Nm na junção neuromuscular, impedindo a ligação da acetilcolina e a despolarização da placa motora.",
+          "chaves": [
+            "competitivo",
+            "Nm",
+            "despolarização"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia o rocurônio (bloqueador não despolarizante em Nm) da succinilcolina (despolarização persistente) e dos bloqueadores M3.",
+        "tag": "Rocurônio vs outros bloqueadores",
+        "open": {
+          "p": "Por que o rocurônio não atua em receptores M3 nem causa despolarização contínua da placa motora?",
+          "r": "Porque a placa motora esquelética usa receptores nicotínicos Nm (não M3) e o rocurônio é antagonista competitivo não despolarizante.",
+          "chaves": [
+            "Nm",
+            "não despolarizante",
+            "M3"
+          ]
+        }
+      }
+    ],
+    "a11e8c2d": [
+      {
+        "t": "Reconhece que o uso frequente de salbutamol indica asma não controlada e exige introdução de corticosteroide inalatório (CI).",
+        "tag": "Controle da asma com CI",
+        "open": {
+          "p": "O que indica o uso diário frequente de salbutamol na asma e qual classe deve ser introduzida?",
+          "r": "Indica controle inadequado e maior risco de exacerbações, exigindo introdução de corticosteroide inalatório (associado a broncodilatador) para tratar a inflamação.",
+          "chaves": [
+            "corticosteroide inalatório",
+            "inflamação",
+            "controle"
+          ]
+        }
+      },
+      {
+        "t": "Evita monoterapia com SABA ou LABA (salmeterol) na asma, pois broncodilatadores não tratam a inflamação crônica das vias aéreas.",
+        "tag": "Risco de broncodilatador isolado",
+        "open": {
+          "p": "Por que não se recomenda manter salbutamol ou salmeterol em monoterapia no tratamento da asma?",
+          "r": "Porque agonistas β2 apenas relaxam a musculatura lisa brônquica e não controlam a inflamação crônica subjacente das vias aéreas.",
+          "chaves": [
+            "monoterapia",
+            "inflamação",
+            "β2"
+          ]
+        }
+      }
+    ],
+    "a12230cd": [
+      {
+        "t": "Identifica o tiotrópio como antagonista muscarínico de longa ação (LAMA) indicado no controle sintomático da DPOC.",
+        "tag": "Tiotrópio (LAMA) na DPOC",
+        "open": {
+          "p": "Qual é a classe farmacológica do tiotrópio e seu papel no tratamento da DPOC?",
+          "r": "É um antagonista muscarínico de longa ação (LAMA) usado para broncodilatação sustentada e melhora sintomática na DPOC.",
+          "chaves": [
+            "tiotrópio",
+            "LAMA",
+            "muscarínico"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia o tiotrópio (LAMA) de formoterol (LABA), teofilina (metilxantina inibidora de PDE) e bosentana (antagonista ET1).",
+        "tag": "Classes na DPOC",
+        "open": {
+          "p": "Como diferem as classes de formoterol, teofilina e bosentana em relação ao tiotrópio?",
+          "r": "Formoterol é agonista β2 de longa ação (LABA), teofilina é metilxantina inibidora da fosfodiesterase e bosentana é antagonista de receptor ET1 de endotelina.",
+          "chaves": [
+            "LABA",
+            "fosfodiesterase",
+            "ET1"
+          ]
+        }
+      }
+    ],
+    "d2fefafa": [
+      {
+        "t": "Indica fluticasona associada a salmeterol (CI + LABA) como terapia controladora contínua na asma com sintomas frequentes.",
+        "tag": "Fluticasona + salmeterol",
+        "open": {
+          "p": "Por que a associação fluticasona + salmeterol é indicada como tratamento profilático contínuo na asma persistente?",
+          "r": "Porque a fluticasona (corticoide inalatório) controla a inflamação brônquica subjacente e o salmeterol (LABA) mantém broncodilatação prolongada.",
+          "chaves": [
+            "fluticasona",
+            "salmeterol",
+            "inflamação"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia a terapia controladora da asma (CI + LABA) de combinações de resgate (ipratrópio + salbutamol) e de mucolíticos.",
+        "tag": "Controlador vs resgate na asma",
+        "open": {
+          "p": "Por que ipratrópio + salbutamol ou acetilcisteína + teofilina não são primeira escolha profilática na asma?",
+          "r": "Ipratrópio + salbutamol são broncodilatadores de curta ação (resgate) sem ação anti-inflamatória; acetilcisteína é mucolítico e teofilina tem janela estreita.",
+          "chaves": [
+            "resgate",
+            "anti-inflamatória",
+            "janela"
+          ]
+        }
+      }
+    ],
+    "87241f04": [
+      {
+        "t": "Explica a tosse seca por enalapril pelo acúmulo de bradicinina e substitui o IECA por losartana para manter a nefroproteção.",
+        "tag": "Tosse por IECA e troca por BRA",
+        "open": {
+          "p": "Qual é o mecanismo da tosse seca induzida por enalapril e qual a conduta ideal em um diabético com albuminúria?",
+          "r": "Decorre do acúmulo de bradicinina pela inibição da ECA; deve-se substituir por um BRA (como losartana), mantendo o bloqueio do SRAA e a nefroproteção.",
+          "chaves": [
+            "bradicinina",
+            "losartana",
+            "nefroproteção"
+          ]
+        }
+      },
+      {
+        "t": "Evita associar IECA e BRA simultaneamente, pois o duplo bloqueio do SRAA aumenta riscos renais e de hipercalemia.",
+        "tag": "Contraindicação de IECA + BRA",
+        "open": {
+          "p": "Por que não se deve associar losartana ao enalapril em vez de substituir um pelo outro?",
+          "r": "Porque o duplo bloqueio do SRAA não traz benefício adicional claro e aumenta significativamente o risco de hipercalemia, hipotensão e lesão renal.",
+          "chaves": [
+            "duplo bloqueio",
+            "hipercalemia",
+            "lesão renal"
+          ]
+        }
+      }
+    ],
+    "7b6240b4": [
+      {
+        "t": "Explica o maior edema com IECA frente a BRA pelo acúmulo de bradicinina, que promove vasodilatação e extravasamento de líquido.",
+        "tag": "Bradicinina e edema por IECA",
+        "open": {
+          "p": "Qual mecanismo explica a maior ocorrência de edema com IECAs em comparação aos BRAs?",
+          "r": "A inibição da ECA reduz a degradação da bradicinina, elevando seus níveis plasmáticos e induzindo vasodilatação com extravasamento de líquido.",
+          "chaves": [
+            "bradicinina",
+            "vasodilatação",
+            "extravasamento"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que IECA e BRA reduzem ambos a produção de aldosterona, distinguindo-se clinicamente pelo acúmulo de bradicinina nos IECAs.",
+        "tag": "IECA vs BRA no SRAA",
+        "open": {
+          "p": "Qual é o efeito de IECAs e BRAs sobre a aldosterona e qual mediador explica a diferença clínica de tosse e edema?",
+          "r": "Ambos reduzem a produção de aldosterona; a diferença clínica decorre do aumento de bradicinina promovido apenas pelos IECAs.",
+          "chaves": [
+            "aldosterona",
+            "bradicinina",
+            "IECA"
+          ]
+        }
+      }
+    ],
+    "f5cc4626": [
+      {
+        "t": "Reconhece a contraindicação absoluta de BRAs e IECAs na gestação pelo risco de displasia tubular renal fetal e oligodrâmnio.",
+        "tag": "Teratogenicidade dos BRAs",
+        "open": {
+          "p": "Por que a losartana deve ser suspensa imediatamente ao se diagnosticar gravidez?",
+          "r": "Porque é absolutamente contraindicada na gestação por causar displasia tubular renal fetal, redução da diurese e oligodrâmnio.",
+          "chaves": [
+            "displasia",
+            "oligodrâmnio",
+            "contraindicada"
+          ]
+        }
+      },
+      {
+        "t": "Explica a sequência de Potter por losartana pelo bloqueio de receptores AT1 fetais, que reduz a perfusão glomerular e a diurese fetal.",
+        "tag": "Sequência de Potter por BRA",
+        "open": {
+          "p": "Qual mecanismo farmacológico liga o uso materno de losartana à sequência de Potter no feto?",
+          "r": "O bloqueio dos receptores AT1 fetais reduz a perfusão glomerular e compromete a nefrogênese, levando a oligodrâmnio e sequência de Potter.",
+          "chaves": [
+            "AT1",
+            "nefrogênese",
+            "Potter"
+          ]
+        }
+      }
+    ],
+    "f5206aa9": [
+      {
+        "t": "Explica a LRA por BRA + AINE pela queda da TFG: o AINE contrai a arteríola aferente e o BRA dilata a arteríola eferente.",
+        "tag": "Interação BRA + AINE no rim",
+        "open": {
+          "p": "Por que a associação de losartana com um AINE precipita queda da taxa de filtração glomerular e elevação da creatinina?",
+          "r": "O AINE inibe prostaglandinas vasodilatadoras na arteríola aferente e o BRA dilata a arteríola eferente, reduzindo a pressão de filtração glomerular.",
+          "chaves": [
+            "aferente",
+            "eferente",
+            "prostaglandinas"
+          ]
+        }
+      },
+      {
+        "t": "Aplica a conduta na LRA com hipercalemia por losartana e AINE: suspender o AINE, reavaliar o BRA e monitorar função renal e potássio.",
+        "tag": "Conduta em LRA por BRA + AINE",
+        "open": {
+          "p": "Qual a conduta inicial em um paciente com DRC que desenvolve LRA e K+ de 5,8 mEq/L após iniciar AINE em uso de losartana?",
+          "r": "Suspender o AINE, reavaliar temporariamente a losartana, investigar volemia, tratar a hipercalemia conforme gravidade e acompanhar creatinina e potássio.",
+          "chaves": [
+            "suspender",
+            "reavaliar",
+            "hipercalemia"
+          ]
+        }
+      }
+    ],
+    "8b1cf315": [
+      {
+        "t": "Reconhece que a losartana bloqueia a vasoconstrição por angiotensina II exógena ao competir diretamente pelo receptor AT1 arteriolar.",
+        "tag": "Losartana frente à Ang II exógena",
+        "open": {
+          "p": "Por que a losartana aumenta o fluxo sanguíneo frente à administração exógena de angiotensina II, enquanto o enalapril atua como placebo?",
+          "r": "Porque a losartana antagoniza diretamente o receptor AT1 arteriolar, enquanto o enalapril apenas inibe a síntese endógena de angiotensina II.",
+          "chaves": [
+            "AT1",
+            "exógena",
+            "enalapril"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia enalapril de losartana: o IECA não bloqueia Ang II exógena no AT1 e potencializa a bradicinina em receptores BK.",
+        "tag": "Enalapril e receptores BK",
+        "open": {
+          "p": "Por meio de qual receptor a bradicinina promove vasodilatação e como o enalapril potencializa essa resposta?",
+          "r": "A bradicinina atua em receptores BK (não AT1) e o enalapril potencializa seu efeito vasodilatador ao inibir sua degradação pela ECA.",
+          "chaves": [
+            "BK",
+            "degradação",
+            "ECA"
+          ]
+        }
+      }
+    ],
+    "fc6d8101": [
+      {
+        "t": "Indica associação de anlodipino (BCC di-hidropiridínico) com losartana (BRA) para controle sustentado da hipertensão estágio 2.",
+        "tag": "Terapia combinada na HAS",
+        "open": {
+          "p": "Qual estratégia combinada é adequada para iniciar tratamento em HAS 160/100 mmHg sem lesão aguda de órgão-alvo?",
+          "r": "Associar anlodipino (bloqueador de canais de cálcio tipo L arteriolar) à losartana (antagonista AT1), promovendo controle pressórico sustentado.",
+          "chaves": [
+            "anlodipino",
+            "losartana",
+            "canais de cálcio"
+          ]
+        }
+      },
+      {
+        "t": "Evita nifedipina de liberação imediata na HAS crônica pelo risco de vasodilatação abrupta, hipotensão e taquicardia reflexa.",
+        "tag": "Nifedipina imediata na HAS",
+        "open": {
+          "p": "Por que a nifedipina de liberação imediata não é recomendada para o tratamento crônico da hipertensão arterial?",
+          "r": "Porque causa quedas rápidas e imprevisíveis da pressão arterial com ativação simpática e taquicardia reflexa.",
+          "chaves": [
+            "liberação imediata",
+            "taquicardia reflexa",
+            "abrupta"
+          ]
+        }
+      }
+    ],
+    "3f735b1f": [
+      {
+        "t": "Explica o edema maleolar por anlodipino pela dilatação arteriolar seletiva que eleva a pressão hidrostática capilar, sem hipervolemia.",
+        "tag": "Edema por anlodipino",
+        "open": {
+          "p": "Qual é o mecanismo do edema de tornozelos induzido pelo anlodipino?",
+          "r": "O bloqueio de canais de cálcio tipo L dilata preferencialmente arteríolas, aumentando a pressão hidrostática capilar e o extravasamento intersticial, sem retenção volêmica.",
+          "chaves": [
+            "arteriolar",
+            "pressão hidrostática",
+            "capilar"
+          ]
+        }
+      },
+      {
+        "t": "Maneja o edema por anlodipino reduzindo a dose ou associando IECA ou BRA (que dilatam vênulas), sem recorrer a diuréticos de alça.",
+        "tag": "Manejo do edema por BCC",
+        "open": {
+          "p": "Qual a melhor conduta diante de edema maleolar por anlodipino em paciente sem congestão sistêmica?",
+          "r": "Reduzir a dose do anlodipino ou associar um IECA ou BRA (que promove venodilatação e reduz a pressão capilar), evitando furosemida.",
+          "chaves": [
+            "reduzir",
+            "IECA",
+            "BRA"
+          ]
+        }
+      }
+    ],
+    "f964b37c": [
+      {
+        "t": "Explica o nitroprussiato pela liberação de NO, que ativa a guanilato ciclase e eleva GMPc com vasodilatação arterial e venosa.",
+        "tag": "Mecanismo do nitroprussiato",
+        "open": {
+          "p": "Como o nitroprussiato de sódio promove vasodilatação na emergência hipertensiva com edema agudo de pulmão?",
+          "r": "Libera óxido nítrico (NO), que ativa a guanilato ciclase solúvel e aumenta GMPc intracelular, causando vasodilatação arterial e venosa.",
+          "chaves": [
+            "óxido nítrico",
+            "guanilato ciclase",
+            "GMPc"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece a necessidade de monitorização contínua com nitroprussiato IV pelo risco de hipotensão abrupta e toxicidade por cianeto.",
+        "tag": "Cuidados com nitroprussiato IV",
+        "open": {
+          "p": "Quais riscos exigem monitorização contínua durante a infusão intravenosa de nitroprussiato de sódio?",
+          "r": "Risco de hipotensão excessiva de instalação rápida e risco de intoxicação por cianeto em infusões prolongadas ou doses elevadas.",
+          "chaves": [
+            "hipotensão",
+            "cianeto",
+            "monitorização"
+          ]
+        }
+      }
+    ],
+    "964d01c0": [
+      {
+        "t": "Associa a pregabalina na dor neuropática à ligação na subunidade α2δ de canais de Ca2+, reduzindo neurotransmissores excitatórios.",
+        "tag": "Mecanismo da pregabalina",
+        "open": {
+          "p": "Qual é o mecanismo farmacológico da pregabalina no tratamento da neuropatia diabética dolorosa?",
+          "r": "Liga-se à subunidade auxiliar α2δ de canais de cálcio dependentes de voltagem, reduzindo a liberação pré-sináptica de neurotransmissores excitatórios.",
+          "chaves": [
+            "α2δ",
+            "cálcio",
+            "excitatórios"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a pregabalina não atua como agonista de receptores GABAA nem como antagonista NMDA, apesar da semelhança estrutural ao GABA.",
+        "tag": "Pregabalina não é agonista GABA",
+        "open": {
+          "p": "A pregabalina exerce analgesia ativando receptores GABAA ou bloqueando receptores NMDA?",
+          "r": "Não; apesar da semelhança estrutural com o GABA, não é agonista de receptores GABAA/GABAB nem antagonista direto de receptores NMDA.",
+          "chaves": [
+            "não",
+            "GABAA",
+            "NMDA"
+          ]
+        }
+      }
+    ],
+    "774a6ff5": [
+      {
+        "t": "Diferencia dexametasona (inibe fosfolipase A2 e a síntese de ácido araquidônico) de naproxeno (inibidor não seletivo de COX).",
+        "tag": "Corticoide versus AINE",
+        "open": {
+          "p": "Qual a diferença central entre os mecanismos anti-inflamatórios da dexametasona e do naproxeno?",
+          "r": "A dexametasona inibe a fosfolipase A2 (bloqueando a formação de ácido araquidônico), enquanto o naproxeno é um AINE inibidor não seletivo de COX-1 e COX-2.",
+          "chaves": [
+            "fosfolipase A2",
+            "ácido araquidônico",
+            "COX"
+          ]
+        }
+      },
+      {
+        "t": "Explica a maior amplitude anti-inflamatória dos corticoides frente aos AINEs por bloquear tanto prostaglandinas quanto leucotrienos.",
+        "tag": "Amplitude anti-inflamatória",
+        "open": {
+          "p": "Por que a dexametasona tem ação anti-inflamatória mais ampla que o naproxeno em doenças autoimunes?",
+          "r": "Porque ao inibir a fosfolipase A2 bloqueia o ácido araquidônico e reduz prostaglandinas e leucotrienos, enquanto o naproxeno inibe apenas a via da COX.",
+          "chaves": [
+            "prostaglandinas",
+            "leucotrienos",
+            "fosfolipase A2"
+          ]
+        }
+      }
+    ],
+    "c81870c": [
+      {
+        "t": "Indica furosemida IV na IC congesta com TFG reduzida por inibir o NKCC2 na alça de Henle e promover natriurese intensa.",
+        "tag": "Furosemida na IC descompensada",
+        "open": {
+          "p": "Qual diurético é preferencial na insuficiência cardíaca congesta com TFG de 28 mL/min e qual é seu mecanismo?",
+          "r": "Furosemida intravenosa, que inibe o cotransportador Na+/K+/2Cl- (NKCC2) na alça ascendente espessa de Henle, gerando natriurese intensa.",
+          "chaves": [
+            "furosemida",
+            "Na+/K+/2Cl-",
+            "alça de Henle"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia diuréticos de alça de tiazídicos (NCC distal) e poupadores de K+, que têm efeito diurético insuficiente na congestão grave.",
+        "tag": "Potência dos diuréticos",
+        "open": {
+          "p": "Por que hidroclorotiazida, espironolactona e amilorida não substituem a furosemida isoladamente na congestão grave com TFG baixa?",
+          "r": "Porque atuam no néfron distal com menor capacidade natriurética, sendo insuficientes para descongestão rápida e intensa quando a TFG está reduzida.",
+          "chaves": [
+            "distal",
+            "natriurética",
+            "insuficientes"
+          ]
+        }
+      }
+    ],
+    "902087a0": [
+      {
+        "t": "Associa a indapamida à inibição do cotransportador Na+/Cl- (NCC) no túbulo contorcido distal, elevando a entrega distal de sódio.",
+        "tag": "Mecanismo da indapamida",
+        "open": {
+          "p": "Qual é o alvo molecular e o segmento do néfron onde atua a indapamida?",
+          "r": "Inibe o cotransportador Na+/Cl- (NCC) no túbulo contorcido distal, reduzindo a reabsorção de sódio e cloreto e aumentando a entrega de sódio ao coletor.",
+          "chaves": [
+            "Na+/Cl-",
+            "túbulo contorcido distal",
+            "NCC"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece o perfil de efeitos adversos metabólicos dos tiazídicos: hiponatremia, hipocalemia e hiperuricemia.",
+        "tag": "Efeitos adversos dos tiazídicos",
+        "open": {
+          "p": "Quais três alterações laboratoriais clássicas podem surgir com o uso de indapamida ou tiazídicos?",
+          "r": "Hiponatremia (prejuízo na diluição urinária), hipocalemia (maior excreção distal de K+) e hiperuricemia (menor excreção renal de ácido úrico).",
+          "chaves": [
+            "hiponatremia",
+            "hipocalemia",
+            "hiperuricemia"
+          ]
+        }
+      }
+    ],
+    "bbd6050b": [
+      {
+        "t": "Associa a espironolactona ao antagonismo de receptores mineralocorticoides no néfron distal, reduzindo morbimortalidade na ICFER.",
+        "tag": "Espironolactona na ICFER",
+        "open": {
+          "p": "Qual é o mecanismo da espironolactona e seu principal benefício clínico na IC com fração de ejeção reduzida?",
+          "r": "Antagoniza receptores mineralocorticoides (aldosterona) no néfron distal; além do efeito diurético modesto, reduz morbimortalidade na ICFER.",
+          "chaves": [
+            "mineralocorticoides",
+            "aldosterona",
+            "morbimortalidade"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece a necessidade de monitorar potássio sérico e função renal ao associar espironolactona a IECA pelo risco de hipercalemia.",
+        "tag": "Monitorização da espironolactona",
+        "open": {
+          "p": "Quais parâmetros laboratoriais devem ser monitorados ao iniciar espironolactona em paciente que já usa enalapril?",
+          "r": "Potássio sérico e função renal (creatinina/TFG), devido ao risco aumentado de hipercalemia com a associação de poupador de K+ e IECA.",
+          "chaves": [
+            "potássio",
+            "função renal",
+            "hipercalemia"
+          ]
+        }
+      }
     ]
   }
 }

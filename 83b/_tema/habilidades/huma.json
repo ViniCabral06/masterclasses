@@ -4076,6 +4076,736 @@
           ]
         }
       }
+    ],
+    "6f6d95ef": [
+      {
+        "t": "Reconhece que incongruência entre fala de entendimento e sinais corporais sugere dúvida ou desconforto, exigindo exploração aberta.",
+        "tag": "Incongruência verbal × não verbal",
+        "open": {
+          "p": "Como o médico deve reagir quando o paciente diz que entendeu, mas mantém expressão apreensiva e evita contato visual?",
+          "r": "Deve explorar o desconforto com uma pergunta aberta e checar a compreensão pedindo que o paciente explique os cuidados com suas palavras.",
+          "chaves": [
+            "pergunta aberta",
+            "checar compreensão",
+            "próprias palavras"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que gestos isolados como braços cruzados não provam resistência nem incompreensão, evitando julgamento precipitado.",
+        "tag": "Leitura de sinais corporais",
+        "open": {
+          "p": "Por que não se deve registrar má adesão apenas porque o paciente manteve braços cruzados e evitou olhar?",
+          "r": "Porque sinais não verbais são hipóteses, não certezas; podem indicar medo, dor ou dúvida e precisam ser confirmados pelo diálogo.",
+          "chaves": [
+            "hipóteses",
+            "medo",
+            "confirmados"
+          ]
+        }
+      }
+    ],
+    "e8907962": [
+      {
+        "t": "Identifica que a resposta verbal e corporal do paciente funciona como feedback para o emissor avaliar a efetividade da mensagem.",
+        "tag": "Feedback na comunicação",
+        "open": {
+          "p": "Qual elemento do processo de comunicação alerta o médico de que a orientação pode não ter sido bem assimilada?",
+          "r": "O feedback verbal e não verbal do receptor, especialmente quando há incongruência entre a fala e a expressão corporal.",
+          "chaves": [
+            "feedback",
+            "receptor",
+            "incongruência"
+          ]
+        }
+      },
+      {
+        "t": "Distingue os papéis de codificação (pelo emissor), decodificação (pelo receptor) e canal escrito na comunicação clínica.",
+        "tag": "Elementos da comunicação",
+        "open": {
+          "p": "No processo comunicativo da consulta, quem realiza a codificação inicial e quem realiza a decodificação da orientação?",
+          "r": "O médico (emissor) codifica e transmite a mensagem pelos canais oral ou escrito, enquanto o paciente (receptor) a decodifica.",
+          "chaves": [
+            "emissor",
+            "codifica",
+            "decodifica"
+          ]
+        }
+      }
+    ],
+    "b499d037": [
+      {
+        "t": "Reconhece que usar jargão técnico sem tradução gera ruído semântico e compromete a decodificação da orientação pelo paciente.",
+        "tag": "Ruído semântico",
+        "open": {
+          "p": "Que tipo de ruído ocorre quando o médico usa termos como 'glicemia capilar' sem explicar seu significado?",
+          "r": "Ruído semântico, causado pela distância entre o código técnico do emissor e o repertório compreendido pelo receptor.",
+          "chaves": [
+            "ruído semântico",
+            "código",
+            "decodificação"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia ruído semântico de ruído fisiológico e ambiental, reconhecendo a pergunta do paciente como busca ativa de clareza.",
+        "tag": "Tipos de ruído",
+        "open": {
+          "p": "Como a pergunta de uma gestante sobre um termo técnico deve ser interpretada no processo comunicativo?",
+          "r": "Como feedback e busca legítima de esclarecimento, não como interrupção do canal, sinalizando a necessidade de traduzir o jargão.",
+          "chaves": [
+            "esclarecimento",
+            "feedback",
+            "traduzir"
+          ]
+        }
+      }
+    ],
+    "71352142": [
+      {
+        "t": "Diferencia atuação multiprofissional (profissões em paralelo) de interprofissional (saberes articulados em plano compartilhado).",
+        "tag": "Multiprofissional × Interprofissional",
+        "open": {
+          "p": "Por que o atendimento separado por obstetra, enfermeira, nutricionista e psicóloga sem plano conjunto é multiprofissional?",
+          "r": "Porque cada profissão atua de forma isolada em sua área, sem discussão conjunta nem articulação de objetivos comuns com a paciente.",
+          "chaves": [
+            "isolada",
+            "plano compartilhado",
+            "objetivos comuns"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que registrar condutas no prontuário não garante interprofissionalidade sem comunicação ativa e participação do usuário.",
+        "tag": "Critério de interprofissionalidade",
+        "open": {
+          "p": "O que é indispensável para transformar uma equipe multiprofissional em atuação efetivamente interprofissional?",
+          "r": "Comunicação ativa entre os profissionais, integração dos saberes, metas comuns e participação do paciente na pactuação do plano.",
+          "chaves": [
+            "comunicação",
+            "integração",
+            "participação"
+          ]
+        }
+      }
+    ],
+    "474b2022": [
+      {
+        "t": "Associa o trabalho interprofissional na tuberculose em população de rua ao planejamento conjunto entre serviços e usuário.",
+        "tag": "Cuidado interprofissional em rede",
+        "open": {
+          "p": "Como a reunião entre Consultório na Rua, Centro de Saúde, assistência social e usuário qualifica o cuidado da tuberculose?",
+          "r": "Integra saberes de diferentes equipes e serviços, promove corresponsabilização e constrói um plano viável para a rotina do usuário.",
+          "chaves": [
+            "integra saberes",
+            "corresponsabilização",
+            "continuidade"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que papéis complementares de enfermagem e serviço social não configuram interprofissionalidade sem articulação efetiva.",
+        "tag": "Papéis complementares",
+        "open": {
+          "p": "A simples presença de médico, enfermeira e assistente social no cuidado de um paciente assegura interprofissionalidade?",
+          "r": "Não; sem comunicação, pactuação de metas e articulação entre profissionais e serviços, trata-se apenas de atuação multiprofissional.",
+          "chaves": [
+            "não",
+            "articulação",
+            "multiprofissional"
+          ]
+        }
+      }
+    ],
+    "843dcd9": [
+      {
+        "t": "Reconhece que restringir condutas a conversas verbais sem registro em prontuário quebra a continuidade do cuidado na rede.",
+        "tag": "Registro e continuidade",
+        "open": {
+          "p": "Por que discutir o tratamento apenas verbalmente, sem registrar no prontuário, prejudicou o acompanhamento na outra unidade?",
+          "r": "Porque impediu que a equipe do Centro de Saúde acessasse a conduta estabelecida, gerando inconsistência e risco de perda de seguimento.",
+          "chaves": [
+            "prontuário",
+            "continuidade",
+            "perda de seguimento"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a comunicação interprofissional efetiva exige transmissão clara, registro adequado e acesso oportuno às informações clínicas.",
+        "tag": "Comunicação interprofissional",
+        "open": {
+          "p": "Quais elementos sustentam a comunicação interprofissional segura entre serviços que cuidam do mesmo paciente no território?",
+          "r": "Transmissão clara, registro completo em prontuário e compartilhamento oportuno das decisões relevantes entre as equipes.",
+          "chaves": [
+            "registro",
+            "acesso oportuno",
+            "compartilhamento"
+          ]
+        }
+      }
+    ],
+    "dc5fb3ea": [
+      {
+        "t": "Identifica a etapa Strategy and Summary do SPIKES pela pactuação de opções terapêuticas, prioridades do paciente e seguimento.",
+        "tag": "SPIKES: Strategy and Summary",
+        "open": {
+          "p": "O que caracteriza a etapa Strategy and Summary ao final da comunicação de uma má notícia pelo protocolo SPIKES?",
+          "r": "Resumir o que foi compreendido, apresentar opções terapêuticas, considerar as prioridades do paciente e pactuar encaminhamentos.",
+          "chaves": [
+            "resumir",
+            "opções terapêuticas",
+            "pactuar"
+          ]
+        }
+      },
+      {
+        "t": "Distingue a etapa Strategy and Summary das etapas anteriores já cumpridas (Setting, Perception, Invitation, Knowledge e Emotions).",
+        "tag": "Sequência do SPIKES",
+        "open": {
+          "p": "No protocolo SPIKES, qual etapa sucede o acolhimento das emoções após preparar o ambiente, checar percepção, convidar e informar?",
+          "r": "Strategy and Summary, que organiza o plano terapêutico compartilhado e os próximos passos do cuidado.",
+          "chaves": [
+            "Strategy and Summary",
+            "plano terapêutico",
+            "próximos passos"
+          ]
+        }
+      }
+    ],
+    "25f4b160": [
+      {
+        "t": "Aplica a etapa Emotions do SPIKES validando o medo e o histórico de discriminação com empatia antes de discutir o tratamento.",
+        "tag": "SPIKES: Emotions",
+        "open": {
+          "p": "Qual é a conduta adequada na etapa Emotions do SPIKES diante do medo e do relato de discriminação prévia?",
+          "r": "Reconhecer e validar os sentimentos expressos com empatia e abrir espaço para o paciente falar de suas preocupações antes de prosseguir.",
+          "chaves": [
+            "validar",
+            "empatia",
+            "espaço"
+          ]
+        }
+      },
+      {
+        "t": "Evita tranquilização prematura, transferência imediata à psicologia ou avanço precoce ao plano terapêutico diante de emoção intensa.",
+        "tag": "Erros no acolhimento emocional",
+        "open": {
+          "p": "Por que garantir cura ou pular logo para o tratamento falha na etapa de acolhimento das emoções do SPIKES?",
+          "r": "Porque oferece falsa segurança, invalida o sofrimento imediato e bloqueia o processamento emocional necessário para decidir o cuidado.",
+          "chaves": [
+            "falsa segurança",
+            "invalida",
+            "processamento emocional"
+          ]
+        }
+      }
+    ],
+    "3228c3ee": [
+      {
+        "t": "Reconhece que a etapa Invitation do SPIKES consiste em perguntar quanto o paciente e a família desejam saber naquele momento.",
+        "tag": "SPIKES: Invitation",
+        "open": {
+          "p": "Qual é o objetivo específico da etapa Invitation no protocolo SPIKES?",
+          "r": "Verificar o quanto o paciente e a família desejam saber e de que forma preferem receber os detalhes sobre o diagnóstico.",
+          "chaves": [
+            "quanto",
+            "desejam saber",
+            "preferem"
+          ]
+        }
+      },
+      {
+        "t": "Distingue Invitation de Perception e Knowledge, sabendo que crianças com deficiência devem ser incluídas com linguagem adaptada.",
+        "tag": "Invitation × Perception",
+        "open": {
+          "p": "Qual a diferença entre explorar a compreensão prévia e realizar a etapa Invitation no SPIKES?",
+          "r": "Perception investiga o que a pessoa já entendeu sobre os exames; Invitation checa sua disposição e limite para receber novas informações.",
+          "chaves": [
+            "Perception",
+            "compreensão prévia",
+            "disposição"
+          ]
+        }
+      }
+    ],
+    "a949a7c5": [
+      {
+        "t": "Reconhece protagonismo, corresponsabilidade e autonomia na PNH quando o usuário negocia ações viáveis e indica sua rede de apoio.",
+        "tag": "Protagonismo na PNH",
+        "open": {
+          "p": "Como o princípio de protagonismo, corresponsabilidade e autonomia da PNH se expressa na construção do plano terapêutico?",
+          "r": "Pela participação ativa do usuário na definição de metas viáveis à sua rotina e na escolha de pessoas de apoio, sem transferir-lhe toda a carga.",
+          "chaves": [
+            "participação ativa",
+            "metas viáveis",
+            "corresponsabilidade"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia protagonismo dos outros princípios da PNH (transversalidade e indissociabilidade) e da diretriz de ambiência.",
+        "tag": "Princípios × Diretrizes PNH",
+        "open": {
+          "p": "Como se distinguem transversalidade, indissociabilidade entre atenção e gestão e ambiência na PNH?",
+          "r": "Transversalidade amplia a comunicação entre saberes e grupos; indissociabilidade liga cuidado e gestão; ambiência trata dos espaços e relações.",
+          "chaves": [
+            "comunicação",
+            "cuidado e gestão",
+            "espaços"
+          ]
+        }
+      }
+    ],
+    "c7bdc526": [
+      {
+        "t": "Identifica comunicação alienante da compaixão em falas médicas marcadas por julgamentos morais, rótulos e culpabilização.",
+        "tag": "Comunicação alienante",
+        "open": {
+          "p": "Por que dizer a uma paciente que 'não há o que fazer se ela continuar gorda' exemplifica comunicação alienante na CNV?",
+          "r": "Porque emprega julgamento moral, rotulação e culpa, bloqueando a empatia e afastando a paciente da parceria terapêutica.",
+          "chaves": [
+            "julgamento",
+            "rotulação",
+            "culpa"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a Comunicação Não Violenta estrutura-se em quatro componentes: observação neutra, sentimento, necessidade e pedido claro.",
+        "tag": "4 componentes da CNV",
+        "open": {
+          "p": "Quais são os quatro componentes sequenciais da Comunicação Não Violenta propostos por Marshall Rosenberg?",
+          "r": "Observação neutra dos fatos sem julgamento, identificação do sentimento, reconhecimento da necessidade subjacente e formulação de pedido claro.",
+          "chaves": [
+            "observação",
+            "sentimento",
+            "necessidade",
+            "pedido"
+          ]
+        }
+      }
+    ],
+    "e0e70d69": [
+      {
+        "t": "Aplica a autocompaixão na CNV reconhecendo que a ação do outro é apenas estímulo, e não causa direta do sentimento do profissional.",
+        "tag": "Estímulo × Causa na CNV",
+        "open": {
+          "p": "Na CNV, qual é a diferença entre estímulo e causa quando o médico se sente frustrado com a recusa de um paciente?",
+          "r": "O comportamento do paciente é apenas o estímulo; a causa real da frustração é a necessidade própria do médico não atendida.",
+          "chaves": [
+            "estímulo",
+            "causa",
+            "necessidade própria"
+          ]
+        }
+      },
+      {
+        "t": "Relaciona a autolibertação emocional do profissional à reconexão com sua necessidade de contribuir, em vez de exigir obediência.",
+        "tag": "Autolibertação emocional",
+        "open": {
+          "p": "Como a postura de autocompaixão transforma a frustração do médico diante de um impasse clínico?",
+          "r": "Desloca o foco da exigência sobre o paciente para a consciência da própria necessidade de contribuir para a saúde do outro.",
+          "chaves": [
+            "exigência",
+            "contribuir",
+            "consciência"
+          ]
+        }
+      }
+    ],
+    "f70f1242": [
+      {
+        "t": "Aplica a escuta empática da CNV diante de críticas ásperas focando nas necessidades não atendidas por trás do ataque verbal.",
+        "tag": "Acolher mensagem negativa",
+        "open": {
+          "p": "Como acolher uma fala áspera de um paciente sem contra-atacar nem se autoculpar, segundo a CNV?",
+          "r": "Focando nos sentimentos e nas necessidades subjacentes à crítica, como o desejo de consideração pela rotina e de autonomia.",
+          "chaves": [
+            "necessidades",
+            "subjacentes",
+            "autonomia"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia reconhecer necessidades subjacentes de assumir culpa pessoal ou formular exigências defensivas na consulta.",
+        "tag": "Necessidades × Autoculpa",
+        "open": {
+          "p": "Por que assumir culpa pessoal pela crítica do paciente não corresponde ao acolhimento empático das necessidades na CNV?",
+          "r": "Porque a autoculpabilização mantém o foco no julgamento sobre si mesmo, em vez de escutar o que o paciente precisa naquele momento.",
+          "chaves": [
+            "autoculpabilização",
+            "julgamento",
+            "escutar"
+          ]
+        }
+      }
+    ],
+    "bdd8ab5": [
+      {
+        "t": "Aplica o conceito de Dor Total avaliando de forma integrada as dimensões física, psicológica, social, familiar e espiritual.",
+        "tag": "Dor Total",
+        "open": {
+          "p": "O que exige a abordagem do conceito de Sintoma Total ou Dor Total em Cuidados Paliativos?",
+          "r": "Avaliação multidimensional que integra os componentes físicos, psicológicos, sociais, familiares e espirituais do sofrimento.",
+          "chaves": [
+            "físicos",
+            "psicológicos",
+            "sociais",
+            "espirituais"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que o controle do sofrimento multidimensional é urgente e não deve aguardar investigação exaustiva ou resolução somática.",
+        "tag": "Prioridade do alívio",
+        "open": {
+          "p": "Em Cuidados Paliativos, deve-se resolver primeiro toda a dor física para depois abordar angústia familiar e espiritual?",
+          "r": "Não; as dimensões do sofrimento se influenciam mutuamente e o alívio sintomático multidimensional é prioridade imediata.",
+          "chaves": [
+            "não",
+            "mutuamente",
+            "prioridade"
+          ]
+        }
+      }
+    ],
+    "4a16f7dc": [
+      {
+        "t": "Relaciona a etimologia latina palliare (proteger, amparar, abrigar) à finalidade dos Cuidados Paliativos de aliviar o sofrimento.",
+        "tag": "Etimologia de paliativo",
+        "open": {
+          "p": "Qual é a origem etimológica do termo 'paliativo' e como ela traduz a natureza dessa abordagem?",
+          "r": "Vem do latim palliare (proteger, amparar, cobrir), expressando cuidado ativo voltado a prevenir e aliviar o sofrimento.",
+          "chaves": [
+            "palliare",
+            "proteger",
+            "aliviar o sofrimento"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que os Cuidados Paliativos devem iniciar precocemente junto ao diagnóstico de doença grave, e não apenas no fim da vida.",
+        "tag": "Indicação precoce",
+        "open": {
+          "p": "A indicação de Cuidados Paliativos em doença incurável significa abandono do tratamento ativo ou restrição aos últimos dias?",
+          "r": "Não; eles podem começar desde o diagnóstico, em paralelo ao tratamento modificador da doença, visando qualidade de vida.",
+          "chaves": [
+            "desde o diagnóstico",
+            "paralelo",
+            "qualidade de vida"
+          ]
+        }
+      }
+    ],
+    "52ac3758": [
+      {
+        "t": "Define distanásia como o prolongamento fútil e desproporcional da vida biológica, gerando sofrimento sem benefício nem dignidade.",
+        "tag": "Distanásia",
+        "open": {
+          "p": "O que caracteriza a distanásia na bioética dos cuidados de fim de vida?",
+          "r": "O prolongamento exagerado do processo de morrer por meio de intervenções fúteis e desproporcionais que aumentam o sofrimento sem benefício.",
+          "chaves": [
+            "prolongamento",
+            "fúteis",
+            "desproporcionais"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia distanásia de eutanásia (abreviação intencional), mistanásia (morte evitável por abandono social) e kalostanásia.",
+        "tag": "Tipos de morte",
+        "open": {
+          "p": "Como se diferenciam distanásia, eutanásia e mistanásia na discussão bioética?",
+          "r": "Distanásia prolonga o morrer de modo fútil; eutanásia abrevia intencionalmente a vida; mistanásia é a morte precoce e evitável por exclusão social.",
+          "chaves": [
+            "fútil",
+            "abrevia",
+            "exclusão social"
+          ]
+        }
+      }
+    ],
+    "f3c0ca3": [
+      {
+        "t": "Reconhece que o rótulo de 'paciente difícil' reflete mais a reação subjetiva do médico à perda de controle do que traço do doente.",
+        "tag": "Dinâmica do paciente difícil",
+        "open": {
+          "p": "Na literatura sobre encontros clínicos difíceis, a que se associa principalmente o rótulo de 'paciente difícil'?",
+          "r": "À experiência subjetiva do médico, sobretudo quando percebe ameaça à sua autoridade técnica ou excesso de questionamentos do paciente.",
+          "chaves": [
+            "subjetiva",
+            "autoridade técnica",
+            "questionamentos"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que pacientes que trazem pesquisas ou fazem muitas perguntas costumam ser rotulados quando o médico evita explorar expectativas.",
+        "tag": "Participação do paciente",
+        "open": {
+          "p": "Por que pacientes que trazem artigos da internet e questionam condutas são frequentemente percebidos como difíceis?",
+          "r": "Porque a busca ativa por participação pode despertar desconforto e defensividade no profissional em vez de diálogo sobre expectativas.",
+          "chaves": [
+            "participação",
+            "defensividade",
+            "expectativas"
+          ]
+        }
+      }
+    ],
+    "f8ddb257": [
+      {
+        "t": "Identifica que interrupções frequentes, desqualificação de preocupações e falta de plano claro caracterizam o 'médico difícil'.",
+        "tag": "Perspectiva do médico difícil",
+        "open": {
+          "p": "Quais atitudes fazem pacientes e acompanhantes considerarem um médico 'difícil' no encontro clínico?",
+          "r": "Interromper repetidamente a fala, desqualificar ou ignorar preocupações e encerrar a consulta sem construir um plano claro.",
+          "chaves": [
+            "interromper",
+            "desqualificar",
+            "plano claro"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que desvalorizar o relato de uma mãe sobre sintomas recorrentes rompe a confiança e impede investigação compartilhada.",
+        "tag": "Legitimação do acompanhante",
+        "open": {
+          "p": "Qual é o efeito clínico de afirmar que 'não há nada de errado' sem escutar o histórico trazido pela acompanhante?",
+          "r": "Gera sensação de desamparo, fragiliza a aliança terapêutica e omite informações essenciais para a condução diagnóstica.",
+          "chaves": [
+            "desamparo",
+            "aliança terapêutica",
+            "informações"
+          ]
+        }
+      }
+    ],
+    "7ded09e4": [
+      {
+        "t": "Aplica o Encontro Centrado na Pessoa acolhendo emoções, explorando determinantes biopsicossociais e pactuando o plano terapêutico.",
+        "tag": "Encontro Centrado na Pessoa",
+        "open": {
+          "p": "Como reestruturar uma consulta desafiadora segundo o modelo do Encontro Centrado na Pessoa e nas Relações?",
+          "r": "Com acolhimento cordial, escuta atenta, validação empática das emoções, exploração do contexto biopsicossocial e pactuação do plano.",
+          "chaves": [
+            "escuta atenta",
+            "biopsicossociais",
+            "pactuação"
+          ]
+        }
+      },
+      {
+        "t": "Evita restringir queixas psicossomáticas recorrentes ao foco estritamente biomédico quando há fatores socioeconômicos relevantes.",
+        "tag": "Superação do biomédico",
+        "open": {
+          "p": "Por que focar apenas em exames e alterações orgânicas falha diante de queixas psicossomáticas recorrentes?",
+          "r": "Porque ignora determinantes emocionais e socioeconômicos que sustentam o sofrimento e impedem a resolutividade do cuidado.",
+          "chaves": [
+            "emocionais",
+            "socioeconômicos",
+            "sofrimento"
+          ]
+        }
+      }
+    ],
+    "79ef97d4": [
+      {
+        "t": "Relaciona a integralidade como traço da boa medicina à recusa de reduzir o sofrimento do paciente apenas à dimensão biológica.",
+        "tag": "Integralidade na clínica",
+        "open": {
+          "p": "O que significa a integralidade como 'traço da boa medicina' no atendimento a queixas vagas na UBS?",
+          "r": "Recusar o reducionismo biológico e investigar necessidades socioafetivas e subjetivas além da prescrição medicamentosa.",
+          "chaves": [
+            "reducionismo",
+            "subjetivas",
+            "socioafetivas"
+          ]
+        }
+      },
+      {
+        "t": "Identifica a omissão das tecnologias leves quando a equipe limita o manejo a ajustes medicamentosos sem escuta qualificada.",
+        "tag": "Tecnologias leves",
+        "open": {
+          "p": "Qual tecnologia de cuidado faltou quando a equipe apenas ajustou o antidepressivo sem escutar a solidão do idoso?",
+          "r": "A tecnologia leve, baseada nas relações humanas, no acolhimento, na escuta qualificada e na construção de vínculo.",
+          "chaves": [
+            "tecnologia leve",
+            "escuta qualificada",
+            "vínculo"
+          ]
+        }
+      }
+    ],
+    "7e324899": [
+      {
+        "t": "Reconhece que vínculo e responsabilização na APS exigem tratar o usuário como interlocutor válido com compromissos pactuados.",
+        "tag": "Interlocutor válido",
+        "open": {
+          "p": "Qual postura profissional caracteriza o vínculo e a responsabilização na Estratégia Saúde da Família?",
+          "r": "Reconhecer o paciente como interlocutor válido, pactuar compromissos mútuos e acompanhar sua trajetória de forma continuada na rede.",
+          "chaves": [
+            "interlocutor válido",
+            "compromissos",
+            "continuada"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que encaminhar queixas inespecíficas ao pronto-socorro sem plano de seguimento viola a responsabilização na atenção básica.",
+        "tag": "Responsabilização na APS",
+        "open": {
+          "p": "Por que orientar a paciente a procurar o pronto-socorro apenas se surgirem doenças estabelecidas falha na APS?",
+          "r": "Porque rompe a longitudinalidade e nega o papel da equipe de acolher sofrimentos inespecíficos e coordenar o cuidado contínuo.",
+          "chaves": [
+            "longitudinalidade",
+            "acolher",
+            "coordenar"
+          ]
+        }
+      }
+    ],
+    "6b3f0bd7": [
+      {
+        "t": "Define acolhimento como dispositivo relacional que integra demanda espontânea e programada, reconhecendo necessidades singulares.",
+        "tag": "Acolhimento como dispositivo",
+        "open": {
+          "p": "Como o acolhimento atua na organização do cuidado na Unidade Básica de Saúde?",
+          "r": "Como dispositivo relacional que articula demanda espontânea e programada, escuta necessidades singulares e fortalece o vínculo.",
+          "chaves": [
+            "dispositivo relacional",
+            "demanda espontânea",
+            "vínculo"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia acolhimento de triagem administrativa restrita à recepção ou de aplicação isolada de tecnologias duras.",
+        "tag": "Acolhimento × Triagem",
+        "open": {
+          "p": "Por que reduzir o acolhimento a uma triagem na recepção contradiz a política de humanização no SUS?",
+          "r": "Porque acolher é uma tecnologia leve e postura ética de toda a equipe em qualquer momento do atendimento, não barreira administrativa.",
+          "chaves": [
+            "tecnologia leve",
+            "toda a equipe",
+            "postura ética"
+          ]
+        }
+      }
+    ],
+    "a2610157": [
+      {
+        "t": "Reconhece que transformar o cuidado na APS exige prevalência das tecnologias leves (escuta, acolhimento e plano singularizado).",
+        "tag": "Prevalência das tecnologias leves",
+        "open": {
+          "p": "Que tipo de tecnologia deve prevalecer no manejo de um idoso com queixas vagas e solidão sem resposta ao ajuste de medicação?",
+          "r": "As tecnologias leves, centradas em escuta qualificada, acolhimento da subjetividade e pactuação de um plano terapêutico singularizado.",
+          "chaves": [
+            "tecnologias leves",
+            "subjetividade",
+            "singularizado"
+          ]
+        }
+      },
+      {
+        "t": "Distingue tecnologias leves (relações) de leve-duras (saberes estruturados) e duras (equipamentos e exames diagnósticos).",
+        "tag": "Tipologia das tecnologias",
+        "open": {
+          "p": "Como Merhy classifica as tecnologias em saúde em duras, leve-duras e leves?",
+          "r": "Duras são equipamentos e estruturas; leve-duras são saberes estruturados da clínica; leves são produzidas na relação, como escuta e vínculo.",
+          "chaves": [
+            "equipamentos",
+            "saberes estruturados",
+            "relação"
+          ]
+        }
+      }
+    ],
+    "38d5bfe0": [
+      {
+        "t": "Identifica o reducionismo biomédico quando o médico exige alterações laboratoriais objetivas e ignora o contexto socioemocional.",
+        "tag": "Reducionismo biomédico",
+        "open": {
+          "p": "Que falha assistencial ocorre quando o médico prescreve analgésico e pede retorno apenas se houver doença física objetiva?",
+          "r": "Reducionismo biomédico, que trata o usuário como corpo-máquina e desconsidera determinantes socioemocionais do sofrimento.",
+          "chaves": [
+            "reducionismo biomédico",
+            "socioemocionais",
+            "sofrimento"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia a integralidade como traço da boa medicina dos sentidos voltados à organização dos serviços e a políticas governamentais.",
+        "tag": "Sentidos da integralidade",
+        "open": {
+          "p": "Qual dos três sentidos da integralidade é violado quando o profissional silencia as demandas psicossociais na consulta?",
+          "r": "O primeiro sentido, da integralidade como traço da boa medicina, que exige olhar além do sistema biológico e validar o usuário como interlocutor.",
+          "chaves": [
+            "boa medicina",
+            "além do biológico",
+            "interlocutor"
+          ]
+        }
+      }
+    ],
+    "5a7b717d": [
+      {
+        "t": "Sabe que o acolhimento humanizado reorganiza os processos de trabalho desde a entrada para garantir vínculo e responsabilização.",
+        "tag": "Reorganização pelo acolhimento",
+        "open": {
+          "p": "Como a incorporação do acolhimento humanizado impacta o processo de trabalho na UBS diante de demandas sem agendamento?",
+          "r": "Reconhece a legítima necessidade de saúde do usuário desde a chegada e reorganiza o fluxo para construir vínculo e corresponsabilidade.",
+          "chaves": [
+            "legítima necessidade",
+            "processos de trabalho",
+            "responsabilização"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia a função reordenadora do acolhimento de conceitos distintos como integralidade sistêmica ou diretrizes curriculares.",
+        "tag": "Acolhimento × Integralidade",
+        "open": {
+          "p": "O que distingue o foco específico do acolhimento em relação ao conceito mais amplo de integralidade do sistema?",
+          "r": "O acolhimento atua diretamente como dispositivo relacional no encontro e no fluxo da unidade, enquanto a integralidade abrange toda a rede.",
+          "chaves": [
+            "dispositivo relacional",
+            "fluxo",
+            "rede"
+          ]
+        }
+      }
+    ],
+    "8b93410f": [
+      {
+        "t": "Reconhece delirium misto pelo início agudo, desatenção, flutuação da consciência e alternância entre agitação e hipoatividade.",
+        "tag": "Diagnóstico de delirium misto",
+        "open": {
+          "p": "Quais características clínicas definem o delirium misto em um idoso internado com infecção aguda?",
+          "r": "Início agudo, déficit de atenção, flutuação do nível de consciência ao longo do dia e alternância entre agitação e hipoatividade.",
+          "chaves": [
+            "início agudo",
+            "flutuação",
+            "agitação e hipoatividade"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia delirium desencadeado por fator precipitante (pneumonia) da evolução gradual da demência de Alzheimer e da depressão.",
+        "tag": "Delirium × Demência",
+        "open": {
+          "p": "Como diferenciar delirium da progressão habitual da demência de Alzheimer em um idoso com pneumonia?",
+          "r": "O delirium instala-se de forma aguda e flutuante devido a um precipitante clínico, enquanto a demência evolui de modo lento e progressivo.",
+          "chaves": [
+            "aguda",
+            "flutuante",
+            "progressão gradual"
+          ]
+        }
+      }
     ]
   }
 }

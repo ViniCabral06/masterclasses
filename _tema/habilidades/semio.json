@@ -3416,6 +3416,622 @@
           ]
         }
       }
+    ],
+    "26fd1249": [
+      {
+        "t": "Associa a manobra de Rivero-Carvallo à inspiração profunda que eleva o retorno venoso e intensifica sopros direitos como a IT.",
+        "tag": "Manobra de Rivero-Carvallo",
+        "open": {
+          "p": "Como a manobra de Rivero-Carvallo modifica o sopro da insuficiência tricúspide e por que isso ocorre?",
+          "r": "A inspiração forçada aumenta o retorno venoso sistêmico ao coração direito, elevando o fluxo pela valva tricúspide e intensificando o sopro sistólico.",
+          "chaves": [
+            "inspiração",
+            "retorno venoso",
+            "insuficiência tricúspide"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia Rivero-Carvallo da manobra de Valsalva, que reduz o retorno venoso e atenua a maioria dos sopros cardíacos.",
+        "tag": "Rivero-Carvallo vs Valsalva",
+        "open": {
+          "p": "Qual é o efeito da manobra de Valsalva sobre o retorno venoso e a maioria dos sopros cardíacos?",
+          "r": "A manobra de Valsalva diminui o retorno venoso sistêmico e, por isso, reduz a intensidade da maioria dos sopros cardíacos.",
+          "chaves": [
+            "Valsalva",
+            "retorno venoso",
+            "reduz"
+          ]
+        }
+      }
+    ],
+    "5075d640": [
+      {
+        "t": "Reconhece que o som broncovesicular é um som respiratório normal à ausculta pulmonar em regiões específicas do tórax.",
+        "tag": "Som broncovesicular",
+        "open": {
+          "p": "O som broncovesicular à ausculta pulmonar é considerado normal ou patológico em um paciente hígido?",
+          "r": "É um som respiratório normal quando auscultado em sítios torácicos específicos, como região paraesternal superior e interescapular.",
+          "chaves": [
+            "broncovesicular",
+            "normal",
+            "ausculta"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia achados de ausculta pulmonar dos sons de percussão torácica (maciço, submaciço e timpânico).",
+        "tag": "Ausculta vs percussão",
+        "open": {
+          "p": "A qual etapa do exame físico torácico pertencem os sons maciço, submaciço e timpânico?",
+          "r": "Pertencem à percussão torácica, e não à ausculta pulmonar.",
+          "chaves": [
+            "percussão",
+            "maciço",
+            "timpânico"
+          ]
+        }
+      }
+    ],
+    "25ece198": [
+      {
+        "t": "Diferencia frequência cardíaca (FC, em bpm) de frequência de pulso (FP, em ppm) conforme o sítio de aferição.",
+        "tag": "FC versus FP",
+        "open": {
+          "p": "Qual é a diferença de unidade e sítio de aferição entre frequência cardíaca (FC) e frequência de pulso (FP)?",
+          "r": "A FC é aferida na ausculta cardíaca ou palpação do ictus em bpm; a FP é aferida na palpação do pulso arterial em ppm.",
+          "chaves": [
+            "bpm",
+            "ppm",
+            "pulso"
+          ]
+        }
+      },
+      {
+        "t": "Aplica a nomenclatura bradisfigmia para pulso abaixo de 60 ppm, reservando bradicardia para a ausculta ou palpação do ictus.",
+        "tag": "Bradisfigmia vs bradicardia",
+        "open": {
+          "p": "Por que é incorreto chamar de bradicardia uma frequência de pulso de 50 ppm obtida na palpação arterial?",
+          "r": "Porque o dado foi aferido no pulso arterial (ppm), devendo ser denominado bradisfigmia, e não bradicardia.",
+          "chaves": [
+            "bradisfigmia",
+            "pulso",
+            "ppm"
+          ]
+        }
+      }
+    ],
+    "222690bb": [
+      {
+        "t": "Associa B4 a sobrecargas pressóricas com hipertrofia ventricular, como na estenose aórtica, formando o galope atrial.",
+        "tag": "Fisiopatologia da B4",
+        "open": {
+          "p": "A que tipo de sobrecarga ventricular a quarta bulha (B4) se relaciona e como é chamado seu ritmo de galope?",
+          "r": "Relaciona-se a sobrecargas pressóricas com rigidez ou hipertrofia ventricular (como na estenose aórtica), formando o galope atrial.",
+          "chaves": [
+            "pressórica",
+            "galope atrial",
+            "estenose aórtica"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que B4 depende da sístole atrial e some na fibrilação atrial, ao contrário de B3 (galope ventricular volumétrico).",
+        "tag": "B4 e fibrilação atrial",
+        "open": {
+          "p": "O que acontece com a quarta bulha (B4) quando o paciente entra em fibrilação atrial e por quê?",
+          "r": "A B4 desaparece porque depende fisiopatologicamente da contração (sístole) atrial efetiva, que é perdida na fibrilação atrial.",
+          "chaves": [
+            "desaparece",
+            "sístole atrial",
+            "fibrilação atrial"
+          ]
+        }
+      }
+    ],
+    "fa6a0a26": [
+      {
+        "t": "Define platipneia como a dispneia que se intensifica na posição ortostática e melhora ao assumir o decúbito.",
+        "tag": "Platipneia",
+        "open": {
+          "p": "Qual termo médico descreve a dispneia que piora em pé e melhora quando o paciente se deita?",
+          "r": "Platipneia, caracterizada por piora na posição ortostática e alívio parcial em decúbito.",
+          "chaves": [
+            "platipneia",
+            "ortostática",
+            "decúbito"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia platipneia de ortopneia (piora em decúbito) e de trepopneia (varia conforme o decúbito lateral).",
+        "tag": "Tipos de dispneia postural",
+        "open": {
+          "p": "Como diferenciar ortopneia e trepopneia da platipneia quanto à posição do paciente?",
+          "r": "Na ortopneia a dispneia piora deitado e melhora sentado ou em pé; na trepopneia varia conforme um decúbito lateral específico.",
+          "chaves": [
+            "ortopneia",
+            "trepopneia",
+            "decúbito lateral"
+          ]
+        }
+      }
+    ],
+    "2112d892": [
+      {
+        "t": "Localiza a terceira bulha (B3) no início da diástole (protodiástole), durante a fase de enchimento ventricular rápido.",
+        "tag": "Localização da B3",
+        "open": {
+          "p": "Em qual fase do ciclo cardíaco a terceira bulha (B3) é auscultada?",
+          "r": "Na protodiástole (início da diástole), durante a fase de enchimento ventricular rápido.",
+          "chaves": [
+            "diástole",
+            "protodiástole",
+            "enchimento"
+          ]
+        }
+      },
+      {
+        "t": "Associa B3 patológica a sobrecarga volumétrica ventricular, mantendo posição fixa na protodiástole e nunca na sístole.",
+        "tag": "B3 e sobrecarga volumétrica",
+        "open": {
+          "p": "A qual tipo de sobrecarga cardíaca a B3 se relaciona e ela pode ocorrer na sístole?",
+          "r": "Relaciona-se a sobrecarga volumétrica ventricular e tem posição fixa na protodiástole, nunca ocorrendo na sístole.",
+          "chaves": [
+            "volumétrica",
+            "protodiástole",
+            "nunca"
+          ]
+        }
+      }
+    ],
+    "9562685d": [
+      {
+        "t": "Aplica o termo bradisfigmia ao registrar pulso de 55 ppm, evitando chamar de bradicardia uma medida obtida na artéria periférica.",
+        "tag": "Registro de bradisfigmia",
+        "open": {
+          "p": "Em um prontuário com FP de 55 ppm, qual termo semiológico deve ser usado em vez de bradicardia?",
+          "r": "Deve-se usar bradisfigmia, pois o valor refere-se à frequência de pulso aferida na palpação arterial, e não aos batimentos cardíacos.",
+          "chaves": [
+            "bradisfigmia",
+            "pulso",
+            "55 ppm"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a faixa normal de repouso é 60 a 100 (bpm ou ppm) e que o sufixo (-cardia ou -sfigmia) depende do local da aferição.",
+        "tag": "Normalidade de FC e FP",
+        "open": {
+          "p": "Qual é a faixa normal de repouso de FC e FP e o que define o uso dos sufixos -cardia ou -sfigmia?",
+          "r": "A faixa normal é de 60 a 100 (bpm ou ppm); o sufixo depende do local de aferição (coração para -cardia e pulso arterial para -sfigmia).",
+          "chaves": [
+            "60 a 100",
+            "local",
+            "sfigmia"
+          ]
+        }
+      }
+    ],
+    "8c8d843f": [
+      {
+        "t": "Associa o bloqueio de ramo direito (BRD) ao desdobramento de B1 pelo atraso no fechamento da valva tricúspide.",
+        "tag": "BRD e desdobramento de B1",
+        "open": {
+          "p": "Por que o bloqueio completo de ramo direito (BRD) pode causar desdobramento de B1?",
+          "r": "Porque retarda a ativação do ventrículo direito e atrasa o fechamento da valva tricúspide em relação à valva mitral.",
+          "chaves": [
+            "tricúspide",
+            "atraso",
+            "B1"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que o BRD gera desdobramento persistente e não fixo de B2 por atraso do componente pulmonar (P2).",
+        "tag": "BRD e desdobramento de B2",
+        "open": {
+          "p": "Que tipo de desdobramento de B2 é esperado no bloqueio de ramo direito e qual é o seu mecanismo?",
+          "r": "Desdobramento persistente e não fixo (variável com a respiração), causado pelo atraso no fechamento da valva pulmonar (P2).",
+          "chaves": [
+            "persistente",
+            "não fixo",
+            "P2"
+          ]
+        }
+      }
+    ],
+    "300b33c4": [
+      {
+        "t": "Associa tosse produtiva crônica, cianose facial e tórax em tonel ao fenótipo congesto azulado da DPOC (bronquite crônica).",
+        "tag": "Fenótipo congesto azulado",
+        "open": {
+          "p": "Quais achados clínicos caracterizam o fenótipo congesto azulado na DPOC?",
+          "r": "Tosse crônica produtiva e volumosa, cianose facial, dispneia progressiva e tórax em tonel, típicos do bronquítico crônico.",
+          "chaves": [
+            "congesto azulado",
+            "produtiva",
+            "cianose"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia o congesto azulado do soprador rosado, típico do enfisema pulmonar com dispneia intensa, emagrecimento e sem cianose.",
+        "tag": "Congesto azulado vs soprador rosado",
+        "open": {
+          "p": "Como o fenótipo soprador rosado se diferencia do congesto azulado na DPOC?",
+          "r": "O soprador rosado (enfisematoso) é magro, muito dispneico, com pouca tosse e sem cianose, ao contrário do congesto azulado.",
+          "chaves": [
+            "soprador rosado",
+            "enfisema",
+            "sem cianose"
+          ]
+        }
+      }
+    ],
+    "39162028": [
+      {
+        "t": "Reconhece o aumento do pico de fluxo expiratório (Peak Flow) como parâmetro objetivo de boa resposta na crise aguda de asma.",
+        "tag": "Peak Flow na crise asmática",
+        "open": {
+          "p": "Qual parâmetro objetivo demonstra boa resposta ao tratamento inalatório inicial na crise aguda de asma?",
+          "r": "O aumento percentual do pico de fluxo expiratório (medido pelo Peak Flow) em relação ao valor da admissão.",
+          "chaves": [
+            "Peak Flow",
+            "pico de fluxo",
+            "aumento"
+          ]
+        }
+      },
+      {
+        "t": "Identifica silêncio respiratório e pulso paradoxal (>15 mmHg) na crise asmática como sinais de gravidade, não de melhora.",
+        "tag": "Sinais de gravidade na asma",
+        "open": {
+          "p": "O desaparecimento de sibilos com silêncio respiratório na crise asmática indica melhora? Por quê?",
+          "r": "Não; indica gravidade extrema por obstrução severa com fluxo de ar mínimo, assim como pulso paradoxal maior que 15 mmHg.",
+          "chaves": [
+            "gravidade",
+            "fluxo",
+            "silêncio"
+          ]
+        }
+      }
+    ],
+    "5c375e19": [
+      {
+        "t": "Reconhece a clínica típica da asma: tosse crônica com piora noturna e exacerbações súbitas de dispneia com sibilância.",
+        "tag": "Quadro clínico da asma",
+        "open": {
+          "p": "Quais características clínicas de tosse e dispneia são típicas da asma?",
+          "r": "Tosse crônica exacerbada à noite ou madrugada e crises de instalação aguda com dispneia e autopercepção de chiado torácico.",
+          "chaves": [
+            "noturna",
+            "aguda",
+            "chiado"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia asma de DPOC pelo curso: crises agudas impedem adaptação na asma, enquanto a DPOC tem obstrução lenta e progressiva.",
+        "tag": "Asma versus DPOC",
+        "open": {
+          "p": "Por que pacientes com DPOC costumam demorar anos para procurar atendimento, diferentemente da asma?",
+          "r": "Porque na DPOC a obstrução progride lentamente permitindo adaptação gradual, enquanto na asma as crises são súbitas e levam à busca imediata.",
+          "chaves": [
+            "DPOC",
+            "lenta",
+            "adaptação"
+          ]
+        }
+      }
+    ],
+    "b677e21c": [
+      {
+        "t": "Associa o desdobramento fixo e persistente de B2 à comunicação interatrial (CIA), sem variação entre inspiração e expiração.",
+        "tag": "Desdobramento fixo de B2",
+        "open": {
+          "p": "Qual cardiopatia é classicamente associada ao desdobramento fixo e persistente da segunda bulha (B2)?",
+          "r": "A comunicação interatrial (CIA), especialmente do tipo ostium secundum, na qual o desdobramento não varia com a respiração.",
+          "chaves": [
+            "comunicação interatrial",
+            "CIA",
+            "fixo"
+          ]
+        }
+      },
+      {
+        "t": "Explica o desdobramento fixo na CIA pelo shunt esquerda-direita que sobrecarrega o VD e atrasa constantemente o fechamento de P2.",
+        "tag": "Mecanismo de B2 na CIA",
+        "open": {
+          "p": "Qual mecanismo hemodinâmico explica o atraso constante de P2 na comunicação interatrial?",
+          "r": "O shunt esquerda-direita aumenta cronicamente o volume no ventrículo direito e na artéria pulmonar, atrasando o fechamento de P2 em todas as fases respiratórias.",
+          "chaves": [
+            "shunt",
+            "ventrículo direito",
+            "P2"
+          ]
+        }
+      }
+    ],
+    "20ed9dce": [
+      {
+        "t": "Associa a cianose central à hipoxemia arterial, razão pela qual tende a melhorar com oferta de oxigênio suplementar.",
+        "tag": "Cianose central",
+        "open": {
+          "p": "Qual tipo de cianose tende a melhorar com oxigênio suplementar e qual é o seu mecanismo?",
+          "r": "A cianose central, pois decorre de hipoxemia arterial (déficit ventilatório ou circulatório) com baixa saturação de O2.",
+          "chaves": [
+            "central",
+            "hipoxemia",
+            "oxigênio"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia cianose central da periférica, que decorre de estase venosa ou vasoconstrição e não responde ao O2 suplementar.",
+        "tag": "Cianose central vs periférica",
+        "open": {
+          "p": "Por que a cianose periférica não costuma melhorar com oxigênio suplementar e o que a alivia?",
+          "r": "Porque a saturação arterial é normal e o problema é estase ou maior extração periférica de O2; melhora com aquecimento e elevação do membro.",
+          "chaves": [
+            "periférica",
+            "estase",
+            "aquecimento"
+          ]
+        }
+      }
+    ],
+    "5338048a": [
+      {
+        "t": "Define equivalente anginoso como manifestação de isquemia miocárdica sem dor precordial típica, comum em idosos e diabéticos.",
+        "tag": "Equivalente anginoso",
+        "open": {
+          "p": "O que significa equivalente anginoso e em quais grupos de pacientes ele é mais frequente?",
+          "r": "São sinais ou sintomas de isquemia miocárdica que ocorrem sem precordialgia típica, sendo mais frequentes em idosos e diabéticos.",
+          "chaves": [
+            "isquemia",
+            "sem precordialgia",
+            "idosos"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia equivalente anginoso de causas não cardíacas de dor torácica (como DRGE), citando dispneia súbita ou dispepsia.",
+        "tag": "Exemplos de equivalente anginoso",
+        "open": {
+          "p": "Cite exemplos de equivalentes anginosos e explique por que DRGE não se enquadra nesse conceito.",
+          "r": "Exemplos são taquipneia ou dispneia súbita e dispepsia de origem isquêmica; DRGE é causa não cardíaca de dor torácica (diagnóstico diferencial).",
+          "chaves": [
+            "dispneia",
+            "dispepsia",
+            "diferencial"
+          ]
+        }
+      }
+    ],
+    "5e734a5f": [
+      {
+        "t": "Associa o derrame pleural à redução da expansibilidade torácica e do frêmito toracovocal (FTV) no hemitórax acometido.",
+        "tag": "Palpação no derrame pleural",
+        "open": {
+          "p": "Quais achados são esperados na palpação torácica (expansibilidade e FTV) no lado de um derrame pleural volumoso?",
+          "r": "Redução da expansibilidade torácica e diminuição ou abolição do frêmito toracovocal no hemitórax acometido.",
+          "chaves": [
+            "expansibilidade",
+            "FTV",
+            "diminuído"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece percussão maciça ou submaciça e murmúrio vesicular diminuído ou abolido pelo isolamento acústico do líquido pleural.",
+        "tag": "Percussão e ausculta no derrame",
+        "open": {
+          "p": "O que se encontra na percussão e na ausculta pulmonar sobre um derrame pleural volumoso?",
+          "r": "Percussão submaciça ou maciça e sons respiratórios diminuídos ou abolidos, pois o líquido atua como barreira acústica.",
+          "chaves": [
+            "maciça",
+            "submaciça",
+            "abolidos"
+          ]
+        }
+      }
+    ],
+    "285a1781": [
+      {
+        "t": "Identifica sinais de alarme para síncope cardíaca: ausência de pródromos, trauma sem defesa e cardiopatia prévia conhecida.",
+        "tag": "Alarme em síncope cardíaca",
+        "open": {
+          "p": "Quais achados na anamnese e exame físico sugerem etiologia cardíaca em um episódio de síncope?",
+          "r": "Ausência de pródromos ou gatilhos, lesões traumáticas faciais ou ósseas por falta de defesa e história de cardiopatia estrutural.",
+          "chaves": [
+            "pródromos",
+            "trauma",
+            "cardiopatia"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia síncope cardíaca da vasovagal, associando ortostatismo prolongado em jovem hígido à etiologia vasovagal.",
+        "tag": "Síncope cardíaca vs vasovagal",
+        "open": {
+          "p": "Qual etiologia de síncope é sugerida por ortostatismo prolongado em indivíduo jovem e saudável?",
+          "r": "Etiologia vasovagal (neuromediada), que tipicamente apresenta gatilhos e pródromos, diferindo da síncope cardíaca.",
+          "chaves": [
+            "vasovagal",
+            "ortostatismo",
+            "jovem"
+          ]
+        }
+      }
+    ],
+    "47b94da0": [
+      {
+        "t": "Sabe que bradicardia refere-se apenas à frequência cardíaca (bpm), devendo-se usar bradisfigmia para pulso abaixo de 60 ppm.",
+        "tag": "Uso correto de bradisfigmia",
+        "open": {
+          "p": "Quando se deve utilizar o termo bradisfigmia em vez de bradicardia?",
+          "r": "Sempre que a frequência abaixo de 60 for aferida pela palpação do pulso arterial (ppm), e não pela ausculta cardíaca ou palpação do ictus (bpm).",
+          "chaves": [
+            "bradisfigmia",
+            "60 ppm",
+            "pulso"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que pulso arterial e batimento cardíaco são fenômenos físicos distintos, podendo divergir em arritmias com déficit de pulso.",
+        "tag": "Pulso vs batimento cardíaco",
+        "open": {
+          "p": "Por que a distinção entre frequência cardíaca e frequência de pulso tem relevância clínica além da nomenclatura?",
+          "r": "Porque pulso arterial e batimento cardíaco são fenômenos físicos distintos que podem divergir quando há déficit de pulso (como na fibrilação atrial).",
+          "chaves": [
+            "fenômenos distintos",
+            "déficit de pulso",
+            "diver"
+          ]
+        }
+      }
+    ],
+    "bb50fd71": [
+      {
+        "t": "Reconhece que o desdobramento invertido (paradoxal) de B2 ocorre na expiração porque A2 fecha após P2.",
+        "tag": "Desdobramento invertido de B2",
+        "open": {
+          "p": "Em qual fase respiratória ocorre o desdobramento invertido (paradoxal) de B2 e qual é a ordem dos componentes?",
+          "r": "Ocorre na expiração, pois o componente aórtico (A2) está tão atrasado que fecha depois do pulmonar (P2); na inspiração P2 atrasa e se aproxima de A2.",
+          "chaves": [
+            "expiração",
+            "A2",
+            "P2"
+          ]
+        }
+      },
+      {
+        "t": "Associa o bloqueio de ramo esquerdo (BRE) ao desdobramento invertido de B2 pelo atraso elétrico na ativação do ventrículo esquerdo.",
+        "tag": "BRE e B2 invertida",
+        "open": {
+          "p": "Qual distúrbio de condução é causa clássica de desdobramento invertido de B2 e por quê?",
+          "r": "O bloqueio completo de ramo esquerdo (BRE), pois retarda a ativação do ventrículo esquerdo e atrasa o fechamento da valva aórtica (A2).",
+          "chaves": [
+            "BRE",
+            "ventrículo esquerdo",
+            "A2"
+          ]
+        }
+      }
+    ],
+    "1ce97f9": [
+      {
+        "t": "Explica o alívio da posição de cócoras no shunt direita-esquerda pelo aumento da resistência vascular periférica e da pressão esquerda.",
+        "tag": "Posição de cócoras no shunt D-E",
+        "open": {
+          "p": "Como a posição de cócoras traz alívio em pacientes com shunt direita-esquerda?",
+          "r": "Aumenta a resistência vascular periférica e as pressões no coração esquerdo, reduzindo a passagem de sangue venoso (pouco oxigenado) para a circulação arterial.",
+          "chaves": [
+            "resistência vascular",
+            "pressão",
+            "shunt"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia a posição de alívio do shunt D-E da doença arterial periférica (membro pendente) e da venosa (membro elevado).",
+        "tag": "Posições de alívio vascular",
+        "open": {
+          "p": "Qual posição costuma aliviar a dor na obstrução arterial periférica em contraste com a doença venosa periférica?",
+          "r": "Na obstrução arterial periférica o alívio ocorre com o membro pendente; na doença venosa periférica ocorre com a elevação do membro.",
+          "chaves": [
+            "pendente",
+            "elevação",
+            "arterial"
+          ]
+        }
+      }
+    ],
+    "774cbad8": [
+      {
+        "t": "Define exame clínico como a associação de anamnese e exame físico, sem incluir exames complementares como ECG ou sorologias.",
+        "tag": "Conceito de exame clínico",
+        "open": {
+          "p": "Quais etapas compõem a definição de exame clínico em um atestado ou prontuário médico?",
+          "r": "O exame clínico é composto exclusivamente pela anamnese e pelo exame físico, não pressupondo exames complementares.",
+          "chaves": [
+            "anamnese",
+            "exame físico",
+            "complementares"
+          ]
+        }
+      },
+      {
+        "t": "Aplica a interpretação literal de documentos médicos, inferindo apenas os procedimentos descritos na expressão 'ao exame clínico'.",
+        "tag": "Leitura de atestado médico",
+        "open": {
+          "p": "Se um atestado declara aptidão 'ao exame clínico', pode-se inferir que o paciente realizou ECG ou teste ergométrico?",
+          "r": "Não; pode-se inferir apenas que o médico se baseou na anamnese e no exame físico para emitir sua impressão.",
+          "chaves": [
+            "não",
+            "anamnese",
+            "exame físico"
+          ]
+        }
+      }
+    ],
+    "acef0ac2": [
+      {
+        "t": "Associa o pneumotórax a FTV diminuído e murmúrio vesicular abolido ou reduzido pelo isolamento acústico do ar pleural.",
+        "tag": "Palpação e ausculta no pneumotórax",
+        "open": {
+          "p": "Como ficam o frêmito toracovocal (FTV) e os sons respiratórios no hemitórax com pneumotórax e por quê?",
+          "r": "O FTV fica diminuído ou abolido e a ausculta fica diminuída ou abolida, porque o ar na cavidade pleural atua como isolante acústico.",
+          "chaves": [
+            "FTV diminuído",
+            "abolida",
+            "isolante"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece a percussão timpânica como o achado que diferencia pneumotórax de derrame pleural (percussão maciça ou submaciça).",
+        "tag": "Percussão no pneumotórax",
+        "open": {
+          "p": "Qual achado à percussão torácica diferencia o pneumotórax do derrame pleural?",
+          "r": "No pneumotórax a percussão é timpânica (ou hipertimpânica) pelo acúmulo de ar, enquanto no derrame pleural é maciça ou submaciça.",
+          "chaves": [
+            "timpânica",
+            "ar",
+            "maciça"
+          ]
+        }
+      }
+    ],
+    "d4596a74": [
+      {
+        "t": "Reconhece variações normais do ictus cordis conforme o biotipo (mais medial no longilíneo e mais lateral no brevilíneo).",
+        "tag": "Biotipo e ictus cordis",
+        "open": {
+          "p": "Como o biotipo longilíneo e o brevilíneo podem variar a posição normal do ictus cordis sem indicar doença?",
+          "r": "No longilíneo o ictus pode situar-se mais medial (até 2 cm à direita da LHC e 4º EIE); no brevilíneo, mais lateral (até 2 cm à esquerda da LHC e 5º EIE).",
+          "chaves": [
+            "longilíneo",
+            "brevilíneo",
+            "ictus"
+          ]
+        }
+      },
+      {
+        "t": "Associa o biotipo longilíneo em homens jovens a maior predisposição ao pneumotórax espontâneo e a variações no raio X de tórax.",
+        "tag": "Biotipo na clínica e imagem",
+        "open": {
+          "p": "A qual condição pulmonar jovens longilíneos têm maior predisposição e por que o biotipo importa na imagem torácica?",
+          "r": "Têm maior predisposição ao pneumotórax espontâneo; além disso, o biotipo altera a conformação anatômica e deve ser considerado na leitura do raio X de tórax.",
+          "chaves": [
+            "pneumotórax espontâneo",
+            "longilíneo",
+            "raio X"
+          ]
+        }
+      }
     ]
   }
 }

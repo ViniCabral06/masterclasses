@@ -4760,6 +4760,877 @@
           ]
         }
       }
+    ],
+    "4fd2a117": [
+      {
+        "t": "Sabe que idade avançada e longo tempo de tabagismo ou etilismo não eliminam o benefício clínico das intervenções preventivas na APS.",
+        "tag": "Prevenção em idosos",
+        "open": {
+          "p": "Por que um idoso que fuma há 45 anos e consome álcool ainda se beneficia de intervenções preventivas na UBS?",
+          "r": "Porque cessar ou reduzir exposições modificáveis reduz morbimortalidade e melhora qualidade de vida em qualquer idade.",
+          "chaves": [
+            "qualquer idade",
+            "exposições modificáveis",
+            "morbimortalidade"
+          ]
+        }
+      },
+      {
+        "t": "Integra a investigação de sintomas respiratórios à abordagem simultânea de múltiplos fatores de risco modificáveis (tabaco e álcool).",
+        "tag": "Avaliação global na APS",
+        "open": {
+          "p": "Diante de sintomas respiratórios em tabagista e etilista disposto a mudar hábitos, deve-se adiar a abordagem preventiva até o diagnóstico?",
+          "r": "Não; a APS deve investigar os sintomas e, ao mesmo tempo, incorporar o histórico de tabaco e álcool no plano preventivo global.",
+          "chaves": [
+            "não",
+            "simultânea",
+            "avaliação global"
+          ]
+        }
+      }
+    ],
+    "c40bca3d": [
+      {
+        "t": "Articula a abordagem integral das DCNT na APS combinando ações intersetoriais, identificação de risco e acompanhamento longitudinal.",
+        "tag": "Abordagem integral de DCNT",
+        "open": {
+          "p": "Quais componentes definem uma estratégia adequada de enfrentamento das DCNT na Atenção Primária à Saúde?",
+          "r": "Ações intersetoriais de promoção da saúde (alimentação e atividade física), estratificação de risco e acompanhamento longitudinal.",
+          "chaves": [
+            "intersetoriais",
+            "promoção",
+            "acompanhamento longitudinal"
+          ]
+        }
+      },
+      {
+        "t": "Rejeita reduzir o controle das DCNT a rastreamento indiscriminado, culpabilização individual ou foco exclusivo em especialistas.",
+        "tag": "Determinantes sociais das DCNT",
+        "open": {
+          "p": "Por que campanhas focadas apenas na responsabilidade individual são insuficientes para controlar HAS e diabetes em territórios vulneráveis?",
+          "r": "Porque ignoram determinantes sociais como renda, escolaridade e acesso a ambientes saudáveis, que exigem ações intersetoriais.",
+          "chaves": [
+            "determinantes sociais",
+            "intersetoriais",
+            "renda"
+          ]
+        }
+      }
+    ],
+    "96bf3774": [
+      {
+        "t": "Reconhece que o diagnóstico precoce e o controle adequado de HAS e dislipidemia previnem complicações graves das DCNT como AVC e IAM.",
+        "tag": "Prevenção de complicações",
+        "open": {
+          "p": "Qual é o papel do diagnóstico precoce e do controle de hipertensão e dislipidemia no enfrentamento das DCNT?",
+          "r": "Evitar a progressão para complicações graves e incapacitantes, como acidente vascular cerebral, infarto agudo do miocárdio e doença renal.",
+          "chaves": [
+            "AVC",
+            "infarto",
+            "complicações"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que as DCNT causam cerca de 70% das mortes no Brasil, ligam-se ao sedentarismo cardiovascular e exigem ação intersetorial.",
+        "tag": "Epidemiologia das DCNT",
+        "open": {
+          "p": "Qual é o peso aproximado das DCNT na mortalidade brasileira e por que seu controle ultrapassa o setor saúde?",
+          "r": "Respondem por cerca de 70% das mortes no país e dependem de políticas intersetoriais em educação, urbanismo e segurança alimentar.",
+          "chaves": [
+            "70%",
+            "intersetoriais",
+            "segurança alimentar"
+          ]
+        }
+      }
+    ],
+    "b351a6c1": [
+      {
+        "t": "Sabe que a atenção integral à violência sexual (acolhimento, profilaxias, notificação e seguimento) não exige boletim de ocorrência.",
+        "tag": "Dispensa de BO na violência",
+        "open": {
+          "p": "É necessário apresentar boletim de ocorrência para receber acolhimento e profilaxias no SUS após violência sexual?",
+          "r": "Não; não há previsão legal que exija boletim de ocorrência para iniciar o atendimento clínico, profilático, psicossocial e a notificação.",
+          "chaves": [
+            "não",
+            "boletim de ocorrência",
+            "profilaxias"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que, com 48 horas após violência sexual, ainda há janela oportuna para profilaxias (até 72 horas) e seguimento integral.",
+        "tag": "Janela de profilaxia",
+        "open": {
+          "p": "Uma mulher atendida 48 horas após violência sexual ainda tem indicação de profilaxias ou deve ir apenas à psicologia?",
+          "r": "Ainda está dentro da janela oportuna (até 72 horas) para profilaxia de IST, HIV, hepatite B e contracepção de emergência, além do seguimento.",
+          "chaves": [
+            "72 horas",
+            "profilaxia",
+            "contracepção de emergência"
+          ]
+        }
+      }
+    ],
+    "e20f116a": [
+      {
+        "t": "Aplica o fluxo legal na violência infantil: realizar o cuidado, notificar à vigilância (SINAN) e comunicar ao Conselho Tutelar ou MP.",
+        "tag": "Violência infantil e ECA",
+        "open": {
+          "p": "Qual é a conduta obrigatória do médico diante de suspeita de violência física contra uma criança de 9 anos na UBS?",
+          "r": "Realizar o cuidado clínico, notificar a violência à vigilância em saúde e comunicar o caso ao Conselho Tutelar ou ao Ministério Público.",
+          "chaves": [
+            "notificar",
+            "Conselho Tutelar",
+            "Ministério Público"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia notificação (vigilância em saúde) de comunicação (órgãos de proteção), sabendo que a suspeita basta sem aval dos pais.",
+        "tag": "Notificação × Comunicação",
+        "open": {
+          "p": "O médico precisa confirmar as agressões ou pedir autorização da mãe antes de notificar e comunicar suspeita de violência infantil?",
+          "r": "Não; a suspeita já torna compulsórias a notificação ao SINAN e a comunicação ao Conselho Tutelar/MP, independentemente de aval familiar.",
+          "chaves": [
+            "suspeita",
+            "compulsórias",
+            "sem autorização"
+          ]
+        }
+      }
+    ],
+    "31b98242": [
+      {
+        "t": "Diferencia frequência de padrão de consumo de álcool, sabendo que dias sem beber não excluem beber pesado episódico (binge) nem danos.",
+        "tag": "Padrão × Frequência de álcool",
+        "open": {
+          "p": "Permanecer vários dias da semana sem ingerir álcool exclui um padrão de consumo de risco ou prejudicial?",
+          "r": "Não; episódios concentrados de alta ingestão em poucas horas (binge) já caracterizam padrão de risco associado a danos agudos e agressividade.",
+          "chaves": [
+            "não",
+            "binge",
+            "padrão de risco"
+          ]
+        }
+      },
+      {
+        "t": "Evita diagnosticar dependência por episódio isolado ou recomendar troca de destilados por fermentados, pois o risco vem do etanol.",
+        "tag": "Avaliação do uso de álcool",
+        "open": {
+          "p": "Por que trocar bebidas destiladas por fermentadas não resolve o risco do consumo episódico excessivo de álcool?",
+          "r": "Porque o agente tóxico é o etanol em si; o risco depende da quantidade e do padrão de consumo, não do tipo de bebida.",
+          "chaves": [
+            "etanol",
+            "quantidade",
+            "padrão"
+          ]
+        }
+      }
+    ],
+    "d003a533": [
+      {
+        "t": "Reconhece violência psicológica em humilhações, ameaças e controle de relações que causam medo e insônia, mesmo sem agressão física.",
+        "tag": "Violência psicológica",
+        "open": {
+          "p": "Humilhações, ameaças de retirar os filhos e controle social sem lesão corporal configuram qual natureza de violência?",
+          "r": "Violência psicológica, pois produz sofrimento emocional, medo e restrição da autonomia independentemente de agressão física.",
+          "chaves": [
+            "violência psicológica",
+            "sofrimento emocional",
+            "sem agressão física"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia violência psicológica de negligência e violência sexual na classificação das naturezas da violência interpessoal.",
+        "tag": "Natureza da violência",
+        "open": {
+          "p": "Por que o controle coercitivo do parceiro sobre a mulher não se classifica como negligência nem exige lesão física para ser violência?",
+          "r": "Porque negligência refere-se à omissão de cuidados básicos, enquanto ameaças e humilhações ativas caracterizam violência psicológica.",
+          "chaves": [
+            "omissão",
+            "ameaças",
+            "psicológica"
+          ]
+        }
+      }
+    ],
+    "c10ee5da": [
+      {
+        "t": "Associa a prevenção contra aranha-marrom (Loxosceles) à redução de entulhos e à inspeção prévia de roupas e calçados armazenados.",
+        "tag": "Prevenção de loxoscelismo",
+        "open": {
+          "p": "Quais medidas preventivas são prioritárias contra acidentes pela aranha-marrom (Loxosceles) no ambiente domiciliar?",
+          "r": "Reduzir entulhos e materiais acumulados e verificar ou sacudir roupas e calçados guardados antes de vesti-los.",
+          "chaves": [
+            "entulhos",
+            "roupas",
+            "calçados"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a aranha-marrom é adaptada ao intradomicílio e costuma picar de forma defensiva quando comprimida contra o corpo.",
+        "tag": "Mecanismo do loxoscelismo",
+        "open": {
+          "p": "Como ocorrem habitualmente os acidentes domiciliares pela aranha-marrom (Loxosceles)?",
+          "r": "Ela se abriga em locais escuros como roupas e calçados guardados e pica quando é comprimida contra a pele ao vesti-los.",
+          "chaves": [
+            "comprimida",
+            "roupas",
+            "intradomicílio"
+          ]
+        }
+      }
+    ],
+    "7a3e223d": [
+      {
+        "t": "Associa alta dependência (Fagerström 8) à terapia cognitivo-comportamental somada a TRN combinada (liberação lenta e rápida).",
+        "tag": "Tratamento de alta dependência",
+        "open": {
+          "p": "Qual é a estratégia terapêutica preferencial para tabagista motivada com Fagerström 8 e recaídas por abstinência intensa?",
+          "r": "Abordagem cognitivo-comportamental estruturada associada à TRN combinada: adesivo (liberação lenta) mais goma ou pastilha (liberação rápida).",
+          "chaves": [
+            "cognitivo-comportamental",
+            "TRN combinada",
+            "adesivo"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que cigarros eletrônicos não são redução de danos no SUS e que o fármaco antitabaco não dispensa apoio comportamental.",
+        "tag": "Contraindicações na cessação",
+        "open": {
+          "p": "Os dispositivos eletrônicos para fumar (cigarros eletrônicos) são recomendados pelo SUS como redução de danos na cessação?",
+          "r": "Não; o SUS não reconhece DEFs para cessação ou redução de danos, recomendando abordagem cognitivo-comportamental e fármacos validados.",
+          "chaves": [
+            "não",
+            "dispositivos eletrônicos",
+            "fármacos validados"
+          ]
+        }
+      }
+    ],
+    "a8ec620c": [
+      {
+        "t": "Aplica critérios da USPSTF (2021) para TC de baixa dose anual no câncer de pulmão: 50–80 anos, ≥20 maços-ano e cessação <15 anos.",
+        "tag": "Critérios USPSTF pulmão",
+        "open": {
+          "p": "Quais são os critérios da USPSTF (2021) que tornam uma ex-tabagista elegível ao rastreamento de câncer de pulmão?",
+          "r": "Idade entre 50 e 80 anos, carga tabágica de pelo menos 20 maços-ano e tabagismo atual ou cessação há menos de 15 anos, com TC de baixa dose anual.",
+          "chaves": [
+            "50 e 80 anos",
+            "20 maços-ano",
+            "15 anos",
+            "TC de baixa dose"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que o rastreamento pulmonar exige decisão compartilhada sobre falsos-positivos e sobrediagnóstico, descartando raio X.",
+        "tag": "Decisão compartilhada em TC",
+        "open": {
+          "p": "Por que radiografia de tórax com citologia de escarro não substitui a TC de baixa dose, e o que deve ser discutido antes de rastrear?",
+          "r": "Radiografia e citologia não reduzem mortalidade; antes da TC anual deve-se pactuar decisão compartilhada sobre falsos-positivos, radiação e sobrediagnóstico.",
+          "chaves": [
+            "não reduzem mortalidade",
+            "decisão compartilhada",
+            "sobrediagnóstico"
+          ]
+        }
+      }
+    ],
+    "fd88a207": [
+      {
+        "t": "Aplica a entrevista motivacional em tabagista ambivalente explorando barreiras e mantendo seguimento longitudinal sem impor cessação.",
+        "tag": "Entrevista motivacional",
+        "open": {
+          "p": "Qual é a conduta mais adequada diante de um tabagista que reconhece os riscos mas diz não estar pronto para parar agora?",
+          "r": "Fazer aconselhamento breve com entrevista motivacional, explorar ambivalências e barreiras, respeitar a autonomia e manter seguimento longitudinal.",
+          "chaves": [
+            "entrevista motivacional",
+            "ambivalências",
+            "autonomia"
+          ]
+        }
+      },
+      {
+        "t": "Evita impor data obrigatória ou condicionar o cuidado da HAS, assim como evitar abordar o tabaco por receio de excesso médico.",
+        "tag": "Autonomia e longitudinalidade",
+        "open": {
+          "p": "Por que não se deve prescrever fármaco com data obrigatória nem deixar de abordar o tabagismo nas consultas futuras?",
+          "r": "Impor decisões fere a autonomia e gera abandono do cuidado, enquanto silenciar sobre o tabaco desperdiça oportunidades do acompanhamento longitudinal.",
+          "chaves": [
+            "autonomia",
+            "abandono",
+            "longitudinal"
+          ]
+        }
+      }
+    ],
+    "b3a22b42": [
+      {
+        "t": "Sabe que a padronização por idade é obrigatória para comparar taxas de mortalidade entre municípios com estruturas etárias distintas.",
+        "tag": "Padronização por idade",
+        "open": {
+          "p": "Por que um município com taxa bruta de mortalidade maior pode apresentar melhor indicador após a padronização por idade?",
+          "r": "Porque a taxa bruta sofre confusão pela composição etária (mais idosos); a padronização por idade remove esse efeito para permitir comparação justa.",
+          "chaves": [
+            "composição etária",
+            "taxa bruta",
+            "padronização"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que indicadores agregados de cobertura e mortalidade padronizada não permitem atribuir relação causal direta às intervenções.",
+        "tag": "Limites de inferência causal",
+        "open": {
+          "p": "Uma menor mortalidade padronizada em município com maior cobertura da APS prova relação causal direta entre a cobertura e o desfecho?",
+          "r": "Não; dados ecológicos e observacionais agregados não bastam para estabelecer causalidade direta, pois outros fatores podem explicar a diferença.",
+          "chaves": [
+            "não",
+            "causalidade",
+            "outros fatores"
+          ]
+        }
+      }
+    ],
+    "96cda557": [
+      {
+        "t": "Reconhece que a prevenção de acidentes por animais peçonhentos deve ser regionalizada e direcionada conforme animal e grupo exposto.",
+        "tag": "Regionalização da prevenção",
+        "open": {
+          "p": "Por que não se deve aplicar a mesma ação educativa indistintamente a toda a população contra animais peçonhentos?",
+          "r": "Porque cada animal tem perfil epidemiológico, território, grupo mais atingido e gravidade distintos, exigindo ações regionalizadas e direcionadas.",
+          "chaves": [
+            "regionalizadas",
+            "perfil epidemiológico",
+            "grupos expostos"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que escorpionismo, ofidismo e araneísmo predominam em adultos, crianças lideram em abelhas/lagartas e a letalidade varia.",
+        "tag": "Perfil por animal e idade",
+        "open": {
+          "p": "Como varia o perfil de vítimas e de letalidade entre os principais acidentes por animais peçonhentos no Brasil?",
+          "r": "Escorpiões, serpentes e aranhas atingem mais homens em idade ativa; crianças predominam em abelhas e lagartas; ofidismo e abelhas têm maior letalidade.",
+          "chaves": [
+            "homens",
+            "crianças",
+            "letalidade"
+          ]
+        }
+      }
+    ],
+    "3d9e3471": [
+      {
+        "t": "Sabe que o teste molecular de DNA-HPV negativo em mulher de risco habitual permite intervalo de 5 anos na diretriz brasileira de 2025.",
+        "tag": "Intervalo do DNA-HPV",
+        "open": {
+          "p": "Qual é o intervalo recomendado após resultado negativo no teste molecular de DNA-HPV oncogênico em mulher de 35 anos de risco habitual?",
+          "r": "Repetir o teste molecular em cinco anos, mantendo a mulher no programa de rastreamento organizado.",
+          "chaves": [
+            "cinco anos",
+            "DNA-HPV",
+            "rastreamento"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que a vacinação prévia contra HPV não elimina totalmente o risco cervical e não dispensa o rastreamento periódico.",
+        "tag": "Vacinação × Rastreamento HPV",
+        "open": {
+          "p": "Uma mulher vacinada contra o HPV na adolescência pode ser dispensada do rastreamento do câncer do colo do útero?",
+          "r": "Não; a vacina não cobre todos os subtipos oncogênicos nem elimina integralmente o risco, mantendo-se a indicação de rastreamento.",
+          "chaves": [
+            "não",
+            "não elimina",
+            "rastreamento"
+          ]
+        }
+      }
+    ],
+    "2cabbcfa": [
+      {
+        "t": "Reconhece que maior sobrevida em 5 anos sem queda de mortalidade específica pode refletir viés de antecipação e sobrediagnóstico.",
+        "tag": "Lead-time e sobrediagnóstico",
+        "open": {
+          "p": "Como um programa de rastreamento pode elevar a sobrevida em 5 anos e a incidência de tumores iniciais sem reduzir a mortalidade?",
+          "r": "Pelo viés de antecipação diagnóstica (adianta o diagnóstico sem adiar o óbito) e pelo sobrediagnóstico de tumores indolentes.",
+          "chaves": [
+            "antecipação diagnóstica",
+            "lead-time",
+            "sobrediagnóstico"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a efetividade populacional do rastreamento deve ser avaliada pela mortalidade específica, casos avançados e danos associados.",
+        "tag": "Avaliação de rastreamento",
+        "open": {
+          "p": "Quais indicadores são necessários para julgar o benefício real de um programa de rastreamento oncológico?",
+          "r": "Redução da mortalidade específica padronizada por idade, redução de casos avançados e balanço frente aos danos do rastreamento.",
+          "chaves": [
+            "mortalidade específica",
+            "casos avançados",
+            "danos"
+          ]
+        }
+      }
+    ],
+    "b281ad96": [
+      {
+        "t": "Relaciona o aumento urbano de escorpiões e aranhas à sinantropia em áreas de expansão habitacional desordenada e com resíduos.",
+        "tag": "Sinantropia urbana",
+        "open": {
+          "p": "Por que escorpiões e aranhas aumentam em áreas urbanas com terrenos baldios e ocupação desordenada?",
+          "r": "Por apresentarem comportamento sinantrópico, adaptando-se ao ambiente urbano e periurbano onde encontram abrigo e alimento abundantes.",
+          "chaves": [
+            "sinantrópico",
+            "abrigo",
+            "alimento"
+          ]
+        }
+      },
+      {
+        "t": "Seleciona estratégia integrada de vigilância, educação em saúde e manejo ambiental para prevenir acidentes urbanos por peçonhentos.",
+        "tag": "Prevenção integrada urbana",
+        "open": {
+          "p": "Qual estratégia de equipe da ESF responde melhor ao aumento urbano de acidentes por escorpiões e aranhas?",
+          "r": "Ações integradas de vigilância epidemiológica, educação em saúde e intervenção sobre condições ambientais que oferecem abrigo e alimento.",
+          "chaves": [
+            "vigilância",
+            "educação em saúde",
+            "condições ambientais"
+          ]
+        }
+      }
+    ],
+    "9cc0f55b": [
+      {
+        "t": "Sabe que tentativa de suicídio exige notificação compulsória imediata em até 24 horas, mesmo contra o pedido de sigilo da paciente.",
+        "tag": "Notificação imediata suicídio",
+        "open": {
+          "p": "Qual é o prazo e a obrigatoriedade de notificação diante de uma tentativa de suicídio em adolescente de 16 anos na UBS?",
+          "r": "A notificação é compulsória e imediata, em até 24 horas após o atendimento, não dependendo de autorização da paciente nem de confirmação psiquiátrica.",
+          "chaves": [
+            "24 horas",
+            "compulsória",
+            "imediata"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que lesões autoprovocadas integram a vigilância das violências e exigem articulação rápida de cuidado e proteção.",
+        "tag": "Cuidado após tentativa",
+        "open": {
+          "p": "Por que a tentativa de suicídio exige notificação imediata em vez de apenas registro em prontuário?",
+          "r": "Porque integra a vigilância das violências e permite vincular rapidamente a adolescente à rede psicossocial e de proteção, reduzindo risco de recorrência.",
+          "chaves": [
+            "vigilância",
+            "rede psicossocial",
+            "recorrência"
+          ]
+        }
+      }
+    ],
+    "cff97cc3": [
+      {
+        "t": "Relaciona álcool e tabaco na adolescência à queda escolar e a conflitos comportamentais, justificando abordagem preventiva precoce.",
+        "tag": "Álcool e tabaco no adolescente",
+        "open": {
+          "p": "Por que o consumo de álcool nos fins de semana e início de tabagismo em adolescente com queda escolar não deve ser banalizado?",
+          "r": "Porque se associa a baixo rendimento escolar, impulsividade, conflitos sociais e maior risco de dependência na vida adulta, exigindo abordagem precoce.",
+          "chaves": [
+            "rendimento escolar",
+            "dependência",
+            "abordagem precoce"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a ausência de intoxicação aguda ou critérios de dependência não afasta danos nem justifica adiar a prevenção na adolescência.",
+        "tag": "Intervenção antes da dependência",
+        "open": {
+          "p": "A equipe da UBS deve aguardar critérios clínicos de dependência ou intoxicação para intervir no uso de álcool e tabaco em adolescentes?",
+          "r": "Não; a maior vulnerabilidade do cérebro em desenvolvimento e as repercussões já presentes justificam prevenção precoce imediata.",
+          "chaves": [
+            "não",
+            "vulnerabilidade",
+            "prevenção precoce"
+          ]
+        }
+      }
+    ],
+    "940d413c": [
+      {
+        "t": "Aplica o PNCT na APS oferecendo abordagem estruturada para cessação com terapia cognitivo-comportamental e avaliação medicamentosa.",
+        "tag": "PNCT na Atenção Primária",
+        "open": {
+          "p": "O que o SUS oferece na Atenção Primária a um adulto motivado a parar de fumar após duas tentativas prévias com recaída?",
+          "r": "Tratamento estruturado pelo Programa Nacional de Controle do Tabagismo, com abordagem cognitivo-comportamental e avaliação de farmacoterapia.",
+          "chaves": [
+            "cognitivo-comportamental",
+            "medicamentoso",
+            "PNCT"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que tentativas anteriores com recaída não caracterizam refratariedade nem impedem o tratamento estruturado na Atenção Primária.",
+        "tag": "Manejo de recaídas prévias",
+        "open": {
+          "p": "Duas recaídas anteriores no tabagismo indicam encaminhamento automático ao serviço especializado ou limitam a atuação da UBS?",
+          "r": "Não; recaídas são comuns no processo de cessação e o paciente motivado deve receber tratamento estruturado na própria Atenção Primária.",
+          "chaves": [
+            "não",
+            "Atenção Primária",
+            "estruturado"
+          ]
+        }
+      }
+    ],
+    "a5677d7d": [
+      {
+        "t": "Suspeita de isoimunização ABO diante de icterícia extensa já com 24 horas de vida em recém-nascido de mãe O Rh positivo na 1ª gestação.",
+        "tag": "Isoimunização ABO",
+        "open": {
+          "p": "Qual é o diagnóstico mais provável para um RN a termo com icterícia até fossa ilíaca às 24 horas de vida, filho de mãe O Rh+ primigesta?",
+          "r": "Isoimunização ABO, pois icterícia precoce (<24h) e extensa é patológica e a incompatibilidade ABO ocorre em mãe O inclusive na 1ª gestação.",
+          "chaves": [
+            "isoimunização ABO",
+            "24 horas",
+            "primeira gestação"
+          ]
+        }
+      },
+      {
+        "t": "Solicita bilirrubinas, Hb/Ht, tipagem e Coombs direto na icterícia precoce, afastando icterícia fisiológica e incompatibilidade Rh.",
+        "tag": "Investigação de icterícia",
+        "open": {
+          "p": "Quais exames devem ser solicitados na suspeita de doença hemolítica por incompatibilidade ABO e por que afastar isoimunização Rh?",
+          "r": "Dosagem de bilirrubinas, hemoglobina, hematócrito, tipagem sanguínea e Coombs direto; a isoimunização Rh é afastada porque a mãe é Rh positiva.",
+          "chaves": [
+            "bilirrubinas",
+            "Coombs direto",
+            "Rh positiva"
+          ]
+        }
+      }
+    ],
+    "dc1a7055": [
+      {
+        "t": "Relaciona a proliferação de escorpiões (Tityus) a lixo, terrenos baldios e imóveis antigos, priorizando controle ambiental e educação.",
+        "tag": "Controle ambiental de escorpiões",
+        "open": {
+          "p": "Qual é a orientação preventiva mais adequada para uma comunidade urbana com escorpiões, terrenos baldios e acúmulo de lixo?",
+          "r": "Intensificar medidas ambientais para eliminar abrigo e proliferação dos escorpiões, combinadas a ações educativas com os moradores.",
+          "chaves": [
+            "medidas ambientais",
+            "abrigo",
+            "ações educativas"
+          ]
+        }
+      },
+      {
+        "t": "Rejeita recomendar captura de escorpiões por moradores ou focar apenas no interior da casa ignorando o ambiente peridomiciliar.",
+        "tag": "Erros na prevenção escorpiônica",
+        "open": {
+          "p": "Por que não se deve orientar moradores a capturar escorpiões nem restringir a prevenção apenas ao interior das residências?",
+          "r": "Capturar o animal aumenta o risco de acidente, e a proliferação depende fortemente de lixo, entulho e terrenos baldios no peridomicílio.",
+          "chaves": [
+            "risco de acidente",
+            "peridomicílio",
+            "terrenos baldios"
+          ]
+        }
+      }
+    ],
+    "140dd64a": [
+      {
+        "t": "Articula a prevenção CV na ESF combinando seguimento de alto risco, busca ativa, medicamentos, educação e ações intersetoriais.",
+        "tag": "Estratégia CV na ESF",
+        "open": {
+          "p": "Qual conjunto de ações da ESF reduz de forma mais efetiva internações cardiovasculares em território com alta vulnerabilidade social?",
+          "r": "Acompanhamento dos pacientes de maior risco, busca ativa, acesso a medicamentos, educação em saúde e ações intersetoriais sobre alimentação e atividade física.",
+          "chaves": [
+            "maior risco",
+            "busca ativa",
+            "intersetoriais"
+          ]
+        }
+      },
+      {
+        "t": "Aplica Dahlgren e Whitehead reconhecendo que condições de vida e acesso pesam além dos comportamentos individuais na HAS e DM2.",
+        "tag": "Dahlgren e Whitehead",
+        "open": {
+          "p": "Como o modelo de determinantes sociais de Dahlgren e Whitehead orienta o enfrentamento da morbimortalidade cardiovascular na APS?",
+          "r": "Mostra que estilos de vida sofrem influência das condições socioeconômicas, ambientais e de acesso, exigindo ações clínicas e intersetoriais integradas.",
+          "chaves": [
+            "determinantes sociais",
+            "condições socioeconômicas",
+            "intersetoriais"
+          ]
+        }
+      }
+    ],
+    "fa630892": [
+      {
+        "t": "Reconhece o nexo causal consolidado entre exposição ocupacional ao amianto e mesotelioma pleural, caracterizado por longa latência.",
+        "tag": "Amianto e mesotelioma",
+        "open": {
+          "p": "O longo intervalo entre a exposição ocupacional ao amianto e o diagnóstico de mesotelioma pleural enfraquece o nexo causal?",
+          "r": "Não; neoplasias ocupacionais como o mesotelioma associado ao amianto possuem tipicamente longo período de latência e nexo causal consolidado.",
+          "chaves": [
+            "não",
+            "longa latência",
+            "nexo causal"
+          ]
+        }
+      },
+      {
+        "t": "Classifica a eliminação ou controle da exposição ao amianto como prevenção primária, diferenciando-a da radiografia periódica.",
+        "tag": "Prevenção primária ocupacional",
+        "open": {
+          "p": "Por que eliminar a exposição ao amianto é prevenção primária, enquanto a radiografia periódica não elimina o risco de mesotelioma?",
+          "r": "Eliminar o carcinógeno impede o início da doença (prevenção primária); exames periódicos apenas buscam detecção, sem impedir a exposição nem o tumor.",
+          "chaves": [
+            "prevenção primária",
+            "eliminar a exposição",
+            "carcinógeno"
+          ]
+        }
+      }
+    ],
+    "bdb4573f": [
+      {
+        "t": "Aplica a diretriz do Ministério da Saúde (set/2025) indicando mamografia bilateral bienal para mulheres assintomáticas de 50 a 74 anos.",
+        "tag": "Rastreamento de mama no SUS",
+        "open": {
+          "p": "Qual exame e periodicidade o SUS recomenda para rastreamento de câncer de mama em mulher assintomática de 56 anos de risco habitual?",
+          "r": "Mamografia bilateral de rastreamento a cada dois anos, indicada para a faixa prioritária de 50 a 74 anos conforme atualização de 2025.",
+          "chaves": [
+            "mamografia bilateral",
+            "dois anos",
+            "50 a 74 anos"
+          ]
+        }
+      },
+      {
+        "t": "Descarta ultrassonografia anual, exame clínico isolado ou mamografia semestral para rastreamento populacional do câncer de mama.",
+        "tag": "Métodos inadequados na mama",
+        "open": {
+          "p": "Por que ultrassonografia anual ou apenas exame clínico das mamas não substituem a mamografia bienal no rastreamento populacional?",
+          "r": "Porque apenas a mamografia bienal na faixa recomendada tem efetividade comprovada para rastreamento populacional de risco habitual sem excesso de danos.",
+          "chaves": [
+            "mamografia bienal",
+            "risco habitual",
+            "rastreamento populacional"
+          ]
+        }
+      }
+    ],
+    "eaa21b92": [
+      {
+        "t": "Sabe que não existe nível seguro de tabagismo passivo; fumar na janela ou usar cigarros eletrônicos não protege crianças asmáticas.",
+        "tag": "Tabagismo passivo na infância",
+        "open": {
+          "p": "Fumar próximo à janela ou trocar o cigarro comum por dispositivo eletrônico elimina o risco do tabagismo passivo para uma criança asmática?",
+          "r": "Não; não há nível seguro de exposição à fumaça ambiental do tabaco e dispositivos eletrônicos também liberam substâncias tóxicas.",
+          "chaves": [
+            "não há nível seguro",
+            "fumaça ambiental",
+            "substâncias tóxicas"
+          ]
+        }
+      },
+      {
+        "t": "Combina ambientes 100% livres de fumo para a criança, oferta de cessação ao familiar e educação adaptada às condições sociais.",
+        "tag": "Intervenção no fumo passivo",
+        "open": {
+          "p": "Qual é a intervenção mais adequada da ESF diante de criança asmática com exacerbações frequentes convivendo com pai tabagista?",
+          "r": "Orientar suspensão total do fumo em ambientes fechados e perto da criança, ofertar tratamento para cessação ao pai e adequar a educação à realidade social.",
+          "chaves": [
+            "suspensão total",
+            "tratamento para cessação",
+            "condições sociais"
+          ]
+        }
+      }
+    ],
+    "90884c94": [
+      {
+        "t": "Identifica a nicotina como a substância psicoativa responsável pela dependência física e pela dificuldade de cessar o tabagismo.",
+        "tag": "Dependência à nicotina",
+        "open": {
+          "p": "Qual componente do cigarro explica cientificamente por que muitos fumantes têm grande dificuldade para parar mesmo querendo?",
+          "r": "A nicotina, substância psicoativa que gera dependência física, psicológica e comportamental, caracterizando o tabagismo como doença crônica.",
+          "chaves": [
+            "nicotina",
+            "dependência",
+            "doença crônica"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia o papel da nicotina (dependência) dos efeitos de carcinógenos e do monóxido de carbono, afastando a ideia de mero hábito.",
+        "tag": "Nicotina × Outros tóxicos",
+        "open": {
+          "p": "Por que não é correto atribuir a abstinência do tabaco ao monóxido de carbono, aos carcinógenos ou apenas ao hábito social?",
+          "r": "Carcinógenos e monóxido de carbono causam danos orgânicos e vasculares, mas quem induz dependência e síndrome de abstinência é a nicotina.",
+          "chaves": [
+            "nicotina",
+            "abstinência",
+            "danos orgânicos"
+          ]
+        }
+      }
+    ],
+    "d73555ed": [
+      {
+        "t": "Sabe que ações de cessação do tabagismo no Brasil têm eficácia comprovada e devem alcançar todos os fumantes, motivados ou não.",
+        "tag": "Alcance das ações antitabaco",
+        "open": {
+          "p": "As ações da equipe de saúde contra o tabagismo devem focar apenas nos fumantes que já declararam desejo de parar?",
+          "r": "Não; devem alcançar todos os fumantes do território, pois abordagens breves e educativas estimulam a motivação e o Brasil tem histórico eficaz de redução.",
+          "chaves": [
+            "todos os fumantes",
+            "motivação",
+            "eficaz"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece a relação dose-resposta entre carga tabágica diária e duração do consumo no aumento do risco de doença coronariana.",
+        "tag": "Carga tabágica e risco CV",
+        "open": {
+          "p": "Como o número de cigarros por dia e o tempo total de tabagismo influenciam o risco de doença arterial coronariana?",
+          "r": "De forma diretamente proporcional: quanto maior a quantidade diária e o total de anos fumando, maior o risco de doença coronariana.",
+          "chaves": [
+            "proporcional",
+            "cigarros por dia",
+            "anos"
+          ]
+        }
+      }
+    ],
+    "dfcd75a6": [
+      {
+        "t": "Identifica negligência/abandono em idoso dependente privado de alimentação, medicamentos e higiene básica pelo cuidador responsável.",
+        "tag": "Negligência contra idoso",
+        "open": {
+          "p": "Que forma de violência caracteriza deixar um idoso dependente sem refeições, medicamentos e higiene corporal adequada?",
+          "r": "Negligência ou abandono, definidos pela omissão no provimento de necessidades e cuidados básicos de saúde, alimentação e higiene.",
+          "chaves": [
+            "negligência",
+            "abandono",
+            "omissão"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia negligência/abandono (omissão de cuidados) de violência física, sexual e autoprovocada na avaliação clínica do idoso.",
+        "tag": "Tipologia da violência ao idoso",
+        "open": {
+          "p": "O que distingue a negligência das demais naturezas de violência contra a pessoa idosa?",
+          "r": "Enquanto violências física e sexual decorrem de atos ativos de agressão, a negligência ocorre por omissão reiterada de cuidados essenciais.",
+          "chaves": [
+            "omissão",
+            "cuidados essenciais",
+            "agressão"
+          ]
+        }
+      }
+    ],
+    "e6eb5a96": [
+      {
+        "t": "Aplica cuidado centrado na mulher em violência doméstica: acolher, avaliar segurança, notificar e pactuar respeitando sua autonomia.",
+        "tag": "Autonomia na violência doméstica",
+        "open": {
+          "p": "Como a equipe da UBS deve conduzir o caso de uma mulher agredida que pede para não tomarem decisões por ela por dependência financeira?",
+          "r": "Acolher, avaliar risco e segurança, construir plano terapêutico compartilhado, fortalecer rede de apoio, notificar e articular proteção respeitando sua autonomia.",
+          "chaves": [
+            "acolher",
+            "segurança",
+            "autonomia",
+            "notificar"
+          ]
+        }
+      },
+      {
+        "t": "Evita impor afastamento ou denúncia contra a vontade da mulher, assim como restringir o cuidado apenas aos sintomas de ansiedade.",
+        "tag": "Erros no manejo da violência",
+        "open": {
+          "p": "Quais dois extremos devem ser evitados ao atender uma mulher adulta em situação de violência que ainda não quer deixar o domicílio?",
+          "r": "Reduzir o atendimento ao tratamento isolado de sintomas (insônia/ansiedade) ou substituir sua decisão impondo abrigo ou denúncia policial.",
+          "chaves": [
+            "sintomas isolados",
+            "substituir sua decisão",
+            "denúncia"
+          ]
+        }
+      }
+    ],
+    "7a9621": [
+      {
+        "t": "Classifica vacinação contra HPV e cessação do tabagismo como prevenção primária e mamografia de rastreamento como prevenção secundária.",
+        "tag": "Leavell e Clark em oncologia",
+        "open": {
+          "p": "Segundo Leavell e Clark, em qual nível de prevenção se enquadram vacina contra HPV, cessação do tabagismo e mamografia de rastreamento?",
+          "r": "Vacina contra HPV e cessação do tabagismo são prevenção primária (antes da doença); mamografia em assintomáticas é prevenção secundária (detecção precoce).",
+          "chaves": [
+            "primária",
+            "secundária",
+            "detecção precoce"
+          ]
+        }
+      },
+      {
+        "t": "Enquadra a reabilitação de sequelas do tratamento oncológico como prevenção terciária, diferenciando-a do diagnóstico precoce.",
+        "tag": "Prevenção terciária",
+        "open": {
+          "p": "Por que o acompanhamento de sequelas pós-tratamento oncológico é prevenção terciária e não secundária?",
+          "r": "Porque atua quando a doença e suas sequelas já estão instaladas, visando reabilitação e redução de incapacidades, e não detecção pré-clínica.",
+          "chaves": [
+            "terciária",
+            "reabilitação",
+            "sequelas"
+          ]
+        }
+      }
+    ],
+    "937fcd5": [
+      {
+        "t": "Aplica o PNCT na APS avaliando dependência nicotínica e motivação, associando terapia cognitivo-comportamental, fármacos e seguimento.",
+        "tag": "Abordagem integral do tabagismo",
+        "open": {
+          "p": "Quais etapas compõem a conduta adequada da APS para um hipertenso motivado a parar de fumar com histórico de abstinência intensa?",
+          "r": "Avaliar história tabágica, dependência nicotínica e motivação; associar abordagem cognitivo-comportamental e farmacoterapia quando indicada, com seguimento contra recaídas.",
+          "chaves": [
+            "dependência nicotínica",
+            "cognitivo-comportamental",
+            "farmacoterapia",
+            "recaídas"
+          ]
+        }
+      },
+      {
+        "t": "Descarta redução progressiva como meta definitiva e encaminhamento à pneumologia, pois o manejo do tabagismo é atribuição da APS.",
+        "tag": "Papel da APS na cessação",
+        "open": {
+          "p": "Por que reduzir cigarros como meta definitiva ou encaminhar diretamente à pneumologia são condutas inadequadas para esse paciente?",
+          "r": "A redução definitiva não elimina o risco cardiovascular e o tratamento estruturado da dependência nicotínica é atribuição direta da Atenção Primária.",
+          "chaves": [
+            "não elimina o risco",
+            "Atenção Primária",
+            "cessação"
+          ]
+        }
+      }
     ]
   }
 }

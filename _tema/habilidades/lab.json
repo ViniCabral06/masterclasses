@@ -2632,6 +2632,482 @@
           ]
         }
       }
+    ],
+    "9d7b1079": [
+      {
+        "t": "Sabe que imunoensaio de 4ª geração reagente somado a teste suplementar positivo para HIV-1 confirma a infecção pelo HIV-1.",
+        "tag": "Algoritmo diagnóstico do HIV",
+        "open": {
+          "p": "Quando um teste de 4ª geração reagente e um ensaio suplementar positivo para HIV-1 são suficientes para confirmar infecção?",
+          "r": "Sempre que ambos forem reagentes/positivos, pois essa combinação fecha o diagnóstico de infecção pelo HIV-1 sem exigir RNA viral para confirmação.",
+          "chaves": [
+            "quarta geração",
+            "suplementar",
+            "confirma"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que a carga viral de HIV não é obrigatória para confirmar perfil sorológico concordante, mas serve para acompanhamento.",
+        "tag": "Papel da carga viral no HIV",
+        "open": {
+          "p": "Qual é a função da carga viral quando a infecção por HIV-1 já foi confirmada pela sorologia?",
+          "r": "Avaliar o estado basal inicial e monitorar a resposta ao tratamento antirretroviral, não sendo necessária para confirmar o diagnóstico.",
+          "chaves": [
+            "carga viral",
+            "acompanhamento",
+            "monitoramento"
+          ]
+        }
+      }
+    ],
+    "d04dbdbc": [
+      {
+        "t": "Associa nitrito urinário positivo a bactérias redutoras de nitrato e coloração de Gram à arquitetura da parede celular bacteriana.",
+        "tag": "Nitrito e coloração de Gram",
+        "open": {
+          "p": "O que indicam o nitrito positivo na urina e a coloração rosada na bacterioscopia pelo Gram?",
+          "r": "Nitrito indica bactérias redutoras de nitrato (como enterobactérias) e o Gram diferencia a parede celular, sendo rosada nas Gram-negativas de peptidoglicano fino.",
+          "chaves": [
+            "nitrato",
+            "peptidoglicano",
+            "parede"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a bacterioscopia pelo Gram não determina isoladamente a espécie bacteriana nem o perfil de sensibilidade antimicrobiana.",
+        "tag": "Limites da bacterioscopia",
+        "open": {
+          "p": "A bacterioscopia com bacilos Gram-negativos permite definir a espécie e o antibiograma na ITU?",
+          "r": "Não; ela orienta o grupo morfotintorial, mas a identificação definitiva da espécie e a sensibilidade dependem de cultura e antibiograma.",
+          "chaves": [
+            "espécie",
+            "antibiograma",
+            "cultura"
+          ]
+        }
+      }
+    ],
+    "123ba23a": [
+      {
+        "t": "Define hepatite B crônica pela persistência do HBsAg por mais de 6 meses, mesmo com HBeAg não reagente.",
+        "tag": "Critério de HBV crônico",
+        "open": {
+          "p": "Qual marcador laboratorial e qual duração definem infecção crônica pelo vírus da hepatite B?",
+          "r": "Persistência do HBsAg reagente por mais de seis meses, independentemente de o HBeAg estar reagente ou não.",
+          "chaves": [
+            "HBsAg",
+            "seis meses",
+            "crônica"
+          ]
+        }
+      },
+      {
+        "t": "Reconhece que HBV-DNA elevado e ALT aumentada com anti-HBe positivo indicam hepatite B crônica HBeAg-negativa com replicação ativa.",
+        "tag": "HBV crônico HBeAg-negativo",
+        "open": {
+          "p": "A soroconversão para anti-HBe garante fase inativa na hepatite B crônica quando HBV-DNA e ALT estão elevados?",
+          "r": "Não; HBV-DNA alto com ALT elevada demonstra replicação viral significativa e atividade inflamatória típica de hepatite B crônica HBeAg-negativa.",
+          "chaves": [
+            "HBV-DNA",
+            "replicação",
+            "HBeAg-negativa"
+          ]
+        }
+      }
+    ],
+    "34d2c3f1": [
+      {
+        "t": "Interpreta teste de 4ª geração reagente, diferenciação de anticorpos não reagente e HIV-1 RNA alto como infecção aguda pelo HIV-1.",
+        "tag": "Infecção aguda pelo HIV-1",
+        "open": {
+          "p": "Que perfil laboratorial caracteriza a infecção aguda pelo HIV-1 antes da soroconversão completa?",
+          "r": "Imunoensaio de 4ª geração reagente (pelo antígeno p24), ensaio de diferenciação de anticorpos não reagente e HIV-1 RNA detectável em alta carga.",
+          "chaves": [
+            "aguda",
+            "RNA",
+            "p24"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que na janela do HIV o RNA viral surge primeiro, seguido pelo antígeno p24 e só depois pelos anticorpos detectáveis.",
+        "tag": "Cinética dos marcadores do HIV",
+        "open": {
+          "p": "Qual é a ordem cronológica de detecção dos marcadores laboratoriais na infecção aguda pelo HIV?",
+          "r": "Primeiro detecta-se o RNA viral, em seguida o antígeno p24 e, posteriormente, os anticorpos específicos anti-HIV.",
+          "chaves": [
+            "RNA",
+            "p24",
+            "anticorpos"
+          ]
+        }
+      }
+    ],
+    "4b2bdb06": [
+      {
+        "t": "Associa queda da PCR e da procalcitonina com melhora clínica à boa resposta terapêutica, mesmo com VHS ainda elevado.",
+        "tag": "Cinética de PCR, PCT e VHS",
+        "open": {
+          "p": "Como interpretar queda de PCR e procalcitonina com VHS ainda elevado após 72h de antibiótico e melhora clínica?",
+          "r": "Indica resposta favorável ao tratamento, pois o VHS possui cinética mais lenta e demora mais para normalizar após a melhora inflamatória.",
+          "chaves": [
+            "PCR",
+            "procalcitonina",
+            "cinética"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que o VHS não deve ser usado isoladamente para avaliar resposta precoce a antimicrobianos devido à sua queda lenta.",
+        "tag": "Limitação do VHS precoce",
+        "open": {
+          "p": "Por que o VHS isolado não serve para descartar resposta terapêutica precoce em uma pneumonia tratada?",
+          "r": "Porque o VHS varia lentamente por depender de proteínas de meia-vida longa como o fibrinogênio, permanecendo alto mesmo após melhora clínica.",
+          "chaves": [
+            "VHS",
+            "lenta",
+            "precoce"
+          ]
+        }
+      }
+    ],
+    "aa0e07b3": [
+      {
+        "t": "Interpreta soroconversão para IgM e IgG no 11º dia após febre e poliartralgia simétrica como infecção recente por chikungunya.",
+        "tag": "Soroconversão na chikungunya",
+        "open": {
+          "p": "Como interpretar sorologia negativa no 2º dia que se torna IgM/IgG reagente no 11º dia de poliartralgia pós-febril?",
+          "r": "A soroconversão favorece infecção recente por chikungunya, pois os anticorpos costumam surgir ao final da primeira semana, exigindo manejo sintomático e avaliação articular.",
+          "chaves": [
+            "soroconversão",
+            "chikungunya",
+            "primeira semana"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que RT-PCR inicial negativo não exclui chikungunya e que IgM/IgG positivos no 11º dia não definem artrite crônica nem séptica.",
+        "tag": "Armadilhas na chikungunya",
+        "open": {
+          "p": "Por que IgM e IgG simultâneos no 11º dia não confirmam artrite crônica pós-chikungunya?",
+          "r": "Porque IgG já surge precocemente após a primeira semana em infecção recente, sem implicar cronicidade nem indicar corticoterapia prolongada inicial.",
+          "chaves": [
+            "recente",
+            "crônica",
+            "RT-PCR"
+          ]
+        }
+      }
+    ],
+    "d4eb1df4": [
+      {
+        "t": "Diferencia imunidade vacinal do HBV (anti-HBs isolado) de infecção prévia resolvida (anti-HBs e anti-HBc total positivos).",
+        "tag": "Imunidade vacinal vs. resolvida",
+        "open": {
+          "p": "Como diferenciar sorologicamente imunidade vacinal de infecção prévia resolvida pelo HBV?",
+          "r": "Na vacinação apenas o anti-HBs é positivo; na infecção resolvida tanto anti-HBs quanto anti-HBc total são positivos, com HBsAg negativo.",
+          "chaves": [
+            "anti-HBs",
+            "anti-HBc",
+            "vacinal"
+          ]
+        }
+      },
+      {
+        "t": "Distingue HBV agudo (HBsAg e anti-HBc IgM positivos) de HBV crônico (HBsAg > 6 meses), sujeito a superinfecção por HDV.",
+        "tag": "HBV agudo, crônico e HDV",
+        "open": {
+          "p": "Como diferenciar hepatite B aguda de crônica na sorologia e qual o risco específico do portador crônico em relação ao HDV?",
+          "r": "Aguda cursa com HBsAg e anti-HBc IgM positivos; crônica tem HBsAg persistente por mais de 6 meses e pode sofrer superinfecção pelo HDV.",
+          "chaves": [
+            "anti-HBc IgM",
+            "seis meses",
+            "superinfecção"
+          ]
+        }
+      }
+    ],
+    "59f1f002": [
+      {
+        "t": "Associa positividade de anti-Sm e anti-dsDNA com consumo de C3 e C4 a lúpus eritematoso sistêmico em atividade imunológica.",
+        "tag": "Autoanticorpos e complemento no LES",
+        "open": {
+          "p": "Qual combinação laboratorial sustenta LES com atividade imunológica diante de artrite e eritema malar?",
+          "r": "Anti-Sm positivo (alta especificidade), anti-dsDNA positivo e redução de C3 e C4 por consumo de complemento.",
+          "chaves": [
+            "anti-Sm",
+            "anti-dsDNA",
+            "complemento"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que o FAN elevado isolado não confirma doença autoimune e que PCR normal com VHS alto não afasta atividade do LES.",
+        "tag": "Limites do FAN e PCR no LES",
+        "open": {
+          "p": "A PCR normal com VHS elevado exclui atividade imunológica no lúpus eritematoso sistêmico?",
+          "r": "Não; no LES em atividade é comum haver VHS elevado com PCR normal ou pouco alterada, e o FAN isolado não confirma o diagnóstico sem autoanticorpos e clínica.",
+          "chaves": [
+            "FAN",
+            "PCR",
+            "atividade"
+          ]
+        }
+      }
+    ],
+    "c8f5771": [
+      {
+        "t": "Indica encaminhamento ambulatorial para correção cirúrgica eletiva em curto prazo na hérnia inguinal redutível do lactente.",
+        "tag": "Hérnia inguinal redutível",
+        "open": {
+          "p": "Qual é a conduta adequada para um lactente em bom estado geral com hérnia inguinal direita redutível?",
+          "r": "Encaminhamento ambulatorial para avaliação e correção cirúrgica eletiva em curto prazo, nas próximas semanas, pelo risco de encarceramento.",
+          "chaves": [
+            "eletiva",
+            "curto prazo",
+            "encarceramento"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia hérnia redutível (eletiva em curto prazo sem USG) de hérnia encarcerada ou estrangulada (cirurgia de urgência).",
+        "tag": "Eletiva vs. urgência na hérnia",
+        "open": {
+          "p": "Por que não se indica cirurgia de urgência nem ultrassonografia diagnóstica na hérnia inguinal redutível típica?",
+          "r": "O diagnóstico é clínico, dispensando USG, e a ausência de irredutibilidade, obstrução ou sofrimento afasta indicação de urgência imediata.",
+          "chaves": [
+            "clínico",
+            "urgência",
+            "redutível"
+          ]
+        }
+      }
+    ],
+    "b2dd8952": [
+      {
+        "t": "Reconhece que glicemia de 2 horas ≥ 200 mg/dL no TOTG está em faixa diagnóstica de diabetes mellitus, mesmo com jejum < 126.",
+        "tag": "Critério do TOTG para diabetes",
+        "open": {
+          "p": "Como classificar uma glicemia de 214 mg/dL na 2ª hora do TOTG quando o jejum é 108 mg/dL e HbA1c é 5,9%?",
+          "r": "Está em faixa diagnóstica de diabetes mellitus (≥ 200 mg/dL no TOTG), não apenas pré-diabetes ou tolerância diminuída.",
+          "chaves": [
+            "200",
+            "TOTG",
+            "diabetes"
+          ]
+        }
+      },
+      {
+        "t": "Aplica a regra de confirmação: paciente assintomático com exame em faixa de diabetes exige segundo teste em outra ocasião.",
+        "tag": "Confirmação do diabetes assintomático",
+        "open": {
+          "p": "Um único resultado de TOTG ≥ 200 mg/dL confirma diabetes em paciente assintomático?",
+          "r": "Não; sem sintomas clássicos de hiperglicemia inequívoca, exige-se confirmação por um segundo resultado em faixa diagnóstica em outra ocasião.",
+          "chaves": [
+            "assintomático",
+            "confirmação",
+            "segundo"
+          ]
+        }
+      }
+    ],
+    "2f049d69": [
+      {
+        "t": "Associa hiperinsulinemia basal e HOMA-IR elevado à resistência à insulina, mesmo com glicemia e HbA1c ainda em faixa de pré-diabetes.",
+        "tag": "HOMA-IR e resistência à insulina",
+        "open": {
+          "p": "Como interpretar insulina basal alta e HOMA-IR de 6,4 com glicemia de jejum de 108 mg/dL e HbA1c de 5,9%?",
+          "r": "Sugere resistência à insulina em paciente na faixa de pré-diabetes, sem critérios laboratoriais para diabetes mellitus.",
+          "chaves": [
+            "resistência",
+            "pré-diabetes",
+            "HOMA-IR"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que o HOMA-IR não é critério diagnóstico de diabetes mellitus e que glicemia < 126 mg/dL não exclui resistência insulínica.",
+        "tag": "Limites do HOMA-IR",
+        "open": {
+          "p": "O HOMA-IR elevado confirma diabetes mellitus tipo 2 ou pode ser excluído por glicemia de jejum abaixo de 126 mg/dL?",
+          "r": "Não; o HOMA-IR não define diagnóstico de diabetes e a resistência à insulina pode existir com glicemia de jejum normal ou em pré-diabetes.",
+          "chaves": [
+            "não é critério",
+            "diabetes",
+            "resistência"
+          ]
+        }
+      }
+    ],
+    "5c54c957": [
+      {
+        "t": "Indica teste molecular (RT-PCR) após antígeno negativo em alta probabilidade pré-teste de COVID-19 precoce, pela maior sensibilidade.",
+        "tag": "Antígeno negativo e RT-PCR",
+        "open": {
+          "p": "Qual conduta laboratorial adotar diante de teste rápido de antígeno negativo com 36h de sintomas e contato domiciliar de COVID-19?",
+          "r": "Solicitar teste molecular por amplificação de ácidos nucleicos (RT-PCR), pois a alta probabilidade pré-teste impede exclusão pelo antígeno isolado.",
+          "chaves": [
+            "molecular",
+            "RT-PCR",
+            "probabilidade pré-teste"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que sorologia IgM/IgG tem baixa sensibilidade na fase aguda inicial e que linfopenia e PCR não são específicas para SARS-CoV-2.",
+        "tag": "Limites de sorologia e PCR na COVID",
+        "open": {
+          "p": "Por que sorologia IgM/IgG ou linfopenia com PCR alta não substituem o RT-PCR nas primeiras 36 horas de COVID-19?",
+          "r": "A resposta humoral ainda não se desenvolveu nessa fase inicial, e linfopenia com elevação de PCR são achados inespecíficos.",
+          "chaves": [
+            "sorologia",
+            "inespecíficos",
+            "inicial"
+          ]
+        }
+      }
+    ],
+    "5bbd2386": [
+      {
+        "t": "Reconhece que diplococos Gram-positivos no escarro sugerem presuntivamente Streptococcus pneumoniae, exigindo confirmação complementar.",
+        "tag": "Valor presuntivo do Gram no escarro",
+        "open": {
+          "p": "Qual é o valor diagnóstico de encontrar diplococos Gram-positivos na bacterioscopia de escarro?",
+          "r": "Sugere presuntivamente Streptococcus pneumoniae, mas a confirmação da espécie e a sensibilidade exigem métodos microbiológicos complementares.",
+          "chaves": [
+            "presuntiva",
+            "pneumoniae",
+            "complementares"
+          ]
+        }
+      },
+      {
+        "t": "Avalia qualidade do escarro pela presença de numerosos leucócitos e poucas células epiteliais escamosas, indicando baixa contaminação.",
+        "tag": "Qualidade da amostra de escarro",
+        "open": {
+          "p": "O que indica a presença de muitos leucócitos e poucas células epiteliais escamosas no escarro?",
+          "r": "Indica amostra de boa qualidade proveniente do trato respiratório inferior, com mínima contaminação por microbiota oral.",
+          "chaves": [
+            "leucócitos",
+            "epiteliais",
+            "boa qualidade"
+          ]
+        }
+      }
+    ],
+    "edf7d8cb": [
+      {
+        "t": "Reconhece que na hepatite aguda por paracetamol a queda de AST/ALT acompanhada de aumento de bilirrubina e INR indica piora hepática.",
+        "tag": "Queda de transaminases na falência",
+        "open": {
+          "p": "Como interpretar a queda acentuada de AST e ALT junto com elevação progressiva de bilirrubina e INR na intoxicação por paracetamol?",
+          "r": "Indica progressão da disfunção e necrose hepática com perda da massa funcional, e não recuperação hepatocelular.",
+          "chaves": [
+            "disfunção",
+            "INR",
+            "bilirrubina"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia marcadores de lesão hepatocelular (AST/ALT) de marcadores de função hepática (INR e bilirrubina) na insuficiência aguda.",
+        "tag": "Lesão vs. função hepática",
+        "open": {
+          "p": "Por que o INR e a bilirrubina superam as aminotransferases para acompanhar gravidade na insuficiência hepática aguda?",
+          "r": "Porque AST e ALT medem lesão celular e podem cair por esgotamento de hepatócitos, enquanto INR e bilirrubina refletem a capacidade funcional real do fígado.",
+          "chaves": [
+            "função",
+            "lesão",
+            "INR"
+          ]
+        }
+      }
+    ],
+    "86b2c791": [
+      {
+        "t": "Diagnostica cistite não complicada clinicamente em mulher jovem sem febre, dor lombar ou sintomas vaginais, tratando empiricamente.",
+        "tag": "Cistite não complicada empírica",
+        "open": {
+          "p": "Qual é a conduta inicial em mulher não gestante saudável com disúria, polaciúria e urgência sem febre ou corrimento?",
+          "r": "Iniciar antibioticoterapia oral empírica com base no diagnóstico clínico, sem necessidade obrigatória de exames complementares.",
+          "chaves": [
+            "empírica",
+            "clínico",
+            "cistite"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que urina tipo I, urocultura e exames de imagem não são obrigatórios na cistite típica não complicada sem sinais de alarme.",
+        "tag": "Dispensa de exames na cistite",
+        "open": {
+          "p": "Quando é desnecessário aguardar urocultura ou solicitar USG/TC antes de tratar uma cistite aguda?",
+          "r": "Em mulheres não gestantes saudáveis com quadro típico de cistite não complicada e ausência de febre, dor lombar ou sinais de complicação.",
+          "chaves": [
+            "urocultura",
+            "não complicada",
+            "imagem"
+          ]
+        }
+      }
+    ],
+    "56fe8d9": [
+      {
+        "t": "Interpreta FAN em baixo título (1:80) e FR discreto conforme a probabilidade pré-teste, reconhecendo achados inespecíficos.",
+        "tag": "Autoanticorpos em baixo título",
+        "open": {
+          "p": "Como interpretar FAN 1:80 e FR discretamente elevado em paciente com dor em IFDs, sem sinovite e com osteófitos?",
+          "r": "Como achados inespecíficos de baixa especificidade que não firmam doença autoimune sistêmica diante de baixa probabilidade pré-teste.",
+          "chaves": [
+            "inespecíficos",
+            "probabilidade pré-teste",
+            "baixo título"
+          ]
+        }
+      },
+      {
+        "t": "Diferencia osteoartrite (IFDs, rigidez curta, osteófitos, provas inflamatórias normais) de artrite reumatoide inflamatória.",
+        "tag": "Osteoartrite vs. doença autoimune",
+        "open": {
+          "p": "Quais dados clínicos e radiográficos favorecem artropatia degenerativa em vez de artrite reumatoide nesse perfil?",
+          "r": "Acometimento de interfalângicas distais com aumento ósseo, rigidez matinal breve (~15 min), ausência de sinovite, osteófitos sem erosões e anti-CCP negativo.",
+          "chaves": [
+            "interfalângicas distais",
+            "osteófitos",
+            "sinovite"
+          ]
+        }
+      }
+    ],
+    "f8cf535e": [
+      {
+        "t": "Explica glicemia falsamente reduzida após demora no processamento sem inibidor pela glicólise contínua das células sanguíneas.",
+        "tag": "Erro pré-analítico por glicólise",
+        "open": {
+          "p": "Por que uma amostra mantida 4 horas à temperatura ambiente sem inibidor apresenta glicemia bem menor que a separada imediatamente?",
+          "r": "Porque as células sanguíneas continuam consumindo glicose por glicólise in vitro durante o armazenamento, reduzindo falsamente o valor.",
+          "chaves": [
+            "glicólise",
+            "armazenamento",
+            "falsamente reduzida"
+          ]
+        }
+      },
+      {
+        "t": "Sabe que a separação imediata do plasma ou o uso de inibidor da glicólise previne a queda artificial da glicemia pré-analítica.",
+        "tag": "Prevenção da glicólise na coleta",
+        "open": {
+          "p": "Como evitar erro pré-analítico de queda da glicose em amostras que não serão analisadas de imediato?",
+          "r": "Realizando separação imediata do plasma/soro das células sanguíneas ou coletando em tubo com inibidor eficaz da glicólise.",
+          "chaves": [
+            "separação imediata",
+            "inibidor",
+            "glicólise"
+          ]
+        }
+      }
     ]
   }
 }
