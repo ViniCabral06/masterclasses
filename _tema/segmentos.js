@@ -216,13 +216,12 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       return out;
     }
     if (K === 'farmaco') {
-      const geral = nav.querySelector('.it[data-id="arena"]');
-      if (geral) out.push({ tag: 'Geral', titulo: 'Todos os desafios interativos', ir: () => clicarEl(geral) });
-      nav.querySelectorAll('.it[data-id^="arena-"]').forEach(it => {
+      D.querySelectorAll('.it[data-id^="arena-"]').forEach(it => {
         const grp = it.closest('.grp');
         const lbl = grp ? txt(grp.querySelector('.grp-h .lbl')) : it.getAttribute('data-id');
         const m = /^(Aula[^:]+):\s*(.*)$/i.exec(lbl);
-        out.push({ tag: m ? m[1].trim() : 'Aula', titulo: m ? m[2].trim() : lbl, ir: () => clicarEl(it) });
+        const aid = it.getAttribute('data-id');
+        out.push({ tag: m ? m[1].trim() : 'Aula', titulo: m ? m[2].trim() : lbl, ir: () => { if (!clicarEl(it)) irHash('#' + aid); } });
       });
       return out;
     }
@@ -440,7 +439,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
 
   function esconderLegadosFinais(nav) {
     /* Esconde os blocos/itens finais despadronizados (preservando aulas e Provas práticas) */
-    const reBlocoFinal = /(provas e revis|provas e simulad|provas e reta final|simulados da prova|^[^\wÀ-ú]*simulados\b|revis[aã]o final|reta final|estudo e revis|arena dos gr[aá]ficos|foco do professor|somativas\s*\(espelhos|somativas em quest|5 parciais|flashcards)/i;
+    const reBlocoFinal = /(provas e revis|treino e revis|provas e simulad|provas e reta final|simulados da prova|^[^\wÀ-ú]*simulados\b|revis[aã]o final|reta final|estudo e revis|arena dos gr[aá]ficos|foco do professor|somativas\s*\(espelhos|somativas em quest|5 parciais|flashcards)/i;
     const reItemFinal = /(simulados|provas anteriores|5 parciais|somativas em quest|quest[oõ]es das? (parcia|somativa)|parciais$|somativas 8|quest[oõ]es autorais|treino por aula|revis[aã]o final|revis[aã]o em 1 hora|reta final|o que vai cair|raio-?x|flashcards|minha revis[aã]o|termos a|documentos lado|pegadinhas · checklist|frequ[eê]ncia na prova|^arena$)/i;
 
     /* 1. Cabeçalhos e itens agrupados pelo foco.js (.vgf-rx = rx-provas, rx-final, rx-treino) e bloco provas da Patologia */
