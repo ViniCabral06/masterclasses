@@ -9,7 +9,7 @@ const V=document.documentElement.dataset.vidro;
 const CFG={
   prev:{nome:'Medicina Preventiva',
     par:{sub:'Aulas 1 a 5',ids:['a01','a02','a03','a04','a05'],g:'parciais',prova:'Parciais 80 a 83'},
-    som:{sub:'Semestre inteiro',g:'somativas',prova:'Somativas 80 a 82',
+    som:{sub:'Semestre inteiro',g:'somativas',prova:'Somativas 80 a 83',
       aviso:'A professora disse que na somativa só cai o que <b>não foi cobrado na parcial</b>. Revise primeiro o que ficou de fora da sua parcial. <b>Foco da professora na teoria:</b> doenças crônicas não transmissíveis, neoplasias, tabagismo e alcoolismo, violência e acidentes por animais peçonhentos. Os <b>conceitos básicos</b> da matéria (Aulas 1 a 4) continuam essenciais.',
       grupos:[
       {t:'🎯 Foco da professora: as aulas cobradas',ids:['a05','a07','a09','a08','a10'],open:true,badge:['🎯 Foco da professora','foco']},
@@ -17,15 +17,15 @@ const CFG={
       {t:'Também cai, com menos peso',ids:['a06'],open:false,nota:'Doenças transmissíveis e imunização não estão entre as aulas de foco.'}]}},
   lab:{nome:'Propedêutica laboratorial',
     par:{sub:'Aulas 1 a 6',ids:['a01','a02','a03','a04','a05','a06'],g:'parciais',prova:'Parciais 80 a 83'},
-    som:{sub:'Foco na matéria nova',g:'somativas',prova:'Somativas 77 a 82',
+    som:{sub:'Foco na matéria nova',g:'somativas',prova:'Somativas 77 a 83',
       aviso:'<b>O foco bem maior é a matéria nova</b> (função hepática, marcadores inflamatórios, autoimunidade, COVID-19 e arboviroses, hepatites, HIV e ISTs, microbiologia e hiperglicemia). A <b>matéria passada</b> (hemograma, rim, lípides) entra como um valor no enunciado, que você precisa saber ler na hora.',
       foco:['a08-1','a11-1','a12-1','a13-1','a08-5','a14-1','a09-1','a10-1'],
       grupos:[
       {t:'🎯 Foco da professora: a matéria nova',ids:['a08','a09','a10','a11','a12','a13','a14'],open:true,badge:['🎯 Foco da professora','foco']},
       {t:'Também cai',ids:['a07'],open:true,nota:'Dislipidemia: a professora avisou cerca de 1 questão.'}]}},
   img:{nome:'Propedêutica de imagem',
-    par:{sub:'Aulas 1 a 7 · tórax',ids:['a01','a02','a03','a04','a05','a06','a07'],g:'somativas',prova:'Somativas 77 a 82'},
-    som:{sub:'Semestre inteiro',g:'somativas',prova:'Somativas 77 a 82',grupos:[
+    par:{sub:'Aulas 1 a 7 · tórax',ids:['a01','a02','a03','a04','a05','a06','a07'],g:'somativas',prova:'Somativas 77 a 83'},
+    som:{sub:'Semestre inteiro',g:'somativas',prova:'Somativas 77 a 83',grupos:[
       {t:'Matéria nova: osso e abdome',ids:['a08','a10','a11','a12','a13','a14'],open:true},
       {t:'Tórax e princípios (Aulas 1 a 7): também caem',ids:['a01','a02','a03','a04','a05','a06','a07'],open:false,nota:'A somativa cobra o semestre inteiro. Abra cada aula para revisar.'}]}}
 };

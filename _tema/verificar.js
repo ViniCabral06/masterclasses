@@ -129,7 +129,7 @@
       EXT_Q = res[0] && typeof res[0] === 'object' ? res[0] : null;
       EXT_H = res[1] && typeof res[1] === 'object' ? res[1] : null;
       varrer();
-      if (OV && OV_CTX) renderOverlay();
+      if (OV && OV_CTX) renderOverlay(true);
     });
   }
   function carregarMemes() {
@@ -1330,9 +1330,63 @@
     return false;
   }
 
+  /* ---------- atualização cirúrgica da seleção/eliminação (sem recriar DOM nem resetar scroll) ---------- */
+  function atualizarSelecaoDom() {
+    if (!OV) return;
+    var list = listaAtual(), q = list[OV_IDX];
+    if (!q) return;
+    var elims = OV_ELIM[q.id] || {};
+    var alts = OV.querySelectorAll('.vgq-alt[data-alt]');
+    for (var i = 0; i < alts.length; i++) {
+      var j = +alts[i].getAttribute('data-alt');
+      alts[i].classList.toggle('sel', OV_SEL === j);
+      alts[i].classList.toggle('elim', !!elims[j]);
+    }
+    var eBtns = OV.querySelectorAll('.vgq-elim[data-elim]');
+    for (var k = 0; k < eBtns.length; k++) {
+      var je = +eBtns[k].getAttribute('data-elim');
+      eBtns[k].setAttribute('aria-pressed', String(!!elims[je]));
+    }
+    var cfm = OV.querySelector('.vgq-touch-cfm[data-act="confirm"]');
+    if (cfm) {
+      cfm.disabled = OV_SEL == null;
+      cfm.textContent = OV_SEL == null
+        ? 'Selecione uma alternativa para confirmar'
+        : ('Confirmar resposta (' + L[OV_SEL] + ')');
+    }
+  }
+
   /* ---------- renderização principal do Overlay ---------- */
-  function renderOverlay() {
+  function renderOverlay(keepScroll) {
     if (!OV || !OV_SETS) return;
+    var prevBody = keepScroll ? OV.querySelector('.vgq-body') : null;
+    var savedScroll = prevBody ? prevBody.scrollTop : 0;
+    var openDetails = [];
+    if (keepScroll) {
+      var dets = OV.querySelectorAll('details.vgq-acc');
+      for (var d = 0; d < dets.length; d++) {
+        if (dets[d].open) openDetails.push(d);
+      }
+    }
+    function restaurarScroll() {
+      if (!keepScroll || !OV) return;
+      if (openDetails.length) {
+        var newDets = OV.querySelectorAll('details.vgq-acc');
+        for (var i = 0; i < openDetails.length; i++) {
+          if (newDets[openDetails[i]]) newDets[openDetails[i]].open = true;
+        }
+      }
+      var nb = OV.querySelector('.vgq-body');
+      if (nb && savedScroll > 0) {
+        nb.scrollTop = savedScroll;
+        requestAnimationFrame(function () {
+          if (OV) {
+            var nb2 = OV.querySelector('.vgq-body');
+            if (nb2) nb2.scrollTop = savedScroll;
+          }
+        });
+      }
+    }
     OV.dataset.input = inputMode;
     var tabs = tabsDisponiveis(OV_SETS);
     var topHtml =
@@ -1350,10 +1404,12 @@
 
     if (OV_VIEW === 'conceitos') {
       OV.innerHTML = topHtml + renderConceitosHtml();
+      restaurarScroll();
       return;
     }
     if (OV_VIEW === 'resumo') {
       OV.innerHTML = topHtml + renderResumoHtml();
+      restaurarScroll();
       return;
     }
 
@@ -1373,6 +1429,7 @@
     var q = list[OV_IDX];
     if (q.aberta) {
       OV.innerHTML = topHtml + renderAbertaHtml(q);
+      restaurarScroll();
       return;
     }
 
@@ -1459,6 +1516,7 @@
           ? '<button type="button" class="vgq-btn pri" data-act="resumo">Ver resumo →</button>'
           : '<button type="button" class="vgq-btn pri" data-act="next">Próxima →</button>') +
       '</div>';
+    restaurarScroll();
   }
 
   /* ---------- Bloco de Habilidades (igual ao print!) ---------- */
@@ -1688,7 +1746,7 @@
     OV_SEL = null;
     q._answer(j);
     setTimeout(function () {
-      renderOverlay();
+      renderOverlay(true);
       checarMemeSegmento(true);
     }, 35);
   }
@@ -1722,7 +1780,7 @@
       OV_ELIM[qE.id] = OV_ELIM[qE.id] || {};
       OV_ELIM[qE.id][je] = !OV_ELIM[qE.id][je];
       if (OV_ELIM[qE.id][je] && OV_SEL === je) OV_SEL = null;
-      renderOverlay();
+      atualizarSelecaoDom();
       return;
     }
 
@@ -1732,11 +1790,11 @@
       if (inputMode === 'mouse') {
         /* PC: 1º clique seleciona; 2º clique na mesma alternativa confirma */
         if (OV_SEL === j) confirmarAlternativa(j);
-        else { OV_SEL = j; renderOverlay(); }
+        else { OV_SEL = j; atualizarSelecaoDom(); }
       } else {
         /* iPad / tablet / celular: toque apenas seleciona; botão Confirmar entrega */
         OV_SEL = j;
-        renderOverlay();
+        atualizarSelecaoDom();
       }
       return;
     }
@@ -1754,7 +1812,7 @@
       if (act === 'vermeme') { abrirModalMeme(OV_CTX.segId, 0, true); return; }
       if (act === 'resetq') {
         var qr = listaAtual()[OV_IDX];
-        if (qr && qr._reset) { qr._reset(); setTimeout(renderOverlay, 35); }
+        if (qr && qr._reset) { qr._reset(); setTimeout(function () { renderOverlay(true); }, 35); }
         return;
       }
       if (act === 'conceitos') {
@@ -1762,7 +1820,7 @@
         if (fr.length) iniciarRodadaConceitos(fr, OV_CTX.titulo);
         return;
       }
-      if (act === 'crev') { OV_CREV = true; renderOverlay(); return; }
+      if (act === 'crev') { OV_CREV = true; renderOverlay(true); return; }
       if (act === 'cprev' && OV_CIDX > 0) { OV_CIDX--; OV_CREV = false; OV_CDRAFT = ''; renderOverlay(); return; }
       if (act === 'cnext') { OV_CIDX++; OV_CREV = false; OV_CDRAFT = ''; renderOverlay(); return; }
     }
@@ -1793,7 +1851,7 @@
         ts: Date.now()
       };
       salvaH();
-      renderOverlay();
+      renderOverlay(true);
       return;
     }
 
@@ -1804,7 +1862,7 @@
       ST.open[oid] = ST.open[oid] || { txt: '', rev: false, ev: '' };
       ST.open[oid].rev = true;
       salvaV();
-      renderOverlay();
+      renderOverlay(true);
       return;
     }
 
@@ -1817,7 +1875,7 @@
       ST.open[qoa.id].rev = true;
       ST.open[qoa.id].ev = ev;
       salvaV();
-      renderOverlay();
+      renderOverlay(true);
       if (ev === 'ok') checarMemeSegmento(true);
       return;
     }
@@ -1855,7 +1913,7 @@
     OV_ELIM[q.id] = OV_ELIM[q.id] || {};
     OV_ELIM[q.id][j] = !OV_ELIM[q.id][j];
     if (OV_ELIM[q.id][j] && OV_SEL === j) OV_SEL = null;
-    renderOverlay();
+    atualizarSelecaoDom();
   }
 
   function onOverlayInput(e) {
@@ -1895,7 +1953,7 @@
       if (idx >= 0 && idx < (q.alts || []).length) {
         e.preventDefault();
         OV_SEL = idx;
-        renderOverlay();
+        atualizarSelecaoDom();
         return;
       }
       if (e.key === 'Enter' && OV_SEL != null) {

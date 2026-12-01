@@ -29,6 +29,18 @@
 :is(.it.active,.it.on,.sb.on)>.vg-sb .vg-s{font-weight:600}
 :is(.it.active,.it.on,.sb.on)>.vg-sb .vg-f{display:inline;font-weight:400;color:var(--ink-2,inherit)}
 :is(.it.active,.it.on,.sb.on):has(>.vg-sb){align-items:flex-start}
+/* Sidebar Padrão Oficial (Treinar + Revisar) — igual em todas as disciplinas teóricas */
+.vg-sb-leg-hide,.vgf-rx,.vgf-h.vgf-rx,button.vgf-h.vgf-rx,[data-g^="rx-"]{display:none!important}
+.vg-sb-std{margin:14px 8px 10px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 13%,transparent);font-family:var(--vg-text,"Instrument Sans",system-ui,sans-serif)}
+.vg-sb-std-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.58;padding:10px 10px 5px;margin:0}
+.vg-sb-std-h:first-child{padding-top:2px}
+.vg-sb-std-btn{appearance:none;width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:500 13.5px/1.25 inherit;text-align:left;cursor:pointer;transition:background .14s,border-color .14s}
+.vg-sb-std-btn:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
+.vg-sb-std-btn.on{background:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 16%,transparent);border-color:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 42%,transparent);font-weight:600}
+.vg-sb-std-ic{flex:none;width:20px;text-align:center;font-size:14.5px;line-height:1}
+.vg-sb-std-lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vg-sb-std-bd{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 20%,transparent);color:var(--vg-acc,var(--accent,inherit))}
+body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed .vg-sb-std-bd{display:none}
 `;
   D.head.appendChild(st);
 
@@ -126,9 +138,180 @@
     });
   }
 
+  /* ---------- Sidebar Padrão Oficial: Aulas → Treinar (4) → Revisar (4) ---------- */
+  const DISP_STD = /^(dic|th)\d*$/i.test(K) || html.classList.contains('vidro-aula');
+
+  function acharNavSidebar() {
+    return D.querySelector('#nav') || D.querySelector('.sb-nav') || D.querySelector('#sbNav') || D.querySelector('#sidebar nav:not(.sb-partes)');
+  }
+
+  function clicarDestino(el) {
+    if (!el) return false;
+    el.click();
+    /* No celular, fecha a sidebar se estiver aberta */
+    const sb = D.querySelector('#sidebar, #side');
+    if (sb && sb.classList.contains('open')) sb.classList.remove('open');
+    return true;
+  }
+
+  function acharItemLegado(nav, reList) {
+    const cands = [...nav.querySelectorAll('a, button, .it, .nv, .sb')].filter(el => !el.closest('.vg-sb-std') && !el.classList.contains('vgf-h'));
+    for (const re of reList) {
+      const hit = cands.find(el => re.test(txt(el)));
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  function esconderLegadosFinais(nav) {
+    /* Esconde apenas os blocos/itens finais despadronizados (preservando aulas e Provas práticas) */
+    const reBlocoFinal = /^(provas e revis|provas e simulad|simulados da prova|revis[aã]o final|reta final|estudo e revis)/i;
+    const reItemFinal = /(simulados|provas anteriores|5 parciais|somativas em quest|revis[aã]o final|revis[aã]o em 1 hora|reta final|o que vai cair|raio-?x|flashcards|minha revis[aã]o|termos a|documentos lado)/i;
+
+    /* 1. Cabeçalhos e itens agrupados pelo foco.js (.vgf-rx = rx-provas, rx-final, rx-treino) */
+    nav.querySelectorAll('.vgf-rx, [data-g^="rx-"], [data-vgf-g^="rx-"]').forEach(el => {
+      if (el.closest('.vg-sb-std')) return;
+      if (!el.classList.contains('vg-sb-leg-hide')) el.classList.add('vg-sb-leg-hide');
+    });
+
+    /* 2. Grupos inteiros (.grp, .sb-bloco + irmão, [data-g="_rev"]) cujo cabeçalho é bloco final */
+    nav.querySelectorAll(':scope > .grp, :scope > .sb-bloco, [data-g="_rev"]').forEach(bl => {
+      if (bl.closest('.vg-sb-std')) return;
+      const head = bl.querySelector('.grp-h, .lbl') || bl;
+      const t = txt(head);
+      if (/provas pr[aá]ticas/i.test(t)) return;
+      if (reBlocoFinal.test(t) || bl.getAttribute('data-g') === '_rev') {
+        if (!bl.classList.contains('vg-sb-leg-hide')) bl.classList.add('vg-sb-leg-hide');
+        if (bl.classList.contains('sb-bloco') && bl.nextElementSibling && bl.nextElementSibling.classList.contains('sb-bloco-c')) {
+          if (!bl.nextElementSibling.classList.contains('vg-sb-leg-hide')) bl.nextElementSibling.classList.add('vg-sb-leg-hide');
+        }
+      }
+    });
+
+    /* 3. Separadores .sb-sec ("Provas e revisão") e botões soltos depois dele (Cadernos / Português) */
+    let escondendo = false;
+    [...nav.children].forEach(ch => {
+      if (ch.classList.contains('vg-sb-std')) return;
+      const t = txt(ch);
+      if (ch.matches('.sb-sec, .grp') && reBlocoFinal.test(t) && !/provas pr[aá]ticas/i.test(t)) {
+        escondendo = true;
+        if (!ch.classList.contains('vg-sb-leg-hide')) ch.classList.add('vg-sb-leg-hide');
+        return;
+      }
+      if (escondendo) {
+        if (/provas pr[aá]ticas/i.test(t) || ch.matches('.sb-sec')) { escondendo = false; return; }
+        if (!ch.classList.contains('vg-sb-leg-hide')) ch.classList.add('vg-sb-leg-hide');
+      } else if (ch.matches('a, button, .it, .nv') && !ch.classList.contains('vgf-h') && reItemFinal.test(t)) {
+        if (!ch.classList.contains('vg-sb-leg-hide')) ch.classList.add('vg-sb-leg-hide');
+      }
+    });
+  }
+
+  function montarSidebarPadrao() {
+    if (DISP_STD) return;
+    const nav = acharNavSidebar();
+    if (!nav || !nav.children.length) return;
+
+    esconderLegadosFinais(nav);
+
+    let box = nav.querySelector(':scope > .vg-sb-std');
+    if (!box) {
+      box = D.createElement('div');
+      box.className = 'vg-sb-std';
+      box.setAttribute('aria-label', 'Treinar e Revisar');
+      const itens = [
+        { sec: 'Treinar' },
+        { id: 'provas', ic: '📝', lb: 'Provas anteriores' },
+        { id: 'simulados', ic: '⏱️', lb: 'Simulados' },
+        { id: 'flashcards', ic: '🃏', lb: 'Flashcards' },
+        { id: 'arena', ic: '🎮', lb: 'Arena' },
+        { sec: 'Revisar' },
+        { id: 'revisao', ic: '⚡', lb: 'Revisão em 1 hora' },
+        { id: 'raiox', ic: '🔥', lb: 'O que mais cai · Raio-X' },
+        { id: 'frageis', ic: '🎯', lb: 'Meus pontos frágeis' },
+        { id: 'minha', ic: '📝', lb: 'Minha revisão' }
+      ];
+      box.innerHTML = itens.map(it => it.sec
+        ? '<div class="vg-sb-std-h">' + it.sec + '</div>'
+        : '<button type="button" class="vg-sb-std-btn" data-vg-std="' + it.id + '">' +
+            '<span class="vg-sb-std-ic">' + it.ic + '</span>' +
+            '<span class="vg-sb-std-lb">' + it.lb + '</span>' +
+            (it.id === 'frageis' ? '<span class="vg-sb-std-bd" data-vg-fr-bd style="display:none"></span>' : '') +
+          '</button>'
+      ).join('');
+
+      box.addEventListener('click', e => {
+        const btn = e.target.closest('[data-vg-std]');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const id = btn.dataset.vgStd;
+        const n = acharNavSidebar();
+        if (!n) return;
+
+        if (id === 'flashcards') {
+          if (window.VGFlash && typeof window.VGFlash.abrir === 'function') { window.VGFlash.abrir(); return; }
+          clicarDestino(acharItemLegado(n, [/flashcards/i]));
+          return;
+        }
+        if (id === 'frageis') {
+          if (window.VGVerif && typeof window.VGVerif.abrirPainel === 'function') { window.VGVerif.abrirPainel(); return; }
+          return;
+        }
+        if (id === 'provas') {
+          clicarDestino(acharItemLegado(n, [/somativas em quest/i, /5 parciais|provas antigas|provas anteriores/i, /simulados/i]));
+          return;
+        }
+        if (id === 'simulados') {
+          clicarDestino(acharItemLegado(n, [/^simulados$/i, /simulados/i]));
+          return;
+        }
+        if (id === 'arena') {
+          /* Prioriza Arena da aula aberta; senão primeira Arena disponível; senão botão Verificar aprendizado da página */
+          const arenas = [...n.querySelectorAll('a, button, .it, .nv')].filter(el => !el.closest('.vg-sb-std') && /\barena\b/i.test(txt(el)));
+          const ativa = arenas.find(el => el.closest('.open, .grp.open')) || arenas[0];
+          if (clicarDestino(ativa)) return;
+          const vgq = D.querySelector('.vgq-go');
+          if (vgq) { vgq.click(); return; }
+          clicarDestino(acharItemLegado(n, [/simulados/i]));
+          return;
+        }
+        if (id === 'revisao') {
+          clicarDestino(acharItemLegado(n, [/revis[aã]o em 1 hora/i, /revis[aã]o final/i, /reta final/i]));
+          return;
+        }
+        if (id === 'raiox') {
+          clicarDestino(acharItemLegado(n, [/o que vai cair/i, /raio-?x/i, /o que mais cai/i, /revis[aã]o final/i]));
+          return;
+        }
+        if (id === 'minha') {
+          clicarDestino(acharItemLegado(n, [/minha revis[aã]o/i]));
+          return;
+        }
+      });
+
+      /* Na Patologia, insere antes de "Provas práticas" se existir; nos demais, no fim da sidebar */
+      const pratica = [...nav.children].find(ch => /provas pr[aá]ticas/i.test(txt(ch)));
+      if (pratica) nav.insertBefore(box, pratica);
+      else nav.appendChild(box);
+    }
+
+    /* Atualiza badge de pontos frágeis (idempotente) */
+    const bd = box.querySelector('[data-vg-fr-bd]');
+    if (bd && window.VGVerif && typeof window.VGVerif.resumo === 'function') {
+      const r = window.VGVerif.resumo();
+      const n = (r && r.frageis && r.frageis.length) || 0;
+      const want = n > 0 ? String(n) : '';
+      if (bd.textContent !== want) bd.textContent = want;
+      const disp = n > 0 ? '' : 'none';
+      if (bd.style.display !== disp) bd.style.display = disp;
+    }
+  }
+
   /* ---------- varredura ---------- */
   function run() {
     try { sidebar(); } catch (e) { /* nunca quebra o master */ }
+    try { montarSidebarPadrao(); } catch (e) { /* nunca quebra o master */ }
     try {
       if (html.classList.contains('vidro-aula') && K === 'pato') patoAula();
       else if (K === 'farmaco') farmaco();

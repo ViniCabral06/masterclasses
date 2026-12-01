@@ -497,9 +497,10 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     }
   }
   function posAj() { posPop(aj, bar.querySelector('[data-k=ajustes]'), 320); }
+  let pintaExtrasFn = null;
   function ajustes(abre) {
     if (!aj) return; abre = abre == null ? !ajAberto() : abre;
-    if (abre) { const p = aj.querySelector('.vgf-panel'); if (p) p.open = true; posAj(); }
+    if (abre) { if (pintaExtrasFn) pintaExtrasFn(); const p = aj.querySelector('.vgf-panel'); if (p) p.open = true; posAj(); }
     aj.classList.toggle('on', abre); pintar();
   }
   function toque(k) {
@@ -747,7 +748,8 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       const v = aj.querySelector('[data-aj=val]'); if (v) v.hidden = !window.VGValores;
       const f = aj.querySelector('[data-aj=flash]'); if (f) f.hidden = !(window.VGFlash && VGFlash.disponivel && VGFlash.disponivel());
     };
-    pintaPomo(); pintaExtras(); addEventListener('load', () => { pintaPomo(); pintaExtras(); }); addEventListener('vgpomo', pintaPomo); D.addEventListener('vg-flash-pronto', pintaExtras); D.addEventListener('vg-verif-pronto', pintaExtras);
+    pintaExtrasFn = pintaExtras;
+    pintaPomo(); pintaExtras(); addEventListener('load', () => { pintaPomo(); pintaExtras(); }); addEventListener('vgpomo', pintaPomo); D.addEventListener('vg-flash-pronto', pintaExtras); D.addEventListener('vg-verif-pronto', pintaExtras); D.addEventListener('vg-conc-pronto', pintaExtras);
     aj.addEventListener('click', e => {
       const b = e.target.closest('[data-aj]'); if (!b) return;
       if (b.dataset.aj === 'pomo') {
@@ -757,7 +759,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       }
       if (b.dataset.aj === 'reta') { if (window.VGRetaFinal) { ajustes(false); VGRetaFinal.abrir(); } return; }
       if (b.dataset.aj === 'verif') { if (window.VGVerif && VGVerif.abrirPainel) { ajustes(false); VGVerif.abrirPainel(); } return; }
-      if (b.dataset.aj === 'flash') { if (window.VGFlash) { ajustes(false); VGFlash.abrirModal(K); } return; }
+      if (b.dataset.aj === 'flash') { if (window.VGFlash) { ajustes(false); (VGFlash.abrir || VGFlash.abrirModal)(K); } return; }
       if (b.dataset.aj === 'val') { if (window.VGValores) { ajustes(false); VGValores.abrir(); } return; }
       if (b.dataset.aj === 'conc') {
         if (window.VGConc && VGConc.abrir) { ajustes(false); VGConc.abrir(); }

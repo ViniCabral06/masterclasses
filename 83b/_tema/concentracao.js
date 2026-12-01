@@ -279,6 +279,7 @@ ${A.fat.map(x => x.ok
   new MutationObserver(() => poeBotao()).observe(D.documentElement, { childList: true, subtree: true });
 
   window.VGConc = { abrir };
+  D.dispatchEvent(new CustomEvent('vg-conc-pronto'));
   const inicia = () => { ligaIframes(); poeBotao(); tick(); setInterval(tick, TICK * 1e3); };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();

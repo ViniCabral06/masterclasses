@@ -424,7 +424,10 @@ Todo master novo (de qualquer período, seja do Vinícius ou do Matheus) nasce i
 - **Hub (`index.html`)**: registrar a matéria em `SUBJECTS` (com `name`, `href`, `desc`, `tags` e `periodo` quando for período diferente do 4º, para o `gerar_busca.py` gerar `p<N>.json` isolado).
 - **Tema de vidro e Liquid glass**: rodar `python publicar.py --local` (injeta todos os scripts do `_tema/` com `?v=...` e otimiza imagens para `_img/` em WebP) e criar a **pele do master no `_tema/vidro.css`** (cor em `--vg-acc` + barra lateral e barra do celular com `backdrop-filter`).
 - **Estrutura base**: conteúdo dentro de `<main>` (ou `#main`, `#view`, `.main`), botão de tema claro/escuro (`data-act="theme"`, `id="btnTheme"` ou `.themebtn`), botão de tela cheia, crédito "by Vinícius Cabral e Matheus Tavares" (exceto autoria própria registrada em `CREDITOS`/`DISPENSA`).
-- **Primeira visita e sidebar**: se `window.VIDRO_NOVO` for verdadeiro, abrir a **página de boas-vindas** com todos os grupos da sidebar fechados; aulas agrupadas em blocos recolhíveis (**Parcial / Somativa / Pós-somativa**); painel **🎯 Foco de estudo** sempre abre fechado na barra lateral.
+- **Primeira visita e Sidebar Padrão Oficial**: se `window.VIDRO_NOVO` for verdadeiro, abrir a **página de boas-vindas** com todos os grupos da sidebar fechados; painel **🎯 Foco de estudo** sempre abre fechado no topo. Abaixo das **Aulas** (agrupadas em blocos recolhíveis Parcial / Somativa / Pós-somativa), toda disciplina teórica (de todos os períodos; exceção permanente: DIC e TH) exibe os **2 blocos fixos padronizados** gerenciados pelo `_tema/segmentos.js`:
+  - **Treinar**: `📝 Provas anteriores` (somativas reconstruídas, somativas na íntegra e parciais na íntegra), `⏱️ Simulados` (simulados autorais + Monte seu simulado), `🃏 Flashcards` e `🎮 Arena`.
+  - **Revisar**: `⚡ Revisão em 1 hora`, `🔥 O que mais cai · Raio-X`, `🎯 Meus pontos frágeis` (painel global do `_tema/verificar.js`) e `📝 Minha revisão`.
+  - *(Matérias com prova prática mantêm o bloco extra `🔬 Provas práticas` no final, como na Patologia.)*
 - **Adaptadores (quando necessário)**: incluir adaptador da nova chave em `_tema/foco.js` (`AD`), `_tema/abas.js` (`AD`), `_tema/siglas.js` (`MAT`/`QUESTAO`, se houver sigla específica ou classe nova de questão) e `elos.py`/`_tema/elos.js` (para matérias clínicas/Preventiva). Em `_tema/flashcards.js` e `_tema/retafinal.js`, matérias novas no padrão Microbiologia ou Caderno já são detectadas automaticamente.
 
 ## L.2 Conteúdo, imagens, questões e provas
@@ -447,11 +450,21 @@ Todo master novo (de qualquer período, seja do Vinícius ou do Matheus) nasce i
 - **🧪 Valores de Referência (`_tema/valores.js`, `Alt+V`)**: gaveta rápida de exames disponível na matéria e nos simulados.
 - **🔍 Busca instantânea isolada por período (`gerar_busca.py`)**: índices estáticos `_tema/busca/<chave>.json` (Modo Foco `Ctrl+K`) e `_tema/busca/p<N>.json` (Hub `Ctrl+K`), gerados automaticamente pelo `publicar.py`.
 - **🖍️ Grifos e anotações v2 (`_tema/notas.js`)**: 3 cores pessoais (Rosa = Importante, Lilás = Dúvida/Revisar, Azul = Decorar/Fórmula) + exportar notas em Markdown.
-- **📊 Meu rendimento (`_tema/concentracao.js`)** + **🍅 Pomodoro (`_tema/pomodoro.js`)** + **Editor ao vivo (`_tema/editor.js` + `mesclar_edicoes.py`)**: incluídos automaticamente pelo `publicar.py`.
+- **🥷 Modo Foco (`_tema/abas.js`)**: obrigatório em toda matéria teórica/clínica nova desde a criação (registrar a chave em `AD` no `_tema/abas.js`, usando `caderno` para masters em JSON). Já traz abas limpas (Aulas, Arena, Mais cai, Simulados, Notas, Buscar `Ctrl+K`) e o painel de Ajustes com Foco de estudo, 🔥 Reta Final, 🎯 Meus pontos frágeis, 🃏 Flashcards, 🧪 Valores, **📊 Meu rendimento** e 🍅 Pomodoro.
+- **📊 Meu rendimento (`_tema/concentracao.js`)** + **🍅 Pomodoro (`_tema/pomodoro.js`)** + **Editor ao vivo (`_tema/editor.js` + `mesclar_edicoes.py`)**: incluídos automaticamente pelo `publicar.py` (com Meu rendimento disponível também nos Ajustes do 🥷 Modo Foco).
 - **Seções finais e recompensas**: cada aula fecha com quiz, **"⭐ O que mais é cobrado"** (seguindo o modo do Foco de estudo) e Arena; o master fecha com **Revisão final** (revisão em 1 hora com esquemas, tabelas e fluxogramas), **O que vai cair / Raio-X**, **Simulados**, **Flashcards** e **Minha revisão**; memes em `<pasta>/_img/memes.json` (~60).
 
 ## L.4 Validação antes de dar por pronto
 1. `python publicar.py --local` — aplica tema, otimiza imagens, gera índices de busca e atualiza a vitrine se aplicável.
 2. `python conferir.py` — **0 pendências** (se algum item não se aplica, registrar em `DISPENSA` com motivo).
-3. `python auditar.py --detalhes` (ou `python conferir.py --auditar --detalhes`) — conferir 0 imagens quebradas, legendas/fontes, 0 alternativas desequilibradas em questões nossas, cobertura de `VG_PORQUE` e flashcards, 0 edições órfãs.
-4. Testar no navegador (desktop + celular, claro + escuro): abertura das aulas, faixa de flashcards da aula, Modo Reta Final, Valores (`Alt+V`), Simulado / Monte seu simulado, Modo Foco (`Ctrl+K`) e ausência de laço contínuo em `MutationObserver`.
+3. `python auditar_verificacao.py` — **0 erros e 0 avisos** em `_tema/questoes/` e `_tema/habilidades/`.
+4. `python auditar.py --detalhes` (ou `python conferir.py --auditar --detalhes`) — conferir 0 imagens quebradas, legendas/fontes, 0 alternativas desequilibradas em questões nossas, cobertura de `VG_PORQUE` e flashcards, 0 edições órfãs.
+5. Testar no navegador (desktop + celular, claro + escuro): abertura das aulas, Sidebar Padrão (`Treinar` + `Revisar`), overlay de Verificação de aprendizado (sem resetar scroll ao tocar na alternativa), faixa de flashcards da aula, Modo Reta Final, Valores (`Alt+V`), Simulado / Monte seu simulado, Modo Foco (`Ctrl+K`) e ausência de laço contínuo em `MutationObserver`.
+
+## L.5 Padronização direta ao adicionar uma aula nova a um master existente
+Sempre que uma matéria existente receber **mais uma aula** (em qualquer período), o padrão completo já entra **junto no mesmo trabalho** — nunca entregue a aula "só com texto":
+1. **Conteúdo e visual**: segmentos didáticos com `<mark>` de frequência nas questões de prova, figuras recortadas com fonte confirmada (nunca foto de slide inteiro), Referências, 3–6 widgets do `_tema/praticar.js`, quiz, **"⭐ O que mais é cobrado"** e **Arena**.
+2. **Layout novo de questões (`_tema/verificar.js`)**: para cada segmento novo, gerar no mesmo passo `_tema/questoes/<chave>.json` (`3 Fáceis + 5 Médias + 2 Difíceis + 1 Aberta`, com `com`, `porque`, `trecho` e `2–3 habilidades` concretas + micro-abertas) e atualizar `_tema/habilidades/<chave>.json` para todas as questões de prova da aula.
+3. **Flashcards da aula**: adicionar o bloco `# <id-da-aula> | <título>` em `_tema/flash/<chave>.txt` (com Cloze `{{lacuna}}` e frequência de prova), liberando automaticamente a faixa *"🃏 Flashcards desta aula"* e o baralho na sidebar.
+4. **Sidebar, busca e revisão**: atualizar **Revisão em 1 hora** e **O que mais cai · Raio-X** com os pontos da nova aula; a **Sidebar Padrão** (`Treinar` + `Revisar`) e os índices de busca (`p<N>.json`) se atualizam automaticamente ao rodar `python publicar.py --local`.
+5. **Validação obrigatória**: rodar `python conferir.py` e `python auditar_verificacao.py` (0 erros) antes de concluir.

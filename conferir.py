@@ -97,6 +97,10 @@ ITENS = [
      'e rode python publicar.py --local (_tema/flashcards.js); veja a seção L.3 da skill masterclass-medica'),
     ('Modo Reta Final e Valores de Referência', tem_ferramentas_estudo,
      'rode python publicar.py --local (inclui _tema/retafinal.js e _tema/valores.js); veja a seção L.3 da skill'),
+    ('Verificação de aprendizado (_tema/verificar.js)', tem(r'_tema/verificar\.js'),
+     'rode python publicar.py --local (inclui _tema/verificar.js) e gere _tema/questoes/<chave>.json e _tema/habilidades/<chave>.json (seção L.3/L.5 da skill)'),
+    ('Sidebar padrão (_tema/segmentos.js)', tem(r'_tema/segmentos\.js'),
+     'rode python publicar.py --local (inclui _tema/segmentos.js, que padroniza Aulas → Treinar [4] → Revisar [4])'),
     ('Correção alternativa por alternativa', tem(r'<!--porque:inicio-->', r'VGCorrecao\.bloco', r'class="pv-alts'),
      'toda questão mostra "Por que as outras alternativas estão erradas" pelo _tema/correcao.js: dê porque e trecho a cada '
      'questão (py exportar_questoes.py → outro modelo → py conferir_porques.py → py importar_porques.py) e chame '
@@ -131,9 +135,11 @@ DISPENSA = {
                                    'Página "O que mais cai"',
                                    'Origem de cada questão marcada', 'Seções finais (revisão final, o que vai cair, simulados, minha revisão)',
                                    'Simulado padrão (_tema/simulado.js)', 'Flashcards por aula (_tema/flash/<chave>.txt)',
-                                   'Modo Reta Final e Valores de Referência', 'Correção alternativa por alternativa'}, 'prova prática (OSCE), sem provas escritas'),
+                                   'Modo Reta Final e Valores de Referência', 'Verificação de aprendizado (_tema/verificar.js)',
+                                   'Correção alternativa por alternativa'}, 'prova prática (OSCE), sem provas escritas'),
     'DIC_IV_Masterclass.html': ({'Crédito Vinícius e Matheus', 'Correção alternativa por alternativa',
-                                 'Flashcards por aula (_tema/flash/<chave>.txt)', 'Modo Reta Final e Valores de Referência'},
+                                 'Flashcards por aula (_tema/flash/<chave>.txt)', 'Modo Reta Final e Valores de Referência',
+                                 'Verificação de aprendizado (_tema/verificar.js)'},
                                 'master do Thiaginho: o crédito é "Made by Thiaginho"; os exercícios dele não são múltipla escolha no formato do site'),
 }
 
