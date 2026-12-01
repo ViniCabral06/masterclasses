@@ -204,16 +204,46 @@
     }
 
     /* ---------- telas ---------- */
+    function lerModoFiltro() {
+      if (unico) return '';
+      try {
+        if (window.__vgSimModo) return window.__vgSimModo;
+        if (window.parent && window.parent !== window && window.parent.__vgSimModo) return window.parent.__vgSimModo;
+      } catch (e) {}
+      return '';
+    }
+    function ehGrupoProva(g) {
+      return /prova|parcia|somativ|liberad|antig/i.test((g && g.titulo) || '');
+    }
+    function ajustarTituloPagina(modo) {
+      if (unico || !host) return;
+      var doc = host.ownerDocument || document;
+      var h1 = (host.closest('section, .page, .pane') || doc).querySelector('h1') || doc.querySelector('main h1, #main h1, #view h1, .wrap h1, header h1, h1');
+      if (!h1) return;
+      if (!h1.dataset.vgsH1) {
+        if (!/simulado|prova/i.test(h1.textContent || '')) return;
+        h1.dataset.vgsH1 = h1.textContent.trim();
+      }
+      var alvo = modo === 'provas' ? 'Provas anteriores' : (modo === 'simulados' ? 'Simulados' : h1.dataset.vgsH1);
+      if (h1.textContent !== alvo) h1.textContent = alvo;
+    }
     function tLista() {
+      var modo = lerModoFiltro();
+      ajustarTituloPagina(modo);
       var h = cfg.intro ? '<p class="vgs-p">' + cfg.intro + '</p>' : '';
       var bk = !unico ? banco() : [];
-      if (bk.length >= 5) {
+      if (bk.length >= 5 && modo !== 'provas') {
         var qst = db.qst || {}, nEr = bk.filter(function (q) { var s = q.id && qst[q.id]; return s && s.er > 0 && s.ult === 0; }).length;
         h += '<div class="vgs-monte"><div><b>🎲 Monte seu simulado</b><span>Combine temas, filtre só questões de prova, inéditas ou as que você errou (' + bk.length + ' questões no banco' + (nEr ? ' · ' + nEr + ' para corrigir' : '') + ').</span></div>' +
           '<button class="vgs-b pri" type="button" data-vgs="monte">Montar simulado</button></div>';
       }
+      var exibidos = 0;
       (cfg.grupos || []).forEach(function (g) {
         if (!(g.itens || []).length) return;
+        var isPv = ehGrupoProva(g);
+        if (modo === 'provas' && !isPv) return;
+        if (modo === 'simulados' && isPv) return;
+        exibidos++;
         h += '<h3 class="vgs-gh">' + esc(g.titulo) + '</h3>' + (g.sub ? '<p class="vgs-gs">' + g.sub + '</p>' : '') + '<div class="vgs-cards">';
         g.itens.forEach(function (it) {
           var n = nQ(it), r = (db.res || {})[it.id], hi = (db.hist || {})[it.id] || [], and = run && run.id === it.id && !run.done;
@@ -227,6 +257,9 @@
         });
         h += '</div>';
       });
+      if (modo === 'provas' && !exibidos) {
+        h += '<p class="vgs-p">Ainda não há provas anteriores cadastradas nesta disciplina.</p>';
+      }
       return h;
     }
     function opc(k, v, tag, t, d) {
@@ -639,12 +672,34 @@
     S.desenhar = desenhar;
     S.livre = function () { if (cfg.livre && !livreOn && tela !== 'run') { livreOn = true; desenhar(); cfg.livre(true); } };
     S.abrir = function (id) { var it = achar(id); if (it && !(run && !run.done)) abrir(it); };
+    if (!unico) {
+      window.addEventListener('vg-sim-modo', function () {
+        if (!host || !host.isConnected) return;
+        if (tela === 'lista') desenhar();
+      });
+    }
     desenhar();
     if (livreOn === false && cfg.livre) cfg.livre(false);
   }
 
+  function setModo(modo) {
+    window.__vgSimModo = modo || '';
+    try { window.dispatchEvent(new CustomEvent('vg-sim-modo')); } catch (e) {}
+    try {
+      var frs = document.querySelectorAll('iframe');
+      for (var i = 0; i < frs.length; i++) {
+        var cw = frs[i].contentWindow;
+        if (cw) {
+          cw.__vgSimModo = modo || '';
+          try { cw.dispatchEvent(new CustomEvent('vg-sim-modo')); } catch (e2) {}
+        }
+      }
+    } catch (e) {}
+  }
+
   window.VGSim = {
     esc: esc,
+    setModo: setModo,
     lista: function (host, cfg) { return new Sessao(host, cfg); },
     um: function (host, cfg) {
       var c = {}; for (var k in cfg) c[k] = cfg[k];

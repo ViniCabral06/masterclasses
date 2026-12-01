@@ -30,7 +30,16 @@
 :is(.it.active,.it.on,.sb.on)>.vg-sb .vg-f{display:inline;font-weight:400;color:var(--ink-2,inherit)}
 :is(.it.active,.it.on,.sb.on):has(>.vg-sb){align-items:flex-start}
 /* Sidebar Padrão Oficial (Treinar + Revisar) — igual em todas as disciplinas teóricas */
-.vg-sb-leg-hide,.vgf-rx,.vgf-h.vgf-rx,button.vgf-h.vgf-rx,[data-g^="rx-"]{display:none!important}
+.vg-sb-leg-hide,.vgf-rx,.vgf-h.vgf-rx,button.vgf-h.vgf-rx,[data-g^="rx-"],
+html[data-vidro="micro"] [data-g="_rev"],html[data-vidro="semio"] [data-g="_rev"],
+html[data-vidro="pato"] .grp[data-key="simgrade"],html[data-vidro="pato"] .grp[data-key="simulados"],
+html[data-vidro="pato"] .grp[data-key^="simulado"],html[data-vidro="pato"] .grp[data-key="banco"],
+html[data-vidro="pato"] .grp[data-key="revisao"],html[data-vidro="pato"] .grp[data-key="flash"],
+html[data-vidro="pato"] [data-bloco="provas"],html[data-vidro="pato"] [data-bloco="provas"]+.sb-bloco-c{display:none!important}
+/* Compactação visual da sidebar de Microbiologia (e Semiologia) no padrão enxuto das outras matérias */
+html[data-vidro="micro"] #nav .gh,html[data-vidro="semio"] #nav .gh{padding:7px 10px!important;font-size:13.5px!important;line-height:1.28!important;gap:8px!important;border-radius:10px!important}
+html[data-vidro="micro"] #nav .gh .t small,html[data-vidro="semio"] #nav .gh .t small{display:none!important}
+html[data-vidro="micro"] #nav .grp,html[data-vidro="semio"] #nav .grp{margin-bottom:2px!important}
 .vg-sb-std{margin:14px 8px 10px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 13%,transparent);font-family:var(--vg-text,"Instrument Sans",system-ui,sans-serif)}
 .vg-sb-std-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.58;padding:10px 10px 5px;margin:0}
 .vg-sb-std-h:first-child{padding-top:2px}
@@ -168,6 +177,11 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
   }
 
   /* Mapa explícito e determinístico das 8 rotas para cada arquitetura */
+  function setSimModo(m) {
+    window.__vgSimModo = m || '';
+    if (window.VGSim && typeof window.VGSim.setModo === 'function') window.VGSim.setModo(m || '');
+  }
+
   function navegarStd(id) {
     const nav = acharNavSidebar();
     if (id === 'flashcards') {
@@ -180,11 +194,14 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       return;
     }
 
+    if (id === 'provas') setSimModo('provas');
+    else if (id === 'simulados') setSimModo('simulados');
+
     /* 1. Cadernos JSON (huma, prev, img, lab, to) */
     if (CADERNO_K[K]) {
       const temCair = (K === 'huma' || K === 'prev');
       const mapa = {
-        provas: '#somativas',
+        provas: '#simulados',
         simulados: '#simulados',
         arena: '#arena',
         revisao: '#revisao',
@@ -192,6 +209,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
         minha: '#minha'
       };
       irHash(mapa[id]);
+      setTimeout(() => { setSimModo(window.__vgSimModo); montarSidebarPadrao(); }, 30);
       return;
     }
 
@@ -203,20 +221,21 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
         return;
       }
       const mapa = {
-        provas: K === 'semio' ? '#pro' : '#som',
+        provas: '#sim',
         simulados: '#sim',
         revisao: '#r1h',
         raiox: '#cai',
         minha: '#my'
       };
       irHash(mapa[id]);
+      setTimeout(() => { setSimModo(window.__vgSimModo); montarSidebarPadrao(); }, 30);
       return;
     }
 
     /* 3. Farmacologia (panes com data-id) */
     if (K === 'farmaco') {
       const mapa = {
-        provas: 'simuS83',
+        provas: 'sim-grade',
         simulados: 'sim-grade',
         arena: 'arena',
         revisao: 'r-resumo',
@@ -225,6 +244,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       };
       const alvo = mapa[id];
       if (!clicarEl(nav && nav.querySelector('.it[data-id="' + alvo + '"]'))) irHash('#' + alvo);
+      setTimeout(() => { setSimModo(window.__vgSimModo); montarSidebarPadrao(); }, 30);
       return;
     }
 
@@ -236,13 +256,14 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
         return;
       }
       const sels = {
-        provas: ['button.grp-h[data-key="banco"]', '.it[data-key="banco"]'],
+        provas: ['button.grp-h[data-key="simgrade"]', '.it[data-key="simgrade"]'],
         simulados: ['button.grp-h[data-key="simgrade"]', '.it[data-key="simgrade"]'],
         revisao: ['.it[data-key="revisao"][data-seg="capa"]', 'button.grp-h[data-key="revisao"]'],
         raiox: ['.it[data-key="revisao"][data-seg="cair"]', '.it[data-key="revisao"][data-seg="rank"]', 'button.grp-h[data-key="revisao"]'],
         minha: ['.it[data-key="revisao"][data-seg="minha"]', 'button.grp-h[data-key="revisao"]']
       }[id] || [];
-      for (const s of sels) { if (clicarEl(nav.querySelector(s))) return; }
+      for (const s of sels) { if (clicarEl(nav.querySelector(s))) break; }
+      setTimeout(() => { setSimModo(window.__vgSimModo); montarSidebarPadrao(); }, 80);
       return;
     }
 
@@ -257,15 +278,17 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
         minha: 'meu'
       };
       clicarEl(nav.querySelector('.nv[data-v="' + mapa[id] + '"]'));
+      setTimeout(() => { setSimModo(window.__vgSimModo); montarSidebarPadrao(); }, 30);
       return;
     }
   }
 
   function idAtivoAtual() {
     const h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    const sm = window.__vgSimModo === 'provas' ? 'provas' : 'simulados';
     if (CADERNO_K[K]) {
       if (h === 'somativas' || h === 'parciais') return 'provas';
-      if (h === 'simulados') return 'simulados';
+      if (h === 'simulados') return sm;
       if (h === 'arena') return 'arena';
       if (h === 'cair') return 'raiox';
       if (h === 'revisao') return 'revisao';
@@ -274,7 +297,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
     }
     if (K === 'micro' || K === 'semio') {
       if (h === 'pro' || h === 'som') return 'provas';
-      if (h === 'sim') return 'simulados';
+      if (h === 'sim') return sm;
       if (/\/arena$/.test(h)) return 'arena';
       if (h === 'r1h' || h.startsWith('rev')) return 'revisao';
       if (h === 'cai' || h.startsWith('rx')) return 'raiox';
@@ -283,7 +306,8 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
     }
     if (K === 'farmaco') {
       if (/^simu/.test(h)) return 'provas';
-      if (h === 'sim-grade' || /^sim-/.test(h)) return 'simulados';
+      if (h === 'sim-grade') return sm;
+      if (/^sim-/.test(h)) return 'simulados';
       if (h === 'arena' || /^arena-/.test(h)) return 'arena';
       if (h === 'r-resumo' || /^r-/.test(h)) return 'revisao';
       if (h === 'f-raiox' || /^f-/.test(h)) return 'raiox';
@@ -293,13 +317,15 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
     if (K === 'port') {
       const on = D.querySelector('#nav .nv.on');
       const v = on && on.getAttribute('data-v');
-      return { sim: 'simulados', rev: 'arena', rfin: 'revisao', cair: 'raiox', meu: 'minha' }[v] || '';
+      if (v === 'sim') return sm;
+      return { rev: 'arena', rfin: 'revisao', cair: 'raiox', meu: 'minha' }[v] || '';
     }
     if (K === 'pato') {
-      const on = D.querySelector('.it.active');
+      const on = D.querySelector('.it.active, .grp.on');
       const key = on && on.getAttribute('data-key'), seg = on && on.getAttribute('data-seg');
       if (key === 'banco' || key === 'simulados') return 'provas';
-      if (key === 'simgrade' || /^simulado\d/.test(key || '')) return 'simulados';
+      if (key === 'simgrade') return sm;
+      if (/^simulado\d/.test(key || '')) return 'simulados';
       if (seg === 'arena') return 'arena';
       if (key === 'revisao' && seg === 'minha') return 'minha';
       if (key === 'revisao' && (seg === 'cair' || seg === 'rank')) return 'raiox';
