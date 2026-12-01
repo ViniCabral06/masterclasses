@@ -140,46 +140,195 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
 
   /* ---------- Sidebar Padrão Oficial: Aulas → Treinar (4) → Revisar (4) ---------- */
   const DISP_STD = /^(dic|th)\d*$/i.test(K) || html.classList.contains('vidro-aula');
+  const CADERNO_K = { huma: 1, prev: 1, img: 1, lab: 1, to: 1 };
 
   function acharNavSidebar() {
-    return D.querySelector('#nav') || D.querySelector('.sb-nav') || D.querySelector('#sbNav') || D.querySelector('#sidebar nav:not(.sb-partes)');
+    return D.querySelector('#tabbtns') || D.querySelector('#nav') || D.querySelector('.sb-nav') || D.querySelector('#sbNav') || D.querySelector('#sidebar nav:not(.sb-partes)');
   }
 
-  function clicarDestino(el) {
-    if (!el) return false;
-    el.click();
-    /* No celular, fecha a sidebar se estiver aberta */
+  function fecharSidebarMobile() {
     const sb = D.querySelector('#sidebar, #side');
     if (sb && sb.classList.contains('open')) sb.classList.remove('open');
+  }
+
+  function irHash(h) {
+    if (!h) return false;
+    const alvo = h.startsWith('#') ? h : '#' + h;
+    if (location.hash === alvo) window.dispatchEvent(new HashChangeEvent('hashchange'));
+    else location.hash = alvo;
+    fecharSidebarMobile();
     return true;
   }
 
-  function acharItemLegado(nav, reList) {
-    const cands = [...nav.querySelectorAll('a, button, .it, .nv, .sb')].filter(el => !el.closest('.vg-sb-std') && !el.classList.contains('vgf-h'));
-    for (const re of reList) {
-      const hit = cands.find(el => re.test(txt(el)));
-      if (hit) return hit;
+  function clicarEl(el) {
+    if (!el) return false;
+    el.click();
+    fecharSidebarMobile();
+    return true;
+  }
+
+  /* Mapa explícito e determinístico das 8 rotas para cada arquitetura */
+  function navegarStd(id) {
+    const nav = acharNavSidebar();
+    if (id === 'flashcards') {
+      if (window.VGFlash && typeof window.VGFlash.abrir === 'function') { fecharSidebarMobile(); window.VGFlash.abrir(K); return; }
+      clicarEl(nav && nav.querySelector('[data-key="flash"],[data-v="flash"],[data-id="flash"]'));
+      return;
     }
-    return null;
+    if (id === 'frageis') {
+      if (window.VGVerif && typeof window.VGVerif.abrirPainel === 'function') { fecharSidebarMobile(); window.VGVerif.abrirPainel(); return; }
+      return;
+    }
+
+    /* 1. Cadernos JSON (huma, prev, img, lab, to) */
+    if (CADERNO_K[K]) {
+      const temCair = (K === 'huma' || K === 'prev');
+      const mapa = {
+        provas: '#somativas',
+        simulados: '#simulados',
+        arena: '#arena',
+        revisao: '#revisao',
+        raiox: temCair ? '#cair' : '#revisao',
+        minha: '#minha'
+      };
+      irHash(mapa[id]);
+      return;
+    }
+
+    /* 2. Microbiologia e Semiologia (const DATA) */
+    if (K === 'micro' || K === 'semio') {
+      if (id === 'arena') {
+        const m = /^#?(a\d+)\b/.exec(location.hash || '');
+        irHash('#' + (m ? m[1] : 'a1') + '/arena');
+        return;
+      }
+      const mapa = {
+        provas: K === 'semio' ? '#pro' : '#som',
+        simulados: '#sim',
+        revisao: '#r1h',
+        raiox: '#cai',
+        minha: '#my'
+      };
+      irHash(mapa[id]);
+      return;
+    }
+
+    /* 3. Farmacologia (panes com data-id) */
+    if (K === 'farmaco') {
+      const mapa = {
+        provas: 'simuS83',
+        simulados: 'sim-grade',
+        arena: 'arena',
+        revisao: 'r-resumo',
+        raiox: 'f-raiox',
+        minha: 'mrev'
+      };
+      const alvo = mapa[id];
+      if (!clicarEl(nav && nav.querySelector('.it[data-id="' + alvo + '"]'))) irHash('#' + alvo);
+      return;
+    }
+
+    /* 4. Patologia (TABS com button.grp-h[data-key] / .it[data-key][data-seg]) */
+    if (K === 'pato' && nav) {
+      if (id === 'arena') {
+        const ativo = nav.querySelector('.grp.open .it[data-seg="arena"]') || nav.querySelector('.it[data-seg="arena"]');
+        clicarEl(ativo);
+        return;
+      }
+      const sels = {
+        provas: ['button.grp-h[data-key="banco"]', '.it[data-key="banco"]'],
+        simulados: ['button.grp-h[data-key="simgrade"]', '.it[data-key="simgrade"]'],
+        revisao: ['.it[data-key="revisao"][data-seg="capa"]', 'button.grp-h[data-key="revisao"]'],
+        raiox: ['.it[data-key="revisao"][data-seg="cair"]', '.it[data-key="revisao"][data-seg="rank"]', 'button.grp-h[data-key="revisao"]'],
+        minha: ['.it[data-key="revisao"][data-seg="minha"]', 'button.grp-h[data-key="revisao"]']
+      }[id] || [];
+      for (const s of sels) { if (clicarEl(nav.querySelector(s))) return; }
+      return;
+    }
+
+    /* 5. Português II (.nv com data-v) */
+    if (K === 'port' && nav) {
+      const mapa = {
+        provas: 'sim',
+        simulados: 'sim',
+        arena: 'rev',
+        revisao: 'rfin',
+        raiox: 'cair',
+        minha: 'meu'
+      };
+      clicarEl(nav.querySelector('.nv[data-v="' + mapa[id] + '"]'));
+      return;
+    }
+  }
+
+  function idAtivoAtual() {
+    const h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if (CADERNO_K[K]) {
+      if (h === 'somativas' || h === 'parciais') return 'provas';
+      if (h === 'simulados') return 'simulados';
+      if (h === 'arena') return 'arena';
+      if (h === 'cair') return 'raiox';
+      if (h === 'revisao') return 'revisao';
+      if (h === 'minha') return 'minha';
+      return '';
+    }
+    if (K === 'micro' || K === 'semio') {
+      if (h === 'pro' || h === 'som') return 'provas';
+      if (h === 'sim') return 'simulados';
+      if (/\/arena$/.test(h)) return 'arena';
+      if (h === 'r1h' || h.startsWith('rev')) return 'revisao';
+      if (h === 'cai' || h.startsWith('rx')) return 'raiox';
+      if (h === 'my') return 'minha';
+      return '';
+    }
+    if (K === 'farmaco') {
+      if (/^simu/.test(h)) return 'provas';
+      if (h === 'sim-grade' || /^sim-/.test(h)) return 'simulados';
+      if (h === 'arena' || /^arena-/.test(h)) return 'arena';
+      if (h === 'r-resumo' || /^r-/.test(h)) return 'revisao';
+      if (h === 'f-raiox' || /^f-/.test(h)) return 'raiox';
+      if (h === 'mrev') return 'minha';
+      return '';
+    }
+    if (K === 'port') {
+      const on = D.querySelector('#nav .nv.on');
+      const v = on && on.getAttribute('data-v');
+      return { sim: 'simulados', rev: 'arena', rfin: 'revisao', cair: 'raiox', meu: 'minha' }[v] || '';
+    }
+    if (K === 'pato') {
+      const on = D.querySelector('.it.active');
+      const key = on && on.getAttribute('data-key'), seg = on && on.getAttribute('data-seg');
+      if (key === 'banco' || key === 'simulados') return 'provas';
+      if (key === 'simgrade' || /^simulado\d/.test(key || '')) return 'simulados';
+      if (seg === 'arena') return 'arena';
+      if (key === 'revisao' && seg === 'minha') return 'minha';
+      if (key === 'revisao' && (seg === 'cair' || seg === 'rank')) return 'raiox';
+      if (key === 'revisao') return 'revisao';
+      return '';
+    }
+    return '';
   }
 
   function esconderLegadosFinais(nav) {
-    /* Esconde apenas os blocos/itens finais despadronizados (preservando aulas e Provas práticas) */
-    const reBlocoFinal = /^(provas e revis|provas e simulad|simulados da prova|revis[aã]o final|reta final|estudo e revis)/i;
-    const reItemFinal = /(simulados|provas anteriores|5 parciais|somativas em quest|revis[aã]o final|revis[aã]o em 1 hora|reta final|o que vai cair|raio-?x|flashcards|minha revis[aã]o|termos a|documentos lado)/i;
+    /* Esconde os blocos/itens finais despadronizados (preservando aulas e Provas práticas) */
+    const reBlocoFinal = /(provas e revis|provas e simulad|provas e reta final|simulados da prova|^[^\wÀ-ú]*simulados\b|revis[aã]o final|reta final|estudo e revis|arena dos gr[aá]ficos|foco do professor|somativas\s*\(espelhos|somativas em quest|5 parciais|flashcards)/i;
+    const reItemFinal = /(simulados|provas anteriores|5 parciais|somativas em quest|quest[oõ]es das? (parcia|somativa)|parciais$|somativas 8|quest[oõ]es autorais|treino por aula|revis[aã]o final|revis[aã]o em 1 hora|reta final|o que vai cair|raio-?x|flashcards|minha revis[aã]o|termos a|documentos lado|pegadinhas · checklist|frequ[eê]ncia na prova|^arena$)/i;
 
-    /* 1. Cabeçalhos e itens agrupados pelo foco.js (.vgf-rx = rx-provas, rx-final, rx-treino) */
-    nav.querySelectorAll('.vgf-rx, [data-g^="rx-"], [data-vgf-g^="rx-"]').forEach(el => {
+    /* 1. Cabeçalhos e itens agrupados pelo foco.js (.vgf-rx = rx-provas, rx-final, rx-treino) e bloco provas da Patologia */
+    nav.querySelectorAll('.vgf-rx, [data-g^="rx-"], [data-vgf-g^="rx-"], [data-bloco="provas"]').forEach(el => {
       if (el.closest('.vg-sb-std')) return;
       if (!el.classList.contains('vg-sb-leg-hide')) el.classList.add('vg-sb-leg-hide');
+      if (el.getAttribute('data-bloco') === 'provas' && el.nextElementSibling && el.nextElementSibling.classList.contains('sb-bloco-c')) {
+        if (!el.nextElementSibling.classList.contains('vg-sb-leg-hide')) el.nextElementSibling.classList.add('vg-sb-leg-hide');
+      }
     });
 
-    /* 2. Grupos inteiros (.grp, .sb-bloco + irmão, [data-g="_rev"]) cujo cabeçalho é bloco final */
-    nav.querySelectorAll(':scope > .grp, :scope > .sb-bloco, [data-g="_rev"]').forEach(bl => {
+    /* 2. Grupos inteiros (.grp, .sb-bloco + irmão, [data-g="_rev"]) e subtítulos .sb-sec finais */
+    nav.querySelectorAll('.grp, .sb-bloco, [data-g="_rev"], .sb-sec').forEach(bl => {
       if (bl.closest('.vg-sb-std')) return;
       const head = bl.querySelector('.grp-h, .lbl') || bl;
       const t = txt(head);
-      if (/provas pr[aá]ticas/i.test(t)) return;
+      if (/provas pr[aá]ticas|^aula\s*\d/i.test(t)) return;
       if (reBlocoFinal.test(t) || bl.getAttribute('data-g') === '_rev') {
         if (!bl.classList.contains('vg-sb-leg-hide')) bl.classList.add('vg-sb-leg-hide');
         if (bl.classList.contains('sb-bloco') && bl.nextElementSibling && bl.nextElementSibling.classList.contains('sb-bloco-c')) {
@@ -199,7 +348,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
         return;
       }
       if (escondendo) {
-        if (/provas pr[aá]ticas/i.test(t) || ch.matches('.sb-sec')) { escondendo = false; return; }
+        if (/provas pr[aá]ticas|fontes e atualiza/i.test(t) || ch.matches('.sb-sec')) { escondendo = false; return; }
         if (!ch.classList.contains('vg-sb-leg-hide')) ch.classList.add('vg-sb-leg-hide');
       } else if (ch.matches('a, button, .it, .nv') && !ch.classList.contains('vgf-h') && reItemFinal.test(t)) {
         if (!ch.classList.contains('vg-sb-leg-hide')) ch.classList.add('vg-sb-leg-hide');
@@ -245,49 +394,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
         if (!btn) return;
         e.preventDefault();
         e.stopPropagation();
-        const id = btn.dataset.vgStd;
-        const n = acharNavSidebar();
-        if (!n) return;
-
-        if (id === 'flashcards') {
-          if (window.VGFlash && typeof window.VGFlash.abrir === 'function') { window.VGFlash.abrir(); return; }
-          clicarDestino(acharItemLegado(n, [/flashcards/i]));
-          return;
-        }
-        if (id === 'frageis') {
-          if (window.VGVerif && typeof window.VGVerif.abrirPainel === 'function') { window.VGVerif.abrirPainel(); return; }
-          return;
-        }
-        if (id === 'provas') {
-          clicarDestino(acharItemLegado(n, [/somativas em quest/i, /5 parciais|provas antigas|provas anteriores/i, /simulados/i]));
-          return;
-        }
-        if (id === 'simulados') {
-          clicarDestino(acharItemLegado(n, [/^simulados$/i, /simulados/i]));
-          return;
-        }
-        if (id === 'arena') {
-          /* Prioriza Arena da aula aberta; senão primeira Arena disponível; senão botão Verificar aprendizado da página */
-          const arenas = [...n.querySelectorAll('a, button, .it, .nv')].filter(el => !el.closest('.vg-sb-std') && /\barena\b/i.test(txt(el)));
-          const ativa = arenas.find(el => el.closest('.open, .grp.open')) || arenas[0];
-          if (clicarDestino(ativa)) return;
-          const vgq = D.querySelector('.vgq-go');
-          if (vgq) { vgq.click(); return; }
-          clicarDestino(acharItemLegado(n, [/simulados/i]));
-          return;
-        }
-        if (id === 'revisao') {
-          clicarDestino(acharItemLegado(n, [/revis[aã]o em 1 hora/i, /revis[aã]o final/i, /reta final/i]));
-          return;
-        }
-        if (id === 'raiox') {
-          clicarDestino(acharItemLegado(n, [/o que vai cair/i, /raio-?x/i, /o que mais cai/i, /revis[aã]o final/i]));
-          return;
-        }
-        if (id === 'minha') {
-          clicarDestino(acharItemLegado(n, [/minha revis[aã]o/i]));
-          return;
-        }
+        navegarStd(btn.dataset.vgStd);
       });
 
       /* Na Patologia, insere antes de "Provas práticas" se existir; nos demais, no fim da sidebar */
@@ -296,7 +403,12 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       else nav.appendChild(box);
     }
 
-    /* Atualiza badge de pontos frágeis (idempotente) */
+    /* Destaca botão ativo + atualiza badge de pontos frágeis (100% idempotente) */
+    const ativo = idAtivoAtual();
+    box.querySelectorAll('[data-vg-std]').forEach(b => {
+      const on = b.dataset.vgStd === ativo;
+      if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
+    });
     const bd = box.querySelector('[data-vg-fr-bd]');
     if (bd && window.VGVerif && typeof window.VGVerif.resumo === 'function') {
       const r = window.VGVerif.resumo();
