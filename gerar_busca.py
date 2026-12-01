@@ -16,6 +16,16 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_tema" / "busca"
 
 
+def sem_markdown(s):
+    """Cadernos do motor novo (montar_caderno) escrevem os parágrafos em Markdown: tira títulos, negrito e tabelas."""
+    s = str(s or "")
+    s = re.sub(r"^\s*\|?\s*:?-{3,}.*$", " ", s, flags=re.M)  # linha |---|---| da tabela
+    s = re.sub(r"^\s*#{1,6}\s+", "", s, flags=re.M)          # ## título
+    s = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", s, flags=re.M)  # marcadores de lista
+    s = s.replace("**", "").replace("|", " ")
+    return s
+
+
 def limpar(s):
     s = re.sub(r"<(?:script|style|svg)[^>]*>.*?</(?:script|style|svg)>", " ", str(s or ""), flags=re.I | re.S)
     s = re.sub(r"<[^>]+>", " ", s)
@@ -104,8 +114,8 @@ def extrair_segmentos(m):
                 al = f"Aula {l.get('number', '')} · {l.get('title', '')}".strip(" ·")
                 for s in l.get("sections", []):
                     pars = s.get("paragraphs") or []
-                    partes = [s.get("body", ""), " ".join(pars), " ".join(s.get("keys") or []), s.get("trap", "") or ""]
-                    tx = limpar(" ".join(str(x) for x in partes if x))[:2400]
+                    partes = [s.get("body", ""), "\n".join(pars), "\n".join(s.get("keys") or []), s.get("trap", "") or ""]
+                    tx = limpar(sem_markdown("\n".join(str(x) for x in partes if x)))[:2400]
                     if len(tx) > 30:
                         segs.append({"id": f"#{l['id']}/{s['id']}", "aula": al, "titulo": s.get("title", ""), "texto": tx})
             if segs:

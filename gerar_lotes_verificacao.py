@@ -34,6 +34,7 @@ MASTERS = {
     "lab": ("Propedêutica Laboratorial", "Propedêutica laboratorial/Propedeutica_Laboratorial_Masterclass.html", "caderno"),
     "farmaco": ("Farmacologia", "Farmacologia/Farmacologia_4o período completo.html", "farmaco"),
     "pato": ("Patologia Médica I", "Patologia médica/aulas", "pato"),
+    "to": ("Técnicas Operatórias", "Técnicas operatórias/Tecnicas_Operatorias_Masterclass.html", "caderno"),
 }
 
 PROMPT_TEMPLATE = """# Prompt de Geração — Verificação de Aprendizado ({materia})

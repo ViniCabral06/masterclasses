@@ -1,0 +1,127 @@
+@titulo Técnicas Operatórias
+@sub 17 aulas na ordem de uma cirurgia · Da assepsia às operações do aparelho digestivo — marcados com o que já caiu nas provas
+
+# a01 | 🧼 Aula 1 · Cirurgia segura, centro cirúrgico e assepsia
+Quais foram os dois saltos que tornaram a cirurgia viável? :: **Antissepsia** (Lister) e **anestesia** (Morton).\nA assepsia, com a esterilização do material, veio depois. :: Nunca caiu
+No centro cirúrgico, quem cobre quem: a luva ou o punho do avental? :: A **luva cobre o punho do avental** (oclusão do punho). :: Nunca caiu
+Onde se faz cada uma: assepsia, antissepsia, desinfecção e esterilização? :: **Assepsia:** conjunto de medidas que impede a entrada de germes.\n**Antissepsia:** pele e mucosa.\n**Desinfecção:** superfícies.\n**Esterilização:** instrumental (autoclave), mata até esporos. :: Caiu em 8 provas
+Qual flora é o alvo da antissepsia das mãos, e por quê? :: A **flora transitória**: superficial, mais virulenta e a principal causadora de infecção. :: Caiu em 8 provas
+Por que a {{clorexidina}} é o antisséptico preferido? :: É mais germicida, tem **efeito residual** e dá menos alergia que o PVPI. :: Caiu em 8 provas
+Por onde começa a escovação e quanto tempo dura na primeira cirurgia? :: Começa pelas **unhas**, vai das mãos para os antebraços e dura **3 a 5 min** (2 a 3 min nas seguintes).\nMãos sempre acima dos cotovelos. :: Caiu em 4 provas
+
+# a02 | 🔪 Aula 2 · Nomenclatura, tempos cirúrgicos e instrumental
+O que significa cada sufixo: -tomia, -stomia, -ectomia, -rafia, -pexia, -plastia? :: **-tomia** abre · **-stomia** comunica com o exterior · **-ectomia** retira · **-rafia** sutura · **-pexia** fixa · **-plastia** reconstrói. :: Caiu em 9 provas
+Orquiectomia, orquidopexia e orquiotomia: qual a diferença? :: **Orquiectomia** retira o testículo; **orquidopexia** fixa; **orquiotomia** abre. :: Caiu em 9 provas
+Quanto dura cada fase do pós-operatório? :: **Imediato:** 24 h.\n**Mediato:** até o 7º dia.\n**Tardio:** depois do 7º dia. :: Caiu em 4 provas
+Peroperatório × perioperatório :: **Peroperatório:** da incisão ao fim do curativo.\n**Perioperatório:** pré + per + pós. :: Caiu em 4 provas
+Quais são os quatro tempos cirúrgicos principais? :: **Diérese → hemostasia → exérese → síntese.**\nAntissepsia, anestesia e curativo não entram. :: Caiu em 7 provas
+O que é {{divulsão}}? :: Separar tecidos **abrindo** a tesoura ou a pinça, sem cortar. :: Caiu em 7 provas
+Para que serve cada instrumento: Kelly, Backhaus, Farabeuf, porta-agulha? :: **Kelly:** hemostasia (e preensão).\n**Backhaus:** fixa campos.\n**Farabeuf:** afastador.\n**Porta-agulha:** síntese. :: Caiu em 1 prova
+Quando acontece cada etapa do checklist da OMS? :: **Sign in:** antes da anestesia.\n**Time out:** antes da incisão.\n**Sign out:** antes de sair da sala. :: Nunca caiu
+
+# a03 | 🧵 Aula 3 · Fios cirúrgicos e agulhas
+Qual é mais fino: fio 6-0 ou 3-0? :: **6-0.** Quanto mais zeros, mais fino. :: Caiu em 5 provas
+Monofilamentar × multifilamentar :: **Mono:** menos atrito e menos infecção.\n**Multi:** nó mais seguro, mais infecção (capilaridade). :: Caiu em 5 provas
+Como é absorvido o fio sintético e como é absorvido o catgut? :: Sintético: **hidrólise**.\nCatgut: **proteólise enzimática** (mais reação). :: Caiu em 6 provas
+O PDS (polidioxanona) é absorvível? :: **Sim**, mas lento: mantém força por 4 a 6 semanas. Por isso serve na aponeurose. :: Caiu em 6 provas
+A seda é absorvível? :: **Não.** É biológica, mas **inabsorvível**. Uso: ligaduras e fixar drenos. :: Caiu em 2 provas
+Agulha cilíndrica × cortante: onde usar cada uma? :: **Cilíndrica** (atraumática): vaso, alça.\n**Cortante** (traumática): pele, aponeurose.\nNa embalagem, o **triângulo** indica cortante. :: Caiu em 5 provas
+Qual fio e qual agulha para anastomose vascular? :: **Polipropileno** (inabsorvível, mono, fino) com agulha **cilíndrica**. :: Caiu em 7 provas
+Por que não usar fio inabsorvível na bexiga ou na via biliar? :: Pode virar **núcleo de cálculo**. :: Caiu em 7 provas
+
+# a04 | 🩹 Aula 4 · Cicatrização, retalhos e anestesia local
+Quais as fases da cicatrização e quanto dura cada uma? :: **Inflamatória:** 24–48 h.\n**Proliferativa:** 2–3 semanas.\n**Maturação:** até ~1,5 ano. :: Nunca caiu
+Cicatriz hipertrófica × queloide :: **Hipertrófica:** fica dentro dos limites da ferida.\n**Queloide:** passa das bordas. :: Nunca caiu
+Retalho × enxerto :: **Retalho:** tem pedículo e irrigação própria.\n**Enxerto:** depende do leito receptor (não pega em osso sem periósteo ou tendão sem paratendão). :: Nunca caiu
+O que define potência, latência e duração do anestésico local? :: **Potência** = lipossolubilidade.\n**Latência** = pKa.\n**Duração** = ligação proteica. :: Caiu em 4 provas
+Amida × éster: onde cada um é metabolizado? :: **Amidas** (lidocaína, bupivacaína): fígado.\n**Ésteres:** colinesterase plasmática. :: Caiu em 4 provas
+Qual a ordem dos sinais de toxicidade do anestésico local? :: Parestesia **perioral** e zumbido → **convulsão** → **arritmia**.\nPrevenção: aspirar antes de injetar. :: Caiu em 4 provas
+A infiltração passaria da dose máxima. Qual a conduta? :: **Bloqueio regional.**\nDiluir em soro não muda a dose em miligramas. :: Caiu em 4 provas
+
+# a05 | 📋 Aula 5 · Avaliação e preparo pré-operatório
+Qual é a etapa mais importante da avaliação pré-operatória? :: A **anamnese**. O exame complementar é dirigido por ela. :: Nunca caiu
+Classificação ASA de I a VI :: **I** saudável · **II** doença leve · **III** grave com limitação · **IV** ameaça constante à vida · **V** moribundo · **VI** doador de órgãos · **E** = emergência. :: Nunca caiu
+Como se faz o antibiótico profilático? :: **EV, na indução**, suspenso ao fim ou em até **24 h**.\nNa cirurgia limpa, só se houver prótese. :: Nunca caiu
+Como deve ser a tricotomia? :: Só se necessária, com **aparelho elétrico** e logo **antes** da operação. :: Nunca caiu
+
+# a06 | 🔥 Aula 6 · Resposta endócrino-metabólica ao trauma (REMT)
+Na REMT, qual hormônio cai? :: A **insulina**, a única.\nSobem cortisol, catecolaminas, glucagon, GH, ADH e aldosterona. :: Caiu em 2 provas
+Via rápida × via lenta da REMT :: **Rápida:** simpático e adrenal (catecolaminas, renina-angiotensina-aldosterona).\n**Lenta:** eixo hipotálamo-hipófise. :: Caiu em 2 provas
+Fase Ebb × fase Flow :: **Ebb:** hipodinâmica, 24–48 h.\n**Flow:** hiperdinâmica, catabólica e depois anabólica. :: Caiu em 3 provas
+Oligúria, hiperglicemia e febre baixa no 1º dia: complicação? :: **Não.** É a REMT esperada (retenção de sódio e água, hiperglicemia, febre baixa precoce). :: Caiu em 3 provas
+
+# a07 | 🚪 Aula 7 · Vias de acesso: laparotomias e laparoscopia
+Por que a mediana é a laparotomia da urgência, e qual a desvantagem? :: Rápida, ampla e prolongável.\nDesvantagem: **mais hérnia incisional** (linha alba cortada). :: Caiu em 3 provas
+Qual gás e quais pressões no pneumoperitônio? :: **CO₂**.\nNormal 0–6 mmHg · trabalho **12–15 mmHg** · ≥ 20 mmHg derruba o retorno venoso. :: Caiu em 6 provas
+Contraindicações absolutas da laparoscopia :: **3º trimestre**, **choque séptico**, ICC e DPOC **descompensados**.\nCirurgia prévia não contraindica: usa-se Hasson. :: Caiu em 6 provas
+Embolia gasosa na laparoscopia: o que fazer? :: Parar e **desfazer o pneumoperitônio**, **decúbito lateral esquerdo + Trendelenburg**. :: Caiu em 3 provas
+Onde acontece a maioria das complicações da laparoscopia? :: Na **entrada**: agulha de Veress e primeiro trocarte. :: Caiu em 3 provas
+
+# a08 | 🚑 Aula 8 · Complicações pós-operatórias
+Febre no pós-operatório: causa provável por dia :: **1º–3º:** atelectasia, REMT.\n**5º–7º:** ISC, deiscência.\n**Depois do 7º:** abscesso, TVP. :: Caiu em 1 prova
+ISC superficial com pus: qual o tratamento? :: **Abrir e drenar.** Antibiótico sozinho não resolve a coleção. :: Caiu em 1 prova
+Seroma × hematoma :: **Seroma:** líquido claro sem flogose → curativo compressivo.\n**Hematoma:** sangue → drenar e rever a hemostasia. :: Caiu em 1 prova
+Saída de líquido "água de carne" pela ferida no 5º dia sugere o quê? :: **Deiscência da parede.** Se eviscerar, ressutura. :: Caiu em 1 prova
+Quando a fístula é de alto débito? :: Acima de **500 mL/dia**. :: Caiu em 1 prova
+
+# a09 | 🫁 Aula 9 · Cirurgia do esôfago
+Nissen 360° × fundoplicatura parcial :: **Nissen:** menos recidiva, mais disfagia; exige peristalse normal.\n**Parcial (Lind, Toupet, Dor):** para dismotilidade, mais recidiva. :: Caiu em 7 provas
+Qual o exame padrão-ouro da acalasia? :: **Manometria esofágica.** :: Caiu em 6 provas
+Megaesôfago: tratamento por grau :: **I:** dilatação.\n**II–III:** **Heller** + fundoplicatura parcial.\n**IV:** esofagectomia. :: Caiu em 6 provas
+Qual o órgão preferido para reconstruir após esofagectomia? :: **Tubo gástrico**, irrigado pela gastroepiploica direita. Depois, o cólon. :: Caiu em 7 provas
+Linfadenectomia na esofagectomia: quantos campos? :: **Nenhum** na lesão cáustica · **2 campos** no adenocarcinoma da junção · **3 campos** no CEC torácico. :: Caiu em 7 provas
+
+# a10 | 🫃 Aula 10 · Cirurgia do estômago
+Gastrostomia é igual a quê? :: **Gastrotomia sem gastrorrafia**: a abertura fica comunicada com a pele. Serve para alimentar ou descomprimir. :: Caiu em 3 provas
+Por que a gastrectomia em cunha é a do GIST? :: O GIST **não exige margem anatômica nem linfadenectomia**. :: Caiu em 4 provas
+Billroth I, Billroth II e Y de Roux: para onde vai o coto gástrico? :: **B I:** duodeno.\n**B II:** jejuno em alça.\n**Y de Roux:** jejuno, sem refluxo biliar (é a da gastrectomia total). :: Caiu em 4 provas
+Qual linfadenectomia no adenocarcinoma gástrico? :: **D2**, com no mínimo **16 linfonodos**. :: Caiu em 4 provas
+Dumping precoce × tardio :: **Precoce:** 15–30 min, hiperosmolaridade, sintomas vasomotores.\n**Tardio:** 1–3 h, **hipoglicemia**. :: Caiu em 2 provas
+Alça aferente × gastrite alcalina :: **Alça aferente:** vômito bilioso em jato **que alivia** → Braun ou Y de Roux.\n**Gastrite alcalina:** vômito **que não alivia** → Y de Roux. :: Caiu em 2 provas
+
+# a11 | 🟤 Aula 11 · Cirurgia do fígado
+Como a linha de Cantlie divide o fígado? :: Da cava ao fundo da vesícula: **direito V–VIII**, **esquerdo II–IV**, **caudado I**. :: Caiu em 1 prova
+O que é a manobra de Pringle? :: Clampear o **ligamento hepatoduodenal** (artéria hepática e porta), ex.: 15 min e solta 5. :: Caiu em 1 prova
+Qual o remanescente hepático mínimo? :: **20%** no fígado normal; **40%** no cirrótico ou após quimioterapia. :: Caiu em 1 prova
+
+# a12 | 🟢 Aula 12 · Vesícula e vias biliares
+Quais os limites do triângulo de Calot e o que passa dentro? :: **Ducto cístico**, **ducto hepático comum** e **borda do fígado**.\nDentro: a **artéria cística**. :: Caiu em 4 provas
+O que é a visão crítica de segurança? :: Só **duas estruturas** (ducto e artéria císticos) entrando na vesícula antes de clipar. :: Caiu em 4 provas
+Quando fazer colecistostomia? :: No paciente **grave demais** para colecistectomia: descomprime a vesícula. :: Caiu em 4 provas
+Tríade de Charcot e pêntade de Reynolds :: **Charcot:** febre, icterícia e dor.\n**Reynolds:** + hipotensão e confusão.\nColangite → **drenagem urgente**. :: Caiu em 2 provas
+
+# a13 | 🟡 Aula 13 · Cirurgia do pâncreas
+Pancreatite biliar leve: quando tirar a vesícula? :: Na **mesma internação**, depois da melhora. :: Caiu em 2 provas
+O que o Whipple retira e quantas anastomoses faz? :: Cabeça do pâncreas, duodeno, colédoco distal e vesícula (e antro no clássico).\n**3 anastomoses:** pancreática, biliar e gástrica. :: Caiu em 2 provas
+Qual operação para pancreatite crônica com ducto dilatado? :: **Puestow / Partington-Rochelle**: pancreatojejunostomia látero-lateral. :: Caiu em 2 provas
+Pancreatectomia distal com esplenectomia: qual cuidado? :: **Vacinar** contra germes encapsulados (pneumococo, meningococo, Haemophilus). :: Caiu em 2 provas
+Qual a complicação mais frequente e grave da cirurgia pancreática? :: A **fístula pancreática**. :: Caiu em 2 provas
+
+# a14 | 🌀 Aula 14 · Intestinos: enterectomias, colectomias e ostomias
+O que faz uma anastomose ser segura? :: Bem **vascularizada**, **sem tensão**, bordas coaptadas e paciente em boas condições. :: Caiu em 3 provas
+Como abrir e fechar o intestino para não estenosar? :: Abrir no sentido **longitudinal** e fechar no **transversal**. :: Caiu em 3 provas
+O que é a operação de Hartmann? :: Ressecção do sigmoide, **colostomia terminal** e **coto retal fechado**. Operação de urgência (perfuração com peritonite). :: Caiu em 2 provas
+Ileostomia × colostomia :: **Ileostomia:** efluente líquido, dermatite, **hipopotassemia**.\n**Colostomia:** efluente pastoso a sólido. :: Caiu em 3 provas
+Qual ileostomia após proctocolectomia total? :: **Brooke**: terminal, com mucosa evertida. :: Caiu em 3 provas
+
+# a15 | 🧱 Aula 15 · Hérnias da parede abdominal
+Hérnia direta × indireta: por onde saem? :: **Indireta:** anel inguinal profundo, **lateral** aos vasos epigástricos.\n**Direta:** triângulo de Hesselbach, **medial** a eles. :: Caiu em 6 provas
+Quais os limites do triângulo de Hesselbach? :: Borda lateral do **reto abdominal**, **vasos epigástricos inferiores** e **ligamento inguinal**. :: Caiu em 6 provas
+Onde fica a hérnia femoral e qual a característica dela? :: **Abaixo** do ligamento inguinal, medial à veia femoral; mais comum em mulheres e a que **mais estrangula**. :: Caiu em 6 provas
+Onde fica a tela no Lichtenstein? :: Entre o **ligamento inguinal** e o **oblíquo interno**, à frente da fáscia transversalis. Não trata a femoral. :: Caiu em 6 provas
+Quais herniorrafias não usam tela? :: **Bassini, McVay, Shouldice e Zimmerman.** :: Caiu em 6 provas
+Hérnia recidivada: como operar? :: Por **via diferente** da primeira. Recidiva não contraindica nova tela. :: Caiu em 6 provas
+Hérnia incisional: regras do reparo :: **Tela sempre**, overlap de **4 cm**, sublay (retromuscular) preferida. :: Caiu em 2 provas
+
+# a16 | ⚖️ Aula 16 · Cirurgia bariátrica
+Quando indicar a cirurgia bariátrica? :: IMC **≥ 40**; **≥ 35** com comorbidade; 30–34,9 só com DM2 grave e refratária. :: Caiu em 2 provas
+Sleeve × bypass: mecanismo :: **Sleeve:** restritiva e hormonal (sai o fundo e a grelina); evitar na DRGE.\n**Bypass:** misto, restritivo e disabsortivo; estômago excluso inacessível. :: Caiu em 2 provas
+Qual complicação mais mata no pós-operatório de bariátrica? :: **TEP.** Profilaxia medicamentosa e deambulação precoce. :: Nunca caiu
+Taquicardia inexplicada após bariátrica: pensar em quê? :: **Fístula**, até prova em contrário. :: Nunca caiu
+Principal causa de obstrução após bypass laparoscópico :: **Hérnia interna** (Petersen). Prevenção: fechar as brechas. :: Nunca caiu
+
+# a17 | 🔦 Aula 17 · Cirurgia endoscópica
+Qual a indicação clássica da gastrostomia endoscópica? :: **Disfagia neurológica** (AVC) com intestino funcionante. :: Caiu em 3 provas
+O que é obrigatório ver antes de puncionar na gastrostomia endoscópica? :: **Transiluminação** e **indentação digital** visível ao endoscópio. :: Caiu em 3 provas
+Qual o tratamento endoscópico das varizes esofágicas? :: **Ligadura elástica.** O balão de Sengstaken-Blakemore é só ponte. :: Nunca caiu
+Qual a complicação mais comum da CPRE? :: **Pancreatite.** :: Nunca caiu

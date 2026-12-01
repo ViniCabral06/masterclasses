@@ -15,7 +15,7 @@
     ['barulho', '🔊 Barulho'], ['musica', '🎧 Música'], ['fome', '🍽️ Com fome'], ['junto', '👥 Estudei com alguém'], ['pomo', '🍅 Com Pomodoro']];
   const LOC = [['casa', '🏠 Casa'], ['bib', '📚 Biblioteca'], ['fac', '🏫 Faculdade'], ['outro', '📍 Outro']];
   const FAIXAS = [['Madrugada', 0, 6], ['Manhã', 6, 12], ['Tarde', 12, 18], ['Noite', 18, 24]];
-  const NOME = { farmaco: 'Farmacologia', micro: 'Microbiologia', pato: 'Patologia', semio: 'Semiologia', prev: 'Med Prev', huma: 'Humanização', lab: 'Prop. Laboratorial', img: 'Prop. de Imagem', port: 'Português', dic: 'DIC IV' };
+  const NOME = { farmaco: 'Farmacologia', micro: 'Microbiologia', pato: 'Patologia', semio: 'Semiologia', prev: 'Med Prev', huma: 'Humanização', lab: 'Prop. Laboratorial', to: 'Téc. Operatórias', img: 'Prop. de Imagem', port: 'Português', dic: 'DIC IV' };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ler = () => { try { const d = JSON.parse(localStorage.getItem(CK) || 'null'); if (d && Array.isArray(d.sess)) return d; } catch (e) {} return { v: 1, sess: [], atual: null }; };
   const grava = d => { try { localStorage.setItem(CK, JSON.stringify(d)); } catch (e) {} };

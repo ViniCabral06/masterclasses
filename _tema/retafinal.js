@@ -38,7 +38,7 @@
       });
     };
 
-    if (/^(huma|prev|img|lab|dic)$/.test(K)) {
+    if (/^(huma|prev|img|lab|dic|to)$/.test(K)) {
       cad('#nav .grp[data-lesson]', '.grp-h', '.it[data-seg]', '.x', g => g.dataset.lesson,
         it => !!($('input', it) && $('input', it).checked),
         it => { const h = it.getAttribute('href'); if (h) location.hash = h; else it.click(); });

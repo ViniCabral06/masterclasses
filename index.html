@@ -33,6 +33,7 @@
   --lab:#4fe0cf;
   --semio:#ffd93d;
   --dic:#b8f35a;
+  --to:#6f86ff;
   --accent:var(--hub);
   --glass:rgba(255,255,255,.055);
   --glass-hi:rgba(255,255,255,.11);
@@ -58,6 +59,7 @@ body[data-accent="lab"]{--accent:var(--lab)}
 body[data-accent="port"]{--accent:var(--port)}
 body[data-accent="semio"]{--accent:var(--semio)}
 body[data-accent="dic"]{--accent:var(--dic)}
+body[data-accent="to"]{--accent:var(--to)}
 button,a{font:inherit;color:inherit}
 a{text-decoration:none}
 ::selection{background:var(--hub);color:var(--on-hub)}
@@ -314,6 +316,7 @@ main{position:relative;z-index:10;height:100%}
 .card[data-k="lab"]{--tint:var(--lab)}
 .card[data-k="semio"]{--tint:var(--semio)}
 .card[data-k="dic"]{--tint:var(--dic)}
+.card[data-k="to"]{--tint:var(--to)}
 .card[data-k="port"]{--tint:var(--port)}
 .extra{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 13px 7px 9px;border-radius:999px;background:color-mix(in srgb,var(--th4) 18%,transparent);color:var(--th4);transition:background .3s,transform .4s var(--spring)}
 .extra:hover{background:color-mix(in srgb,var(--th4) 32%,transparent);transform:scale(1.04)}
@@ -513,7 +516,7 @@ main{position:relative;z-index:10;height:100%}
   <section class="stage" id="s-periodos" aria-labelledby="t-per">
     <div class="wrap">
       <h2 id="t-per" class="in">Qual período?</h2>
-      <p class="sub in" style="--i:1">O 4º está no ar. Os outros vão acendendo conforme as masterclasses ficam prontas.</p>
+      <p class="sub in" style="--i:1">O 4º e o 5º estão no ar. Os outros vão acendendo conforme as masterclasses ficam prontas.</p>
       <div class="periods" id="periods"></div>
     </div>
   </section>
@@ -637,6 +640,15 @@ const SUBJECTS = {
     tags:["A reza da OSCE","Exame do abdome","Urológico e próstata","Proctológico","Otoscopia","Fundo de olho"],
     readout:["Habilidades IV","OSCE · casos clínicos · quiz"],
     icon:'<path d="M4 12h3l2-5 3 10 2-5h6"/>'
+  },
+  to:{
+    periodo:5,
+    name:"Técnicas Operatórias",
+    href:"Técnicas operatórias/Tecnicas_Operatorias_Masterclass.html",
+    desc:"Na ordem em que uma cirurgia acontece: assepsia, tempos cirúrgicos, fios, cicatrização e anestesia local, pré e pós-operatório, laparotomia e laparoscopia, e as operações do esôfago ao intestino, hérnias, bariátrica e endoscopia, com as parciais 74 a 80 e as somativas 78 e 79.",
+    tags:["Cirurgia segura e assepsia","Tempos cirúrgicos","Fios e agulhas","Anestesia local","REMT","Laparoscopia","Complicações","Esôfago e estômago","Fígado, vias biliares e pâncreas","Intestinos e ostomias","Hérnias","Bariátrica e endoscopia"],
+    readout:["Técnicas Operatórias","17 aulas · parciais e somativas"],
+    icon:'<path d="M3 21l7.5-7.5"/><path d="M10.5 13.5 19 5c1.5-1.5 2.5.5 1.5 1.5l-7 9z"/>'
   }
 };
 const TICK = ["De aluno pra aluno","A gente também teve essa dúvida","Explicado do jeito que a gente queria ter ouvido em aula","O resumo que a gente queria ter na véspera","Feito por quem tá na mesma caminhada","O caderno que a gente queria ter pegado emprestado","Do jeito que a gente explicaria no intervalo","Sem decoreba: com o porquê de cada coisa","Feito entre uma prova e outra, pra turma toda","Pensado por quem já travou nessa mesma matéria","A matéria do jeito que a gente entendeu de verdade","Estudado em dupla, dividido com todo mundo"];
@@ -644,11 +656,14 @@ const TICK = ["De aluno pra aluno","A gente também teve essa dúvida","Explicad
 document.getElementById('tick').innerHTML = [...TICK,...TICK].map(t=>`<span>${t}</span>`).join('');
 
 const per = document.getElementById('periods');
+/* cada matéria diz o seu período em SUBJECTS (periodo:5); sem o campo, é do 4º. O período acende quando tem matéria. */
+const PER = k => (SUBJECTS[k] && SUBJECTS[k].periodo) || 4;
+const NPER = n => Object.keys(SUBJECTS).filter(k => PER(k) === n).length;
 per.innerHTML = Array.from({length:8},(_,i)=>{
-  const n=i+1, live=n===4;
+  const n=i+1, qt=NPER(n), live=qt>0;
   return `<button class="period glass in ${live?'live':'soon'}" style="--i:${i+2}" data-p="${n}" ${live?'':'aria-disabled="true"'}>
     <span class="num">${n}<sup>º</sup></span>
-    <span class="st">${live?'<i class="dot"></i>'+Object.keys(SUBJECTS).length+' matérias':'Em breve'}</span></button>`;
+    <span class="st">${live?'<i class="dot"></i>'+qt+(qt>1?' matérias':' matéria'):'Em breve'}</span></button>`;
 }).join('');
 
 /* capítulos da home: um por matéria */
@@ -692,10 +707,22 @@ if (SUBJECTS.pato) { const P = SUBJECTS.pato, H = P.href;
 const opsDe = gk => GRUPO[gk].ops || GRUPO[gk].de.filter(k => SUBJECTS[k]).map(opDe);
 const LISTA = []; { const dono = {}; Object.entries(GRUPO).forEach(([gk,g]) => g.de.forEach(k => dono[k] = gk)); const posto = new Set();
   for (const [k,s] of Object.entries(SUBJECTS)) { const gk = dono[k]; if (!gk) LISTA.push([k,s]); else if (!posto.has(gk)) { LISTA.push([gk,GRUPO[gk]]); posto.add(gk); } } }
-cards.innerHTML = LISTA.map(([k,s],i)=>`
+/* a tela de matérias é uma só (#s-p4); ela mostra o período aberto (p4, p5...) */
+const RO_PER = {4:'Fármacos, bactérias ou coração', 5:'Da assepsia às grandes operações'};
+let perAtual = 0;
+function montarPeriodo(n){
+  if (perAtual === n) return; perAtual = n;
+  const kDe = ([k]) => GRUPO[k] ? PER(GRUPO[k].de[0]) : PER(k);
+  cards.innerHTML = LISTA.filter(it => kDe(it) === n).map(([k,s],i)=>`
   <div class="card glass in" style="--i:${i+2}" data-k="${k}" role="${GRUPO[k]?'button':'link'}" tabindex="0" aria-label="${GRUPO[k]?GRUPO[k].aria:'Abrir masterclass de '+s.name}"${GRUPO[k]?' aria-haspopup="dialog"':''}>
     <h3>${s.name}</h3>
   </div>`).join('');
+  document.getElementById('t-p4').textContent = n + 'º período';
+  const cb = document.querySelector('.crumbs [data-c="p"][data-nav]'); cb.dataset.nav = 'p' + n; cb.textContent = n + 'º período';
+  const bq = document.querySelector('.p-busca'); bq.dataset.periodo = n;
+  const q = document.getElementById('p4-q'); q.placeholder = 'Buscar só no ' + n + 'º período… (Ctrl+K)'; q.setAttribute('aria-label', 'Buscar nas matérias do ' + n + 'º período');
+  document.dispatchEvent(new CustomEvent('hub-periodo', {detail: n}));
+}
 
 /* janela de escolha (Propedêutica: Imagem ou Laboratorial; Patologia: matéria ou práticas) */
 document.body.insertAdjacentHTML('beforeend', `<div id="prop-dlg" hidden>
@@ -734,12 +761,16 @@ addEventListener('keydown', e=>{
 addEventListener('pageshow', ()=>{ propDlg.classList.remove('on'); propDlg.hidden = true; });
 
 /* ---------- roteamento por etapas ---------- */
-const STAGES = {home:'s-home',periodos:'s-periodos',p4:'s-p4'};
+const STAGES = {home:'s-home',periodos:'s-periodos'};
+for (let n = 1; n <= 8; n++) if (NPER(n)) STAGES['p' + n] = 's-p4';
+const ehPer = nm => /^p\d$/.test(nm || '');
 let current=null;
 window.HUB = {want:'helix', setScene(k){this.want=k}};
 function show(name,push=true){
   if(!STAGES[name]) name='home';
   if(name===current) return;
+  if(ehPer(name)) montarPeriodo(+name.slice(1));
+  if(ehPer(name) && ehPer(current)){ current=name; if(push) history.pushState({s:name},'','#'+name); document.querySelectorAll('.crumbs [data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===name)); roT.textContent='Escolha uma matéria'; roS.textContent=RO_PER[perAtual]||''; return; }
   const prev = current && document.getElementById(STAGES[current]);
   const next = document.getElementById(STAGES[name]);
   if(prev){prev.classList.add('out');setTimeout(()=>{prev.classList.remove('on','out')},500)}
@@ -747,26 +778,26 @@ function show(name,push=true){
   current=name;
   if(push) history.pushState({s:name},'',name==='home'?location.pathname:'#'+name);
   document.querySelectorAll('.crumbs [data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===name));
-  document.querySelectorAll('.crumbs [data-c="p"]').forEach(e=>e.style.display=name==='p4'?'':'none');
+  document.querySelectorAll('.crumbs [data-c="p"]').forEach(e=>e.style.display=ehPer(name)?'':'none');
   document.body.dataset.accent='hub';
   HUB.setScene(name==='home'?'helix':name==='periodos'?'ring':'helix');
   document.body.classList.remove('quiet');
-  document.body.classList.toggle('fundo',name==='p4');
+  document.body.classList.toggle('fundo',ehPer(name));
   if(name==='home') setTimeout(()=>{ homeScroll(); if(matchMedia('(min-width:701px)').matches) document.getElementById('s-home').focus({preventScroll:true}); }, 320);
-  if(name==='p4'){roT.textContent='Escolha uma matéria';roS.textContent='Fármacos, bactérias ou coração';}
+  if(ehPer(name)){roT.textContent='Escolha uma matéria';roS.textContent=RO_PER[perAtual]||'';}
 }
 addEventListener('popstate',()=>show(location.hash.slice(1)||'home',false));
 document.addEventListener('click',e=>{
   const n=e.target.closest('[data-nav]'); if(n){show(n.dataset.nav);return}
   const p=e.target.closest('.period');
-  if(p){ if(p.classList.contains('live')) show('p4'); else {p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')} return}
+  if(p){ if(p.classList.contains('live')) show('p'+p.dataset.p); else {p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')} return}
   const sc=e.target.closest('[data-scroll]'); if(sc){document.getElementById(sc.dataset.scroll).scrollIntoView({behavior:'smooth'});return}
   const o=e.target.closest('[data-open]'); if(o){openSubject(o.dataset.open);return}
   const g=e.target.closest('[data-game]'); if(g){e.preventDefault();open(SUBJECTS.th4,'Corredor da OSCE',g.getAttribute('href'));return}
   const c=e.target.closest('.card'); if(c){ if(GRUPO[c.dataset.k]) abrirProp(c.dataset.k); else openSubject(c.dataset.k); }
 });
 cards.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); if(GRUPO[c.dataset.k]) abrirProp(c.dataset.k); else openSubject(c.dataset.k)}});
-addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(current==='p4')show('periodos'); else if(current==='periodos')show('home'); }});
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(ehPer(current))show('periodos'); else if(current==='periodos')show('home'); }});
 
 const roT=document.getElementById('ro-t'), roS=document.getElementById('ro-s');
 function focusSubject(k){
@@ -797,18 +828,20 @@ try{
     r.addEventListener('click',e=>{e.preventDefault();open(null,last.label,last.href,last.k)})}
 }catch(_){}
 
-/* ---------- busca isolada por período (4º período só busca em _tema/busca/p4.json) ---------- */
+/* ---------- busca isolada por período (o 4º só busca em _tema/busca/p4.json, o 5º em p5.json...) ---------- */
 (function(){
   const inp=document.getElementById('p4-q'), res=document.getElementById('p4-res');
   if(!inp||!res) return;
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let idx=null, loading=false;
-  const fallback=()=>Object.entries(SUBJECTS).map(([k,s])=>({k,mat:s.name,aula:s.name,titulo:s.name,href:s.href,texto:s.desc+' '+s.tags.join(' ')}));
+  let idx=null, loading=false, pn=perAtual||4;
+  document.addEventListener('hub-periodo',e=>{ if(e.detail!==pn){ pn=e.detail; idx=null; loading=false; inp.value=''; res.classList.remove('on'); res.innerHTML=''; } });
+  const fallback=()=>Object.entries(SUBJECTS).filter(([k])=>PER(k)===pn).map(([k,s])=>({k,mat:s.name,aula:s.name,titulo:s.name,href:s.href,texto:s.desc+' '+s.tags.join(' ')}));
   function carregar(){
-    if(idx||loading) return; loading=true;
-    fetch('_tema/busca/p4.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
-      const base=Array.isArray(j)&&j.length?j.filter(x=>Object.prototype.hasOwnProperty.call(SUBJECTS,x.k)):fallback();
+    if(idx||loading) return; loading=true; const pc=pn;
+    fetch('_tema/busca/p'+pc+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
+      if(pc!==pn) return;
+      const base=Array.isArray(j)&&j.length?j.filter(x=>Object.prototype.hasOwnProperty.call(SUBJECTS,x.k)&&PER(x.k)===pc):fallback();
       idx=base.map(x=>Object.assign({},x,{_n:norm(x.titulo+' '+x.aula+' '+x.mat+' '+x.texto)}));
       if(inp.value.trim().length>=2) buscar();
     }).catch(()=>{ idx=fallback().map(x=>Object.assign({},x,{_n:norm(x.titulo+' '+x.texto)})); if(inp.value.trim().length>=2) buscar(); });
@@ -817,7 +850,7 @@ try{
     const q=inp.value.trim(), nq=norm(q);
     if(nq.length<2){ res.classList.remove('on'); res.innerHTML=''; return; }
     carregar();
-    if(!idx){ res.innerHTML='<div class="p-busca-st">Carregando índice do 4º período…</div>'; res.classList.add('on'); return; }
+    if(!idx){ res.innerHTML='<div class="p-busca-st">Carregando índice do '+pn+'º período…</div>'; res.classList.add('on'); return; }
     const hits=[];
     for(const it of idx){
       const pos=it._n.indexOf(nq); if(pos<0) continue;
@@ -828,7 +861,7 @@ try{
       if(hits.length>=40) break;
     }
     hits.sort((a,b)=>a.prio-b.prio);
-    res.innerHTML=`<div class="p-busca-st">${hits.length?hits.length+' resultado(s) no 4º período':'Nada encontrado no 4º período'}</div>`
+    res.innerHTML=`<div class="p-busca-st">${hits.length?hits.length+' resultado(s) no '+pn+'º período':'Nada encontrado no '+pn+'º período'}</div>`
       +hits.slice(0,25).map(h=>`<button type="button" class="p-busca-it" style="--tint:var(--${h.it.k})" data-href="${esc(encodeURI(h.it.href))}" data-k="${esc(h.it.k)}" data-lbl="${esc(h.it.mat)}"><small>${esc(h.it.mat)} · ${esc(h.it.aula)}</small><b>${esc(h.it.titulo)}</b>${h.tr?'<p>'+h.tr+'</p>':''}</button>`).join('');
     res.classList.add('on');
   }
@@ -842,7 +875,7 @@ try{
     open(SUBJECTS[b.dataset.k], b.dataset.lbl, b.dataset.href, b.dataset.k);
   });
   document.addEventListener('pointerdown',e=>{ if(!e.target.closest('.p-busca')) res.classList.remove('on'); });
-  addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&current==='p4'){ e.preventDefault(); inp.focus(); inp.select(); } });
+  addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&ehPer(current)){ e.preventDefault(); inp.focus(); inp.select(); } });
 })();
 
 /* ---------- brilho do vidro, tilt e cursor ---------- */
@@ -926,21 +959,21 @@ show(location.hash.slice(1)||'home',false);
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 }}
 </script>
-<script src="_tema/modelos.js?v=a24da698"></script>
+<script src="_tema/modelos.js?v=317d025c"></script>
 <script src="_tema/palco.js?v=713ea5fe"></script>
 <script src="_tema/liquido.js?v=9082e28b"></script>
 <script type="module">
 // modo leve: sem 3D (o hub continua igual, só sem o fundo animado)
 if (window.LENTO) { document.getElementById('gl').style.display = 'none'; throw new Error('hub em modo leve: 3D desligado'); }
 import * as THREE from 'three';
-const {makeHelix,makeFrog,makeRing,makePills,makeBugs,makeTissue,makeMicroscope,makeVaccine,makeHandshake,makeDialogo,makeBook,makeRaiox,makeTubo,makeLeito,makeHeart,COL} = window.VidroModelos(THREE);
+const {makeHelix,makeFrog,makeRing,makePills,makeBugs,makeTissue,makeMicroscope,makeVaccine,makeHandshake,makeDialogo,makeBook,makeRaiox,makeTubo,makeLeito,makeBisturi,makeHeart,COL} = window.VidroModelos(THREE);
 COL.hub = 0xd8ff3d; // a cor da marca (verde marca-texto) no DNA e no anel
 const {createStage} = window.VidroPalco(THREE, COL);
 
 const W = await createStage(document.getElementById('gl'), window.FRACO ? {bloom:false, dust:500, dpr:1, fps:30, start:false} : {dust:1000, dpr:1.5, start:false});
 // se o aparelho sofrer, a primeira coisa a sair é a refração líquida (o efeito mais caro da página)
 W.onDegrade = () => { document.documentElement.classList.remove('refract'); window.Liquido && Liquido.off(); };
-const SCENES = {helix:makeFrog(),   /* página inicial: o sapo de jaleco (antes era o DNA) */ ring:makeRing(), farmaco:makePills(), micro:makeBugs(), th4:makeHeart({rings:true, scale:1.05}), pato:makeMicroscope(), prev:makeVaccine(), huma:makeDialogo(), port:makeBook(), img:makeRaiox(), lab:makeTubo(), semio:makeHeart({scale:.95}), dic:makeLeito()};
+const SCENES = {helix:makeFrog(),   /* página inicial: o sapo de jaleco (antes era o DNA) */ ring:makeRing(), farmaco:makePills(), micro:makeBugs(), th4:makeHeart({rings:true, scale:1.05}), pato:makeMicroscope(), prev:makeVaccine(), huma:makeDialogo(), port:makeBook(), img:makeRaiox(), lab:makeTubo(), semio:makeHeart({scale:.95}), dic:makeLeito(), to:makeBisturi()};
 /* modo leve automático: mede os quadros com tudo ligado; se não passa de ~30 fps
    (ex.: navegador sem placa de vídeo), desliga o 3D, a refração e o desfoque, e lembra disso */
 setTimeout(function medir(){

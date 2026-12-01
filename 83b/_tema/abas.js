@@ -57,7 +57,7 @@
     vigia: fn => { addEventListener('hashchange', () => setTimeout(fn, 30)); new MutationObserver(fn).observe($('#main'), { childList: true }); },
   };
   const AD = {
-    huma: caderno, prev: caderno, img: caderno, lab: caderno, dic: caderno,
+    huma: caderno, prev: caderno, img: caderno, lab: caderno, dic: caderno, to: caderno,
     farmaco: {
       grupos: () => $$('.sb-nav > .grp, .sb-nav .sb-bloco-c > .grp, .sb-nav .grp').filter((g, i, a) => a.indexOf(g) === i),
       aulas: () => AD.farmaco.grupos().filter(g => $('.it[data-id^="arena-"]', g)).map(g => {
@@ -447,7 +447,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     G.push({ t: 'Sem marcação', a: ix.filter(([a]) => !pv[a.key]) });
     return G.filter(g => g.a.length);
   }
-  const CORTE0 = { dic: 5, huma: 4, prev: 5, img: 7, micro: 3, semio: 4, farmaco: 3, port: 4, pato: 7 }; // o mesmo padrão do foco.js
+  const CORTE0 = { to: 9, dic: 5, huma: 4, prev: 5, img: 7, micro: 3, semio: 4, farmaco: 3, port: 4, pato: 7 }; // o mesmo padrão do foco.js
   function corte() {
     const c = LS('vg-foco:' + K) || {}; if (c.div === false) return 0;
     const n = aulas().length; return Math.max(1, Math.min(n || 1, c.corte || CORTE0[K] || Math.ceil((n || 2) / 2)));

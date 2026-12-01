@@ -28,7 +28,7 @@
     }),
   };
   const AD = {
-    huma: caderno, prev: caderno, img: caderno, lab: caderno,
+    huma: caderno, prev: caderno, img: caderno, lab: caderno, to: caderno,
     dic: { // DIC IV (Enfermaria): leitos = aulas, abas do leito = segmentos; sem provas no acervo ainda, então frequência 0
       nav: caderno.nav, aulas: caderno.aulas, segs: caderno.segs,
       dados: () => AD.dic.aulas().map(a => { const its = AD.dic.segs(a), segs = {}; its.forEach(s => { segs[s.key] = { p: 0, s: 0 }; });
@@ -120,13 +120,13 @@
   if (K === 'dic' && !('div' in (LS(CK) || {}))) cfg.div = false; // DIC IV: sem parcial/somativa (OSCE, revisão dos casos e APIC); a pessoa pode ligar a divisão
   const salva = () => { try { localStorage.setItem(CK, JSON.stringify(cfg)); } catch (e) {} };
   /* subgrupos de "Provas e revisão" (masters de caderno, onde a lista é longa e sempre aberta) */
-  const RX_MASTER = { huma: 1, prev: 1, img: 1, lab: 1, port: 1 };
+  const RX_MASTER = { huma: 1, prev: 1, img: 1, lab: 1, port: 1, to: 1 };
   const RX = [['rx-provas', '📝 Provas anteriores'], ['rx-final', '🎯 Reta final'], ['rx-treino', '🎮 Treinar']];
   const rxDe = t => /vai cair/i.test(t) ? 1
     : /parcia|somativa|provas com|das provas|se repetem|raio-x/i.test(t) ? 0
     : /arena|treino|plant[aã]o|flashcard|autora|minha revis|quiz/i.test(t) ? 2
     : /revis[aã]o|simulad|sinais|pegadinh|frequ[eê]ncia|termos|valores/i.test(t) ? 1 : -1;
-  const CORTE0 = { dic: 5, huma: 4, prev: 5, img: 7, micro: 3, semio: 4, farmaco: 3, port: 4, pato: 7 }; // divisão que o master já usava
+  const CORTE0 = { to: 9, dic: 5, huma: 4, prev: 5, img: 7, micro: 3, semio: 4, farmaco: 3, port: 4, pato: 7 }; // divisão que o master já usava
 
   /* ---------- estilo ---------- */
   const st = D.createElement('style'); st.id = 'vg-foco-css';
@@ -258,7 +258,7 @@ html[data-theme="dark"] .vgf-leg i.g5{background:#000;box-shadow:0 0 0 1.5px #ff
      Cada master pinta os grifos do texto com o nível pela quantidade de provas (exam1–5, f1–5, fq1–5).
      Aqui o grifo segue o filtro: só as refs das parciais, só as das somativas, todas, ou nenhum. */
   const cad = r => { const x = typeof examById !== 'undefined' && examById[r]; return x ? (x.group === 'parciais' ? 'p' : 's') : (/^p/i.test(r) ? 'p' : 's'); };
-  const TIPO = { huma: cad, prev: cad, img: cad, lab: cad, micro: r => /^P/i.test(r) ? 'p' : 's', semio: r => /^(P|ED)/i.test(r) ? 'p' : 's', farmaco: r => /^P/i.test(r) ? 'p' : 's', pato: () => 'p' }; // Patologia: os grifos das aulas são das parciais (rótulo "Parcial N — Questão X")
+  const TIPO = { huma: cad, prev: cad, img: cad, lab: cad, to: cad, micro: r => /^P/i.test(r) ? 'p' : 's', semio: r => /^(P|ED)/i.test(r) ? 'p' : 's', farmaco: r => /^P/i.test(r) ? 'p' : 's', pato: () => 'p' }; // Patologia: os grifos das aulas são das parciais (rótulo "Parcial N — Questão X")
   const PROVA = r => { const x = typeof examById !== 'undefined' && examById[r]; return x && x.exam ? x.exam : String(r).split(/[-.:]/)[0]; };
   const NIV = /^(exam|fq|f)([1-5])$/;
   const CSS_SM = 'mark.vgf-sm{background:none!important;color:inherit!important;box-shadow:none!important;border:0!important;padding:0!important;text-decoration:none!important}mark.vgf-sm::before,mark.vgf-sm::after{display:none!important}' +
@@ -278,7 +278,7 @@ html[data-theme="dark"] .vgf-leg i.g5{background:#000;box-shadow:0 0 0 1.5px #ff
      Com o Foco em "Parciais" ou "Somativas", cada lista de questões de prova (⭐ O que mais foi cobrado,
      "Das provas" do segmento) ganha duas abas: a do foco abre primeiro, a outra fica a um toque.
      Em "Todas" (ou desligado) as questões ficam juntas, como sempre. */
-  const QS = { huma: ['.pv-item', '.pv-chip'], prev: ['.pv-item', '.pv-chip'], img: ['.pv-item', '.pv-chip'], lab: ['.pv-item', '.pv-chip'],
+  const QS = { huma: ['.pv-item', '.pv-chip'], prev: ['.pv-item', '.pv-chip'], img: ['.pv-item', '.pv-chip'], lab: ['.pv-item', '.pv-chip'], to: ['.pv-item', '.pv-chip'],
     semio: ['.q', '.qtag.pv'] }; // Microbiologia: os segmentos só têm somativas (a Parcial 81 fica à parte), nada a separar
   const qTipo = t => /somativa|\bS\s?\d{2}\b/i.test(t) ? 's' : /parcia|estudo dirigido|\bP\s?\d{2}\b|\bED\b/i.test(t) ? 'p' : '';
   const qAba = new Map(); // aba escolhida em cada lista (por página), para não voltar ao re-desenhar

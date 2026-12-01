@@ -130,7 +130,7 @@
       return '';
     }
     /* 2) Cadernos (huma, prev, img, lab): section.section visível ou hash #a01/... */
-    if (K === 'huma' || K === 'prev' || K === 'img' || K === 'lab') {
+    if (K === 'huma' || K === 'prev' || K === 'img' || K === 'lab' || K === 'to') {
       var sec = D.querySelector('main section.section:not([hidden])');
       if (sec && sec.id) {
         var m0 = sec.id.match(/^(a\d+)/i);
@@ -684,7 +684,7 @@
     if (K === 'pato' && html.classList.contains('vidro-aula')) {
       return D.querySelector('section.pane.active,section.pane.on,section.pane:not([hidden])') || D.querySelector('main');
     }
-    if (K === 'huma' || K === 'prev' || K === 'img' || K === 'lab') {
+    if (K === 'huma' || K === 'prev' || K === 'img' || K === 'lab' || K === 'to') {
       return D.querySelector('main section.section:not([hidden])');
     }
     if (K === 'micro' || K === 'semio') return D.querySelector('#view .page');

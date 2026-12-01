@@ -4,7 +4,7 @@
 (function () {
 window.VidroModelos = function (THREE) {
 
-const COL = { hub: 0x4ff3ff, farmaco: 0xff4d6d, micro: 0x9a5bff, th4: 0x38f5a3, pato: 0xff6fb5, prev: 0xffb547, huma: 0x5aa9ff, port: 0xff8a5b, img: 0x9fd3ff, lab: 0x4fe0cf, semio: 0xffd93d, dic: 0xb8f35a };
+const COL = { hub: 0x4ff3ff, farmaco: 0xff4d6d, micro: 0x9a5bff, th4: 0x38f5a3, pato: 0xff6fb5, prev: 0xffb547, huma: 0x5aa9ff, port: 0xff8a5b, img: 0x9fd3ff, lab: 0x4fe0cf, semio: 0xffd93d, dic: 0xb8f35a, to: 0x6f86ff };
 const V = () => new THREE.Vector3();
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _up = new THREE.Vector3(0, 1, 0);
 const _a = V(), _b = V(), _c = V(), _d = V();
@@ -1717,6 +1717,70 @@ function makeLeito(o = {}) {
   return g;
 }
 
-return { COL, glassMat, makeHelix, makeRing, makePills, makeBugs, makeCells, makeTissue, makeMicroscope, makeVaccine, makeHandshake, makeDialogo, makeBook, makeRaiox, makeTubo, makeLeito, makeFrog, makeHeart, makeLamp };
+/* ======================= Técnicas Operatórias: bisturi e agulhas de sutura ======================= */
+function makeBisturi(o = {}) {
+  const cheap = !!o.cheap, g = new THREE.Group(), items = [];
+  const AC = COL.to || 0x6f86ff;
+  const glass = glassMat(0xffffff, cheap, { thickness: .5 });
+  const aco = new THREE.MeshStandardMaterial({ color: 0xdfe6ee, metalness: .9, roughness: .18 });
+  const cabo = new THREE.MeshPhysicalMaterial({ color: AC, emissive: AC, emissiveIntensity: .25, roughness: .3, clearcoat: 1 });
+  const fioMat = new THREE.MeshStandardMaterial({ color: AC, emissive: AC, emissiveIntensity: .5, roughness: .4 });
+
+  /* bisturi: cabo nº 4 + lâmina nº 22 (perfil extrudado) */
+  const hero = new THREE.Group();
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.2, .2, .1), cabo); cab.position.x = -.9; hero.add(cab);
+  const capa = new THREE.Mesh(new THREE.BoxGeometry(2.24, .24, .06), glass); capa.position.x = -.9; hero.add(capa);
+  for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(.04, .21, .12), aco); r.position.x = -1.7 + i * .12; hero.add(r); }
+  const sh = new THREE.Shape();
+  sh.moveTo(0, -.1); sh.lineTo(.5, -.13); sh.quadraticCurveTo(1.25, -.2, 1.45, .1); sh.lineTo(.5, .12); sh.lineTo(0, .1); sh.lineTo(0, -.1);
+  const lam = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .02, bevelEnabled: true, bevelThickness: .008, bevelSize: .01, bevelSegments: 1 }), aco);
+  lam.position.set(.2, 0, -.01); hero.add(lam);
+  const fio = new THREE.Mesh(new THREE.BoxGeometry(.95, .012, .03), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: .6 })); fio.position.set(1.05, -.14, 0); fio.rotation.z = .12; hero.add(fio);
+  hero.scale.setScalar(.95); hero.rotation.set(.35, -.4, -.35); g.add(hero);
+
+  /* agulhas curvas (3/8 e 1/2 círculo) com fio, e nós de sutura */
+  const agulha = (frac) => {
+    const m = new THREE.Group();
+    const arco = new THREE.Mesh(new THREE.TorusGeometry(.3, .022, 8, 32, Math.PI * 2 * frac), aco); m.add(arco);
+    const pts = []; for (let k = 0; k <= 16; k++) { const u = k / 16; pts.push(new THREE.Vector3(.3 + u * .05, -u * .9, Math.sin(u * 6) * .12)); }
+    m.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, .012, 6, false), fioMat));
+    return m;
+  };
+  const noGeo = new THREE.TorusKnotGeometry(.12, .03, 48, 8, 2, 3);
+  for (let i = 0; i < 12; i++) {
+    const m = i % 3 === 2 ? new THREE.Mesh(noGeo, fioMat) : agulha(i % 2 ? .375 : .5);
+    m.userData = { a: (i / 12) * Math.PI * 2, r: 2.2 + (i % 3) * .4, y: (Math.random() - .5) * 2.8, off: V(), vel: V(), spin: 0, ph: Math.random() * 6 };
+    m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6); g.add(m); items.push(m);
+  }
+
+  const tY = S(), tX = S(), corte = S(), ck = {}; let golpe = 0;
+  g.userData.offset = new THREE.Vector3(.2, .1, 0);
+  g.userData.tick = (t, dt, I) => {
+    const P = localPointer(g, I), burst = clicked(ck, I);
+    if (burst) golpe = 1;
+    golpe = Math.max(0, golpe - dt * 1.6);
+    hero.rotation.z = -.35 + spring(corte, golpe > .5 ? -.55 : 0, 22, 6, dt);
+    hero.rotation.y = -.4 + spring(tY, P ? THREE.MathUtils.clamp(P.x * .15, -.45, .45) : Math.sin(t * .3) * .2, 16, 4, dt);
+    hero.rotation.x = .35 + spring(tX, P ? THREE.MathUtils.clamp(-P.y * .1, -.25, .25) : 0, 16, 4, dt);
+    hero.position.y = Math.sin(t * .9) * .1;
+    items.forEach(m => {
+      const u = m.userData, a = u.a + t * .12;
+      const p = _b.set(Math.cos(a) * u.r, u.y + Math.sin(t * .8 + u.ph) * .15, Math.sin(a) * u.r * .7).add(u.off);
+      if (P) {
+        _c.subVectors(p, P); const d = _c.length();
+        if (d < 1.4) { u.vel.addScaledVector(_c.normalize(), (1 - d / 1.4) * 30 * dt); u.spin += (1 - d / 1.4) * 10 * dt; }
+      }
+      if (burst) { u.vel.addScaledVector(_c.copy(p).normalize(), 3 + Math.random() * 2); u.spin += 8; }
+      if (I && I.sv) u.vel.y += I.sv * dt * 2.5;
+      u.vel.addScaledVector(u.off, -8 * dt); u.vel.multiplyScalar(Math.exp(-2.6 * dt)); u.off.addScaledVector(u.vel, dt);
+      u.spin *= Math.exp(-1.5 * dt);
+      m.position.copy(p);
+      m.rotation.y += (u.spin + .2) * dt; m.rotation.z = Math.sin(t + u.ph) * .2;
+    });
+  };
+  return g;
+}
+
+return { COL, glassMat, makeHelix, makeRing, makePills, makeBugs, makeCells, makeTissue, makeMicroscope, makeVaccine, makeHandshake, makeDialogo, makeBook, makeRaiox, makeTubo, makeLeito, makeBisturi, makeFrog, makeHeart, makeLamp };
 };
 })();

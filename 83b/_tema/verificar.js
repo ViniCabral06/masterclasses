@@ -1074,7 +1074,7 @@
       return out;
     }
     /* 3) Cadernos (Humanização, Preventiva, Imagem, Laboratorial) */
-    if (K === 'huma' || K === 'prev' || K === 'img' || K === 'lab') {
+    if (K === 'huma' || K === 'prev' || K === 'img' || K === 'lab' || K === 'to') {
       D.querySelectorAll('main section.section[id]').forEach(function (sec) {
         var sid = sec.id || '';
         if (!sid || /-(revisao|arena)$/.test(sid)) return;
