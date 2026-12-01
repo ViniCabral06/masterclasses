@@ -13,7 +13,23 @@
     if (fs >= 85 && fs <= 135 && fs !== 100) { h.style.setProperty('--vg-fs', String(fs / 100)); h.dataset.vgfonte = String(fs); }
     else { h.style.removeProperty('--vg-fs'); delete h.dataset.vgfonte; }
   }
-  aplicar(); addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('vidro-') === 0) aplicar(); }); addEventListener('vg-prefs', aplicar);
+  function sincronizarTema() {
+    try {
+      var pt = window.parent && window.parent !== window && window.parent.document.documentElement.getAttribute('data-theme');
+      if (pt === 'light' || pt === 'dark') { if (h.getAttribute('data-theme') !== pt) h.setAttribute('data-theme', pt); return; }
+    } catch (_) {}
+    try {
+      var st = localStorage.getItem('patho-theme') || localStorage.getItem('vidro-tema');
+      if (st === 'light' || st === 'dark') { if (h.getAttribute('data-theme') !== st) h.setAttribute('data-theme', st); }
+    } catch (_) {}
+  }
+  sincronizarTema();
+  addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'setTheme' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
+      h.setAttribute('data-theme', e.data.theme);
+    }
+  });
+  aplicar(); addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('vidro-') === 0 || e.key === 'patho-theme') { sincronizarTema(); aplicar(); } }); addEventListener('vg-prefs', aplicar);
 })();
 /* Extras de todas as masterclasses (o publicar.py inclui este arquivo, também nas aulas separadas).
 
