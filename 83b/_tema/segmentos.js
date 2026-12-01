@@ -50,6 +50,20 @@ html[data-vidro="micro"] #nav .grp,html[data-vidro="semio"] #nav .grp{margin-bot
 .vg-sb-std-lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vg-sb-std-bd{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 20%,transparent);color:var(--vg-acc,var(--accent,inherit))}
 body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed .vg-sb-std-bd{display:none}
+/* Modal seletor de Arenas por aula */
+.vg-ar-bg{position:fixed;inset:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,6,10,.64);font-family:var(--vg-text,"Instrument Sans",system-ui,sans-serif)}
+.vg-ar-box{width:min(760px,100%);max-height:86vh;overflow:auto;border-radius:22px;padding:22px 22px 24px;background:var(--surface,#15181e);color:var(--ink,#eef2f5);border:1px solid color-mix(in srgb,currentColor 14%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+:root[data-theme="light"] .vg-ar-box{background:#ffffff;color:#191b1c}
+.vg-ar-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
+.vg-ar-top h2{font-family:var(--vg-display,var(--serif,"Instrument Serif"),Georgia,serif);font-weight:400;font-size:30px;line-height:1.1;margin:0}
+.vg-ar-top p{margin:4px 0 0;font-size:13.5px;opacity:.72}
+.vg-ar-x{appearance:none;width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 16%,transparent);background:color-mix(in srgb,currentColor 6%,transparent);color:inherit;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.vg-ar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.vg-ar-card{appearance:none;text-align:left;padding:13px 14px;border-radius:15px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .14s,background .14s,transform .12s}
+.vg-ar-card:hover{border-color:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 65%,transparent);background:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 10%,transparent);transform:translateY(-1px)}
+.vg-ar-card small{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--vg-acc,var(--accent,inherit));opacity:.9}
+.vg-ar-card b{font-size:14.5px;line-height:1.3;font-weight:600}
+.vg-ar-card span{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:600;opacity:.75}
 `;
   D.head.appendChild(st);
 
@@ -176,6 +190,93 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
     return true;
   }
 
+  /* ---------- Seletor de Arenas por aula ---------- */
+  function coletarArenasPorAula(nav) {
+    const out = [];
+    if (!nav) return out;
+    if (K === 'micro' || K === 'semio') {
+      nav.querySelectorAll('.grp[data-g]').forEach(g => {
+        const gid = g.getAttribute('data-g');
+        if (!gid || gid === '_rev') return;
+        const tEl = g.querySelector('.gh .t');
+        const full = tEl ? txt(tEl).replace(/\d+\s+de\s+\d+\s+segmentos/i, '').trim() : gid;
+        const m = /^(Aula\s*\d+)\s*[·:\-–]?\s*(.*)$/i.exec(full);
+        out.push({ tag: m ? m[1] : gid.toUpperCase(), titulo: m && m[2] ? m[2] : full, ir: () => irHash('#' + gid + '/arena') });
+      });
+      return out;
+    }
+    if (K === 'pato') {
+      nav.querySelectorAll('.it[data-seg="arena"]').forEach(it => {
+        const key = it.getAttribute('data-key');
+        const grp = it.closest('.grp');
+        const lbl = grp ? txt(grp.querySelector('.grp-h .lbl')) : key;
+        const m = /^([^·]+)\s*·\s*(.*)$/.exec(lbl);
+        out.push({ tag: m ? m[1].trim() : 'Aula', titulo: m ? m[2].trim() : lbl, ir: () => clicarEl(it) });
+      });
+      return out;
+    }
+    if (K === 'farmaco') {
+      const geral = nav.querySelector('.it[data-id="arena"]');
+      if (geral) out.push({ tag: 'Geral', titulo: 'Todos os desafios interativos', ir: () => clicarEl(geral) });
+      nav.querySelectorAll('.it[data-id^="arena-"]').forEach(it => {
+        const grp = it.closest('.grp');
+        const lbl = grp ? txt(grp.querySelector('.grp-h .lbl')) : it.getAttribute('data-id');
+        const m = /^(Aula[^:]+):\s*(.*)$/i.exec(lbl);
+        out.push({ tag: m ? m[1].trim() : 'Aula', titulo: m ? m[2].trim() : lbl, ir: () => clicarEl(it) });
+      });
+      return out;
+    }
+    return out;
+  }
+
+  function abrirSeletorArenas(nav) {
+    const lista = coletarArenasPorAula(nav);
+    if (lista.length <= 1) return false;
+    D.querySelector('.vg-ar-bg')?.remove();
+    const bg = D.createElement('div');
+    bg.className = 'vg-ar-bg';
+    bg.setAttribute('role', 'dialog');
+    bg.setAttribute('aria-modal', 'true');
+    bg.setAttribute('aria-label', 'Escolher Arena por aula');
+    const e = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    bg.innerHTML =
+      '<div class="vg-ar-box">' +
+        '<div class="vg-ar-top">' +
+          '<div><h2>🎮 Arena</h2><p>Escolha a aula em que você quer jogar e testar o raciocínio.</p></div>' +
+          '<button type="button" class="vg-ar-x" aria-label="Fechar">×</button>' +
+        '</div>' +
+        '<div class="vg-ar-grid">' +
+          lista.map((a, i) =>
+            '<button type="button" class="vg-ar-card" data-ar-i="' + i + '">' +
+              '<small>' + e(a.tag) + '</small>' +
+              '<b>' + e(a.titulo) + '</b>' +
+              '<span>Jogar Arena →</span>' +
+            '</button>'
+          ).join('') +
+        '</div>' +
+      '</div>';
+    function fechar() {
+      bg.remove();
+      D.removeEventListener('keydown', onKey, true);
+    }
+    function onKey(ev) {
+      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fechar(); }
+    }
+    bg.addEventListener('click', ev => {
+      if (ev.target === bg || ev.target.closest('.vg-ar-x')) { fechar(); return; }
+      const c = ev.target.closest('[data-ar-i]');
+      if (c) {
+        const item = lista[+c.getAttribute('data-ar-i')];
+        fechar();
+        if (item && item.ir) item.ir();
+      }
+    });
+    D.addEventListener('keydown', onKey, true);
+    D.body.appendChild(bg);
+    fecharSidebarMobile();
+    return true;
+  }
+
   /* Mapa explícito e determinístico das 8 rotas para cada arquitetura */
   function setSimModo(m) {
     window.__vgSimModo = m || '';
@@ -193,6 +294,8 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       if (window.VGVerif && typeof window.VGVerif.abrirPainel === 'function') { fecharSidebarMobile(); window.VGVerif.abrirPainel(); return; }
       return;
     }
+
+    if (id === 'arena' && abrirSeletorArenas(nav)) return;
 
     if (id === 'provas') setSimModo('provas');
     else if (id === 'simulados') setSimModo('simulados');
