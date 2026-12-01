@@ -398,7 +398,7 @@ textarea.d-answer:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ac
   function monta(){
     var host=document.getElementById('vgsim-grade'); if(!host||!window.VGSim) return;
     var provas=['78','79','80','81','82'].map(function(n){return it('p'+n,'Prova parcial','Parcial '+n,'A prova inteira, com o gabarito oficial.','simulados','parcial'+n);})
-      .concat([it('banco','Provas somativas','Somativas 77 a 82','As questões das somativas, em questões, separadas por prova.','banco')]);
+      .concat([it('s83','Prova somativa','Somativa 83','A prova inteira, copiada do espelho: enunciado, alternativas, gabarito e justificativa oficiais.','simulados','somativa83'),it('banco','Provas somativas','Somativas 77 a 83','As questões das somativas, em questões, separadas por prova.','banco')]);
     var extras=[it('s1','Simulado parcial','Simulado 1 — parcial','50 objetivas e 10 dissertativas · Cardiovascular e Respiratório.','simulado1'),
       it('s2','Simulado parcial','Simulado 2 — parcial','30 objetivas · Cardiovascular e Respiratório.','simulado2'),
       it('s3','Simulado somativa','Simulado dos monitores','Questões dos monitores para a somativa.','simulado3'),
