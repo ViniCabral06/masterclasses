@@ -1125,25 +1125,25 @@ function makeRaiox(o = {}) {
 function makeFrog(o = {}) {
   const cheap = !!o.cheap, g = new THREE.Group(), items = [];
 
-  /* ---------- texturas procedurais leves (256px, geradas uma vez) ---------- */
+  /* ---------- texturas procedurais leves (calibradas para o bloom 0.42 do palco.js) ---------- */
   function makeSkinTex() {
     const cv = document.createElement('canvas'); cv.width = cv.height = 256;
     const x = cv.getContext('2d');
     const grd = x.createLinearGradient(0, 0, 0, 256);
-    grd.addColorStop(0, '#3eaf43'); grd.addColorStop(.5, '#4ac44f'); grd.addColorStop(1, '#369a3b');
+    grd.addColorStop(0, '#2a842e'); grd.addColorStop(.5, '#349838'); grd.addColorStop(1, '#237027');
     x.fillStyle = grd; x.fillRect(0, 0, 256, 256);
     let seed = 42;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     for (let i = 0; i < 28; i++) {
       const px = rnd() * 256, py = rnd() * 256, rx = 8 + rnd() * 16, ry = 6 + rnd() * 12, rot = rnd() * Math.PI;
       x.save(); x.translate(px, py); x.rotate(rot);
-      x.fillStyle = `rgba(28, 92, 32, ${.36 + rnd() * .28})`;
+      x.fillStyle = `rgba(18, 66, 22, ${.42 + rnd() * .28})`;
       x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); x.fill();
       x.restore();
     }
     for (let i = 0; i < 110; i++) {
       const px = rnd() * 256, py = rnd() * 256, r = .8 + rnd() * 2.0;
-      x.fillStyle = i % 3 === 0 ? 'rgba(145, 240, 120, .12)' : 'rgba(20, 72, 24, .12)';
+      x.fillStyle = i % 3 === 0 ? 'rgba(110, 195, 95, .10)' : 'rgba(14, 52, 18, .14)';
       x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
     }
     const t = new THREE.CanvasTexture(cv);
@@ -1154,22 +1154,22 @@ function makeFrog(o = {}) {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
     const x = cv.getContext('2d');
     const grd = x.createLinearGradient(0, 0, 0, 128);
-    grd.addColorStop(0, '#44ba48'); grd.addColorStop(.55, '#4ec752'); grd.addColorStop(1, '#399e3e');
+    grd.addColorStop(0, '#2e8b32'); grd.addColorStop(.55, '#379d3b'); grd.addColorStop(1, '#26752a');
     x.fillStyle = grd; x.fillRect(0, 0, 128, 128);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   }
   function makeEyeTex() {
     const cv = document.createElement('canvas'); cv.width = cv.height = 256;
     const x = cv.getContext('2d');
-    x.fillStyle = '#fafcfa'; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = '#bcc2be'; x.fillRect(0, 0, 256, 256); // branco calibrado para não estourar no bloom
     x.save(); x.translate(128, 128); x.scale(.5, 1); // compensa projeção 2:1 da esfera UV
-    const rim = x.createRadialGradient(0, 0, 62, 0, 0, 128);
-    rim.addColorStop(0, 'rgba(255,255,255,0)'); rim.addColorStop(1, 'rgba(155,172,165,.36)');
+    const rim = x.createRadialGradient(0, 0, 58, 0, 0, 128);
+    rim.addColorStop(0, 'rgba(255,255,255,0)'); rim.addColorStop(1, 'rgba(95,110,104,.45)');
     x.fillStyle = rim; x.beginPath(); x.arc(0, 0, 128, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#07090b';
-    x.beginPath(); x.ellipse(0, 2, 23, 28, 0, 0, Math.PI * 2); x.fill();
-    x.fillStyle = '#ffffff';
-    x.beginPath(); x.arc(-9, -9, 7.5, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#06080a';
+    x.beginPath(); x.ellipse(0, 2, 24, 29, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#dde3df';
+    x.beginPath(); x.arc(-9, -9, 7, 0, Math.PI * 2); x.fill();
     x.restore();
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   }
@@ -1177,9 +1177,9 @@ function makeFrog(o = {}) {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
     const x = cv.getContext('2d');
     const grd = x.createRadialGradient(64, 64, 6, 64, 64, 64);
-    grd.addColorStop(0, '#62c85e'); grd.addColorStop(.75, '#3b9b42'); grd.addColorStop(1, '#266d2d');
+    grd.addColorStop(0, '#459c44'); grd.addColorStop(.75, '#2b7530'); grd.addColorStop(1, '#1b5020');
     x.fillStyle = grd; x.fillRect(0, 0, 128, 128);
-    x.strokeStyle = 'rgba(180, 245, 135, .28)'; x.lineWidth = 1.5;
+    x.strokeStyle = 'rgba(130, 195, 105, .24)'; x.lineWidth = 1.5;
     for (let i = 0; i < 12; i++) {
       const a = i / 12 * Math.PI * 2;
       x.beginPath(); x.moveTo(64, 64); x.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); x.stroke();
@@ -1189,36 +1189,37 @@ function makeFrog(o = {}) {
 
   const skinTex = makeSkinTex(), cleanSkinTex = makeCleanSkinTex(), eyeTex = makeEyeTex(), padTex = makePadTex();
 
-  /* ---------- materiais ---------- */
+  /* ---------- materiais calibrados contra estouro do UnrealBloomPass (threshold 0.42) ---------- */
   const pele = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, map: skinTex, roughness: .42, metalness: 0,
-    clearcoat: cheap ? 0 : .26, clearcoatRoughness: .36,
-    sheen: cheap ? 0 : .46, sheenColor: new THREE.Color(0x9eff84), sheenRoughness: .55, envMapIntensity: .62
+    color: 0xffffff, map: skinTex, roughness: .72, metalness: 0,
+    sheen: cheap ? 0 : .18, sheenColor: new THREE.Color(0x52a850), sheenRoughness: .85, envMapIntensity: .22
   });
   const peleLisa = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, map: cleanSkinTex, roughness: .44, metalness: 0,
-    clearcoat: cheap ? 0 : .22, clearcoatRoughness: .38,
-    sheen: cheap ? 0 : .42, sheenColor: new THREE.Color(0xa6ff8c), sheenRoughness: .55, envMapIntensity: .58
+    color: 0xffffff, map: cleanSkinTex, roughness: .74, metalness: 0,
+    sheen: cheap ? 0 : .16, sheenColor: new THREE.Color(0x58b056), sheenRoughness: .85, envMapIntensity: .20
   });
   const papoM = new THREE.MeshPhysicalMaterial({
-    color: 0x58ca58, roughness: .48, clearcoat: cheap ? 0 : .15,
-    sheen: cheap ? 0 : .35, sheenColor: new THREE.Color(0xb2ff9e), envMapIntensity: .5
+    color: 0x3b963d, roughness: .76,
+    sheen: cheap ? 0 : .15, sheenColor: new THREE.Color(0x68b862), sheenRoughness: .85, envMapIntensity: .20
   });
+  // jaleco em cinza-claro frio: sob a PointLight(40) do palco vira branco clínico limpo SEM halo neon
   const jaleco = new THREE.MeshPhysicalMaterial({
-    color: 0xf4f7fb, roughness: .66, sheen: cheap ? 0 : .62, sheenColor: new THREE.Color(0xffffff),
-    sheenRoughness: .6, envMapIntensity: .48, side: THREE.DoubleSide
+    color: 0x9aa3ad, roughness: .88, sheen: cheap ? 0 : .12, sheenColor: new THREE.Color(0xcfd6de),
+    sheenRoughness: .9, envMapIntensity: .18, side: THREE.DoubleSide
   });
-  const jalecoBorda = new THREE.MeshPhysicalMaterial({ color: 0xe0e7f0, roughness: .6, sheen: cheap ? 0 : .5, sheenColor: new THREE.Color(0xffffff), envMapIntensity: .45 });
-  const shortM = new THREE.MeshPhysicalMaterial({ color: 0x14181d, roughness: .76, sheen: cheap ? 0 : .26, sheenColor: new THREE.Color(0x3a4452), envMapIntensity: .4 });
-  const denteM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .18, clearcoat: cheap ? 0 : .72, clearcoatRoughness: .12, emissive: 0x1e201e, emissiveIntensity: .22 });
-  const bocaM = new THREE.MeshStandardMaterial({ color: 0x0b0e0c, roughness: .9 });
+  const jalecoBorda = new THREE.MeshPhysicalMaterial({
+    color: 0x838d98, roughness: .86, sheen: cheap ? 0 : .10, sheenColor: new THREE.Color(0xc4ccd4),
+    sheenRoughness: .9, envMapIntensity: .18
+  });
+  const shortM = new THREE.MeshPhysicalMaterial({ color: 0x101419, roughness: .88, envMapIntensity: .18 });
+  const denteM = new THREE.MeshStandardMaterial({ color: 0xb2b8bc, roughness: .52, envMapIntensity: .22 });
+  const bocaM = new THREE.MeshStandardMaterial({ color: 0x090c0a, roughness: .94, envMapIntensity: .1 });
   const olhoM = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, map: eyeTex, roughness: .06, clearcoat: cheap ? 0 : 1, clearcoatRoughness: .04,
-    emissive: 0x262a28, emissiveIntensity: .36, envMapIntensity: 1.05
+    color: 0xffffff, map: eyeTex, roughness: .32, clearcoat: cheap ? 0 : .15, clearcoatRoughness: .25, envMapIntensity: .25
   });
-  const metalM = new THREE.MeshStandardMaterial({ color: 0xdce3eb, metalness: .92, roughness: .2 });
-  const tuboM = new THREE.MeshStandardMaterial({ color: 0x1b1f24, roughness: .45 });
-  const acentoHub = new THREE.MeshStandardMaterial({ color: 0xd8ff3d, emissive: 0x5c7508, emissiveIntensity: .4, roughness: .35 });
+  const metalM = new THREE.MeshStandardMaterial({ color: 0x9aa4ae, metalness: .82, roughness: .36, envMapIntensity: .42 });
+  const tuboM = new THREE.MeshStandardMaterial({ color: 0x171b20, roughness: .62, envMapIntensity: .22 });
+  const acentoHub = new THREE.MeshStandardMaterial({ color: 0x9eb82d, emissive: 0x2e3b06, emissiveIntensity: .18, roughness: .55 });
 
   /* ---------- helpers geométricos ---------- */
   const sculpt = (geo, fn) => {
@@ -1483,10 +1484,10 @@ function makeFrog(o = {}) {
   const ESC = 1.14, BASE = .28;
   sapo.scale.setScalar(ESC); sapo.position.y = BASE; g.add(sapo);
 
-  /* ---------- em volta: bolhas e vitórias-régias (sempre atrás dele) ---------- */
-  const bolha = new THREE.MeshPhysicalMaterial({ color: 0xd8ffda, roughness: .05, clearcoat: cheap ? 0 : 1, clearcoatRoughness: .04, transparent: true, opacity: .34, envMapIntensity: 1.1 });
-  const folha = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: padTex, roughness: .52, clearcoat: cheap ? 0 : .18, side: THREE.DoubleSide });
-  const rimMat = new THREE.MeshStandardMaterial({ color: 0x2d7d34, roughness: .6 });
+  /* ---------- em volta: bolhas e vitórias-régias (sempre atrás dele, sem estourar no bloom) ---------- */
+  const bolha = new THREE.MeshPhysicalMaterial({ color: 0x7ab882, roughness: .22, clearcoat: cheap ? 0 : .2, clearcoatRoughness: .2, transparent: true, opacity: .26, envMapIntensity: .32 });
+  const folha = new THREE.MeshStandardMaterial({ color: 0x9ab09c, map: padTex, roughness: .78, envMapIntensity: .22, side: THREE.DoubleSide });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0x1f5c25, roughness: .75, envMapIntensity: .2 });
   for (let i = 0; i < 14; i++) {
     let m;
     if (i % 2) m = new THREE.Mesh(new THREE.SphereGeometry(.17 + Math.random() * .11, 20, 14), bolha);
