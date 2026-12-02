@@ -499,6 +499,8 @@ details.rv-leito[open]{padding-bottom:14px}
 
 
 
+
+
 <!--vidro:cabeca-->
 <script>document.documentElement.dataset.vidro="dic";if(/[?&]vgindice=/.test(location.search)){window.__vgIndex=1;try{Storage.prototype.setItem=Storage.prototype.removeItem=Storage.prototype.clear=function(){}}catch(e){}}(function(){var h='';try{h=localStorage.getItem('vidro-pos:'+location.pathname)||''}catch(e){}window.VIDRO_NOVO=!location.hash&&!h;if(!location.hash&&h)history.replaceState(null,'',h)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -540,6 +542,9 @@ details.rv-leito[open]{padding-bottom:14px}
 <div id="vidro-load" style="--vl:#b8f35a" role="status" aria-label="Carregando DIC IV · Integração Curricular"><div class="vl-in"><div class="vl-orb"><i></i><svg viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg></div><div class="vl-t">DIC IV · Integração Curricular</div><svg class="vl-ecg" viewBox="0 0 320 40" preserveAspectRatio="none"><path d="M0 22 H80 l8 -5 l7 5 H130 l6 10 l9 -30 l9 34 l6 -10 H210 l11 -7 l11 7 H320"/></svg><div class="vl-s"><b>Separando os segmentos</b></div></div><div class="vl-c">Made by <b>Thiaginho</b></div></div>
 <script>(function(){var L=document.getElementById('vidro-load'),s=L.querySelector('.vl-s b'),d=["Separando os segmentos", "Embaralhando as questões", "Revelando as imagens", "Afinando o quiz final"],i=0,t0=Date.now(),ok=0;var iv=setInterval(function(){i=(i+1)%d.length;s.textContent=d[i]},1300);function abre(){clearInterval(iv);setTimeout(function(){document.documentElement.classList.add('vidro-ready');L.classList.add('out');setTimeout(function(){L.remove()},950)},Math.max(0,1500-(Date.now()-t0)))}function done(){if(ok)return;ok=1;var p=window.VIDRO_3D,f=0,g=function(){if(!f){f=1;abre()}};if(p&&p.then){p.then(g,g);setTimeout(g,4500)}else g()}if(document.readyState==='complete')done();else addEventListener('load',done);setTimeout(done,10000);addEventListener('pageshow',function(e){if(e.persisted)done()})})();</script>
 <!--/vidro:corpo-->
+
+
+
 
 
 
@@ -6036,8 +6041,10 @@ D.register({
    ['<b>Ascaris</b>','ovos no solo/alimentos','obstrução intestinal, Löffler, desnutrição','albendazol, mebendazol'],
    ['<b>Ancilostomídeos</b>','<b>larva penetra a pele</b> (pés descalços)','<b>anemia ferropriva</b>, Löffler','albendazol'],
    ['<b>Strongyloides</b>','larva pela pele; <b>autoinfecção</b>','eosinofilia, hiperinfecção em imunossuprimidos','ivermectina (albendazol alternativa)'],
-   ['<b>Trichuris</b>','ovos','disenteria, prolapso retal','albendazol']])}
-  <p>Diagnóstico: <b>parasitológico de fezes</b> em 3 amostras de dias diferentes (eliminação intermitente).</p>`,
+   ['<b>Trichuris</b>','ovos','disenteria, prolapso retal','albendazol'],
+   ['<b>Schistosoma mansoni</b>','<b>cercária penetra a pele</b> em água doce (lagoas, córregos com o caramujo <i>Biomphalaria</i>)','eosinofilia, diarreia, <b>hepatoesplenomegalia</b>, hipertensão portal, anemia','<b>praziquantel</b> dose única']])}
+  <p>Diagnóstico: <b>parasitológico de fezes</b> em 3 amostras de dias diferentes (eliminação intermitente). Para esquistossomose, o método é o <b>Kato-Katz</b>.</p>
+  ${D.pearl('<p><b>Criança do interior de Minas</b> com parasitose, anemia e eosinofilia: além de giárdia e geo-helmintos, lembre da <b>esquistossomose mansônica</b>. Minas Gerais é uma das áreas endêmicas do país. Pergunte sempre por banho em lagoa, córrego ou represa.</p>','Interior de Minas')}`,
   deep: `
   <h3>Giardia lamblia (G. intestinalis / duodenalis)</h3>
   ${D.svg(svgGiardia,'Do cisto ingerido à má absorção.')}
@@ -6057,14 +6064,27 @@ D.register({
    <li><b>Strongyloides stercoralis</b>: larva pela pele; <b>autoinfecção</b> mantém a infecção por décadas; corticoide/HTLV-1 → hiperinfecção grave. Diagnóstico por larvas (Baermann-Moraes).</li>
    <li><b>Trichuris</b>: cólon; infecção maciça dá disenteria, prolapso retal e anemia.</li>
   </ul>
-  ${D.pearl('<p>Em área de alta prevalência, a OMS recomenda <b>tratamento preventivo em massa</b> de escolares com <b>albendazol 400 mg dose única</b> periodicamente. Mas nada substitui <b>saneamento</b>: sem esgoto e água tratada, a reinfecção é questão de meses.</p>')}`,
+  ${D.pearl('<p>Em área de alta prevalência, a OMS recomenda <b>tratamento preventivo em massa</b> de escolares com <b>albendazol 400 mg dose única</b> periodicamente. Mas nada substitui <b>saneamento</b>: sem esgoto e água tratada, a reinfecção é questão de meses.</p>')}
+  <h3>Esquistossomose mansônica (a parasitose “mineira”)</h3>
+  ${D.chain(['Ovo nas fezes chega à água doce','Miracídio infecta o caramujo <i>Biomphalaria</i>','Cercária livre na água penetra a pele','Esquistossômulo → pulmão → sistema porta','Adultos nas veias mesentéricas põem ovos'])}
+  <p>O verme adulto vive aos casais nas <b>veias mesentéricas</b>. Parte dos ovos atravessa a parede do intestino e sai nas fezes; parte é arrastada pelo sangue portal e fica presa no <b>fígado</b>. Quem faz a doença é o <b>ovo</b>, não o verme: em volta dele se forma um <b>granuloma</b> (resposta Th2, com muitos eosinófilos) e, com os anos, <b>fibrose periportal</b> (fibrose de Symmers, em “haste de cachimbo”).</p>
+  ${D.tbl(['Fase','Quadro'],[
+   ['Penetração','<b>dermatite cercariana</b>: prurido e pápulas horas após o banho em água contaminada'],
+   ['Aguda (febre de Katayama)','2 a 8 semanas depois: febre, tosse, diarreia, hepatomegalia dolorosa e <b>eosinofilia intensa</b>; mais em quem entra em contato pela primeira vez'],
+   ['Crônica intestinal / hepatointestinal','diarreia, dor abdominal, sangue nas fezes; fígado aumentado'],
+   ['Crônica <b>hepatoesplênica</b>','fibrose periportal → <b>hipertensão portal pré-sinusoidal</b>: <b>esplenomegalia</b>, circulação colateral, <b>varizes de esôfago</b> e hemorragia digestiva alta; a função hepática costuma estar <b>preservada</b> (sem ascite e sem icterícia, diferente da cirrose)']])}
+  <p><b>Por que dá anemia</b>: perda de sangue intestinal (ferropriva), <b>hiperesplenismo</b> (baço grande sequestra hemácias, leucócitos e plaquetas → pancitopenia) e, na hemorragia de varizes, perda aguda. A <b>eosinofilia</b> vem da fase tecidual (larva e ovos nos tecidos), como nos geo-helmintos.</p>
+  <p><b>Diagnóstico</b>: <b>Kato-Katz</b> (ovo com <b>espículo lateral</b>), em mais de uma amostra; biópsia retal se as fezes forem negativas e a suspeita for alta; <b>ultrassom</b> de abdome para fibrose periportal, baço e sinais de hipertensão portal. <b>Tratamento</b>: <b>praziquantel</b> em dose única por via oral (no Ministério da Saúde: 60 mg/kg em crianças até 15 anos; 50 mg/kg em adultos). <b>Prevenção</b>: saneamento, evitar contato com coleções de água doce suspeitas, controle do caramujo, tratamento dos infectados e educação em saúde.</p>
+  ${D.trap('<p>Esquistossomose hepatoesplênica <b>não é cirrose</b>: a fibrose é periportal e o bloqueio é <b>pré-sinusoidal</b>, então o fígado segue funcionando (albumina e coagulação normais). Baço muito grande com varizes num jovem do interior de Minas e função hepática boa = pense em esquistossomose.</p>')}`,
   qs:[
    {q:'Trofozoíto piriforme, binucleado, com disco ventral de adesão. Agente:',
     o:['Entamoeba histolytica','Giardia lamblia','Cryptosporidium','Trichomonas','Balantidium'], a:1, d:['micro'], e:'O “rosto” da giárdia.', img:'img/c7-giardia.jpg'},
    {q:'Parasita que penetra pela pele dos pés descalços e causa anemia ferropriva:',
     o:['Ascaris','Ancilostomídeo','Giardia','Enterobius','Taenia'], a:1, d:['micro'], e:'Hematofagia no duodeno.'},
    {q:'Por que solicitar parasitológico de fezes em três amostras?',
-    o:['Para aumentar a sensibilidade, pela eliminação intermitente','Para medir a carga parasitária por técnica quantitativa','Porque uma amostra é sempre contaminada pela urina','Para dosar gordura','Por exigência legal'], a:0, d:['micro','lab'], e:'Eliminação intermitente.'}
+    o:['Para aumentar a sensibilidade, pela eliminação intermitente','Para medir a carga parasitária por técnica quantitativa','Porque uma amostra é sempre contaminada pela urina','Para dosar gordura','Por exigência legal'], a:0, d:['micro','lab'], e:'Eliminação intermitente.'},
+   {q:'Adolescente do norte de Minas que nada em córrego tem esplenomegalia volumosa, varizes de esôfago, albumina e coagulação normais e eosinofilia. Diagnóstico e tratamento:',
+    o:['Cirrose por hepatite B; entecavir','Esquistossomose hepatoesplênica; praziquantel','Leishmaniose visceral; anfotericina B lipossomal','Ancilostomíase; albendazol em dose única','Estrongiloidíase; ivermectina por 2 dias'], a:1, d:['micro','clin'], e:'Fibrose periportal, hipertensão portal pré-sinusoidal com fígado funcionante.'}
   ]},
  /* S7 */
  {id:'s7', title:'Desidratação e manejo da diarreia', short:'Desidratação', d:['clin','semio','farmaco'],
@@ -6094,6 +6114,18 @@ D.register({
    <li>Investigar e repor carências: B12, folato, ferro, vitamina A; seguimento nutricional e de crescimento.</li>
    <li><b>Sinais de alerta</b> para retorno: piora da diarreia, vômitos repetidos, sangue nas fezes, muita sede, recusa alimentar, febre alta, sonolência.</li>
   </ul>
+  <h3>Conduta da anemia na criança com parasitose</h3>
+  <p>Na prova, o item de conduta pede as duas coisas: <b>tratar a causa</b> (o parasita, a dieta) e <b>repor o que falta</b>. Tratar só a anemia deixa a criança voltar a perder sangue ou a não absorver.</p>
+  ${D.tbl(['Tipo de anemia','Reposição','Como acompanhar'],[
+   ['<b>Ferropriva</b> (VCM baixo, ferritina baixa: ancilostomídeo, Trichuris, esquistossomose, leite de vaca precoce)','<b>ferro elementar 3 a 5 mg/kg/dia</b> por via oral (sulfato ferroso), de preferência longe das refeições ou com suco de fruta cítrica; <b>nunca junto com leite</b>; manter por mais 2 a 3 meses depois que a Hb normalizar, para encher o estoque','<b>reticulócitos</b> sobem em 5 a 10 dias; Hb sobe ~1 a 2 g/dL em 2 a 4 semanas; refazer hemograma em ~30 dias e ferritina no fim. Sem resposta: pensar em má adesão, perda que continua, má absorção (giárdia, doença celíaca) ou diagnóstico errado'],
+   ['<b>Megaloblástica</b> (VCM alto: má absorção pela giárdia, dieta pobre)','<b>ácido fólico</b> por via oral e, se a B12 estiver baixa, <b>B12</b> (IM se houver má absorção); <b>nunca ácido fólico sozinho antes de excluir falta de B12</b>','reticulocitose em poucos dias; neutrófilos hipersegmentados somem; repetir hemograma'],
+   ['Mista (VCM normal, <b>RDW alto</b>)','repor ferro e folato/B12 conforme a dosagem de cada um','o VCM pode cair ou subir conforme uma das linhagens se corrige']])}
+  ${D.tbl(['Parasita','Tratamento'],[
+   ['Giárdia','metronidazol 5–7 dias, ou tinidazol / secnidazol em dose única'],
+   ['Ascaris, ancilostomídeos, Trichuris','<b>albendazol 400 mg dose única</b> (crianças ≥ 2 anos); mebendazol é alternativa'],
+   ['Strongyloides','ivermectina'],
+   ['<i>Schistosoma mansoni</i>','<b>praziquantel</b> dose única (60 mg/kg na criança)']])}
+  ${D.clin('<p><b>Fechando a conduta</b>: hidratação pelo plano certo, zinco, tratar os parasitas, repor ferro e/ou folato e B12, orientar a dieta (fim do leite de vaca in natura, alimentos com ferro e vitamina C), calçado e água fervida ou filtrada, tratar a família, notificar quando couber e acompanhar crescimento e hemograma na APS. Transfusão só em anemia grave com descompensação (insuficiência cardíaca, instabilidade).</p>','Na prova: conduta completa')}
   ${D.trap('<p>Loperamida e outros antidiarreicos são <b>contraindicados em crianças</b> (íleo, depressão do SNC) e podem prolongar infecções invasivas.</p>')}`,
   qs:[
    {q:'Criança irritada, com olhos fundos, prega desaparecendo lentamente, bebendo avidamente. Plano:',
@@ -6176,7 +6208,10 @@ D.register({
    k:['Papel do folato/B12 na síntese de timidina/DNA','Assincronia núcleo-citoplasma','Macrocitose (megaloblastos/macro-ovalócitos)','Eritropoese ineficaz','Hipersegmentação neutrofílica']},
   {q:'Discuta os determinantes sociais envolvidos no adoecimento da criança e as medidas de prevenção em cada nível.',
    a:'<p>Determinantes: ausência de esgoto e de água encanada, água de poço próxima à fossa, frutas consumidas sem higienização, desmame precoce (aleitamento exclusivo só até 2 meses), leite de vaca in natura, dieta pobre. Eles sustentam o <b>ciclo diarreia-parasitose-desnutrição</b>.</p><p>Prevenção primordial/promoção: saneamento, segurança alimentar, educação. Primária: água tratada (filtrar, ferver, hipoclorito), lavagem de mãos e alimentos, calçados, aleitamento exclusivo até 6 meses, vacina de rotavírus, tratamento antiparasitário preventivo em áreas endêmicas. Secundária: puericultura com curvas de crescimento, rastreio de anemia em grupos de risco, diagnóstico precoce. Terciária: reabilitação nutricional e correção das carências. Quaternária: evitar antidiarreicos e antibióticos desnecessários. Papel central da APS (ESF, ACS, visita domiciliar).</p>',
-   k:['Identifica saneamento/água/fossa','Identifica alimentação (desmame, leite de vaca)','Ciclo diarreia-desnutrição','Medidas por nível de prevenção','Papel da APS']}
+   k:['Identifica saneamento/água/fossa','Identifica alimentação (desmame, leite de vaca)','Ciclo diarreia-desnutrição','Medidas por nível de prevenção','Papel da APS']},
+  {q:'Menina de 8 anos, de zona rural do interior de Minas Gerais, anda descalça e toma banho em córrego. Há 4 meses tem cansaço, palidez, dor abdominal e fezes amolecidas. Exame: hipocorada ++/4+, sopro sistólico suave, baço palpável a 3 cm do rebordo. Hemograma: Hb 8,4; VCM 66; RDW 19%; leucócitos 9.800 com eosinófilos 18%; plaquetas 480 mil; ferritina 5. a) Qual o tipo de anemia e quais achados laboratoriais e clínicos a sustentam? b) Quais parasitoses explicam o quadro e por quê? c) Quais exames complementares e qual a conduta?',
+   a:'<p><b>a)</b> <b>Anemia ferropriva</b>: microcítica (VCM 66) e hipocrômica, com <b>RDW alto</b> (anisocitose), <b>ferritina muito baixa</b> (estoque vazio) e <b>trombocitose reativa</b>. Clínica: cansaço, palidez, sopro sistólico funcional (circulação hiperdinâmica); pode haver geofagia/pica, coiloníquia, queilite angular e atraso escolar.</p><p><b>b)</b> <b>Ancilostomídeos</b> (larva entra pela pele dos pés descalços; o adulto suga sangue no duodeno → perda crônica de ferro) e <b>esquistossomose mansônica</b> (banho em córrego de área endêmica; ovos na parede intestinal e no fígado → sangramento intestinal, e a fibrose periportal explica o baço palpável). Os dois têm fase tecidual, o que explica a <b>eosinofilia</b> (Th2, IL-5); giárdia, que fica na luz, não dá eosinofilia. Trichuris também pode somar perda de sangue.</p><p><b>c)</b> Exames: <b>parasitológico de fezes em 3 amostras</b> e <b>Kato-Katz</b>; reticulócitos, ferro sérico e saturação de transferrina; <b>ultrassom de abdome</b> (fibrose periportal, baço, sinais de hipertensão portal); se esplenomegalia importante, EDA para varizes. Conduta: <b>albendazol 400 mg dose única</b> e <b>praziquantel 60 mg/kg dose única</b> (após confirmação); <b>sulfato ferroso 3–5 mg/kg/dia de ferro elementar</b>, longe do leite, mantido 2–3 meses após normalizar a Hb; controle com reticulócitos em 1 semana e hemograma em 30 dias; orientar calçado, evitar banho no córrego, água tratada, dieta com ferro e vitamina C; examinar e tratar a família; acompanhamento na APS e notificação conforme as regras do município.</p>',
+   k:['Classifica como ferropriva (VCM baixo, RDW alto, ferritina baixa, plaquetose)','Clínica da anemia (palidez, cansaço, sopro funcional)','Ancilostomídeo: penetração pela pele e perda de sangue','Esquistossomose: banho em córrego, MG endêmica, baço por fibrose periportal','Eosinofilia pela fase tecidual dos helmintos','Exames: EPF 3 amostras, Kato-Katz, ultrassom','Conduta: albendazol, praziquantel, ferro em mg/kg com seguimento e prevenção']}
  ],
  osce:[
   {title:'Avaliação da desidratação e orientação da TRO', time:420,
@@ -7157,7 +7192,7 @@ D.register({
   ['EDA','normal','—'],['Colonoscopia','(ver seções)','padrão-ouro com biópsias']])}
  ${D.pearl('<p>Diarreia <b>com sangue e muco</b>, <b>tenesmo</b>, por <b>mais de 4 semanas</b>, em adulto jovem, com marcadores inflamatórios altos e anemia ferropriva: <b>doença inflamatória intestinal</b>, provavelmente <b>retocolite ulcerativa</b> (p-ANCA +). A colonoscopia com biópsia confirma, depois de excluir infecção.</p>')}`,
  objectives:['Relembrar a anatomia do intestino e a histologia da mucosa intestinal','Conhecer as alterações do exame físico abdominal','Descrever a função bioquímica do ferro em relação à hematopoese'],
- roadmap: `<h3>Mapa do leito</h3><p>Lendo o caso → anatomia e histologia do intestino → fisiopatologia da DII → patologia RCU × Crohn → exame do abdome → ferro e hematopoese → diagnóstico e gravidade → tratamento e complicações. O ferro e a anemia continuam o ${D.lk(7,'Hemograma')}; diarreia alta × baixa também aparece lá; o p-ANCA é imunologia aplicada.</p>`,
+ roadmap: `<h3>Mapa do leito</h3><p>Lendo o caso → anatomia e histologia do intestino → fisiopatologia da DII → patologia RCU × Crohn → exame do abdome → ferro e hematopoese → diagnóstico e gravidade → tratamento e complicações → <b>doença de Crohn como caso completo</b> (caiu assim na APIC). O ferro e a anemia continuam o ${D.lk(7,'Hemograma')}; diarreia alta × baixa também aparece lá; o p-ANCA é imunologia aplicada.</p>`,
  sections:[
  /* S1 */
  {id:'s1', title:'Lendo o caso: diarreia crônica com sangue', short:'O caso', d:['clin','semio'],
@@ -7421,6 +7456,74 @@ D.register({
     o:['Deficiência de G6PD por hemólise','Tuberculose latente e hepatite B','Doença celíaca por sorologia','Hipotireoidismo','Lúpus'], a:1, d:['farmaco','prev'], e:'Reativação de infecções.'},
    {q:'Úlceras cutâneas dolorosas de bordas violáceas, solapadas, em paciente com RCU:',
     o:['Eritema nodoso','Pioderma gangrenoso','Psoríase','Herpes-zóster','Vasculite leucocitoclástica'], a:1, d:['semio','clin'], e:'Dermatose neutrofílica.', img:'img/c10-pioderma.jpg'}
+  ]},
+ /* S9 — Crohn como caso (acrescentado após a APIC de dez/2026) */
+ {id:'s9', title:'Doença de Crohn: o caso completo', short:'Crohn: o caso', d:['clin','pato','lab','farmaco'],
+  quick: `
+  ${D.pearl('<p>Na APIC de dezembro de 2026, a <b>doença de Crohn caiu como caso próprio</b> (não só como diferencial da RCU), no formato a/b/c: hipótese e o que a sustenta, fisiopatologia, <b>exames complementares</b> e <b>conduta</b>. Este segmento é o Crohn “de livro”, pronto para essa resposta.</p>','Caiu na prova')}
+  ${D.tbl(['Item','Resposta enxuta'],[
+   ['<b>Quem</b>','adulto jovem (pico 15–35 anos), muitas vezes <b>tabagista</b>'],
+   ['<b>Clínica</b>','<b>dor em fossa ilíaca direita</b> em cólica, <b>diarreia crônica</b> (em geral sem sangue no Crohn ileal), <b>perda de peso</b>, febre baixa, <b>massa palpável na FID</b>, <b>doença perianal</b> (fístulas, abscessos, fissuras fora da linha média), aftas orais'],
+   ['<b>Patologia</b>','inflamação <b>transmural</b> e <b>salteada</b>, da boca ao ânus (sobretudo <b>íleo terminal</b>); <b>granulomas não caseosos</b>; pedra de calçamento; fissuras'],
+   ['<b>Exames</b>','hemograma, PCR/VHS, albumina, ferritina, <b>B12</b>, <b>calprotectina fecal</b>; excluir infecção; <b>ileocolonoscopia com biópsias</b> (padrão-ouro); <b>enterografia por RM ou TC</b> para o delgado; RM de pelve se doença perianal'],
+   ['<b>Conduta</b>','parar de fumar; <b>budesonida</b> (ileocecal leve) ou <b>corticoide sistêmico</b> (moderada-grave) só para induzir; manter com <b>azatioprina/metotrexato</b> ou <b>biológico</b> (anti-TNF); drenar abscesso antes de imunossuprimir; cirurgia nas complicações']])}
+  ${D.trap('<p><b>Mesalazina não é a base do tratamento do Crohn.</b> Ela age na mucosa e o Crohn é transmural: funciona bem na RCU e pouco no Crohn. Resposta de prova com “mesalazina” como conduta do Crohn perde ponto.</p>')}`,
+  deep: `
+  <h3>Lendo o caso típico</h3>
+  <p>Paciente jovem, com <b>meses</b> de dor abdominal em cólica na <b>fossa ilíaca direita</b>, diarreia sem sangue, emagrecimento, febre baixa e, às vezes, uma <b>massa dolorosa na FID</b> (alças espessadas e aderidas, ou abscesso). Fístula ou abscesso <b>perianal</b> recorrente num jovem é Crohn até prova em contrário. Pode chegar como “apendicite” que, na cirurgia, era ileíte.</p>
+  ${D.chain(['Predisposição genética (NOD2, autofagia)','Microbiota + barreira epitelial falha','Resposta Th1/Th17 (IFN-γ, IL-12, IL-23, IL-17, TNF-α)','Inflamação transmural e granulomas','Fissuras → fístulas, abscessos; fibrose → estenose'])}
+  <p>A <b>profundidade</b> explica tudo: como a inflamação atravessa a parede, a úlcera vira <b>fissura</b>, a fissura vira <b>fístula</b> (para outra alça, bexiga, pele ou períneo) ou <b>abscesso</b>; a cicatrização transmural repetida deixa <b>fibrose</b> e <b>estenose</b> (obstrução). O <b>TNF-α</b> mantém o granuloma: por isso o anti-TNF funciona, e por isso ele pode reativar tuberculose latente.</p>
+  <h3>Por que o íleo terminal doente dá anemia e diarreia</h3>
+  ${D.tbl(['O íleo terminal absorve…','Se está doente ou ressecado…'],[
+   ['<b>vitamina B12</b> (complexo B12-fator intrínseco)','<b>anemia megaloblástica</b> e neuropatia (${D.lk(7,"Hemograma")})'],
+   ['<b>sais biliares</b> (circulação êntero-hepática)','<b>diarreia colerreica</b> (sais biliares irritam o cólon); se a perda é grande, <b>esteatorreia</b> e déficit de vitaminas lipossolúveis; <b>cálculos biliares</b> de colesterol'],
+   ['—','gordura livre na luz se liga ao cálcio, sobra <b>oxalato</b> livre, que é absorvido no cólon → <b>cálculos renais de oxalato</b>']])}
+  <p>A anemia do Crohn costuma ser <b>mista</b>: ferropriva (perda de sangue, menor ingestão), de doença crônica (hepcidina) e megaloblástica (B12). O VCM pode até sair normal; o RDW alto denuncia a mistura.</p>
+  <h3>Exames complementares, com o porquê</h3>
+  ${D.tbl(['Exame','Para quê'],[
+   ['Hemograma, ferritina, saturação de transferrina, <b>B12</b>, folato','tipo de anemia (mista é comum)'],
+   ['PCR, VHS, <b>albumina</b>','atividade inflamatória e estado nutricional (PCR sobe mais no Crohn que na RCU)'],
+   ['<b>Calprotectina fecal</b>','marcador de inflamação intestinal; separa DII de intestino irritável e ajuda no seguimento'],
+   ['Coprocultura, toxina de <i>C. difficile</i>, parasitológico','excluir infecção antes de fechar o diagnóstico'],
+   ['<b>Ileocolonoscopia com biópsias</b> (inclui o íleo terminal)','padrão-ouro: úlceras aftoides e serpiginosas, pedra de calçamento, lesões salteadas, reto muitas vezes poupado; biópsia com granuloma não caseoso'],
+   ['<b>Enterografia por RM</b> (preferida em jovens, sem radiação) ou <b>por TC</b>','extensão no delgado, espessamento, <b>estenoses</b>, <b>fístulas</b>, <b>abscessos</b>; “sinal do pente” (vasos retos ingurgitados) na doença ativa'],
+   ['<b>RM de pelve</b>','mapear fístulas e abscessos perianais'],
+   ['EDA; cápsula endoscópica','EDA se sintomas altos; cápsula só sem estenose (risco de retenção)'],
+   ['<b>PPD ou IGRA</b>, sorologias de hepatite B/C e HIV','obrigatórios antes de corticoide prolongado, imunomodulador ou biológico'],
+   ['ASCA (+) / p-ANCA (−)','apoio, não diagnóstico']])}
+  ${D.extra('<p><b>No Brasil, a tuberculose intestinal é o grande diferencial do Crohn ileocecal</b>: dor na FID, febre, emagrecimento, massa e granulomas. Granuloma <b>caseoso</b>, BAAR/PCR para micobactéria na biópsia e alterações pulmonares favorecem TB. Errar aqui e iniciar anti-TNF numa TB é desastre. Outros diferenciais: apendicite, <i>Yersinia</i>, linfoma, RCU.</p>')}
+  <h3>Classificação de Montreal (o “mapa” do paciente)</h3>
+  ${D.tbl(['Eixo','Categorias'],[
+   ['<b>A</b> · idade ao diagnóstico','A1 ≤ 16 anos · A2 17–40 · A3 &gt; 40'],
+   ['<b>L</b> · localização','L1 ileal · L2 colônica · L3 ileocolônica · L4 trato digestivo alto (soma-se às outras)'],
+   ['<b>B</b> · comportamento','B1 inflamatório · B2 <b>estenosante</b> · B3 <b>penetrante</b> (fístula/abscesso) · “p” se doença perianal']])}
+  <p>A atividade é medida por escores clínicos (Harvey-Bradshaw, CDAI), pela PCR/calprotectina e pela endoscopia. Fatores de <b>mau prognóstico</b>: diagnóstico antes dos 30 anos, doença extensa, <b>perianal</b>, úlceras profundas, comportamento estenosante ou penetrante, cirurgia prévia, tabagismo.</p>
+  <h3>Conduta, passo a passo</h3>
+  ${D.tbl(['Situação','Conduta','Por quê'],[
+   ['Todos','<b>cessar tabagismo</b>; nutrição; repor ferro (IV se doença ativa), B12, vitamina D; <b>vacinas</b> antes de imunossuprimir','o cigarro piora o curso do Crohn; carências são a regra'],
+   ['Ileocecal leve a moderada','<b>budesonida</b> oral (indução)','corticoide de ação local no íleo, com grande metabolismo de primeira passagem → menos efeito sistêmico'],
+   ['Moderada a grave','<b>prednisona</b> (ou hidrocortisona IV se grave) para induzir','corticoide <b>induz, mas não mantém</b> remissão'],
+   ['Manutenção','<b>azatioprina</b> (dosar TPMT) ou <b>metotrexato</b>; ou <b>biológico</b>: anti-TNF (infliximabe, adalimumabe), vedolizumabe, ustequinumabe','evitar corticodependência e as complicações'],
+   ['Mau prognóstico','<b>top-down</b>: biológico desde cedo (anti-TNF, muitas vezes + azatioprina)','muda a história natural antes da fibrose e das fístulas'],
+   ['Abscesso','<b>antibiótico + drenagem</b> (percutânea ou cirúrgica) <b>antes</b> do imunossupressor','imunossuprimir com abscesso = sepse'],
+   ['Fístula perianal','drenagem + <b>sedenho (seton)</b> + antibiótico (metronidazol/ciprofloxacino) + <b>anti-TNF</b> (infliximabe tem a melhor evidência)','fecha a fístula e evita novos abscessos'],
+   ['Estenose fibrótica, perfuração, obstrução, fístula refratária, hemorragia, câncer','<b>cirurgia econômica</b>: ressecção do segmento ou <b>estricturoplastia</b>','a cirurgia <b>não cura</b> o Crohn: a doença tende a voltar na anastomose']])}
+  ${D.extra('<p><b>Step-up × top-down.</b> No <b>step-up</b>, começa-se pelo mais simples (corticoide) e se sobe para imunomodulador e biológico conforme a falha. No <b>top-down</b> (ou “aceleração precoce”), o biológico entra logo, nos pacientes com fatores de mau prognóstico. A tendência atual é estratificar o risco e não esperar a complicação para escalar. Após ressecção ileocecal, faz-se colonoscopia em 6 a 12 meses para ver recidiva na anastomose (escore de Rutgeerts).</p>')}
+  ${D.tbl(['Complicação','Como aparece'],[
+   ['<b>Estenose</b>','dor em cólica pós-prandial, distensão, vômitos; “sinal do barbante” no trânsito intestinal'],
+   ['<b>Fístulas</b>','enteroentérica (diarreia, má absorção), <b>enterovesical</b> (pneumatúria, fecalúria, ITU de repetição), enterocutânea, retovaginal'],
+   ['<b>Abscesso</b>','febre, dor e massa na FID; perianal: dor e flutuação'],
+   ['Metabólicas','anemia mista, osteoporose (corticoide, vitamina D), cálculos de oxalato e biliares'],
+   ['Neoplasia','câncer colorretal na colite extensa; adenocarcinoma de delgado'],
+   ['Trombose','DII ativa é pró-trombótica: profilaxia de TEV na internação']])}
+  ${D.clin('<p><b>Modelo de resposta a/b/c</b> para um jovem com dor na FID, diarreia e emagrecimento. <b>a)</b> Hipótese: doença de Crohn ileal, sustentada pela idade, cronicidade, localização da dor, perda de peso, anemia e PCR alta (doença perianal ou massa na FID reforçam). <b>b)</b> Mecanismo: resposta Th1/Th17 desregulada contra a microbiota em indivíduo predisposto (NOD2), com inflamação transmural e salteada e granulomas, que explica fístulas, abscessos e estenoses; o íleo doente não absorve B12 nem sais biliares. <b>c)</b> Exames: hemograma, PCR, albumina, ferritina, B12, calprotectina, excluir infecção (inclusive TB), ileocolonoscopia com biópsias e enterografia por RM. Conduta: cessar tabagismo, budesonida (ileal leve) ou prednisona (moderada-grave) para induzir, manutenção com azatioprina ou anti-TNF após rastrear TB e hepatites, repor ferro e B12, drenar abscesso se houver, cirurgia só nas complicações.</p>','Na prova: como responder')}`,
+  qs:[
+   {q:'Homem de 24 anos, tabagista, com dor em fossa ilíaca direita há 5 meses, diarreia sem sangue, perda de 7 kg e fístula perianal. A ileocolonoscopia mostra úlceras serpiginosas salteadas no íleo terminal. O fármaco que NÃO deve ser a base do tratamento é:',
+    o:['Budesonida para induzir a remissão','Mesalazina como manutenção isolada','Azatioprina como poupador de corticoide','Infliximabe para a fístula perianal','Metronidazol como adjuvante na fístula'], a:1, d:['farmaco','clin'], e:'5-ASA age na mucosa: benefício pequeno no Crohn, que é transmural.'},
+   {q:'Paciente com Crohn ileal e massa dolorosa na FID, febre e PCR alta. A enterografia mostra coleção de 5 cm junto ao íleo. Antes de iniciar o anti-TNF, deve-se:',
+    o:['Aumentar a dose de corticoide e reavaliar','Drenar o abscesso e tratar com antibiótico','Indicar colectomia total de imediato','Iniciar o anti-TNF associado ao corticoide','Prescrever mesalazina por via retal'], a:1, d:['clin'], e:'Imunossuprimir com abscesso leva a sepse.'},
+   {q:'Paciente operado de ressecção ileal extensa por Crohn evolui com anemia macrocítica e diarreia aquosa. A explicação mais provável é:',
+    o:['Deficiência de ferro e de folato da dieta','Perda da absorção ileal de B12 e de sais biliares','Hemólise autoimune induzida pela cirurgia','Supercrescimento de C. difficile após antibiótico','Deficiência de zinco por perda nas fezes'], a:1, d:['fisio','lab'], e:'O íleo terminal absorve B12 e recicla os sais biliares.'}
   ]}
  ],
  quiz:[
@@ -7450,6 +7553,10 @@ D.register({
    o:['É mais rápida e já orienta toda a palpação','A palpação pode alterar os ruídos hidroaéreos','O paciente tolera melhor e relaxa o abdome','A ausculta dói','Não há motivo'], a:1, d:['semio'], e:'Estimula o peristaltismo.'},
   {q:'Anticorpo associado à doença de Crohn:',
    o:['p-ANCA','ASCA','Anti-dsDNA','Anti-CCP','Anti-TPO'], a:1, d:['lab','imuno'], e:'Anti-Saccharomyces cerevisiae.'},
+  {q:'Exame de imagem preferido para avaliar a extensão do Crohn no delgado num paciente de 22 anos:',
+   o:['Radiografia simples do abdome em pé e deitado','Enterografia por ressonância magnética','Tomografia de abdome sem contraste','Clister opaco com bário','Ultrassom endoscópico alto'], a:1, d:['lab'], e:'Mostra estenoses, fístulas e abscessos, sem radiação.'},
+  {q:'No Brasil, o principal diferencial do Crohn ileocecal, a excluir antes do anti-TNF, é:',
+   o:['Retocolite ulcerativa','Tuberculose intestinal','Doença celíaca','Colite isquêmica','Síndrome do intestino irritável'], a:1, d:['clin','micro'], hard:true, e:'Granuloma caseoso, BAAR; anti-TNF reativa TB.'},
   {q:'Anti-integrina α4β7 com ação seletiva no intestino:',
    o:['Infliximabe','Vedolizumabe','Ustequinumabe','Tofacitinibe','Rituximabe'], a:1, d:['farmaco'], e:'Bloqueia o tráfego de linfócitos para o intestino.'},
   {q:'Achado histológico que indica CRONICIDADE e ajuda a diferenciar DII de colite infecciosa aguda:',
@@ -7464,7 +7571,10 @@ D.register({
    k:['Absorção duodenal (Dcytb, DMT1, ferroportina)','Transporte (transferrina) e uso na síntese do heme','Estoque (ferritina) e reciclagem por macrófagos','Hepcidina e inflamação','Interpretação: ferropriva + doença crônica']},
   {q:'Descreva a técnica do exame físico do abdome e interprete os achados da paciente.',
    a:'<p>Paciente em decúbito dorsal, examinador à direita, mãos aquecidas. Sequência: <b>inspeção</b> (forma, simetria, cicatrizes, umbigo, circulação colateral, hérnias, peristaltismo), <b>ausculta</b> (ruídos hidroaéreos e sopros, antes da palpação), <b>percussão</b> (timpanismo × macicez, hepatimetria, Traube, ascite: macicez móvel e piparote) e <b>palpação</b> superficial (dor, defesa) e profunda (massas, fígado, baço), com sinais especiais (Blumberg, Murphy, Rovsing, Giordano).</p><p>Achados: abdome plano e flácido, cicatriz umbilical protrusa (pesquisar hérnia), sem circulação colateral, RHA presentes, timpânico, sem ascite, indolor, sem massas ou visceromegalias — exame compatível com RCU não complicada (doença de mucosa). Distensão, dor/defesa, RHA abolidos sugeririam megacólon tóxico ou perfuração.</p>',
-   k:['Sequência inspeção-ausculta-percussão-palpação com justificativa','Itens de cada etapa','Sinais especiais','Interpreta achados normais na RCU','Sinais de alarme (megacólon/perfuração)']}
+   k:['Sequência inspeção-ausculta-percussão-palpação com justificativa','Itens de cada etapa','Sinais especiais','Interpreta achados normais na RCU','Sinais de alarme (megacólon/perfuração)']},
+  {q:'Homem de 23 anos, tabagista, com dor em cólica na fossa ilíaca direita há 6 meses, 4 evacuações líquidas por dia sem sangue, perda de 8 kg, febre baixa e episódios de abscesso perianal. Exame: massa dolorosa na FID. Hb 10,8; VCM 88; RDW 18%; PCR 48 mg/L; albumina 3,1 g/dL. a) Qual a hipótese diagnóstica e o que a sustenta? b) Explique a fisiopatologia e por que surgem fístulas e anemia. c) Quais exames complementares e qual a conduta?',
+   a:'<p><b>a)</b> <b>Doença de Crohn ileal (ileocecal)</b> com doença perianal: adulto jovem, tabagista, quadro crônico (&gt; 4 semanas) de dor na FID, diarreia sem sangue (padrão de delgado), emagrecimento, febre, massa na FID e abscesso perianal, com anemia, PCR alta e hipoalbuminemia. Diferenciais: tuberculose intestinal, apendicite complicada, linfoma, <i>Yersinia</i>.</p><p><b>b)</b> Em indivíduo geneticamente predisposto (NOD2, autofagia), a barreira epitelial e a tolerância à microbiota falham e surge resposta <b>Th1/Th17</b> (IFN-γ, IL-12, IL-23, IL-17, <b>TNF-α</b>) com <b>granulomas não caseosos</b>. A inflamação é <b>transmural</b> e <b>salteada</b>: atravessa a parede, formando fissuras que viram <b>fístulas</b> e <b>abscessos</b>; a fibrose leva a estenose. A anemia é <b>mista</b> (VCM normal com RDW alto): ferropriva (perda e menor ingestão), de doença crônica (hepcidina alta pela IL-6) e por <b>B12</b> (o íleo terminal doente não a absorve).</p><p><b>c)</b> Exames: hemograma, ferritina e saturação de transferrina, B12, folato, PCR, albumina, <b>calprotectina fecal</b>; excluir infecção (coprocultura, <i>C. difficile</i>, parasitológico, pesquisa de TB); <b>ileocolonoscopia com biópsias</b>; <b>enterografia por RM</b> (extensão, estenose, fístula, abscesso) e <b>RM de pelve</b> para a doença perianal; PPD/IGRA e sorologias de hepatites e HIV antes de imunossuprimir. Conduta: cessar o tabagismo; <b>drenar o abscesso</b> e usar antibiótico antes de imunossuprimir; induzir com corticoide (budesonida se ileocecal leve; prednisona se moderada-grave); como há fatores de mau prognóstico (jovem, doença perianal), iniciar cedo <b>anti-TNF</b> (infliximabe, que também trata a fístula), com ou sem azatioprina; sedenho na fístula; repor ferro (IV) e B12; vacinas; cirurgia só para complicações (estenose fibrótica, perfuração, fístula refratária). Mesalazina não é a base do tratamento.</p>',
+   k:['Hipótese de Crohn ileal com doença perianal, justificada pelos dados do caso','Mecanismo Th1/Th17 com inflamação transmural e salteada e granulomas','Explica fístula/abscesso pela profundidade da lesão','Explica a anemia mista (ferro, doença crônica, B12)','Exames: ileocolonoscopia com biópsia + enterografia + laboratório + excluir TB/infecção','Conduta: drenar abscesso antes, corticoide só para induzir, anti-TNF/imunomodulador na manutenção, cessar tabagismo']}
  ],
  osce:[
   {title:'Exame físico do abdome', time:420,
