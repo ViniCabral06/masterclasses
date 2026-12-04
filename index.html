@@ -959,7 +959,7 @@ show(location.hash.slice(1)||'home',false);
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 }}
 </script>
-<script src="_tema/modelos.js?v=971287ca"></script>
+<script src="_tema/modelos.js?v=97065084"></script>
 <script src="_tema/palco.js?v=713ea5fe"></script>
 <script src="_tema/liquido.js?v=9082e28b"></script>
 <script type="module">
@@ -998,7 +998,7 @@ window.HUB.setScene = k => {
   active = SCENES[k] ? k : 'helix';
   const sapo = active === 'helix';
   W.l1.color.set(sapo ? 0xf2f7ea : (COL[k] || COL.hub));
-  if (W.bloom && !warp) { W.bloom.strength = sapo ? .14 : .55; W.bloom.threshold = sapo ? .88 : .42; }
+  if (W.bloom && !warp) { W.bloom.strength = sapo ? 0 : .55; W.bloom.threshold = sapo ? .95 : .42; }
 };
 window.HUB.setScene(window.HUB.want);
 W.onResize = w => { const wide = w > 1100; W.world.position.x = wide ? 2.9 : 0; W.world.position.y = wide ? 0 : (w < 700 ? -.8 : 0); W.world.userData.base = wide ? 1 : (w < 700 ? .72 : .85); };

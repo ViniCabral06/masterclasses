@@ -1189,36 +1189,36 @@ function makeFrog(o = {}) {
 
   const skinTex = makeSkinTex(), cleanSkinTex = makeCleanSkinTex(), eyeTex = makeEyeTex(), padTex = makePadTex();
 
-  /* ---------- materiais vivos e nítidos (iluminação neutra e bloom suave na cena do sapão) ---------- */
+  /* ---------- materiais vivos e nítidos (fog:false evita o véu escuro do palco a z=12) ---------- */
   const pele = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, map: skinTex, roughness: .56, metalness: 0,
-    sheen: cheap ? 0 : .26, sheenColor: new THREE.Color(0x88e67a), sheenRoughness: .72, envMapIntensity: .45
+    color: 0xffffff, map: skinTex, roughness: .54, metalness: 0, fog: false,
+    sheen: cheap ? 0 : .25, sheenColor: new THREE.Color(0x90f082), sheenRoughness: .7, envMapIntensity: .75
   });
   const peleLisa = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, map: cleanSkinTex, roughness: .58, metalness: 0,
-    sheen: cheap ? 0 : .24, sheenColor: new THREE.Color(0x90ea80), sheenRoughness: .72, envMapIntensity: .42
+    color: 0xffffff, map: cleanSkinTex, roughness: .56, metalness: 0, fog: false,
+    sheen: cheap ? 0 : .22, sheenColor: new THREE.Color(0x98f28a), sheenRoughness: .7, envMapIntensity: .72
   });
   const papoM = new THREE.MeshPhysicalMaterial({
-    color: 0x52c254, roughness: .6,
-    sheen: cheap ? 0 : .22, sheenColor: new THREE.Color(0xa0f08c), sheenRoughness: .75, envMapIntensity: .42
+    color: 0x54c656, roughness: .58, fog: false,
+    sheen: cheap ? 0 : .2, sheenColor: new THREE.Color(0xa6f596), sheenRoughness: .75, envMapIntensity: .68
   });
   const jaleco = new THREE.MeshPhysicalMaterial({
-    color: 0xeef2f6, roughness: .72, sheen: cheap ? 0 : .3, sheenColor: new THREE.Color(0xffffff),
-    sheenRoughness: .75, envMapIntensity: .42, side: THREE.DoubleSide
+    color: 0xf4f7fb, roughness: .72, fog: false, sheen: cheap ? 0 : .28, sheenColor: new THREE.Color(0xffffff),
+    sheenRoughness: .78, envMapIntensity: .7, side: THREE.DoubleSide
   });
   const jalecoBorda = new THREE.MeshPhysicalMaterial({
-    color: 0xd8e0e8, roughness: .7, sheen: cheap ? 0 : .26, sheenColor: new THREE.Color(0xffffff),
-    sheenRoughness: .75, envMapIntensity: .4
+    color: 0xe2e8f0, roughness: .7, fog: false, sheen: cheap ? 0 : .24, sheenColor: new THREE.Color(0xffffff),
+    sheenRoughness: .78, envMapIntensity: .68
   });
-  const shortM = new THREE.MeshPhysicalMaterial({ color: 0x161b21, roughness: .82, sheen: cheap ? 0 : .2, sheenColor: new THREE.Color(0x3a4452), envMapIntensity: .3 });
-  const denteM = new THREE.MeshStandardMaterial({ color: 0xf4f6f4, roughness: .28, envMapIntensity: .45 });
-  const bocaM = new THREE.MeshStandardMaterial({ color: 0x0a0d0b, roughness: .92, envMapIntensity: .12 });
+  const shortM = new THREE.MeshPhysicalMaterial({ color: 0x1a2027, roughness: .8, fog: false, sheen: cheap ? 0 : .2, sheenColor: new THREE.Color(0x475569), envMapIntensity: .45 });
+  const denteM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .26, fog: false, envMapIntensity: .75 });
+  const bocaM = new THREE.MeshStandardMaterial({ color: 0x0a0d0b, roughness: .92, fog: false, envMapIntensity: .12 });
   const olhoM = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, map: eyeTex, roughness: .14, clearcoat: cheap ? 0 : .65, clearcoatRoughness: .1, envMapIntensity: .55
+    color: 0xffffff, map: eyeTex, roughness: .14, fog: false, clearcoat: cheap ? 0 : .6, clearcoatRoughness: .1, envMapIntensity: .8
   });
-  const metalM = new THREE.MeshStandardMaterial({ color: 0xcbd3dc, metalness: .88, roughness: .26, envMapIntensity: .7 });
-  const tuboM = new THREE.MeshStandardMaterial({ color: 0x1c2026, roughness: .5, envMapIntensity: .32 });
-  const acentoHub = new THREE.MeshStandardMaterial({ color: 0xd0f53b, emissive: 0x455808, emissiveIntensity: .22, roughness: .42 });
+  const metalM = new THREE.MeshStandardMaterial({ color: 0xdbe3ec, metalness: .88, roughness: .24, fog: false, envMapIntensity: .95 });
+  const tuboM = new THREE.MeshStandardMaterial({ color: 0x1f242b, roughness: .48, fog: false, envMapIntensity: .45 });
+  const acentoHub = new THREE.MeshStandardMaterial({ color: 0xd8ff3d, emissive: 0x455808, emissiveIntensity: .25, roughness: .4, fog: false });
 
   /* ---------- helpers geométricos ---------- */
   const sculpt = (geo, fn) => {
@@ -1483,10 +1483,14 @@ function makeFrog(o = {}) {
   const ESC = 1.14, BASE = .28;
   sapo.scale.setScalar(ESC); sapo.position.y = BASE; g.add(sapo);
 
+  /* ---------- iluminação de estúdio dedicada ao sapão (some junto com ele ao trocar de cena) ---------- */
+  const frogKey = new THREE.PointLight(0xfffdf8, 58, 18, 1.5); frogKey.position.set(.8, 2.4, 6.2); g.add(frogKey);
+  const frogFill = new THREE.PointLight(0xdcf0ff, 30, 18, 1.5); frogFill.position.set(-3.4, .4, 5.0); g.add(frogFill);
+
   /* ---------- em volta: bolhas e vitórias-régias (sempre atrás dele) ---------- */
-  const bolha = new THREE.MeshPhysicalMaterial({ color: 0xbef0c6, roughness: .1, clearcoat: cheap ? 0 : .6, clearcoatRoughness: .1, transparent: true, opacity: .3, envMapIntensity: .75 });
-  const folha = new THREE.MeshStandardMaterial({ color: 0xffffff, map: padTex, roughness: .62, envMapIntensity: .35, side: THREE.DoubleSide });
-  const rimMat = new THREE.MeshStandardMaterial({ color: 0x2a7630, roughness: .65, envMapIntensity: .3 });
+  const bolha = new THREE.MeshPhysicalMaterial({ color: 0xbef0c6, roughness: .1, fog: false, clearcoat: cheap ? 0 : .6, clearcoatRoughness: .1, transparent: true, opacity: .32, envMapIntensity: .85 });
+  const folha = new THREE.MeshStandardMaterial({ color: 0xffffff, map: padTex, roughness: .6, fog: false, envMapIntensity: .6, side: THREE.DoubleSide });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0x2a7630, roughness: .62, fog: false, envMapIntensity: .5 });
   for (let i = 0; i < 14; i++) {
     let m;
     if (i % 2) m = new THREE.Mesh(new THREE.SphereGeometry(.17 + Math.random() * .11, 20, 14), bolha);
@@ -1506,6 +1510,8 @@ function makeFrog(o = {}) {
   g.userData.offset = new THREE.Vector3(.2, -.1, 0);
   g.userData.tick = (t, dt, I) => {
     const P = localPointer(g, I), burst = clicked(ck, I);
+    const vis = g.parent && g.parent.userData && typeof g.parent.userData.p === 'number' ? g.parent.userData.p : 1;
+    frogKey.intensity = 58 * vis; frogFill.intensity = 30 * vis;
     items.forEach(m => {
       const u = m.userData, p = _b.copy(u.home).add(u.off);
       p.y += Math.sin(t + u.ph) * .18;

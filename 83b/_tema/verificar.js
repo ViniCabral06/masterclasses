@@ -2003,6 +2003,7 @@
       D.removeEventListener('keydown', onK, true);
     }
     function onK(e) { if (e.key === 'Escape') { e.preventDefault(); fechar(); } }
+    bg._fechar = fechar;
 
     function pinta() {
       var r = resumoGlobalHabilidades();
@@ -2148,8 +2149,24 @@
     });
   }
 
+  /* Atalho Alt+X: abre/fecha "🎯 Meus pontos frágeis" (Raio-X das habilidades).
+     Na aula em iframe (Patologia), abre no master. */
+  D.addEventListener('keydown', function (e) {
+    if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.code !== 'KeyX' && (e.key || '').toLowerCase() !== 'x') return;
+    e.preventDefault();
+    if (PMOD) { PMOD._fechar(); return; }
+    try {
+      if (window.parent !== window && window.parent.VGVerif && window.parent.VGVerif.alternarPainel) {
+        window.parent.VGVerif.alternarPainel(); return;
+      }
+    } catch (_) {}
+    abrirPainel();
+  });
+
   window.VGVerif = {
     abrirPainel: abrirPainel,
+    alternarPainel: function () { if (PMOD) PMOD._fechar(); else abrirPainel(); },
     resumo: resumoGlobalHabilidades,
     disponivel: function () { return true; }
   };

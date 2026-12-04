@@ -1,6 +1,6 @@
 /* 🔥 Modo Reta Final: cronograma reverso até o dia da prova.
-   - O aluno informa a data da prova (ou quantos dias faltam) e o escopo (todas as aulas ou as que marcou como
-     Parcial / Somativa no Foco de estudo).
+   - O aluno informa a data da prova (ou quantos dias faltam) e o escopo (todas as aulas, as que marcou como
+     Parcial / Somativa / Pós-somativa no Foco de estudo, ou "Escolher aulas…" com caixinhas, salvo em cfg.aulas).
    - O script lê da barra lateral todos os segmentos da matéria, identifica quais já estão concluídos e o nível
      de frequência nas provas (vgf-g5 → g1), ordena do que MAIS CAI para o menos cobrado e divide em metas diárias
      (Dia 1, Dia 2, ..., Véspera = revisão expressa + simulado).
@@ -124,6 +124,15 @@
 .vgr-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:12px 14px;border-radius:16px;border:1px solid var(--vg-edge,rgba(127,127,127,.25));background:var(--vg-glass,transparent);margin:0 0 16px}
 .vgr-ctl label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--vg-muted,#888)}
 .vgr-ctl input,.vgr-ctl select{height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--vg-edge,rgba(127,127,127,.3));background:var(--vg-ground,#121413);color:inherit;font:inherit;font-size:14px}
+.vgr-sel{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 10px;max-height:240px;overflow:auto;padding:8px 0 0;border-top:1px solid var(--vg-edge,rgba(127,127,127,.2))}
+.vgr-sel-h{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;margin:0 0 4px}
+.vgr-sel-h span{display:flex;gap:6px}
+.vgr-sel-h button{border:1px solid var(--vg-edge,rgba(127,127,127,.3));background:transparent;color:inherit;border-radius:999px;padding:3px 10px;font:600 12px/1.2 var(--vg-text,system-ui,sans-serif);cursor:pointer}
+.vgr-ctl label.vgr-sel-it{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--vg-ink,inherit)}
+.vgr-sel-it:hover{background:var(--vg-hov,rgba(127,127,127,.14))}
+.vgr-ctl .vgr-sel-it input{height:auto;width:16px;height:16px;margin:0;padding:0;accent-color:var(--vg-acc,#5aa9ff);flex:none}
+.vgr-sel-it span:not(.vgr-dot){flex:1;min-width:0}
+.vgr-sel-it small{color:var(--vg-muted,#888);font-size:12px}
 .vgr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
 .vgr-kpi{border:1px solid var(--vg-edge,rgba(127,127,127,.22));border-radius:14px;padding:9px 11px;background:var(--vg-glass,transparent)}
 .vgr-kpi b{display:block;font-size:22px;line-height:1.1}.vgr-kpi span{font-size:12px;color:var(--vg-muted,#888)}
@@ -167,9 +176,16 @@
 
     function pinta() {
       const aulas = coletar(), fc = focoCfg(), pv = fc.prova || {};
-      const temP = aulas.some(a => pv[a.key] === 'p'), temS = aulas.some(a => pv[a.key] === 's');
-      if ((cfg.escopo === 'p' && !temP) || (cfg.escopo === 's' && !temS)) cfg.escopo = 'all';
-      const filtradas = aulas.filter(a => cfg.escopo === 'all' || pv[a.key] === cfg.escopo);
+      const temP = aulas.some(a => pv[a.key] === 'p'), temS = aulas.some(a => pv[a.key] === 's'), temPS = aulas.some(a => pv[a.key] === 'ps');
+      if ((cfg.escopo === 'p' && !temP) || (cfg.escopo === 's' && !temS) || (cfg.escopo === 'ps' && !temPS)) cfg.escopo = 'all';
+      /* "Escolher aulas": lista própria da Reta Final (cfg.aulas); começa com todas marcadas */
+      if (!Array.isArray(cfg.aulas)) cfg.aulas = aulas.map(a => a.key);
+      const selAulas = new Set(cfg.aulas);
+      const filtradas = aulas.filter(a => cfg.escopo === 'all' || (cfg.escopo === 'sel' ? selAulas.has(a.key) : pv[a.key] === cfg.escopo));
+      const listaSel = cfg.escopo !== 'sel' ? '' :
+        `<div class="vgr-sel"><div class="vgr-sel-h"><b>Aulas que caem na sua prova</b><span><button type="button" data-sel="all">Marcar todas</button><button type="button" data-sel="none">Limpar</button></span></div>` +
+        aulas.map(a => `<label class="vgr-sel-it"><input type="checkbox" data-aula="${esc(a.key)}"${selAulas.has(a.key) ? ' checked' : ''}><span class="vgr-dot f${a.fq}"></span><span>${esc(a.nome)}</span><small>${a.segs.filter(s => s.feito).length}/${a.segs.length}</small></label>`).join('') +
+        '</div>';
       const todosSegs = filtradas.flatMap(a => a.segs);
       const feitos = todosSegs.filter(s => s.feito).length;
       const pend = todosSegs.filter(s => !s.feito);
@@ -183,7 +199,9 @@
 
       itensClick = [];
       let planoHtml = '';
-      if (!ord.length) {
+      if (!filtradas.length) {
+        planoHtml = '<div class="vgr-vesp">Marque acima as aulas que caem na sua prova para montar o plano.</div>';
+      } else if (!ord.length) {
         planoHtml = '<div class="vgr-vesp"><b>🎉 Você já concluiu todos os segmentos desse escopo!</b> Agora é hora de fazer simulados cronometrados, revisar os flashcards vencidos e repassar "O que mais cai".</div>';
       } else {
         for (let d = 0; d < diasEstudo; d++) {
@@ -202,6 +220,7 @@
         }
       }
 
+      const rolBox = box.scrollTop, rolSel = ($('.vgr-sel', box) || {}).scrollTop || 0;
       box.innerHTML = `<div class="vgr-top"><div><h2>🔥 Modo Reta Final</h2><p class="vgr-sub">Plano automático ordenado pelo que mais cai nas provas, usando apenas os segmentos que você ainda não concluiu.</p></div><button type="button" class="vgr-x" aria-label="Fechar">✕</button></div>
         <div class="vgr-ctl">
           <label>Data da prova<input type="date" name="data" value="${esc(cfg.data)}"></label>
@@ -209,7 +228,10 @@
             <option value="all"${cfg.escopo === 'all' ? ' selected' : ''}>Todas as aulas (${aulas.length})</option>
             ${temP ? `<option value="p"${cfg.escopo === 'p' ? ' selected' : ''}>Só marcadas como Parcial</option>` : ''}
             ${temS ? `<option value="s"${cfg.escopo === 's' ? ' selected' : ''}>Só marcadas como Somativa</option>` : ''}
+            ${temPS ? `<option value="ps"${cfg.escopo === 'ps' ? ' selected' : ''}>Só marcadas como Pós-somativa</option>` : ''}
+            <option value="sel"${cfg.escopo === 'sel' ? ' selected' : ''}>Escolher aulas… (${cfg.escopo === 'sel' ? filtradas.length + ' de ' + aulas.length : 'personalizado'})</option>
           </select></label>
+          ${listaSel}
         </div>
         <div class="vgr-kpis">
           <div class="vgr-kpi"><b>${diasAte(cfg.data) <= 0 ? 'Hoje!' : dias + (dias === 1 ? ' dia' : ' dias')}</b><span>até a prova</span></div>
@@ -219,17 +241,25 @@
         </div>
         <div class="vgr-bar"><i style="width:${pct}%"></i></div>
         ${planoHtml}`;
+      box.scrollTop = rolBox; const sl = $('.vgr-sel', box); if (sl) sl.scrollTop = rolSel;
       atualizaBotaoFoco();
     }
 
     box.addEventListener('click', e => {
       if (e.target.closest('.vgr-x')) return fechar();
+      const sb = e.target.closest('[data-sel]');
+      if (sb) { cfg.aulas = sb.dataset.sel === 'all' ? coletar().map(a => a.key) : []; grava(cfg); pinta(); return; }
       const it = e.target.closest('.vgr-item');
       if (it) { const s = itensClick[+it.dataset.idx]; fechar(); if (s && s.ir) s.ir(); }
     });
     box.addEventListener('change', e => {
       if (e.target.name === 'data') { cfg.data = e.target.value; grava(cfg); pinta(); }
       if (e.target.name === 'escopo') { cfg.escopo = e.target.value; grava(cfg); pinta(); }
+      if (e.target.dataset.aula) {
+        const k = e.target.dataset.aula, s = new Set(cfg.aulas || []);
+        if (e.target.checked) s.add(k); else s.delete(k);
+        cfg.aulas = [...s]; grava(cfg); pinta();
+      }
     });
     pinta();
   }

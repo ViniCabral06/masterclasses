@@ -510,7 +510,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       ];
       box.innerHTML = itens.map(it => it.sec
         ? '<div class="vg-sb-std-h">' + it.sec + '</div>'
-        : '<button type="button" class="vg-sb-std-btn" data-vg-std="' + it.id + '">' +
+        : '<button type="button" class="vg-sb-std-btn" data-vg-std="' + it.id + '"' + (it.id === 'frageis' ? ' title="Atalho: Alt+X"' : '') + '>' +
             '<span class="vg-sb-std-ic">' + it.ic + '</span>' +
             '<span class="vg-sb-std-lb">' + it.lb + '</span>' +
             (it.id === 'frageis' ? '<span class="vg-sb-std-bd" data-vg-fr-bd style="display:none"></span>' : '') +
