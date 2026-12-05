@@ -543,10 +543,10 @@
     '.vgfc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--fc-ln);background:var(--fc-surf,var(--surface,var(--fc-bg)));border-radius:20px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px;min-height:300px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06)}' +
     '.vgfc-back{transform:rotateY(180deg)}' +
     '.vgfc-card.fq1 .vgfc-face{box-shadow:inset 5px 0 0 #3fb950,0 8px 24px rgba(0,0,0,.06)}' +
-    '.vgfc-card.fq2 .vgfc-face{box-shadow:inset 5px 0 0 #e3b341,0 8px 24px rgba(0,0,0,.06)}' +
+    '.vgfc-card.fq2 .vgfc-face{box-shadow:inset 5px 0 0 var(--vgf2),0 8px 24px rgba(0,0,0,.06)}' +
     '.vgfc-card.fq3 .vgfc-face{box-shadow:inset 5px 0 0 #f0883e,0 8px 24px rgba(0,0,0,.06)}' +
     '.vgfc-card.fq4 .vgfc-face{box-shadow:inset 5px 0 0 #f85149,0 8px 24px rgba(0,0,0,.06)}' +
-    '.vgfc-card.fq5 .vgfc-face{box-shadow:inset 5px 0 0 #0b0b0b,0 8px 24px rgba(0,0,0,.08)}' +
+    '.vgfc-card.fq5 .vgfc-face{box-shadow:inset 5px 0 0 var(--vgf5-borda),0 8px 24px rgba(0,0,0,.08)}' +
     ':root[data-theme="dark"] .vgfc-card.fq5 .vgfc-face{box-shadow:inset 5px 0 0 #ffe3a3,0 0 0 1px rgba(255,214,107,.45),0 8px 24px rgba(0,0,0,.22)}' +
     '.vgfc-tag{font-size:12.5px;letter-spacing:.02em;opacity:.85;display:flex;gap:8px;flex-wrap:wrap;align-items:center}' +
     '.vgfc-num{margin-left:auto;font-size:12px;opacity:.65;font-variant-numeric:tabular-nums}' +
@@ -555,7 +555,7 @@
     '.vgfc-caiu.fq2{background:rgba(227,179,65,.22);box-shadow:inset 0 0 0 1px rgba(227,179,65,.55)}' +
     '.vgfc-caiu.fq3{background:rgba(240,136,62,.24);box-shadow:inset 0 0 0 1px rgba(240,136,62,.6)}' +
     '.vgfc-caiu.fq4{background:rgba(248,81,73,.24);box-shadow:inset 0 0 0 1px rgba(248,81,73,.6)}' +
-    '.vgfc-caiu.fq5{background:#0b0b0b;color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(255,214,107,.75)}' +
+    '.vgfc-caiu.fq5{background:var(--vgf5);color:#fff;box-shadow:inset 0 0 0 1.5px var(--vgf5-borda)}' +
     '.vgfc-badge-cl{border-radius:999px;padding:2px 8px;font-size:11.5px;background:color-mix(in srgb,var(--fc-acc) 16%,transparent);font-weight:600}' +
     '.vgfc-q{font-family:var(--vg-display,"Instrument Serif",Georgia,serif);font-size:clamp(22px,3.4vw,29px);line-height:1.26;margin:auto 0}' +
     '.vgfc-a{font-size:17px;line-height:1.55;margin:auto 0}' +

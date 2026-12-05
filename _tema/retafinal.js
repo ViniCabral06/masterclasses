@@ -144,7 +144,7 @@
 .vgr-item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:11px;cursor:pointer;font-size:14px;transition:background .12s}
 .vgr-item:hover{background:var(--vg-hov,rgba(127,127,127,.14))}
 .vgr-dot{width:10px;height:10px;border-radius:50%;flex:none;background:rgba(127,127,127,.4)}
-.vgr-dot.f1{background:#3fb950}.vgr-dot.f2{background:#e3b341}.vgr-dot.f3{background:#f0883e}.vgr-dot.f4{background:#f85149}.vgr-dot.f5{background:#0b0b0b;box-shadow:0 0 0 1.5px #ffe3a3}
+.vgr-dot.f1{background:var(--vgf1)}.vgr-dot.f2{background:var(--vgf2)}.vgr-dot.f3{background:var(--vgf3)}.vgr-dot.f4{background:var(--vgf4)}.vgr-dot.f5{background:var(--vgf5);box-shadow:0 0 0 1.5px var(--vgf5-borda)}
 .vgr-item .tx{flex:1;min-width:0}.vgr-item .tx small{display:block;font-size:12px;color:var(--vg-muted,#888)}
 .vgr-item .go{font-size:12.5px;font-weight:600;color:var(--vg-acc-ink,var(--vg-acc,#5aa9ff));white-space:nowrap}
 .vgr-vesp{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--vg-acc,#5aa9ff) 14%,transparent);border:1px solid color-mix(in srgb,var(--vg-acc,#5aa9ff) 38%,transparent);font-size:13.5px}

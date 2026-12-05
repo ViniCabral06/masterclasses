@@ -185,16 +185,12 @@ html.vgf-on .vgf-nav .vgf-x,html.vgf-on .vgf-nav .grp.vgf-x{display:none!importa
 .vgf-pvr .vgf-seg{flex:0 0 auto;flex-wrap:nowrap;gap:3px}
 .vgf-pvr .vgf-seg button{padding:3px 7px;font-size:11.5px}
 .vgf-pvx{all:unset;cursor:pointer;font-size:12px;color:var(--muted,#8a94a3);text-decoration:underline;margin-top:6px;display:inline-block}
-:root{--vgf1:#3fb950;--vgf2:#e3b341;--vgf3:#f0883e;--vgf4:#f85149;--vgf5:#0b0b0b}
-.vgf-leg i.g1{background:var(--vgf1)}.vgf-leg i.g2{background:var(--vgf2)}.vgf-leg i.g3{background:var(--vgf3)}.vgf-leg i.g4{background:var(--vgf4)}.vgf-leg i.g5{background:var(--vgf5);box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+/* cores do grifo: base.css (--vgf1..5 e --vgf5-borda, claro e escuro) */
+.vgf-leg i.g1{background:var(--vgf1)}.vgf-leg i.g2{background:var(--vgf2)}.vgf-leg i.g3{background:var(--vgf3)}.vgf-leg i.g4{background:var(--vgf4)}.vgf-leg i.g5{background:var(--vgf5);box-shadow:0 0 0 1.5px var(--vgf5-borda)}
 :is(.vgf-g1,.vgf-g2,.vgf-g3,.vgf-g4,.vgf-g5){position:relative}
 .vgf-g1{--vgf:var(--vgf1)}.vgf-g2{--vgf:var(--vgf2)}.vgf-g3{--vgf:var(--vgf3)}.vgf-g4{--vgf:var(--vgf4)}.vgf-g5{--vgf:var(--vgf5)}
-html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4,html .vgf-g5{box-shadow:inset 4px 0 0 var(--vgf)!important;background-image:linear-gradient(90deg,color-mix(in srgb,var(--vgf) 22%,transparent),transparent 85%)!important}
-html .vgf-g5{box-shadow:inset 4px 0 0 var(--vgf),inset 5px 0 0 rgba(255,255,255,.55)!important;background-image:linear-gradient(90deg,rgba(0,0,0,.26),transparent 85%)!important}
-/* tema escuro: a faixa preta sumia no fundo e o dourado se confundia com o amarelo (nível 2 e cor da Semiologia).
-   O item vira um cartão preto sólido, com faixa e contorno brancos: dá para ver de longe qual é o mais cobrado. */
-html[data-theme="dark"] .vgf-g5{background-color:#000!important;background-image:none!important;box-shadow:inset 4px 0 0 #fff,inset 0 0 0 1.5px rgba(255,255,255,.55)!important}
-html[data-theme="dark"] .vgf-leg i.g5{background:#000;box-shadow:0 0 0 1.5px #fff}
+html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4,/* nível 5 (o que mais cai): cartão preto com faixa e contorno em ouro, nos dois temas */
+html .vgf-g5{background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 1.5px var(--vgf5-borda)!important}
 `;
   D.head.appendChild(st);
 

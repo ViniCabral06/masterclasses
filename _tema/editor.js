@@ -545,12 +545,12 @@
       ['Básicas', ['#000000', '#434343', '#666666', '#999999', '#cccccc', '#ffffff', '#e5484d', '#ff8a00', '#f5c400', '#2e7d32', '#00a3bf', '#2f6fd6', '#7f6bc4', '#d63384']],
       ['Cores das matérias', ['#ff4d6d', '#ff6fb5', '#9a5bff', '#ffd93d', '#38f5a3', '#ffb547', '#5aa9ff', '#ff8a5b', '#9fd3ff', '#4fe0cf', '#b8f35a']],
       ['Do texto dos masters', ['#b42318', '#c9503f', '#e0607a', '#b3314e', '#b4620a', '#d9822b', '#8a5a14', '#b89a1d', '#2f7d51', '#1b6e66', '#2f6fd6', '#4a5568', '#8f8a85', '#1f1a17']],
-      ['Frequência (grifos)', ['#3fb950', '#e3b341', '#f0883e', '#f85149', '#0b0b0b']]
+      ['Frequência (grifos)', ['#2f9e44', '#d4a20a', '#e8710a', '#e03131', '#111111']]
     ],
     dest: [
       ['Marca-texto', ['#ffe066', '#ffe3a3', '#fdf0bf', '#fcd9a8', '#ffd3ea', '#f6b6d0', '#f8bfb5', '#cfe9d4', '#d8f3e3', '#cfe9ff', '#e3d7ff', '#edf3f8']],
       ['Cores das matérias', ['#ff4d6d', '#ff6fb5', '#9a5bff', '#ffd93d', '#38f5a3', '#ffb547', '#5aa9ff', '#ff8a5b', '#9fd3ff', '#4fe0cf', '#b8f35a']],
-      ['Frequência (grifos)', ['#3fb950', '#e3b341', '#f0883e', '#f85149', '#0b0b0b']]
+      ['Frequência (grifos)', ['#2f9e44', '#d4a20a', '#e8710a', '#e03131', '#111111']]
     ]
   };
   const pal = D.createElement('div'); pal.id = 'vge-pal'; pal.className = 'vge-ui';
