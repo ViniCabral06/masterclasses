@@ -101,6 +101,17 @@ H_INI, H_FIM = "<!--vidro:cabeca-->", "<!--/vidro:cabeca-->"
 B_INI, B_FIM = "<!--vidro:corpo-->", "<!--/vidro:corpo-->"
 FONTES = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
           '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">')
+def fontes(rel):
+    """Fontes servidas pelo próprio site (_tema/fontes), iguais em todo aparelho."""
+    return f'<link rel="stylesheet" href="{rel}/fontes/fontes.css?v={ver("fontes/fontes.css")}">'
+
+
+def base_visual(rel):
+    """Claro/escuro decidido antes de desenhar + base de cores, fonte e botões (vem antes do vidro.css)."""
+    return (f'<script src="{rel}/tema-inicial.js?v={ver("tema-inicial.js")}"></script>'
+            f'<link rel="stylesheet" href="{rel}/base.css?v={ver("base.css")}">')
+
+
 IMPORTMAP = ('<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",'
              '"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>')
 
@@ -132,7 +143,7 @@ def bloco_cabeca(m, rel):
            "(function(){var h='';try{h=localStorage.getItem('vidro-pos:'+location.pathname)||''}catch(e){}"
            "window.VIDRO_NOVO=!location.hash&&!h;if(!location.hash&&h)history.replaceState(null,'',h)})();")
     forcar = "<script>document.documentElement.dataset.vidro=%s;%s</script>" % (json.dumps(k), pos)
-    return (f"{H_INI}\n{forcar}\n{FONTES}\n<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\">\n{IMPORTMAP}\n"
+    return (f"{H_INI}\n{forcar}\n{fontes(rel)}\n{base_visual(rel)}\n<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\">\n{IMPORTMAP}\n"
             f"<script defer src=\"{rel}/modelos.js?v={ver('modelos.js')}\"></script><script defer src=\"{rel}/palco.js?v={ver('palco.js')}\"></script><script defer src=\"{rel}/vidro.js?v={ver('vidro.js')}\"></script><script defer src=\"{rel}/notas.js?v={ver('notas.js')}\"></script><script defer src=\"{rel}/editor.js?v={ver('editor.js')}\"></script><script defer src=\"{rel}/segmentos.js?v={ver('segmentos.js')}\"></script><script defer src=\"{rel}/extras.js?v={ver('extras.js')}\"></script><script defer src=\"{rel}/memes.js?v={ver('memes.js')}\"></script><script defer src=\"{rel}/liquido.js?v={ver('liquido.js')}\"></script><script src=\"{rel}/correcao.js?v={ver('correcao.js')}\"></script><script defer src=\"{rel}/simulado.js?v={ver('simulado.js')}\"></script><script defer src=\"{rel}/flashcards.js?v={ver('flashcards.js')}\"></script><script defer src=\"{rel}/verificar.js?v={ver('verificar.js')}\"></script><script defer src=\"{rel}/revisao.js?v={ver('revisao.js')}\"></script><script defer src=\"{rel}/foco.js?v={ver('foco.js')}\"></script><script defer src=\"{rel}/concentracao.js?v={ver('concentracao.js')}\"></script><script defer src=\"{rel}/valores.js?v={ver('valores.js')}\"></script><script defer src=\"{rel}/retafinal.js?v={ver('retafinal.js')}\"></script><script defer src=\"{rel}/elos.js?v={ver('elos.js')}\" data-v=\"{ver('elos.json')}\"></script><script defer src=\"{rel}/abas.js?v={ver('abas.js')}\"></script><script defer src=\"{rel}/siglas.js?v={ver('siglas.js')}\"></script><script defer src=\"{rel}/praticar.js?v={ver('praticar.js')}\"></script><script defer src=\"{rel}/pomodoro-motor.js?v={ver('pomodoro-motor.js')}\"></script><script defer src=\"{rel}/pomodoro.js?v={ver('pomodoro.js')}\"></script>\n{H_FIM}")
 
 
@@ -261,7 +272,7 @@ def bloco_aula(m, rel):
     """Tema de vidro dentro das aulas (iframes): fundo transparente para o 3D do master aparecer atrás."""
     k = json.dumps(m["k"])
     return (f"{H_INI}<script>document.documentElement.dataset.vidro={k};document.documentElement.classList.add('vidro-aula','vidro-ready')</script>"
-            f"<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\"><script defer src=\"{rel}/notas.js?v={ver('notas.js')}\"></script><script defer src=\"{rel}/editor.js?v={ver('editor.js')}\"></script><script defer src=\"{rel}/segmentos.js?v={ver('segmentos.js')}\"></script><script defer src=\"{rel}/extras.js?v={ver('extras.js')}\"></script><script defer src=\"{rel}/memes.js?v={ver('memes.js')}\"></script><script defer src=\"{rel}/liquido.js?v={ver('liquido.js')}\"></script><script src=\"{rel}/correcao.js?v={ver('correcao.js')}\"></script><script defer src=\"{rel}/simulado.js?v={ver('simulado.js')}\"></script><script defer src=\"{rel}/flashcards.js?v={ver('flashcards.js')}\"></script><script defer src=\"{rel}/verificar.js?v={ver('verificar.js')}\"></script><script defer src=\"{rel}/siglas.js?v={ver('siglas.js')}\"></script><script defer src=\"{rel}/praticar.js?v={ver('praticar.js')}\"></script>{H_FIM}")
+            f"{fontes(rel)}{base_visual(rel)}<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\"><script defer src=\"{rel}/notas.js?v={ver('notas.js')}\"></script><script defer src=\"{rel}/editor.js?v={ver('editor.js')}\"></script><script defer src=\"{rel}/segmentos.js?v={ver('segmentos.js')}\"></script><script defer src=\"{rel}/extras.js?v={ver('extras.js')}\"></script><script defer src=\"{rel}/memes.js?v={ver('memes.js')}\"></script><script defer src=\"{rel}/liquido.js?v={ver('liquido.js')}\"></script><script src=\"{rel}/correcao.js?v={ver('correcao.js')}\"></script><script defer src=\"{rel}/simulado.js?v={ver('simulado.js')}\"></script><script defer src=\"{rel}/flashcards.js?v={ver('flashcards.js')}\"></script><script defer src=\"{rel}/verificar.js?v={ver('verificar.js')}\"></script><script defer src=\"{rel}/siglas.js?v={ver('siglas.js')}\"></script><script defer src=\"{rel}/praticar.js?v={ver('praticar.js')}\"></script>{H_FIM}")
 
 
 def atualizar_aulas(m):

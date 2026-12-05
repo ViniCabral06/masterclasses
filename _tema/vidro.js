@@ -308,6 +308,31 @@ function themeBtn() {
   const all = [...document.querySelectorAll(THEME_SEL)].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; });
   return all[0] || null;
 }
+
+/* ---------- tema escolhido: claro é o padrão (tema-inicial.js); a troca feita pela pessoa fica salva em vidro-tema ---------- */
+let alinhandoTema = false;
+document.addEventListener('click', e => {
+  if (alinhandoTema || !e.target.closest || !e.target.closest(THEME_SEL)) return;
+  trocaPedida = Date.now(); // o master troca o tema logo depois (às vezes no fim de uma animação)
+}, true);
+let trocaPedida = 0;
+new MutationObserver(() => {
+  if (!trocaPedida || Date.now() - trocaPedida > 4000) return;
+  const t = html.dataset.theme === 'dark' ? 'dark' : 'light';
+  try { if (localStorage.getItem('vidro-tema') !== t) localStorage.setItem('vidro-tema', t); } catch (_) { }
+}).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+function alinharTema() {
+  const quer = window.VGTemaInicial;
+  if (!quer || html.dataset.theme === quer) return;
+  const b = document.querySelector(THEME_SEL);
+  alinhandoTema = true;
+  const vt = document.startViewTransition; // sem a animação de círculo: é só o ajuste ao abrir
+  try { document.startViewTransition = undefined; if (b) b.click(); } catch (_) { }
+  document.startViewTransition = vt;
+  alinhandoTema = false;
+  if (html.dataset.theme !== quer) html.dataset.theme = quer;
+}
+if (document.readyState === 'complete') setTimeout(alinharTema, 0); else addEventListener('load', () => setTimeout(alinharTema, 0), { once: true });
 let lampMine = false;
 async function lampInit() {
   const wrap = document.createElement('div'); wrap.id = 'vidro-lamp'; wrap.setAttribute('aria-hidden', 'true'); wrap.innerHTML = '<canvas></canvas>';
