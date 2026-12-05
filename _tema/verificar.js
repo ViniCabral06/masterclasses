@@ -261,7 +261,7 @@
     '.vgq-pill.warn{border-color:rgba(217,119,6,.5);background:rgba(217,119,6,.14);color:#d97706}',
     '.vgq-cta-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
     '.vgq-go{appearance:none;border:0;border-radius:999px;padding:12px 22px;font:600 15px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;' +
-      'background:color-mix(in srgb,var(--q-acc) 82%,#000);color:#fff;box-shadow:0 8px 24px -10px var(--q-acc);transition:transform .16s cubic-bezier(.23,1,.32,1),filter .16s}',
+      'background:var(--vg-acc,color-mix(in srgb,var(--q-acc) 82%,#000));color:var(--vg-on-acc,#fff);box-shadow:0 8px 24px -10px var(--q-acc);transition:transform .16s cubic-bezier(.23,1,.32,1),filter .16s}',
     '.vgq-go:hover{filter:brightness(1.08)}.vgq-go:active{transform:scale(.97)}',
     /* Overlay em tela cheia */
     '.vgq-ov{--q-acc:var(--vg-acc,var(--accent,#1b6e66));--q-ok:#238636;--q-inc:#c95e0c;--q-des:#7c5cff;--q-bad:#cf3a3a;' +
@@ -283,7 +283,7 @@
     '.vgq-seg-t{font-size:13.5px;font-weight:600;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34vw}',
     '.vgq-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto;align-items:center}',
     '.vgq-tab{appearance:none;border:1px solid var(--q-ln);background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font:600 12.5px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px}',
-    '.vgq-tab[aria-selected="true"]{background:color-mix(in srgb,var(--q-acc) 82%,#000);border-color:transparent;color:#fff}',
+    '.vgq-tab[aria-selected="true"]{background:var(--vg-acc,color-mix(in srgb,var(--q-acc) 82%,#000));border-color:transparent;color:var(--vg-on-acc,#fff)}',
     '.vgq-tab small{opacity:.82;font-weight:500}',
     '.vgq-tab.done{border-color:color-mix(in srgb,var(--q-ok) 60%,transparent)}',
     '.vgq-val-bt{appearance:none;border:1px solid var(--q-ln);background:var(--q-bg);color:inherit;border-radius:999px;padding:6px 11px;font:600 12.5px/1.1 inherit;cursor:pointer}',
@@ -338,7 +338,7 @@
     '.vgq-ov[data-input="touch"] .vgq-kbd-tip{display:none}',
     '.vgq-ov[data-input="mouse"] .vgq-touch-cfm{display:none}',
     '.vgq-touch-cfm{width:100%;padding:13px 20px;border-radius:14px;border:0;font:700 15.5px/1.1 inherit;cursor:pointer;' +
-      'background:color-mix(in srgb,var(--q-acc) 82%,#000);color:#fff;transition:opacity .15s,transform .12s}',
+      'background:var(--vg-acc,color-mix(in srgb,var(--q-acc) 82%,#000));color:var(--vg-on-acc,#fff);transition:opacity .15s,transform .12s}',
     '.vgq-touch-cfm:disabled{opacity:.38;cursor:default}',
     '.vgq-touch-cfm:active:not(:disabled){transform:scale(.98)}',
     /* Veredito e Gabarito */
@@ -393,7 +393,7 @@
     '.vgq-btn{appearance:none;border:1px solid var(--q-ln);background:var(--q-bg);color:inherit;border-radius:999px;padding:10px 18px;font:600 14px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;touch-action:manipulation}',
     '.vgq-btn:hover:not(:disabled){background:var(--q-bg2)}.vgq-btn:active:not(:disabled){transform:scale(.97)}',
     '.vgq-btn:disabled{opacity:.38;cursor:default}',
-    '.vgq-btn.pri{background:color-mix(in srgb,var(--q-acc) 82%,#000);border-color:transparent;color:#fff}',
+    '.vgq-btn.pri{background:var(--vg-acc,color-mix(in srgb,var(--q-acc) 82%,#000));border-color:transparent;color:var(--vg-on-acc,#fff)}',
     '.vgq-btn.sm{padding:7px 13px;font-size:13px}',
     '.vgq-cnt{font-size:13.5px;font-weight:600;color:var(--q-mut);font-variant-numeric:tabular-nums}',
     /* Tela de resumo + Rodada de conceitos abertos */
@@ -1166,7 +1166,13 @@
     var pai = ctx.insertBefore ? ctx.insertBefore.parentElement : ctx.root;
     if (!pai) return;
     var segEsc = (window.CSS && window.CSS.escape) ? window.CSS.escape(ctx.segId) : String(ctx.segId).replace(/["\\]/g, '\\$&');
-    var cta = pai.querySelector(':scope > .vgq-cta[data-seg="' + segEsc + '"]');
+    /* vários blocos de questões no mesmo segmento (Farmacologia: r-treino): cada um tem o seu botão, preso ao bloco que ele precede */
+    var cta = null;
+    pai.querySelectorAll(':scope > .vgq-cta[data-seg="' + segEsc + '"]').forEach(function (c) {
+      if (cta) return;
+      var dono = CTXS.get(c);
+      if (ctx.insertBefore ? (dono ? dono.insertBefore === ctx.insertBefore : c.nextElementSibling === ctx.insertBefore) : true) cta = c;
+    });
     var memeOk = temMemeLiberado(ctx.segId);
     var frag = contarFrageisSegmento(ctx.segId);
     var sub = sets.semProvaAviso

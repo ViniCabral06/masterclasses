@@ -192,7 +192,7 @@ html.vgf-on .vgf-nav .vgf-x,html.vgf-on .vgf-nav .grp.vgf-x{display:none!importa
 html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4{box-shadow:inset 4px 0 0 var(--vgf)!important;background-image:linear-gradient(90deg,color-mix(in srgb,var(--vgf) 22%,transparent),transparent 85%)!important}
 /* nível 5 (o que mais cai): cartão preto com faixa e contorno em ouro, nos dois temas */
 html .vgf-g5{background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 1.5px var(--vgf5-borda)!important}
-html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!important;background:none!important}
+html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!important;background:none!important}html .vgf-g5 :is(.lbl,.x,.t,.nm){color:#fff!important}
 `;
   D.head.appendChild(st);
 

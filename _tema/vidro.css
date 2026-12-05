@@ -54,12 +54,12 @@
 /* texto sobre fundo "tinta" (selos e chips ativos): no claro a tinta é escura, então o texto é claro */
 :root:is([data-vidro="farmaco"],[data-vidro="pato"])[data-theme="light"]{--on-ink:#f7f8f7}
 :root[data-vidro="micro"][data-theme="light"]{--vg-acc-ink:#6a2fd6}
-:root[data-vidro="semio"][data-theme="light"]{--vg-acc-ink:#8a6a00}
+:root[data-vidro="semio"][data-theme="light"]{--vg-acc-ink:#735800;--ok:#25692a}
 :root[data-vidro="th4"][data-theme="light"]{--vg-acc-ink:#04875a}
 :root[data-vidro="pato"][data-theme="light"]{--vg-acc-ink:#c2186f}
 :root[data-vidro="prev"][data-theme="light"]{--vg-acc-ink:#9a5800}
 :root[data-vidro="huma"][data-theme="light"]{--vg-acc-ink:#1f5fae}
-:root[data-vidro="port"][data-theme="light"]{--vg-acc-ink:#b9441a}
+:root[data-vidro="port"][data-theme="light"]{--vg-acc-ink:#9e3912}
 :root[data-vidro="img"][data-theme="light"]{--vg-acc-ink:#2a6b9c}
 :root[data-vidro="lab"][data-theme="light"]{--vg-acc-ink:#08665f}
 :root[data-vidro="to"][data-theme="light"]{--vg-acc-ink:#2f45b8}
