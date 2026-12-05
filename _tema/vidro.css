@@ -2,10 +2,10 @@
    Só age quando <html data-vidro="..."> está presente (injetado pelo publicar.py). */
 
 :root[data-vidro]{
-  --vg-ground:var(--bg);
-  --vg-ink:var(--ink);
-  --vg-ink2:var(--ink-2);
-  --vg-muted:var(--ink-3);
+  --vg-ground:var(--vb-bg);
+  --vg-ink:var(--vb-ink);
+  --vg-ink2:var(--vb-ink-2);
+  --vg-muted:var(--vb-ink-3);
   --vg-glass:rgba(255,255,255,.055);
   --vg-glass2:rgba(255,255,255,.085);
   --vg-glass3:rgba(255,255,255,.12);
@@ -17,12 +17,12 @@
   --vg-side:rgba(8,12,18,.42); --vg-bar:rgba(8,12,18,.5); --vg-hov:rgba(255,255,255,.07); --vg-rule:rgba(255,255,255,.06);
   --vg-control:rgba(255,255,255,.2); --vg-faint:rgba(238,244,246,.4); --vg-sidesh:inset -1px 0 0 rgba(255,255,255,.08);
   --vg-btn:rgba(255,255,255,.09); --vg-btnh:rgba(255,255,255,.15); --vg-bench:rgba(6,10,14,.55); --vg-canvas:.38;
-  --vg-display:var(--fonte);
-  --vg-text:var(--fonte);
+  --vg-display:var(--vb-fonte);
+  --vg-text:var(--vb-fonte);
   /* botões e destaques: cor do site (verde do sapo); a cor da matéria fica no detalhe (--vg-mat) */
-  --vg-acc:var(--brand);
-  --vg-on-acc:var(--on-brand);
-  --vg-mat:var(--mat);
+  --vg-acc:var(--vb-brand);
+  --vg-on-acc:var(--vb-on-brand);
+  --vg-mat:var(--vb-mat);
   color-scheme:dark;
 }
 :root:is([data-vidro="farmaco"],[data-vidro="pato"]){--vg-acc-ink:#ff9aac}
@@ -40,7 +40,7 @@
 
 /* tema claro: vidro fosco sobre névoa clara */
 :root[data-vidro][data-theme="light"]{
-  --vg-ground:var(--bg); --vg-ink:var(--ink); --vg-ink2:var(--ink-2); --vg-muted:var(--ink-3);
+  --vg-ground:var(--vb-bg); --vg-ink:var(--vb-ink); --vg-ink2:var(--vb-ink-2); --vg-muted:var(--vb-ink-3);
   --vg-glass:rgba(255,255,255,.5); --vg-glass2:rgba(255,255,255,.62); --vg-glass3:rgba(255,255,255,.76); --vg-edge:rgba(11,16,21,.09);
   --vg-paper:rgba(255,255,255,.74);
   --vg-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 20px 50px -28px rgba(30,45,70,.38);
@@ -95,10 +95,10 @@ html.vidro-calmo #vidro-bg .au{animation:none}
 #vidro-fx i{width:10px;height:10px;border-radius:50%;background:var(--vg-acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--vg-acc) 30%,transparent)}
 html.vidro-calmo #vidro-fx i{background:rgba(255,255,255,.35);box-shadow:none}
 /* personalização: fundo liso (preto suave no escuro; branco suave ou creme no claro) e cor de destaque escolhida pela pessoa */
-html.vg-liso[data-vidro]{--vg-ground:var(--bg)}
+html.vg-liso[data-vidro]{--vg-ground:var(--vb-bg)}
 html.vg-liso.vg-puro[data-vidro]:not([data-theme="light"]){--vg-ground:#000}
 html.vg-liso.vg-creme[data-vidro][data-theme="light"]{--vg-ground:#fffaef;--vg-side:rgba(250,244,231,.86);--vg-bar:rgba(250,244,231,.9);--vg-btn:rgba(245,238,223,.92);--vg-btnh:rgba(238,230,212,.96)}
-html.vg-liso[data-vidro][data-theme="light"]{--vg-ground:var(--bg);--vg-glass:rgba(11,16,21,.035);--vg-glass2:rgba(11,16,21,.055);--vg-glass3:rgba(11,16,21,.08);
+html.vg-liso[data-vidro][data-theme="light"]{--vg-ground:var(--vb-bg);--vg-glass:rgba(11,16,21,.035);--vg-glass2:rgba(11,16,21,.055);--vg-glass3:rgba(11,16,21,.08);
   --vg-side:rgba(246,247,249,.82);--vg-bar:rgba(246,247,249,.86);--vg-btn:rgba(240,242,245,.9);--vg-btnh:rgba(230,233,238,.96)}
 html.vg-liso #vidro-bg .au{display:none}
 html.vg-liso #vidro-bg{background:none!important}
@@ -200,26 +200,28 @@ html.vidro-ready body > *:not(#vidro-load):not(#vidro-bg){animation:vg-in .9s cu
 :root:is([data-vidro="farmaco"],[data-vidro="pato"]) .btn.acc{color:var(--vg-on-acc)!important}
 :root:is([data-vidro="farmaco"],[data-vidro="pato"]) figure img,:root:is([data-vidro="farmaco"],[data-vidro="pato"]) .chart,:root:is([data-vidro="farmaco"],[data-vidro="pato"]) .hs-wrap{border-radius:14px}
 
-/* ===================================================== MICROBIOLOGIA */
-/* Semiologia usa a mesma pele (cor amarela em --vg-acc) */
+/* ===================================================== MICROBIOLOGIA (modelo da reforma visual) */
+/* Semiologia usa a mesma pele. Cor do site nos botões; cor da matéria (--vg-mat) só no item ativo e nos detalhes.
+   Barra lateral e barra de cima em vidro fosco; caixas de conteúdo lisas (sem desfoque: desempenho). */
 :root:is([data-vidro="micro"],[data-vidro="semio"]){
   --ground:var(--vg-ground); --surface:var(--vg-glass); --surface-2:var(--vg-glass2); --raised:var(--vg-glass3); --border:var(--vg-edge);
   --ink:var(--vg-ink); --ink-2:var(--vg-ink2); --muted:var(--vg-muted);
   --accent:var(--vg-acc); --accent-ink:var(--vg-on-acc);
-  --card:var(--vg-paper); --card-ink:#14161c; --card-ink2:#3d424d; --card-border:transparent; --card-soft:rgba(16,22,40,.05);
+  --card:var(--vg-paper); --card-ink:var(--vg-ink); --card-ink2:var(--vg-ink2); --card-border:var(--vg-edge); --card-soft:var(--vg-glass);
   --ui:var(--vg-text); --serif:var(--vg-text);
 }
 :root:is([data-vidro="micro"],[data-vidro="semio"]) :is(#main,#view){background:transparent!important}
 :root:is([data-vidro="micro"],[data-vidro="semio"]) #side{background:var(--vg-side)!important;-webkit-backdrop-filter:var(--vg-blur);backdrop-filter:var(--vg-blur);border-right:0!important;box-shadow:var(--vg-sidesh)}
-:root:is([data-vidro="micro"],[data-vidro="semio"]) #top{background:var(--vg-bar)!important;-webkit-backdrop-filter:var(--vg-blur);backdrop-filter:var(--vg-blur);border-bottom:0!important}
-:root:is([data-vidro="micro"],[data-vidro="semio"]) .it.on{background:color-mix(in srgb,var(--vg-acc) 20%,var(--vg-glass))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vg-acc) 40%,transparent)!important}
-:root:is([data-vidro="micro"],[data-vidro="semio"]) :is(.card,.wcard,.rv,#mem .mc){-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);box-shadow:var(--vg-paper-shadow);border-color:transparent!important;border-radius:24px}
-:root:is([data-vidro="micro"],[data-vidro="semio"]) :is(.q,.panel,.mcard,.somi,.cai,.caistats>div,.caibn){-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:var(--vg-shadow);border-color:transparent!important;border-radius:20px}
-:root:is([data-vidro="micro"],[data-vidro="semio"]) :is(h1.pt,.card h2,.card h3,#view h2){font-family:var(--vg-display);font-weight:400;letter-spacing:-.01em}
+:root:is([data-vidro="micro"],[data-vidro="semio"]) #top{background:var(--vg-bar)!important;-webkit-backdrop-filter:var(--vg-blur);backdrop-filter:var(--vg-blur);border-bottom:1px solid var(--vg-edge)!important}
+:root:is([data-vidro="micro"],[data-vidro="semio"]) .it.on{background:color-mix(in srgb,var(--vg-mat) 11%,transparent)!important;box-shadow:inset 3px 0 0 var(--vg-mat)!important;color:var(--vg-ink)!important}
+:root:is([data-vidro="micro"],[data-vidro="semio"]) .it:hover{background:var(--vg-hov)}
+:root:is([data-vidro="micro"],[data-vidro="semio"]) :is(.card,.wcard,.rv,#mem .mc){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--vg-paper);box-shadow:var(--vg-paper-shadow);border-color:transparent!important;border-radius:18px}
+:root:is([data-vidro="micro"],[data-vidro="semio"]) :is(.q,.panel,.mcard,.somi,.cai,.caistats>div,.caibn){-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--vg-shadow);border-color:transparent!important;border-radius:16px}
 :root:is([data-vidro="micro"],[data-vidro="semio"]) .card{font-family:var(--vg-text)}
 :root:is([data-vidro="micro"],[data-vidro="semio"]) .btn{border-radius:999px}
-:root:is([data-vidro="micro"],[data-vidro="semio"]) .btn.pri{color:#fff}
-:root[data-vidro="semio"] .btn.pri{color:var(--vg-on-acc)}
+:root:is([data-vidro="micro"],[data-vidro="semio"]) .btn.pri{background:var(--vg-acc);color:var(--vg-on-acc);border-color:transparent}
+:root:is([data-vidro="micro"],[data-vidro="semio"]) .grp:not(.p-part):not(.p-full)>.gh .cnt{opacity:1;color:var(--vg-ink2)}
+@media (pointer:coarse){:root:is([data-vidro="micro"],[data-vidro="semio"]) #top .ibtn{min-width:44px;min-height:44px}}
 
 /* ===================================================== TH IV (OSCE) */
 :root[data-vidro="th4"]{
@@ -830,6 +832,19 @@ html.vga-on:not([data-vga-lado=t]):not([data-vga-lado=l]):not([data-vga-lado=r])
 @media (max-width:600px){.esq-cad{flex-direction:column}.esq-cad>.esq-b{flex:0 0 auto}.esq-cad>.esq-s{transform:rotate(90deg)}}
 
 /* ===================================================== REFORMA VISUAL: títulos na fonte do site (Instrument Sans), peso firme, sem serifa */
-html[data-vidro]:not([data-vidro="th4"]) :is(main,#main,#view,.main,.page,.pane,.vgsim,.vgfc,.vgfc-ov) :is(h1,h2,h3){font-family:var(--fonte)!important;font-weight:650!important;letter-spacing:-.022em}
+html[data-vidro]:not([data-vidro="th4"]) :is(main,#main,#view,.main,.page,.pane,.vgsim,.vgfc,.vgfc-ov) :is(h1,h2,h3){font-family:var(--vb-fonte)!important;font-weight:650!important;letter-spacing:-.022em}
 html[data-vidro]:not([data-vidro="th4"]) :is(main,#main,#view,.main,.page,.pane) h1{letter-spacing:-.03em}
-html[data-vidro]:not([data-vidro="th4"]) body{font-family:var(--fonte)}
+html[data-vidro]:not([data-vidro="th4"]) body{font-family:var(--vb-fonte)}
+
+/* ===================================================== REFORMA VISUAL: superfícies de todas as peles (menos TH IV)
+   Claro e escuro saem da base (--vb-*): fundo liso, caixas com borda fina, sombra só de contorno, sem brilho. */
+html[data-vidro]:not([data-vidro="th4"])[data-theme]{
+  --vg-glass:var(--vb-bg-soft); --vg-glass2:var(--vb-bg-soft); --vg-glass3:var(--vb-surface);
+  --vg-edge:var(--vb-line); --vg-rule:var(--vb-line); --vg-paper:var(--vb-surface);
+  --vg-shadow:0 0 0 1px var(--vb-line); --vg-paper-shadow:0 0 0 1px var(--vb-line);
+  --vg-side:color-mix(in srgb,var(--vb-bg-soft) 88%,transparent); --vg-bar:color-mix(in srgb,var(--vb-bg) 86%,transparent);
+  --vg-hov:color-mix(in srgb,var(--vb-ink) 6%,transparent); --vg-btn:var(--vb-surface); --vg-btnh:var(--vb-bg-soft);
+  --vg-faint:var(--vb-ink-3); --vg-control:color-mix(in srgb,var(--vb-ink) 24%,transparent); --vg-sidesh:inset -1px 0 0 var(--vb-line); --vg-bench:var(--vb-bg-soft);
+  --vg-blur:blur(20px) saturate(160%);
+}
+html[data-vidro]:not([data-vidro="th4"]) ::selection{background:var(--vb-brand-soft);color:var(--vb-ink)}
