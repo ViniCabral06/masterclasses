@@ -180,7 +180,9 @@
       const nativo = D.querySelector('#hlbtn,.hlbtn');
       const hp = D.getElementById('hl-pop'); if (hp && !hp.querySelector('.del[style*="flex"]')) hp.style.display = 'none';
       const nativoVisivel = nativo && getComputedStyle(nativo).display !== 'none' && nativo.getBoundingClientRect().width > 0;
-      barra.innerHTML = '<span class="vg-ncores">' + htmlCores(corAtiva) + '</span>' + (nativoVisivel ? '' : '<a data-a="grifar">🖍 Grifar</a>') + '<a data-a="anotar">💬 ' + (nativoVisivel ? 'Anotar' : 'Anotar') + '</a>';
+      const matK = (html.dataset.vidro || '').toLowerCase();
+      const temFlash = matK && matK !== 'th4' && matK !== 'dic' && window.VGFlash && typeof window.VGFlash.criarDeTexto === 'function';
+      barra.innerHTML = '<span class="vg-ncores">' + htmlCores(corAtiva) + '</span>' + (nativoVisivel ? '' : '<a data-a="grifar">🖍 Grifar</a>') + '<a data-a="anotar">💬 Anotar</a>' + (temFlash ? '<a data-a="flash">🃏 Card</a>' : '');
       if (nativoVisivel) { const r = nativo.getBoundingClientRect(); barra.classList.add('on'); barra.style.left = Math.min(innerWidth - barra.offsetWidth - 10, r.right + 6) + 'px'; barra.style.top = r.top + 'px'; }
       else posicionar(barra, s.rg.getBoundingClientRect());
     }, 60);
@@ -194,6 +196,7 @@
     if (nc) { corAtiva = nc.dataset.nc; try { localStorage.setItem('vidro-notas-cor', corAtiva); } catch (_) {} barra.querySelectorAll('.vg-nc').forEach(x => x.classList.toggle('on', x.dataset.nc === corAtiva)); return; }
     const a = e.target.closest('a'); if (!a || !pendente) return;
     if (a.dataset.a === 'grifar') { criar('', corAtiva); }
+    else if (a.dataset.a === 'flash') { const q = pendente.q; getSelection().removeAllRanges(); pendente = null; esconder(barra); if (window.VGFlash && window.VGFlash.criarDeTexto) window.VGFlash.criarDeTexto(q); }
     else { editando = null; ta.value = ''; edCores.innerHTML = htmlCores(corAtiva); const r = barra.getBoundingClientRect(); esconder(barra); posicionar(ed, r, false); ta.focus(); }
   });
 
@@ -234,10 +237,12 @@
   function mostrarTip(m) {
     const n = notas.find(x => x.id === m.dataset.n); if (!n) return;
     const c = corDe(n.c);
+    const matK = (html.dataset.vidro || '').toLowerCase();
+    const temFlash = matK && matK !== 'th4' && matK !== 'dic' && window.VGFlash && typeof window.VGFlash.criarDeTexto === 'function';
     tip.innerHTML = '<div class="h">' + (n.t ? '💬 ' : '🖍 ') + c.nome + '</div>'
       + '<div class="vg-ncores">' + htmlCores(c.k) + '</div>'
       + (n.t ? '<div class="txt">' + escapar(n.t).replace(/\n/g, '<br>') + '</div>' : '')
-      + '<div class="chips"><a data-a="editar">' + (n.t ? '✎ Editar' : '💬 Anotar') + '</a><a data-a="exportar">⬇ Exportar notas</a><a data-a="remover">✕ Remover</a></div>';
+      + '<div class="chips"><a data-a="editar">' + (n.t ? '✎ Editar' : '💬 Anotar') + '</a>' + (temFlash ? '<a data-a="flash">🃏 Virar card</a>' : '') + '<a data-a="exportar">⬇ Exportar notas</a><a data-a="remover">✕ Remover</a></div>';
     tip.dataset.n = n.id; html.classList.add('vg-n-aberta');
     const marks = D.querySelectorAll('mark.vg-nota[data-n="' + n.id + '"]');
     posicionar(tip, (marks[0] || m).getBoundingClientRect());
@@ -261,6 +266,7 @@
     const a = e.target.closest('a'); if (!a) return; const id = tip.dataset.n;
     if (a.dataset.a === 'remover') { remover(id); esconder(tip); }
     else if (a.dataset.a === 'exportar') { exportar(); esconder(tip); }
+    else if (a.dataset.a === 'flash') { const n = notas.find(x => x.id === id); esconder(tip); if (n && window.VGFlash && window.VGFlash.criarDeTexto) window.VGFlash.criarDeTexto(n.q); }
     else { const n = notas.find(x => x.id === id); editando = id; corAtiva = (n && n.c) || 'rosa'; edCores.innerHTML = htmlCores(corAtiva); ta.value = n ? n.t : ''; const r = tip.getBoundingClientRect(); esconder(tip); posicionar(ed, r, false); ta.focus(); }
   });
   addEventListener('scroll', () => { if (!segura) esconder(tip); esconder(barra); }, { passive: true, capture: true });
