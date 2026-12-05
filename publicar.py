@@ -109,6 +109,7 @@ def fontes(rel):
 def base_visual(rel):
     """Claro/escuro decidido antes de desenhar + base de cores, fonte e botões (vem antes do vidro.css)."""
     return (f'<script src="{rel}/tema-inicial.js?v={ver("tema-inicial.js")}"></script>'
+            f'<script src="{rel}/icones.js?v={ver("icones.js")}"></script>'
             f'<link rel="stylesheet" href="{rel}/base.css?v={ver("base.css")}">')
 
 

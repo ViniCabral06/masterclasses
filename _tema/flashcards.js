@@ -24,18 +24,8 @@
     bonusFac: 1.3         // bônus Fácil em revisão
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  /* ícones de traço (no lugar dos emojis), mesmo desenho dos ícones do Modo Foco */
-  var IC = {
-    embaralha: '<path d="M3 7h3.5c2.2 0 3.6 1.1 4.8 3l1.4 2.2c1.2 1.9 2.6 3 4.8 3H21"/><path d="M3 17h3.5c1.6 0 2.8-.6 3.8-1.7"/><path d="M13.7 8.7c1-1.1 2.2-1.7 3.8-1.7H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>',
-    desfaz: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
-    frasco: '<path d="M9 3h6"/><path d="M10 3v6.2L4.8 18.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9.2V3"/><path d="M7.5 15h9"/>',
-    lixo: '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
-    baixa: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
-    sobe: '<path d="M12 20V9"/><path d="m7 14 5-5 5 5"/><path d="M5 4h14"/>',
-    abre: '<rect x="4.5" y="11" width="15" height="9.5" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.5"/>',
-    livro: '<path d="M12 6.5C10.3 5.2 8 4.5 4 4.5v14c4 0 6.3.7 8 2 1.7-1.3 4-2 8-2v-14c-4 0-6.3.7-8 2z"/><path d="M12 6.5v14"/>'
-  };
-  var ico = function (n) { return '<svg class="vgfc-i" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; };
+  /* ícones de traço: conjunto único do site (_tema/icones.js) */
+  var ico = function (n) { return window.VGIcone ? window.VGIcone(n, 'vgfc-i') : ''; };
   /* tira o emoji do começo do nome da aula ("🔬 Aula 1 · …" → "Aula 1 · …") */
   var semEmoji = function (t) { return String(t || '').replace(/^(?:[←-⯿☀-➿️‍]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF]|\s)+/, '').trim(); };
   var hash = function (s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
