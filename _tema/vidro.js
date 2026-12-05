@@ -33,12 +33,14 @@ const setFxLabel = () => { const sw = document.getElementById('vp-fx'); if (sw) 
 /* preferências de aparência (valem para todos os masters): fundo liso ou degradê e cor de destaque */
 const lerTexto = (k) => { const v = store.get(k, null); return typeof v === 'string' ? v : null; };
 function aplicarPrefs() {
-  const f = lerTexto('vidro-fundo'); html.classList.toggle('vg-liso', f === 'liso' || f === 'creme'); html.classList.toggle('vg-creme', f === 'creme' || lerTexto('vidro-liso-claro') === 'creme'); html.classList.toggle('vg-puro', lerTexto('vidro-liso-escuro') === 'puro');
+  const f = lerTexto('vidro-fundo'); html.classList.toggle('vg-liso', f !== 'grad'); /* liso é o padrão; degradê só se a pessoa escolher */ html.classList.toggle('vg-creme', f === 'creme' || lerTexto('vidro-liso-claro') === 'creme'); html.classList.toggle('vg-puro', lerTexto('vidro-liso-escuro') === 'puro');
   const c = lerTexto('vidro-cor'), ok = c && /^#[0-9a-f]{6}$/i.test(c);
   if (ok) {
     const n = parseInt(c.slice(1), 16), lum = (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255;
     html.style.setProperty('--vgc', c); html.style.setProperty('--vgc-on', lum > .6 ? '#10151b' : '#ffffff'); html.dataset.vgcor = c;
-  } else { html.style.removeProperty('--vgc'); html.style.removeProperty('--vgc-on'); delete html.dataset.vgcor; }
+    /* cor escolhida vale no lugar do verde do site */
+    html.style.setProperty('--vg-cor-escolhida', c); html.style.setProperty('--on-brand', lum > .6 ? '#10151b' : '#ffffff');
+  } else { ['--vgc', '--vgc-on', '--vg-cor-escolhida', '--on-brand'].forEach(v => html.style.removeProperty(v)); delete html.dataset.vgcor; }
   const fs = Number(store.get('vidro-fonte', 100));
   if (fs >= 85 && fs <= 135 && fs !== 100) { html.style.setProperty('--vg-fs', String(fs / 100)); html.dataset.vgfonte = String(fs); }
   else { html.style.removeProperty('--vg-fs'); delete html.dataset.vgfonte; }
@@ -55,7 +57,7 @@ const lento = store.get('vidro-lento', false);
 if (lento) { html.classList.add('vidro-leve', 'vidro-semgpu'); if (store.get('vidro-calmo', null) === null) html.classList.add('vidro-calmo'); }
 setFxLabel(); document.body.append(fx);
 
-const home = document.createElement('a'); home.id = 'vidro-home'; home.href = HUB; home.innerHTML = '← Todas as masterclasses';
+const home = document.createElement('a'); home.id = 'vidro-home'; home.href = HUB; home.innerHTML = (window.VGIcone ? VGIcone('seta-esq') : '') + 'Todas as masterclasses';
 document.body.append(home);
 
 /* botão "início" ao lado do botão de recolher a barra lateral (e do menu no celular).
@@ -150,12 +152,12 @@ async function montarBg() {
   } catch (e) { console.warn('[vidro] fundo 3D indisponível', e); }
 }
 /* ---------- painel de personalização ---------- */
-const CORES = [['', 'Cor da matéria'], ['#4f8cff', 'Azul'], ['#2fd4e6', 'Ciano'], ['#3ddc84', 'Verde'], ['#a5e04a', 'Lima'], ['#ffc93c', 'Amarelo'],
+const CORES = [['', 'Padrão do site'], ['#4f8cff', 'Azul'], ['#2fd4e6', 'Ciano'], ['#3ddc84', 'Verde'], ['#a5e04a', 'Lima'], ['#ffc93c', 'Amarelo'],
   ['#ff8a3d', 'Laranja'], ['#ff5a5f', 'Vermelho'], ['#ff6fb5', 'Rosa'], ['#9a5bff', 'Roxo'], ['#9aa7b4', 'Cinza']];
 const painel = document.createElement('div'); painel.id = 'vidro-pers'; painel.hidden = true; painel.setAttribute('data-liquido', '');
 painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Personalização');
 painel.innerHTML = `<div class="vp-top"><b>Personalização</b><button type="button" class="vp-x" aria-label="Fechar">✕</button></div>
-  <div class="vp-sec" data-sec="tema"><span class="vp-l">Tema</span><div class="vp-seg" role="group" aria-label="Tema"><button type="button" data-tema="light">☀ Claro</button><button type="button" data-tema="dark">☾ Escuro</button></div></div>
+  <div class="vp-sec" data-sec="tema"><span class="vp-l">Tema</span><div class="vp-seg" role="group" aria-label="Tema"><button type="button" data-tema="light">${window.VGIcone ? VGIcone('sol') : ''}Claro</button><button type="button" data-tema="dark">${window.VGIcone ? VGIcone('lua') : ''}Escuro</button></div></div>
   <div class="vp-sec"><span class="vp-l">Fundo</span><div class="vp-fundos"><button type="button" data-fundo="grad"><i class="vp-pv grad"></i>Degradê</button><button type="button" data-fundo="liso"><i class="vp-pv liso"></i>Liso</button><div class="vp-tons" hidden role="group" aria-label="Cor do fundo liso"></div></div></div>
   <div class="vp-sec"><span class="vp-l">Cor de destaque</span><div class="vp-cores">${CORES.map(([c, n]) => `<button type="button" data-cor="${c}" title="${n}" aria-label="${n}"${c ? ` style="--c:${c}"` : ''}></button>`).join('')}</div></div>
   <div class="vp-sec"><span class="vp-l">Tamanho do texto</span><div class="vp-fonte" role="group" aria-label="Tamanho do texto"><button type="button" data-fs="-5" aria-label="Diminuir texto">A−</button><button type="button" class="vp-fv" data-fs="0" title="Voltar ao tamanho padrão">100%</button><button type="button" data-fs="5" aria-label="Aumentar texto">A+</button></div></div>
@@ -163,12 +165,12 @@ painel.innerHTML = `<div class="vp-top"><b>Personalização</b><button type="but
 // 🥷 Modo foco: abas embaixo, sem barra lateral nem enfeites (_tema/abas.js); vale para todos os masters que têm o adaptador
 if (/^(huma|prev|img|lab|farmaco|micro|port|pato|semio|dic|to)$/.test(html.dataset.vidro || '') && !html.classList.contains('vidro-aula')) {
   const on = store.get('vidro-modo-foco', false) === true;
-  painel.insertAdjacentHTML('beforeend', `<div class="vp-sec vp-linha"><span><span class="vp-l">🥷 Modo foco</span><small>Direto ao ponto: aulas, busca e simulados numa barra, sem distrações. Recarrega a página.</small></span><button type="button" id="vp-ninja" class="vp-sw" role="switch" aria-label="Modo foco" aria-checked="${on}"></button></div>`);
+  painel.insertAdjacentHTML('beforeend', `<div class="vp-sec vp-linha"><span><span class="vp-l">Modo foco</span><small>Direto ao ponto: aulas, busca e simulados numa barra, sem distrações. Recarrega a página.</small></span><button type="button" id="vp-ninja" class="vp-sw" role="switch" aria-label="Modo foco" aria-checked="${on}"></button></div>`);
   painel.querySelector('#vp-ninja').addEventListener('click', e => { e.stopPropagation(); store.set('vidro-modo-foco', !on); location.reload(); });
 }
 // 🍅 Pomodoro (_tema/pomodoro.js): a linha só aparece onde o script existe (TH IV e aulas ficam de fora)
 if (html.dataset.vidro !== 'th4' && !html.classList.contains('vidro-aula')) {
-  painel.insertAdjacentHTML('beforeend', `<div class="vp-sec vp-linha" data-sec="pomo" hidden><span><span class="vp-l">🍅 Pomodoro</span><small>Foco e pausa com alarme. Fica escondido: chame pelo tomatinho no canto.</small></span><button type="button" id="vp-pomo" class="vp-sw" role="switch" aria-label="Pomodoro" aria-checked="false"></button></div>`);
+  painel.insertAdjacentHTML('beforeend', `<div class="vp-sec vp-linha" data-sec="pomo" hidden><span><span class="vp-l">Pomodoro</span><small>Foco e pausa com alarme. Fica escondido: chame pelo tomatinho no canto.</small></span><button type="button" id="vp-pomo" class="vp-sw" role="switch" aria-label="Pomodoro" aria-checked="false"></button></div>`);
   addEventListener('vgpomo', () => { if (!painel.hidden) pintarPainel(); });
 }
 document.body.append(painel);

@@ -2,10 +2,10 @@
    Só age quando <html data-vidro="..."> está presente (injetado pelo publicar.py). */
 
 :root[data-vidro]{
-  --vg-ground:#04070b;
-  --vg-ink:#eef4f6;
-  --vg-ink2:rgba(238,244,246,.78);
-  --vg-muted:rgba(238,244,246,.58);
+  --vg-ground:var(--bg);
+  --vg-ink:var(--ink);
+  --vg-ink2:var(--ink-2);
+  --vg-muted:var(--ink-3);
   --vg-glass:rgba(255,255,255,.055);
   --vg-glass2:rgba(255,255,255,.085);
   --vg-glass3:rgba(255,255,255,.12);
@@ -17,26 +17,30 @@
   --vg-side:rgba(8,12,18,.42); --vg-bar:rgba(8,12,18,.5); --vg-hov:rgba(255,255,255,.07); --vg-rule:rgba(255,255,255,.06);
   --vg-control:rgba(255,255,255,.2); --vg-faint:rgba(238,244,246,.4); --vg-sidesh:inset -1px 0 0 rgba(255,255,255,.08);
   --vg-btn:rgba(255,255,255,.09); --vg-btnh:rgba(255,255,255,.15); --vg-bench:rgba(6,10,14,.55); --vg-canvas:.38;
-  --vg-display:"Instrument Serif","Iowan Old Style",Georgia,serif;
-  --vg-text:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --vg-display:var(--fonte);
+  --vg-text:var(--fonte);
+  /* botões e destaques: cor do site (verde do sapo); a cor da matéria fica no detalhe (--vg-mat) */
+  --vg-acc:var(--brand);
+  --vg-on-acc:var(--on-brand);
+  --vg-mat:var(--mat);
   color-scheme:dark;
 }
-:root:is([data-vidro="farmaco"],[data-vidro="pato"]){--vg-acc:#ff4d6d;--vg-acc-ink:#ff9aac;--vg-on-acc:#1a0207}
-:root[data-vidro="micro"]{--vg-acc:#9a5bff;--vg-acc-ink:#c7a6ff;--vg-on-acc:#ffffff}
-:root[data-vidro="semio"]{--vg-acc:#ffd93d;--vg-acc-ink:#ffe680;--vg-on-acc:#1a1406}
-:root[data-vidro="th4"]{--vg-acc:#38f5a3;--vg-acc-ink:#8dffd0;--vg-on-acc:#032015}
-:root[data-vidro="pato"]{--vg-acc:#ff6fb5;--vg-acc-ink:#ffb3d9;--vg-on-acc:#2a0617}
-:root[data-vidro="prev"]{--vg-acc:#ffb547;--vg-acc-ink:#ffd28a;--vg-on-acc:#2a1800}
-:root[data-vidro="huma"]{--vg-acc:#5aa9ff;--vg-acc-ink:#a8d0ff;--vg-on-acc:#04162b}
-:root[data-vidro="port"]{--vg-acc:#ff8a5b;--vg-acc-ink:#ffb898;--vg-on-acc:#2a0d02}
-:root[data-vidro="img"]{--vg-acc:#9fd3ff;--vg-acc-ink:#cfe9ff;--vg-on-acc:#04182a}
-:root[data-vidro="lab"]{--vg-acc:#4fe0cf;--vg-acc-ink:#a6f2ea;--vg-on-acc:#02201d}
-:root[data-vidro="to"]{--vg-acc:#6f86ff;--vg-acc-ink:#b9c6ff;--vg-on-acc:#050c2e}
-:root[data-vidro="dic"]{--vg-acc:#b8f35a;--vg-acc-ink:#d6fa9c;--vg-on-acc:#132000}
+:root:is([data-vidro="farmaco"],[data-vidro="pato"]){--vg-acc-ink:#ff9aac}
+:root[data-vidro="micro"]{--vg-acc-ink:#c7a6ff}
+:root[data-vidro="semio"]{--vg-acc-ink:#ffe680}
+:root[data-vidro="th4"]{--vg-acc:#38f5a3;--vg-acc-ink:#8dffd0;--vg-on-acc:#032015} /* TH IV fica fora da reforma */
+:root[data-vidro="pato"]{--vg-acc-ink:#ffb3d9}
+:root[data-vidro="prev"]{--vg-acc-ink:#ffd28a}
+:root[data-vidro="huma"]{--vg-acc-ink:#a8d0ff}
+:root[data-vidro="port"]{--vg-acc-ink:#ffb898}
+:root[data-vidro="img"]{--vg-acc-ink:#cfe9ff}
+:root[data-vidro="lab"]{--vg-acc-ink:#a6f2ea}
+:root[data-vidro="to"]{--vg-acc-ink:#b9c6ff}
+:root[data-vidro="dic"]{--vg-acc-ink:#d6fa9c}
 
 /* tema claro: vidro fosco sobre névoa clara */
 :root[data-vidro][data-theme="light"]{
-  --vg-ground:#e7ecf1; --vg-ink:#0b1015; --vg-ink2:rgba(11,16,21,.8); --vg-muted:rgba(11,16,21,.58);
+  --vg-ground:var(--bg); --vg-ink:var(--ink); --vg-ink2:var(--ink-2); --vg-muted:var(--ink-3);
   --vg-glass:rgba(255,255,255,.5); --vg-glass2:rgba(255,255,255,.62); --vg-glass3:rgba(255,255,255,.76); --vg-edge:rgba(11,16,21,.09);
   --vg-paper:rgba(255,255,255,.74);
   --vg-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 20px 50px -28px rgba(30,45,70,.38);
@@ -91,10 +95,10 @@ html.vidro-calmo #vidro-bg .au{animation:none}
 #vidro-fx i{width:10px;height:10px;border-radius:50%;background:var(--vg-acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--vg-acc) 30%,transparent)}
 html.vidro-calmo #vidro-fx i{background:rgba(255,255,255,.35);box-shadow:none}
 /* personalização: fundo liso (preto suave no escuro; branco suave ou creme no claro) e cor de destaque escolhida pela pessoa */
-html.vg-liso[data-vidro]{--vg-ground:#121413}
+html.vg-liso[data-vidro]{--vg-ground:var(--bg)}
 html.vg-liso.vg-puro[data-vidro]:not([data-theme="light"]){--vg-ground:#000}
 html.vg-liso.vg-creme[data-vidro][data-theme="light"]{--vg-ground:#fffaef;--vg-side:rgba(250,244,231,.86);--vg-bar:rgba(250,244,231,.9);--vg-btn:rgba(245,238,223,.92);--vg-btnh:rgba(238,230,212,.96)}
-html.vg-liso[data-vidro][data-theme="light"]{--vg-ground:#f7f8f7;--vg-glass:rgba(11,16,21,.035);--vg-glass2:rgba(11,16,21,.055);--vg-glass3:rgba(11,16,21,.08);
+html.vg-liso[data-vidro][data-theme="light"]{--vg-ground:var(--bg);--vg-glass:rgba(11,16,21,.035);--vg-glass2:rgba(11,16,21,.055);--vg-glass3:rgba(11,16,21,.08);
   --vg-side:rgba(246,247,249,.82);--vg-bar:rgba(246,247,249,.86);--vg-btn:rgba(240,242,245,.9);--vg-btnh:rgba(230,233,238,.96)}
 html.vg-liso #vidro-bg .au{display:none}
 html.vg-liso #vidro-bg{background:none!important}
@@ -824,3 +828,8 @@ html.vga-on:not([data-vga-lado=t]):not([data-vga-lado=l]):not([data-vga-lado=r])
 .esq-cap{font-size:.86em;opacity:.75;margin-top:8px}
 .esq-cap .fonte{display:inline}
 @media (max-width:600px){.esq-cad{flex-direction:column}.esq-cad>.esq-b{flex:0 0 auto}.esq-cad>.esq-s{transform:rotate(90deg)}}
+
+/* ===================================================== REFORMA VISUAL: títulos na fonte do site (Instrument Sans), peso firme, sem serifa */
+html[data-vidro]:not([data-vidro="th4"]) :is(main,#main,#view,.main,.page,.pane,.vgsim,.vgfc,.vgfc-ov) :is(h1,h2,h3){font-family:var(--fonte)!important;font-weight:650!important;letter-spacing:-.022em}
+html[data-vidro]:not([data-vidro="th4"]) :is(main,#main,#view,.main,.page,.pane) h1{letter-spacing:-.03em}
+html[data-vidro]:not([data-vidro="th4"]) body{font-family:var(--fonte)}
