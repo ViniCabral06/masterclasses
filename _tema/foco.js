@@ -192,7 +192,7 @@ html.vgf-on .vgf-nav .vgf-x,html.vgf-on .vgf-nav .grp.vgf-x{display:none!importa
 html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4{box-shadow:inset 4px 0 0 var(--vgf)!important;background-image:linear-gradient(90deg,color-mix(in srgb,var(--vgf) 22%,transparent),transparent 85%)!important}
 /* nível 5 (o que mais cai): cartão preto com faixa e contorno em ouro, nos dois temas */
 html .vgf-g5{background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 1.5px var(--vgf5-borda)!important}
-html .vgf-g5 .cnt{color:#fff!important;opacity:.85!important;background:none!important}
+html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!important;background:none!important}
 `;
   D.head.appendChild(st);
 
@@ -250,7 +250,14 @@ html .vgf-g5 .cnt{color:#fff!important;opacity:.85!important;background:none!imp
   const val = o => M() === 'parciais' ? o.p : M() === 'somativas' ? o.s : o.p + o.s;
   const nivel = (v, max) => { if (!v || !max) return 0; const r = v / max; return r >= .8 ? 5 : r >= .6 ? 4 : r >= .4 ? 3 : r >= .2 ? 2 : 1; };
   const tiraG = el => { if (el) el.classList.remove('vgf-g1', 'vgf-g2', 'vgf-g3', 'vgf-g4', 'vgf-g5'); };
-  const poeG = (el, n, txt) => { if (!el) return; tiraG(el); if (n) { el.classList.add('vgf-g' + n); el.dataset.vgfTip = txt; } else delete el.dataset.vgfTip; };
+  /* idempotente: só mexe no DOM quando muda (a barra lateral é vigiada por MutationObserver no segmentos.js) */
+  const poeG = (el, n, txt) => {
+    if (!el) return;
+    const quer = n ? 'vgf-g' + n : '';
+    for (let i = 1; i <= 5; i++) { const c = 'vgf-g' + i; if (c !== quer && el.classList.contains(c)) el.classList.remove(c); }
+    if (quer && !el.classList.contains(quer)) el.classList.add(quer);
+    if (n) { if (el.dataset.vgfTip !== txt) el.dataset.vgfTip = txt; } else if ('vgfTip' in el.dataset) delete el.dataset.vgfTip;
+  };
 
   /* ---------- grifos no texto (mark[data-refs] do próprio master) ----------
      Cada master pinta os grifos do texto com o nível pela quantidade de provas (exam1–5, f1–5, fq1–5).
@@ -404,18 +411,25 @@ html .vgf-g5 .cnt{color:#fff!important;opacity:.85!important;background:none!imp
       /* divisão e recolhidas */
       // Farmacologia mantém o mesmo botão durante a atualização para não interromper o toque.
       const headers = new Map();
-      nav.querySelectorAll(':scope > .vgf-h').forEach(h => {
-        if (K === 'farmaco') headers.set(h.dataset.g, h); else h.remove();
-      });
+      // os cabeçalhos são reaproveitados (nada de tirar e pôr de novo: a barra é vigiada por MutationObserver)
+      nav.querySelectorAll(':scope > .vgf-h').forEach(h => headers.set(h.dataset.g, h));
+      /* ordem e recolhimento: calcula tudo e só escreve no DOM o que mudou (idempotente) */
+      const quer = new Map(), querX = new Map();
+      const ord = (c, v) => quer.set(c, v), xis = (c, v) => querX.set(c, !!v);
+      const grava = () => {
+        quer.forEach((v, c) => { const t = v === '' ? '' : String(v); if (c.style.order !== t) c.style.order = t; });
+        querX.forEach((v, c) => { if (c.classList.contains('vgf-x') !== v) c.classList.toggle('vgf-x', v); });
+      };
+      const tog = (el, c, v) => { if (el.classList.contains(c) !== v) el.classList.toggle(c, v); };
       const marcou = info.some(a => cfg.prova[a.key]);
       const prof = cfg.modo === 'prof' && PROF[K];
       const liga = marcou || prof || cfg.recolher || !!RX_MASTER[K];
-      html.classList.toggle('vgf-on', liga); nav.classList.toggle('vgf-nav', liga);
-      html.classList.add('vgf-semdiv'); // a divisão automática do master (blocos parcial/somativa) não aparece: quem divide é a pessoa
+      tog(html, 'vgf-on', liga); tog(nav, 'vgf-nav', liga);
+      tog(html, 'vgf-semdiv', true); // a divisão automática do master (blocos parcial/somativa) não aparece: quem divide é a pessoa
       // os cabeçalhos reaproveitados (.vgf-h) não entram na lista: a ordem deles é dada abaixo, junto do grupo
       const flat = []; [...nav.children].forEach(c => { if (c.classList.contains('vgf-h')) return; if (c.classList.contains('sb-bloco-c')) flat.push(...c.children); else flat.push(c); });
-      flat.forEach(c => { c.style.order = ''; c.classList.remove('vgf-x'); });
-      if (!liga) { headers.forEach(h => h.remove()); return; }
+      flat.forEach(c => { ord(c, ''); xis(c, false); });
+      if (!liga) { grava(); headers.forEach(h => h.remove()); return; }
       const ehAula = new Map(); aulas.forEach((a, idx) => { ehAula.set(a.el, { a, idx }); [...(a.pre || []), ...(a.extra || [])].forEach(x => ehAula.set(x, { a, idx, extra: true })); });
       const primeira = flat.findIndex(c => ehAula.has(c));
       const antes = flat.slice(0, primeira).filter(c => !ehAula.has(c));
@@ -432,7 +446,7 @@ html .vgf-g5 .cnt{color:#fff!important;opacity:.85!important;background:none!imp
         const r = aulas.filter(a => !cfg.prova[a.key] && !feita(a)); if (r.length) grupos.push({ id: 'pv-resto', t: 'Sem marcação', n: qt(r.length), a: r });
       } else grupos.push({ id: 'todas', t: null, a: aulas.filter(a => !feita(a)) });
       if (cfg.recolher) { const f = aulas.filter(feita); if (f.length) grupos.push({ id: 'feitas', t: '✅ Já estudadas', n: f.length + ' aula' + (f.length > 1 ? 's' : ''), a: f }); }
-      let o = 0; antes.forEach(c => { c.style.order = ++o; });
+      let o = 0; antes.forEach(c => { ord(c, ++o); });
       grupos.forEach(g => {
         const temCur = g.a.some(a => a.cur);
         let ab = g.t == null ? true : (cfg.open[g.id] != null ? cfg.open[g.id] : (g.id === 'prof-sim' || (g.id !== 'feitas' && g.id !== 'prof-nao' && temCur)));
@@ -442,20 +456,20 @@ html .vgf-g5 .cnt{color:#fff!important;opacity:.85!important;background:none!imp
           headers.delete(g.id);
           const h = anterior || D.createElement('button');
           if (!anterior) { h.type = 'button'; h.className = 'vgf-h'; h.dataset.g = g.id; }
-          h.setAttribute('aria-expanded', ab); const rotulo = '<span class="c">▶</span><span>' + esc(g.t) + '</span><span class="n">' + esc(g.n || '') + '</span>';
+          if (h.getAttribute('aria-expanded') !== String(ab)) h.setAttribute('aria-expanded', ab); const rotulo = '<span class="c">▶</span><span>' + esc(g.t) + '</span><span class="n">' + esc(g.n || '') + '</span>';
           if (h.dataset.rotulo !== rotulo) { h.innerHTML = rotulo; h.dataset.rotulo = rotulo; }
-          h.style.order = ++o; if (!anterior) nav.appendChild(h);
+          ord(h, ++o); if (!anterior) nav.appendChild(h);
         }
-        g.a.forEach(a => { [...(a.pre || []), a.el, ...(a.extra || [])].forEach(x => { x.style.order = ++o; x.classList.toggle('vgf-x', !ab); }); });
+        g.a.forEach(a => { [...(a.pre || []), a.el, ...(a.extra || [])].forEach(x => { ord(x, ++o); xis(x, !ab); }); });
       });
       /* provas e revisão: a lista longa do fim vira subgrupos recolhíveis (só nos masters de caderno) */
       const cab = (id, t, n, ab) => {
         const anterior = headers.get(id); headers.delete(id);
         const h = anterior || D.createElement('button');
         if (!anterior) { h.type = 'button'; h.className = 'vgf-h vgf-rx'; h.dataset.g = id; }
-        h.setAttribute('aria-expanded', ab); const rotulo = '<span class="c">▶</span><span>' + esc(t) + '</span><span class="n">' + esc(n) + '</span>';
+        if (h.getAttribute('aria-expanded') !== String(ab)) h.setAttribute('aria-expanded', ab); const rotulo = '<span class="c">▶</span><span>' + esc(t) + '</span><span class="n">' + esc(n) + '</span>';
         if (h.dataset.rotulo !== rotulo) { h.innerHTML = rotulo; h.dataset.rotulo = rotulo; }
-        h.style.order = ++o; if (!anterior) nav.appendChild(h);
+        ord(h, ++o); if (!anterior) nav.appendChild(h);
       };
       if (RX_MASTER[K]) {
         const itens = depois.filter(c => c.matches('.grp.single, button.nv'));
@@ -465,22 +479,23 @@ html .vgf-g5 .cnt{color:#fff!important;opacity:.85!important;background:none!imp
         const usa = gs.filter(g => g.a.length >= 2);
         gs.filter(g => g.a.length < 2).forEach(g => fora.push(...g.a));
         const ini = itens.length ? depois.indexOf(itens[0]) : depois.length;
-        depois.slice(0, ini).forEach(c => { c.style.order = ++o; });
+        depois.slice(0, ini).forEach(c => { ord(c, ++o); });
         const ativo = (itens.find(c => c.classList.contains('on')) || {}).textContent || '';
         usa.forEach(g => {
           const temCur = g.a.some(c => c.classList.contains('on'));
           let ab = cfg.open[g.id] != null ? cfg.open[g.id] : temCur;
           if (temCur && cfg.openRx !== ativo) ab = true;
           cab(g.id, g.t, g.a.length + ' itens', ab);
-          g.a.forEach(c => { c.style.order = ++o; c.classList.toggle('vgf-x', !ab); });
+          g.a.forEach(c => { ord(c, ++o); xis(c, !ab); });
         });
         cfg.openRx = ativo;
         depois.slice(ini).filter(c => !itens.includes(c) || fora.includes(c)).forEach(c => {
-          c.style.order = ++o;
+          ord(c, ++o);
           // rótulos do próprio master no meio da lista (ex.: "Revisão final" no Português) ficariam soltos entre os subgrupos
-          if (!itens.includes(c) && c.matches('.grp:not(.single), .sb-sec') && !c.querySelector('a,button')) c.classList.add('vgf-x');
+          if (!itens.includes(c) && c.matches('.grp:not(.single), .sb-sec') && !c.querySelector('a,button')) xis(c, true);
         });
-      } else depois.forEach(c => { c.style.order = ++o; });
+      } else depois.forEach(c => { ord(c, ++o); });
+      grava();
       headers.forEach(h => h.remove());
       cfg.openAula = curKey(aulas);
     } finally {

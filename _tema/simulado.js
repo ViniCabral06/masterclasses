@@ -42,7 +42,7 @@
     '.vgsim .vgs-card .vgs-acts{margin-top:auto;padding-top:8px}' +
     '.vgsim .vgs-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}' +
     '.vgsim .vgs-b{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;margin:0;width:auto;border-radius:999px;border:1px solid var(--s-ln);background:var(--s-bg);color:inherit;font:600 14px/1.1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:none}' +
-    '.vgsim .vgs-b.pri{background:color-mix(in srgb,var(--s-acc) 80%,#000);border-color:transparent;color:#fff}' +
+    '.vgsim .vgs-b.pri{background:var(--vg-acc,var(--s-acc));border-color:transparent;color:var(--vg-on-acc,#fff)}' +
     '.vgsim .vgs-b.sm{min-height:34px;padding:0 13px;font-size:13px}' +
     '.vgsim .vgs-b[disabled]{opacity:.45;cursor:default}' +
     '.vgsim .vgs-b:active{transform:scale(.97)}' +
