@@ -53,7 +53,7 @@ if (store.get('vidro-calmo', fraco)) html.classList.add('vidro-calmo');
 if (fraco) html.classList.add('vidro-leve');
 // PC que já se mostrou lento (medido em medirPC, abaixo) abre direto no modo leve,
 // a menos que a pessoa tenha ligado os efeitos de propósito
-const lento = store.get('vidro-lento', false);
+const lento = (v => typeof v === 'number' && Date.now() - v < 3 * 864e5)(store.get('vidro-lento', 0)); /* a medição lenta vale 3 dias; a marca antiga (true) não vale mais */
 if (lento) { html.classList.add('vidro-leve', 'vidro-semgpu'); if (store.get('vidro-calmo', null) === null) html.classList.add('vidro-calmo'); }
 setFxLabel(); document.body.append(fx);
 
@@ -311,7 +311,7 @@ function themeBtn() {
   return all[0] || null;
 }
 
-/* ---------- tema escolhido: claro é o padrão (tema-inicial.js); a troca feita pela pessoa fica salva em vidro-tema ---------- */
+/* ---------- tema: segue o aparelho (tema-inicial.js) até a pessoa trocar; a troca feita por ela fica salva em vidro-tema ---------- */
 let alinhandoTema = false;
 document.addEventListener('click', e => {
   if (alinhandoTema || !e.target.closest || !e.target.closest(THEME_SEL)) return;
@@ -327,15 +327,20 @@ function alinharTema() {
   if (K === 'th4') return; /* TH IV fica fora da reforma */
   const quer = window.VGTemaInicial;
   if (!quer || html.dataset.theme === quer) return;
-  const b = document.querySelector(THEME_SEL);
+  const b = themeBtn() || document.querySelector(THEME_SEL); /* o visível primeiro: o do celular fica escondido e não reage ao clique */
+  /* o clique no botão do master grava a chave antiga dele (patho-theme, dic4.theme), que contaria como escolha da pessoa: guarda e devolve */
+  const leg = (window.VGTemaLegado || []).map(k => { try { return [k, localStorage.getItem(k)]; } catch (_) { return [k, undefined]; } });
   alinhandoTema = true;
   const vt = document.startViewTransition; // sem a animação de círculo: é só o ajuste ao abrir
   try { document.startViewTransition = undefined; if (b) b.click(); } catch (_) { }
   document.startViewTransition = vt;
   alinhandoTema = false;
+  leg.forEach(([k, v]) => { try { if (v === undefined) return; if (v === null) localStorage.removeItem(k); else if (localStorage.getItem(k) !== v) localStorage.setItem(k, v); } catch (_) { } });
   if (html.dataset.theme !== quer) html.dataset.theme = quer;
 }
 if (document.readyState === 'complete') setTimeout(alinharTema, 0); else addEventListener('load', () => setTimeout(alinharTema, 0), { once: true });
+/* quem nunca escolheu acompanha o tema do aparelho também ao vivo (evento do tema-inicial.js) */
+addEventListener('vg-tema-sistema', () => { if (document.readyState === 'complete') alinharTema(); });
 let lampMine = false;
 async function lampInit() {
   const wrap = document.createElement('div'); wrap.id = 'vidro-lamp'; wrap.setAttribute('aria-hidden', 'true'); wrap.innerHTML = '<canvas></canvas>';
@@ -389,7 +394,7 @@ async function lampInit() {
   addEventListener('pointerup', endDrag, true); addEventListener('pointercancel', endDrag, true);
   // clique no botão (ou toque/teclado): a lâmpada desce e a cordinha é puxada sozinha
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest(THEME_SEL); if (!b || lampMine || html.classList.contains('vga-on')) return; // modo foco (abas.js): sem lâmpada, troca na hora
+    const b = e.target.closest && e.target.closest(THEME_SEL); if (!b || lampMine || alinhandoTema || html.classList.contains('vga-on')) return; /* troca automática (tema do aparelho) passa direto */ // modo foco (abas.js): sem lâmpada, troca na hora
     e.preventDefault(); e.stopImmediatePropagation(); btn = b;
     if (reduce) { flip(); return; }
     const was = shown; show(); setTimeout(() => ud.autoPull(), was ? 0 : 520); hideSoon(1500);
@@ -477,10 +482,10 @@ function clickSound() {
    placa de vídeo), desliga 3D, auroras e desfoque e lembra disso nas próximas visitas.
    PC que aguenta não muda nada. */
 function medirPC() {
-  if (html.classList.contains('vidro-calmo') || document.hidden) return;
+  if (html.classList.contains('vidro-calmo') || document.hidden || !document.hasFocus()) return; /* janela sem foco ou atrás de outra: o navegador freia os quadros */
   const f = []; let last = performance.now(), n = 0;
   (function s(t) {
-    if (document.hidden) return;                       // aba em segundo plano não conta
+    if (document.hidden || !document.hasFocus()) return; // aba em segundo plano ou janela sem foco não conta
     f.push(t - last); last = t;
     if (++n < 150) return requestAnimationFrame(s);
     f.sort((a, b) => a - b);
@@ -489,7 +494,7 @@ function medirPC() {
   })(last);
 }
 function modoLeve() {
-  store.set('vidro-lento', true);
+  store.set('vidro-lento', Date.now());
   html.classList.add('vidro-leve', 'vidro-semgpu', 'vidro-calmo');
   if (stage) stage.running = false;
   setFxLabel();

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Masterclasses de Medicina</title>
 <meta name="description" content="As aulas de Medicina viraram masterclasses interativas: escolha o período e a matéria.">
-<script src="_tema/tema-inicial.js?v=b50d5c9f"></script>
+<script src="_tema/tema-inicial.js?v=d6aa2bf2"></script>
 <link rel="stylesheet" href="_tema/fontes/fontes.css">
 <link rel="stylesheet" href="_tema/base.css?v=13404925">
 <script src="_tema/icones.js?v=8ae17507"></script>
 <style>
 /* Hub: página de produto, clara por padrão (base.css dá cores, fonte e botões).
-   Escuro só para quem escolheu (vidro-tema). Cor de cada matéria só em detalhe. */
+   Claro ou escuro segue o aparelho até a pessoa escolher (vidro-tema). Cor de cada matéria só em detalhe. */
 :root{
   --gutter:clamp(20px,4.5vw,64px);
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -500,11 +500,17 @@ document.querySelectorAll('[data-ic]').forEach(e => e.outerHTML = IC(e.dataset.i
 document.querySelector('#tema-btn .sol').outerHTML = IC('sol', 'sol');
 document.querySelector('#tema-btn .lua').outerHTML = IC('lua', 'lua');
 
-/* tema: claro por padrão; a escolha fica em vidro-tema, a mesma dos masters */
+/* tema: segue o aparelho até a pessoa escolher; a escolha fica em vidro-tema, a mesma dos masters */
 document.getElementById('tema-btn').addEventListener('click', () => {
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = t;
   try { localStorage.setItem('vidro-tema', t); } catch (_) {}
+  window.HUB && HUB.luz && HUB.luz();
+});
+/* quem nunca escolheu acompanha o tema do aparelho ao vivo (evento do tema-inicial.js) */
+addEventListener('vg-tema-sistema', e => {
+  if (document.documentElement.dataset.theme === e.detail) return;
+  document.documentElement.dataset.theme = e.detail;
   window.HUB && HUB.luz && HUB.luz();
 });
 
@@ -700,7 +706,7 @@ try {
 
 /* aparelho fraco, PC que já se mostrou lento ou efeitos desligados na Personalização: sem 3D */
 window.FRACO = matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency||8) <= 4 || (navigator.deviceMemory||8) <= 4;
-window.LENTO = (()=>{ try { return localStorage.getItem('vidro-lento')==='true' || localStorage.getItem('vidro-calmo')==='true' || /[?&]leve\b/.test(location.search); } catch (_) { return false; } })();
+window.LENTO = (()=>{ try { return Date.now() - Number(localStorage.getItem('vidro-lento')) < 3 * 864e5 || localStorage.getItem('vidro-calmo')==='true' || /[?&]leve\b/.test(location.search); } catch (_) { return false; } })();
 if (window.LENTO) document.documentElement.classList.add('modo-leve');
 if (!window.FRACO && !window.LENTO && navigator.userAgentData && navigator.userAgentData.brands.some(b=>/Chrom/.test(b.brand))) document.documentElement.classList.add('refract');
 
@@ -783,15 +789,15 @@ corNumeros();
 const luzAntiga = window.HUB.luz; window.HUB.luz = () => { luzAntiga(); corNumeros(); };
 /* modo leve automático: mede os quadros; se não passa de ~30 fps, desliga o 3D e lembra disso */
 setTimeout(function medir(){
-  if (document.hidden) return setTimeout(medir, 2000);
+  if (document.hidden || !document.hasFocus()) return setTimeout(medir, 2000);
   const f = []; let last = performance.now(), n = 0;
   (function s(t){
-    if (document.hidden) return;
+    if (document.hidden || !document.hasFocus()) return;
     f.push(t - last); last = t;
     if (++n < 150) return requestAnimationFrame(s);
     f.sort((a,b)=>a-b);
     if (f[f.length>>1] > 34) {
-      try { localStorage.setItem('vidro-lento','true'); } catch (_) {}
+      try { localStorage.setItem('vidro-lento', String(Date.now())); } catch (_) {} /* vale 3 dias; depois mede de novo */
       W.running = false; document.getElementById('gl').style.display = 'none';
       const h = document.documentElement; h.classList.remove('refract'); h.classList.add('modo-leve');
     }
