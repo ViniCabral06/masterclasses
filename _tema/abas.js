@@ -189,8 +189,8 @@ mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;
 .vga-seg button:hover{color:var(--vga-ink,inherit)}
 .vga-seg button:active{transform:scale(.96)}
 .vga-seg button:focus-visible{outline:2px solid var(--vg-acc,#5aa9ff);outline-offset:2px}
-.vga-seg .nx{color:var(--vga-on,var(--vb-brand,var(--vg-acc,inherit)));font-weight:600}
-.vga-seg .nx:hover{color:var(--vga-on,var(--vb-brand,var(--vg-acc,inherit)))}
+.vga-seg .nx{color:var(--vga-on,color-mix(in srgb,var(--vb-brand) 72%,var(--vb-ink)));font-weight:600}
+.vga-seg .nx:hover{color:var(--vga-on,color-mix(in srgb,var(--vb-brand) 72%,var(--vb-ink)))}
 .vga-seg .nx .fl{fill-opacity:.22}
 .vga-seg .dn.on{color:#30b350;font-weight:600}
 .vga-seg .dn.on .fl{fill-opacity:.2}
