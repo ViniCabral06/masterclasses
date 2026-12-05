@@ -24,6 +24,20 @@
     bonusFac: 1.3         // bônus Fácil em revisão
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  /* ícones de traço (no lugar dos emojis), mesmo desenho dos ícones do Modo Foco */
+  var IC = {
+    embaralha: '<path d="M3 7h3.5c2.2 0 3.6 1.1 4.8 3l1.4 2.2c1.2 1.9 2.6 3 4.8 3H21"/><path d="M3 17h3.5c1.6 0 2.8-.6 3.8-1.7"/><path d="M13.7 8.7c1-1.1 2.2-1.7 3.8-1.7H21"/><path d="m18 4 3 3-3 3"/><path d="m18 14 3 3-3 3"/>',
+    desfaz: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    frasco: '<path d="M9 3h6"/><path d="M10 3v6.2L4.8 18.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9.2V3"/><path d="M7.5 15h9"/>',
+    lixo: '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
+    baixa: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+    sobe: '<path d="M12 20V9"/><path d="m7 14 5-5 5 5"/><path d="M5 4h14"/>',
+    abre: '<rect x="4.5" y="11" width="15" height="9.5" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.5"/>',
+    livro: '<path d="M12 6.5C10.3 5.2 8 4.5 4 4.5v14c4 0 6.3.7 8 2 1.7-1.3 4-2 8-2v-14c-4 0-6.3.7-8 2z"/><path d="M12 6.5v14"/>'
+  };
+  var ico = function (n) { return '<svg class="vgfc-i" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; };
+  /* tira o emoji do começo do nome da aula ("🔬 Aula 1 · …" → "Aula 1 · …") */
+  var semEmoji = function (t) { return String(t || '').replace(/^(?:[←-⯿☀-➿️‍]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF]|\s)+/, '').trim(); };
   var hash = function (s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   var NOMES_MAT = {
     farmaco: 'Farmacologia',
@@ -495,7 +509,7 @@
   var CSS = '' +
     '.vgfc{--fc-acc:var(--vg-acc,var(--accent,#5fc4ae));--fc-ln:color-mix(in srgb,currentColor 14%,transparent);--fc-bg:color-mix(in srgb,currentColor 5%,transparent);max-width:760px;margin:0 auto;padding:8px 0 40px;font-size:16px;line-height:1.5}' +
     '.vgfc *{box-sizing:border-box}' +
-    '.vgfc-top h2{font-family:var(--serif,var(--vg-display,"Instrument Serif"),Georgia,serif);font-weight:400;font-size:clamp(30px,5vw,40px);line-height:1.1;margin:0 0 18px}' +
+    '.vgfc-top h2{font-family:var(--vg-display,"Instrument Serif",Georgia,serif);font-weight:400;font-size:clamp(30px,5vw,40px);line-height:1.1;margin:0 0 18px}' +
     '.vgfc-top p{margin:0 0 14px;opacity:.78}' +
     '.vgfc-modo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:0 0 14px;border-radius:14px;border:1px solid var(--fc-ln);background:var(--fc-bg);font-size:13.5px}' +
     '.vgfc-modo b{font-weight:600}' +
@@ -505,7 +519,7 @@
     ':root[data-theme="dark"] .vgfc-mbtn.pri{color:var(--vg-on-acc,#101211)}' +
     '.vgfc-mbtn.ok{background:rgba(48,164,108,.18);border-color:rgba(48,164,108,.5);color:#30a46c}' +
     '.vgfc-vazio{border:1px solid var(--fc-ln);border-radius:20px;padding:24px 22px;background:var(--fc-surf,var(--surface,var(--fc-bg)));display:flex;flex-direction:column;gap:14px}' +
-    '.vgfc-vazio h3{font-family:var(--serif,var(--vg-display,"Instrument Serif"),Georgia,serif);font-weight:400;font-size:28px;line-height:1.15;margin:0}' +
+    '.vgfc-vazio h3{font-family:var(--vg-display,"Instrument Serif",Georgia,serif);font-weight:400;font-size:28px;line-height:1.15;margin:0}' +
     '.vgfc-vazio p{margin:0;opacity:.82;font-size:15px}' +
     '.vgfc-vazio-cta{display:flex;gap:10px;flex-wrap:wrap}' +
     '.vgfc-pick-h{font-size:13px;font-weight:600;opacity:.75;margin:6px 0 0}' +
@@ -553,7 +567,7 @@
     '.vgfc-caiu.fq4{background:rgba(248,81,73,.24);box-shadow:inset 0 0 0 1px rgba(248,81,73,.6)}' +
     '.vgfc-caiu.fq5{background:#0b0b0b;color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(255,214,107,.75)}' +
     '.vgfc-badge-cl{border-radius:999px;padding:2px 8px;font-size:11.5px;background:color-mix(in srgb,var(--fc-acc) 16%,transparent);font-weight:600}' +
-    '.vgfc-q{font-family:var(--serif,var(--vg-display,"Instrument Serif"),Georgia,serif);font-size:clamp(22px,3.4vw,29px);line-height:1.26;margin:auto 0}' +
+    '.vgfc-q{font-family:var(--vg-display,"Instrument Serif",Georgia,serif);font-size:clamp(22px,3.4vw,29px);line-height:1.26;margin:auto 0}' +
     '.vgfc-a{font-size:17px;line-height:1.55;margin:auto 0}' +
     '.vgfc-a b,.vgfc-q b{color:var(--fc-acc)}' +
     '.vgfc-cloze{display:inline-block;padding:0 10px;margin:0 2px;border-radius:8px;border:1.5px dashed var(--fc-acc);background:color-mix(in srgb,var(--fc-acc) 12%,transparent);font-family:var(--sans,var(--vg-text,system-ui));font-size:.78em;font-weight:700;vertical-align:baseline}' +
@@ -578,7 +592,7 @@
     '.vgfc-shuf{background:var(--fc-surf,var(--surface,var(--fc-bg)));font-size:14px;font-weight:600}' +
     '.vgfc-shuf:hover{border-color:var(--fc-acc)}' +
     '.vgfc-fim{text-align:center;border:1px solid var(--fc-ln);border-radius:20px;padding:30px 22px;background:var(--fc-surf,var(--surface,var(--fc-bg)))}' +
-    '.vgfc-fim h3{font-family:var(--serif,var(--vg-display,"Instrument Serif"),Georgia,serif);font-weight:400;font-size:34px;margin:0 0 6px}' +
+    '.vgfc-fim h3{font-family:var(--vg-display,"Instrument Serif",Georgia,serif);font-weight:400;font-size:34px;margin:0 0 6px}' +
     '.vgfc-fim .vgfc-acts{justify-content:center}' +
     '.vgfc-ajustes{margin:22px 0 0}' +
     '.vgfc-ajustes>summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:8px 0;opacity:.85;user-select:none}' +
@@ -609,6 +623,9 @@
     '.vgfc-ov-r{margin-left:auto;display:flex;align-items:center;gap:7px}' +
     '.vgfc-ov-val{appearance:none;border:1px solid var(--fc-ln);background:var(--fc-bg);color:inherit;border-radius:999px;padding:6px 11px;font:600 12.5px/1.1 inherit;cursor:pointer;touch-action:manipulation}' +
     '.vgfc-ov-val:hover{background:var(--fc-bg2)}' +
+    '.vgfc-i{width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
+    '.vgfc-ov-val,.vgfc-shuf,.vgfc-cdel{display:inline-flex;align-items:center;gap:6px}' +
+    '.vgfc-ov-t{font-family:var(--vg-display,"Instrument Serif",Georgia,serif);font-weight:400;font-size:17px}' +
     '.vgfc-ov-undo[hidden]{display:none}' +
     '.vgfc-ov-body{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:20px clamp(14px,4vw,28px) calc(40px + env(safe-area-inset-bottom,0px))}' +
     '.vgfc-ov .vgfc{max-width:780px;padding-top:4px}' +
@@ -657,7 +674,7 @@
     '.vgfc-qmod-bg{position:fixed;inset:0;z-index:2147482800;background:rgba(4,6,10,.6);display:flex;align-items:center;justify-content:center;padding:16px}' +
     '.vgfc-qmod{--fc-acc:var(--vg-acc,var(--accent,#5fc4ae));--fc-ln:color-mix(in srgb,currentColor 16%,transparent);--fc-bg:color-mix(in srgb,currentColor 6%,transparent);width:min(520px,100%);max-height:90dvh;overflow:auto;border-radius:20px;border:1px solid var(--fc-ln);background:var(--vg-ground,#121413);color:var(--vg-ink,#eef2f5);padding:18px 20px;font-family:var(--vg-text,"Instrument Sans",system-ui,sans-serif);box-shadow:0 24px 64px rgba(0,0,0,.45)}' +
     ':root[data-theme="light"] .vgfc-qmod{background:#ffffff;color:#191b1c}' +
-    '.vgfc-qmod h3{margin:0 0 10px;font-family:var(--serif,var(--vg-display,"Instrument Serif"),Georgia,serif);font-weight:400;font-size:26px;line-height:1.15}' +
+    '.vgfc-qmod h3{margin:0 0 10px;font-family:var(--vg-display,"Instrument Serif",Georgia,serif);font-weight:400;font-size:26px;line-height:1.15}' +
     '.vgfc-qmod-tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}' +
     '.vgfc-qmod label{display:block;font-size:12.5px;font-weight:600;opacity:.75;margin:8px 0 4px}' +
     '.vgfc-qmod textarea{width:100%;min-height:76px;padding:10px 12px;border-radius:12px;border:1px solid var(--fc-ln);background:var(--fc-bg);color:inherit;font:inherit;font-size:14.5px;resize:vertical;box-sizing:border-box}' +
@@ -680,7 +697,7 @@
     '.vgfc-aula-bar button.pri{background:var(--vg-acc,var(--accent,#5fc4ae));border-color:transparent;color:var(--vg-on-acc,#fff)}' +
     ':root[data-theme="dark"] .vgfc-aula-bar button.pri{color:var(--vg-on-acc,#101211)}' +
     '.vgfc-aula-bar button.ok{background:rgba(48,164,108,.18);border-color:rgba(48,164,108,.5);color:#30a46c}' +
-    '@media (max-width:600px){.vgfc-chips,.vgfc-opts{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vgfc-ov .vgfc-chips,.vgfc-ov .vgfc-opts{margin-left:-14px;margin-right:-14px;padding:0 14px 4px}.vgfc-aj-in .vgfc-chips,.vgfc-aj-in .vgfc-opts{margin-left:0;margin-right:0;padding:0 0 4px}.vgfc-chips::-webkit-scrollbar,.vgfc-opts::-webkit-scrollbar{display:none}.vgfc-chip{flex:0 0 auto;white-space:nowrap}.vgfc-top p{font-size:15px}.vgfc-face{padding:20px 18px 18px;min-height:260px;border-radius:16px}.vgfc-card{min-height:260px}.vgfc-a{font-size:16px}.vgfc-btn{flex:1 1 42%;min-height:48px}.vgfc-acts-f .vgfc-btn.sm{padding:0 12px;font-size:13.5px}.vgfc-aj-in{padding:14px}.vgfc-ov-t{max-width:44vw}.vgfc-ov-body{padding:14px 14px calc(32px + env(safe-area-inset-bottom,0px))}.vgfc-aula-bar{padding:12px 13px}}' +
+    '@media (max-width:600px){.vgfc-chips,.vgfc-opts{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vgfc-ov .vgfc-chips,.vgfc-ov .vgfc-opts{margin-left:-14px;margin-right:-14px;padding:0 14px 4px}.vgfc-aj-in .vgfc-chips,.vgfc-aj-in .vgfc-opts{margin-left:0;margin-right:0;padding:0 0 4px}.vgfc-chips::-webkit-scrollbar,.vgfc-opts::-webkit-scrollbar{display:none}.vgfc-chip{flex:0 0 auto;white-space:nowrap}.vgfc-top p{font-size:15px}.vgfc-face{padding:20px 18px 18px;min-height:260px;border-radius:16px}.vgfc-card{min-height:260px}.vgfc-a{font-size:16px}.vgfc-btn{flex:1 1 42%;min-height:48px}.vgfc-acts-f .vgfc-btn.sm{padding:0 12px;font-size:13.5px}.vgfc-aj-in{padding:14px}.vgfc-ov-top{flex-wrap:nowrap}.vgfc-ov-t{flex:1 1 0;min-width:0;max-width:none;font-size:15px}.vgfc-ov-r .vgfc-lb{display:none}.vgfc-ov-r .vgfc-ov-val{padding:8px 10px}.vgfc-ov-body{padding:14px 14px calc(32px + env(safe-area-inset-bottom,0px))}.vgfc-aula-bar{padding:12px 13px}}' +
     '@media (prefers-reduced-motion:reduce){.vgfc-card,.vgfc-ov{transition:none;transform:none}}';
 
   function estilo() {
@@ -704,7 +721,7 @@
       if (S.custom && S.custom.length) {
         customBaralho = {
           id: '_custom',
-          t: '✍️ Meus flashcards',
+          t: 'Meus flashcards',
           aulas: [],
           cards: S.custom.map(function (c) { return { id: c.id, f: c.f, v: c.v, c: '', cloze: !!c.cloze }; })
         };
@@ -924,13 +941,13 @@
       }
       if (S.tudo) {
         return '<div class="vgfc-modo">' +
-          '<div>🔓 <b>Todas as aulas liberadas</b> (' + dados.baralhos.length + ' baralhos · ' + todos.length + ' cartas)</div>' +
+          '<div><b>Todas as aulas liberadas</b> (' + dados.baralhos.length + ' baralhos · ' + todos.length + ' cartas)</div>' +
           '<div class="vgfc-modo-acts"><button type="button" class="vgfc-mbtn" data-acao="modo-prog">Usar lista por aula</button></div></div>';
       }
       var vis = baralhosVisiveis();
       return '<div class="vgfc-modo">' +
-        '<div>📚 <b>Sua lista da disciplina:</b> ' + vis.length + ' de ' + dados.baralhos.length + ' aulas adicionadas</div>' +
-        '<div class="vgfc-modo-acts"><button type="button" class="vgfc-mbtn pri" data-acao="liberar-tudo">🔓 Liberar tudo (' + todos.length + ')</button></div></div>';
+        '<div><b>Sua lista da disciplina:</b> ' + vis.length + ' de ' + dados.baralhos.length + ' aulas adicionadas</div>' +
+        '<div class="vgfc-modo-acts"><button type="button" class="vgfc-mbtn pri" data-acao="liberar-tudo">' + ico('abre') + ' Liberar tudo (' + todos.length + ')</button></div></div>';
     }
 
     function chips() {
@@ -938,7 +955,7 @@
       var vis = baralhosVisiveis();
       var libCartas = cartasLiberadas();
       var rootId = S.tudo ? 'todos' : 'lista';
-      var rootLbl = S.tudo ? 'Todos' : '📚 Minha lista';
+      var rootLbl = S.tudo ? 'Todos' : 'Minha lista';
       var h = '<button type="button" class="vgfc-chip" data-b="' + rootId + '" aria-pressed="' + (S.b === rootId || (rootId === 'lista' && S.b === 'todos')) + '">' + rootLbl + ' <small>' + libCartas.length + '</small></button>';
       vis.forEach(function (b) {
         h += '<button type="button" class="vgfc-chip" data-b="' + esc(b.id) + '" aria-pressed="' + (S.b === b.id) + '">' + esc(b.t) + ' <small>' + b.cards.length + '</small></button>';
@@ -952,7 +969,7 @@
       if (!faltam.length) return '';
       var remover = (S.b !== 'lista' && S.b !== 'todos' && estaNaLista(S, S.b))
         ? '<button type="button" class="vgfc-mbtn" style="margin-left:8px" data-acao="toggle-aula" data-aid="' + esc(S.b) + '">Remover esta aula da lista</button>' : '';
-      return '<details class="vgfc-addbox"><summary>🔒 Adicionar outras aulas à sua lista (' + faltam.length + ' disponíveis)</summary>' +
+      return '<details class="vgfc-addbox"><summary>Adicionar outras aulas à sua lista (' + faltam.length + ' disponíveis)</summary>' +
         '<div class="vgfc-pick">' + faltam.map(function (b) {
           return '<button type="button" class="vgfc-lock" data-acao="add-aula" data-aid="' + esc(b.id) + '">+ ' + esc(b.t) + ' <small>(' + b.cards.length + ')</small></button>';
         }).join('') + '</div>' + remover + '</details>';
@@ -963,7 +980,7 @@
         '<h3>Monte seus flashcards aula por aula</h3>' +
         '<p>Para você não revisar assuntos que ainda não viu, a lista da disciplina começa vazia. Conforme terminar cada aula, clique em <b>+ Adicionar à lista da disciplina</b> — ou libere tudo agora se já quiser revisar o conteúdo completo.</p>' +
         '<div class="vgfc-vazio-cta">' +
-          '<button type="button" class="vgfc-btn ok sm" data-acao="liberar-tudo">🔓 Liberar todos os flashcards agora (' + todos.length + ' cartas)</button>' +
+          '<button type="button" class="vgfc-btn ok sm" data-acao="liberar-tudo">' + ico('abre') + ' Liberar todos os flashcards agora (' + todos.length + ' cartas)</button>' +
         '</div>' +
         '<div class="vgfc-pick-h">Ou marque abaixo as aulas que você já estudou:</div>' +
         '<div class="vgfc-pick">' + dados.baralhos.map(function (b) {
@@ -971,15 +988,15 @@
         }).join('') + '</div></div>';
     }
 
-    var titMateria = nomeMateria(chave, dados.titulo) + ' - Flashcards';
+    var titMateria = nomeMateria(chave, dados.titulo) + ' · Flashcards';
     var viraTm = 0;
 
     function optsHtml() {
       var c = conta(doBaralho());
       var o = function (v, t) { return '<button type="button" class="vgfc-chip" data-so="' + v + '" aria-pressed="' + (S.so === v) + '">' + t + '</button>'; };
-      return o('hoje', '📅 Para hoje <small>' + c.hj + '</small>') +
+      return o('hoje', 'Para hoje <small>' + c.hj + '</small>') +
         o('', 'Todas') +
-        (c.pv ? o('provas', '🔥 Já caiu em prova <small>' + c.pv + '</small>') : '') +
+        (c.pv ? o('provas', 'Já caiu em prova <small>' + c.pv + '</small>') : '') +
         o('errei', 'Só as que errei <small>' + c.n + '</small>') +
         o('novas', 'Não vistas <small>' + c.nov + '</small>');
     }
@@ -990,7 +1007,7 @@
         if (S.so === 'hoje' || !fila.length) {
           var h = resumoHoje(doBaralho());
           var msg = S.so === 'hoje'
-            ? (h.novBloq ? 'Você concluiu sua meta diária! Ainda há <b>' + h.novBloq + '</b> cartas novas guardadas para os próximos dias.' : 'Você zerou todas as cartas agendadas para hoje neste baralho! 🎉')
+            ? (h.novBloq ? 'Você concluiu sua meta diária! Ainda há <b>' + h.novBloq + '</b> cartas novas guardadas para os próximos dias.' : 'Você zerou todas as cartas agendadas para hoje neste baralho.')
             : S.so === 'errei' ? 'Você não tem cartas erradas neste baralho.'
             : S.so === 'provas' ? 'Nenhuma carta marcada com prova neste baralho.'
             : 'Você já viu todas as cartas deste baralho.';
@@ -1016,41 +1033,41 @@
       var tag = (S.semAula ? '' : '<span>' + esc(x.b.t) + '</span>') +
         (x.cloze ? '<span class="vgfc-badge-cl">Lacuna</span>' : '') +
         (x.c ? '<span class="vgfc-caiu' + fqCls + '">' + esc(x.c) + '</span>' : '') +
-        (leech ? '<span class="vgfc-leech">🔁 Difícil · ' + errN + '×</span>' : '') +
+        (leech ? '<span class="vgfc-leech">Carta difícil · ' + errN + '×</span>' : '') +
         (lblFase ? '<span>' + lblFase + '</span>' : '') +
         num;
       var tagBack = '<span>Resposta</span>' +
         (S.semAula ? '<span class="vgfc-back-aula">· ' + esc(x.b.t) + '</span>' : '') +
         (x.c ? '<span class="vgfc-caiu' + fqCls + '">' + esc(x.c) + '</span>' : '') +
-        (leech ? '<span class="vgfc-leech">🔁 Difícil</span>' : '') +
+        (leech ? '<span class="vgfc-leech">Carta difícil</span>' : '') +
         num;
       var d0 = rotProx(proxSrs(st, 0, ag)), d1 = rotProx(proxSrs(st, 1, ag)), d2 = rotProx(proxSrs(st, 2, ag)), d3 = rotProx(proxSrs(st, 3, ag));
       var podeVoltar = S.so === 'hoje' ? hist.length > 0 : pos > 0;
       var leechBar = (virado && leech && !x.custom)
-        ? '<div class="vgfc-leech-bar"><span>🔁 Você travou nesta carta (' + errN + ' erros). Vale reler esse ponto na aula.</span><button type="button" class="vgfc-mbtn" data-acao="ir-aula" data-bid="' + esc(x.b.id) + '">📖 Abrir aula</button></div>'
+        ? '<div class="vgfc-leech-bar"><span>Você travou nesta carta (' + errN + ' erros). Vale reler esse ponto na aula.</span><button type="button" class="vgfc-mbtn" data-acao="ir-aula" data-bid="' + esc(x.b.id) + '">' + ico('livro') + ' Abrir aula</button></div>'
         : '';
       return '<div class="vgfc-stage"><div class="vgfc-swipe">' +
-        '<span class="vgfc-sw-ind no" aria-hidden="true">✗ Errei</span><span class="vgfc-sw-ind ok" aria-hidden="true">✓ Bom</span>' +
+        '<span class="vgfc-sw-ind no" aria-hidden="true">Errei</span><span class="vgfc-sw-ind ok" aria-hidden="true">Bom</span>' +
         '<button type="button" class="vgfc-card' + fqCls + (virado ? ' vira' : '') + '" data-acao="vira" aria-label="' + (virado ? 'Resposta. Toque para ver a pergunta' : 'Pergunta. Toque para ver a resposta') + '">' +
         '<span class="vgfc-face"><span class="vgfc-tag">' + tag + '</span><span class="vgfc-q">' + fmtFrente(x) + '</span><span class="vgfc-hint">Toque ou aperte Espaço para ver a resposta</span></span>' +
         '<span class="vgfc-face vgfc-back"><span class="vgfc-tag">' + tagBack + '</span><span class="vgfc-a">' + fmtVerso(x) + '</span><span class="vgfc-hint">Como foi lembrar? Aperte 1, 2, 3 ou 4</span></span>' +
         '</button></div></div>' +
         leechBar +
         '<div class="vgfc-acts' + (virado ? '' : ' vgfc-acts-f') + '">' + (virado
-          ? '<button type="button" class="vgfc-btn no" data-acao="srs" data-n="0"><span class="vgfc-bt-l"><kbd class="vgfc-k">1</kbd> ✗ Errei</span><small>' + esc(d0) + '</small></button>' +
-            '<button type="button" class="vgfc-btn dif" data-acao="srs" data-n="1"><span class="vgfc-bt-l"><kbd class="vgfc-k">2</kbd> 😅 Difícil</span><small>' + esc(d1) + '</small></button>' +
-            '<button type="button" class="vgfc-btn ok" data-acao="srs" data-n="2"><span class="vgfc-bt-l"><kbd class="vgfc-k">3</kbd> ✓ Bom</span><small>' + esc(d2) + '</small></button>' +
-            '<button type="button" class="vgfc-btn fac" data-acao="srs" data-n="3"><span class="vgfc-bt-l"><kbd class="vgfc-k">4</kbd> ⚡ Fácil</span><small>' + esc(d3) + '</small></button>'
+          ? '<button type="button" class="vgfc-btn no" data-acao="srs" data-n="0"><span class="vgfc-bt-l"><kbd class="vgfc-k">1</kbd> Errei</span><small>' + esc(d0) + '</small></button>' +
+            '<button type="button" class="vgfc-btn dif" data-acao="srs" data-n="1"><span class="vgfc-bt-l"><kbd class="vgfc-k">2</kbd> Difícil</span><small>' + esc(d1) + '</small></button>' +
+            '<button type="button" class="vgfc-btn ok" data-acao="srs" data-n="2"><span class="vgfc-bt-l"><kbd class="vgfc-k">3</kbd> Bom</span><small>' + esc(d2) + '</small></button>' +
+            '<button type="button" class="vgfc-btn fac" data-acao="srs" data-n="3"><span class="vgfc-bt-l"><kbd class="vgfc-k">4</kbd> Fácil</span><small>' + esc(d3) + '</small></button>'
           : '<button type="button" class="vgfc-btn sm" data-acao="volta"' + (podeVoltar ? '' : ' disabled') + ' aria-label="Carta anterior">←</button>' +
             '<button type="button" class="vgfc-btn ok" data-acao="vira">Ver resposta</button>' +
-            '<button type="button" class="vgfc-btn sm vgfc-shuf" data-acao="embaralha" title="Embaralhar cartas">🔀 Embaralhar</button>') +
+            '<button type="button" class="vgfc-btn sm vgfc-shuf" data-acao="embaralha" title="Embaralhar cartas">' + ico('embaralha') + 'Embaralhar</button>') +
         '</div>';
     }
 
     function lista() {
       var vis = baralhosVisiveis();
       if (!vis.length) return '';
-      return '<details class="vgfc-lista"><summary>📋 Ver cartas liberadas em lista (' + cartasLiberadas().length + ')</summary>' + vis.map(function (b) {
+      return '<details class="vgfc-lista"><summary>Ver cartas liberadas em lista (' + cartasLiberadas().length + ')</summary>' + vis.map(function (b) {
         return '<h4>' + esc(b.t) + '</h4><dl>' + b.cards.map(function (c) {
           var id = b.id === '_custom' ? '_custom:' + c.id : b.id + ':' + hash(c.f), m = S.m[id], nv = nivelProva(c.c);
           return '<dt><span class="vgfc-st' + (m === 1 ? ' s1' : m === 0 ? ' s0' : '') + '"></span>' + fmtFrente(c) + (c.c ? ' <span class="vgfc-caiu' + (nv ? ' fq' + nv : '') + '">' + esc(c.c) + '</span>' : '') + '</dt><dd>' + fmtVerso(c) + '</dd>';
@@ -1073,7 +1090,7 @@
         cols.push({ lbl: d === 1 ? 'Amanhã' : diasSem[dt.getDay()], n: n });
       }
       return '<div class="vgfc-stats">' +
-        '<div class="vgfc-stats-h"><span>🔥 Sequência: <b>' + streak + (streak === 1 ? ' dia' : ' dias') + '</b></span><span>Hoje: <b>' + revHoje + '</b> ' + (revHoje === 1 ? 'revisão' : 'revisões') + ' · previsão dos próximos 7 dias</span></div>' +
+        '<div class="vgfc-stats-h"><span>Sequência: <b>' + streak + (streak === 1 ? ' dia' : ' dias') + '</b></span><span>Hoje: <b>' + revHoje + '</b> ' + (revHoje === 1 ? 'revisão' : 'revisões') + ' · previsão dos próximos 7 dias</span></div>' +
         '<div class="vgfc-prev7">' + cols.map(function (col) {
           var hPx = col.n ? Math.max(8, Math.round((col.n / maxN) * 44)) : 4;
           return '<div class="vgfc-pcol"><span class="vgfc-pnum">' + (col.n || '0') + '</span><span class="vgfc-pbar' + (col.n ? '' : ' z') + '" style="height:' + hPx + 'px"></span><span class="vgfc-pdia">' + col.lbl + '</span></div>';
@@ -1084,11 +1101,11 @@
       var lims = [0, 10, 15, 20, 30];
       return '<div class="vgfc-aj-h">Preferências de estudo</div>' +
         '<div class="vgfc-pref">' +
-          '<span>🙈 Ocultar nome da aula na pergunta (modo prova)</span>' +
+          '<span>Ocultar nome da aula na pergunta (modo prova)</span>' +
           '<button type="button" class="vgfc-mbtn ' + (S.semAula ? 'pri' : '') + '" data-acao="toggle-sem-aula" aria-pressed="' + S.semAula + '">' + (S.semAula ? 'Ligado' : 'Desligado') + '</button>' +
         '</div>' +
         '<div class="vgfc-pref">' +
-          '<span>🎯 Limite de cartas novas por dia</span>' +
+          '<span>Limite de cartas novas por dia</span>' +
           '<div class="vgfc-pref-pills">' + lims.map(function (v) {
             return '<button type="button" class="vgfc-chip" data-lim="' + v + '" aria-pressed="' + (S.limNov === v) + '">' + (v ? v + '/dia' : 'Sem limite') + '</button>';
           }).join('') + '</div>' +
@@ -1106,7 +1123,7 @@
         : '';
       var itens = cs.length
         ? '<div class="vgfc-clist">' + cs.map(function (c) {
-            return '<div class="vgfc-citem"><span><b>' + esc(c.f.slice(0, 90)) + (c.f.length > 90 ? '…' : '') + '</b>' + (c.v ? ' · ' + esc(c.v.slice(0, 70)) : '') + '</span><button type="button" class="vgfc-cdel" data-acao="del-custom" data-cid="' + esc(c.id) + '" title="Excluir flashcard">🗑</button></div>';
+            return '<div class="vgfc-citem"><span><b>' + esc(c.f.slice(0, 90)) + (c.f.length > 90 ? '…' : '') + '</b>' + (c.v ? ' · ' + esc(c.v.slice(0, 70)) : '') + '</span><button type="button" class="vgfc-cdel" data-acao="del-custom" data-cid="' + esc(c.id) + '" title="Excluir flashcard" aria-label="Excluir flashcard">' + ico('lixo') + '</button></div>';
           }).join('') + '</div>'
         : '';
       return '<div class="vgfc-aj-h">Meus flashcards (' + cs.length + ')</div>' +
@@ -1119,16 +1136,16 @@
     function backupHtml() {
       return '<div class="vgfc-aj-h">Backup e Anki</div>' +
         '<div class="vgfc-bk-row">' +
-          '<button type="button" class="vgfc-mbtn" data-acao="exp-prog">⬇ Exportar progresso (.json)</button>' +
-          '<button type="button" class="vgfc-mbtn" data-acao="imp-prog">⬆ Importar progresso (.json)</button>' +
-          '<button type="button" class="vgfc-mbtn" data-acao="exp-anki">⬇ Exportar para o Anki (.txt)</button>' +
+          '<button type="button" class="vgfc-mbtn" data-acao="exp-prog">' + ico('baixa') + ' Exportar progresso (.json)</button>' +
+          '<button type="button" class="vgfc-mbtn" data-acao="imp-prog">' + ico('sobe') + ' Importar progresso (.json)</button>' +
+          '<button type="button" class="vgfc-mbtn" data-acao="exp-anki">' + ico('baixa') + ' Exportar para o Anki (.txt)</button>' +
           '<input type="file" class="vgfc-imp-in" accept=".json,application/json" hidden>' +
         '</div>';
     }
 
     function ajustesHtml(l, c) {
       var ch = chips();
-      return '<details class="vgfc-ajustes"><summary>⚙️ Ajustes dos flashcards</summary>' +
+      return '<details class="vgfc-ajustes"><summary>Ajustes dos flashcards</summary>' +
         '<div class="vgfc-aj-in">' +
           (dados.sub ? '<p class="vgfc-aj-sub">' + esc(dados.sub) + '</p>' : '') +
           barraModo() +
@@ -1258,7 +1275,7 @@
       virado = false;
       pinta();
       notificaAtualizacao(chave);
-      mostrarToast('↩ Última marcação desfeita');
+      mostrarToast('Última marcação desfeita');
       return true;
     }
 
@@ -1317,9 +1334,9 @@
           undoStack = [];
           monta(false); pinta();
           notificaAtualizacao(chave);
-          mostrarToast('✓ Progresso importado com sucesso');
+          mostrarToast('Progresso importado');
         } catch (_) {
-          mostrarToast('⚠ Arquivo de backup inválido');
+          mostrarToast('Arquivo de backup inválido');
         }
       };
       fr.readAsText(inp.files[0]);
@@ -1378,7 +1395,7 @@
         reconstruirTodos();
         formAberto = false;
         monta(false); pinta();
-        mostrarToast('🃏 Flashcard salvo em Meus flashcards');
+        mostrarToast('Flashcard salvo em Meus flashcards');
       }
       else if (a === 'del-custom') {
         rmCartaPessoal(chave, b.dataset.cid);
@@ -1397,7 +1414,7 @@
       else if (a === 'exp-prog') {
         var nome = 'flashcards-' + chave + '-' + hojeStr() + '.json';
         baixarArquivo(nome, JSON.stringify({ app: 'masterclasses-flashcards', v: 2, chave: chave, exportadoEm: new Date().toISOString(), estado: S }, null, 2), 'application/json;charset=utf-8');
-        mostrarToast('⬇ Backup do progresso baixado');
+        mostrarToast('Backup do progresso baixado');
       }
       else if (a === 'imp-prog') {
         var imp = host.querySelector('.vgfc-imp-in');
@@ -1408,7 +1425,7 @@
         if (!barExp.length) { mostrarToast('Adicione pelo menos uma aula primeiro'); return; }
         var txt = gerarTxtAnki(chave, dados.titulo, barExp);
         baixarArquivo('anki-' + chave + '-' + hojeStr() + '.txt', txt, 'text/plain;charset=utf-8');
-        mostrarToast('⬇ Arquivo .txt para o Anki baixado');
+        mostrarToast('Arquivo .txt para o Anki baixado');
       }
       else if (a === 'liberar-tudo') { definirTudo(chave, true); S = normalizaEstado(chave); monta(false); pinta(); }
       else if (a === 'modo-prog') { definirTudo(chave, false); S = normalizaEstado(chave); monta(false); pinta(); }
@@ -1511,7 +1528,7 @@
         var bid = p[0].trim();
         var aulas = [bid.toLowerCase()];
         if (p[2]) p[2].split(',').forEach(function (a) { a = a.trim().toLowerCase(); if (a && aulas.indexOf(a) < 0) aulas.push(a); });
-        b = { id: bid, t: (p[1] || bid).trim(), aulas: aulas, cards: [] };
+        b = { id: bid, t: semEmoji(p[1] || bid) || bid, aulas: aulas, cards: [] };
         d.baralhos.push(b);
         return;
       }
@@ -1585,10 +1602,10 @@
     ov.innerHTML =
       '<div class="vgfc-ov-top">' +
         '<button type="button" class="vgfc-ov-back" data-ov="close">← Voltar ao texto</button>' +
-        '<span class="vgfc-ov-t">🃏 Flashcards</span>' +
+        '<span class="vgfc-ov-t">Flashcards</span>' +
         '<div class="vgfc-ov-r">' +
-          '<button type="button" class="vgfc-ov-val vgfc-ov-undo" data-ov="undo" hidden title="Desfazer última marcação (Ctrl+Z)">↩ Desfazer</button>' +
-          (window.VGValores ? '<button type="button" class="vgfc-ov-val" data-ov="val" title="Valores de referência (Alt+V)">🧪 Valores</button>' : '') +
+          '<button type="button" class="vgfc-ov-val vgfc-ov-undo" data-ov="undo" hidden aria-label="Desfazer" title="Desfazer última marcação (Ctrl+Z)">' + ico('desfaz') + '<span class="vgfc-lb">Desfazer</span></button>' +
+          (window.VGValores ? '<button type="button" class="vgfc-ov-val" data-ov="val" aria-label="Valores de referência" title="Valores de referência (Alt+V)">' + ico('frasco') + '<span class="vgfc-lb">Valores</span></button>' : '') +
         '</div>' +
       '</div>' +
       '<div class="vgfc-ov-body"><div data-vg-flash="' + esc(chave) + '"></div></div>';
@@ -1598,7 +1615,7 @@
     var fechado = false;
     var setTitulo = function (txt) {
       if (!titEl) return;
-      var t = '🃏 ' + (txt || 'Flashcards');
+      var t = txt || 'Flashcards';
       titEl.textContent = t;
       titEl.title = txt || 'Flashcards';
     };
@@ -1643,7 +1660,7 @@
       onFechar: fechar,
       onDados: function (d) {
         var ba = opts.soAula ? baralhoDaAula(d, opts.soAula) : null;
-        setTitulo(ba ? ba.t : (nomeMateria(chave, d.titulo) + ' - Flashcards'));
+        setTitulo(ba ? ba.t : (nomeMateria(chave, d.titulo) + ' · Flashcards'));
       }
     });
     montaEl(hostEl, mOpts);
@@ -1670,7 +1687,7 @@
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('aria-label', 'Criar flashcard');
     box.innerHTML =
-      '<h3>🃏 Novo flashcard pessoal</h3>' +
+      '<h3>Novo flashcard pessoal</h3>' +
       '<div class="vgfc-qmod-tabs">' +
         '<button type="button" class="vgfc-mbtn pri" data-qm="pr">Pergunta / Resposta</button>' +
         '<button type="button" class="vgfc-mbtn" data-qm="cl">Lacuna {{…}}</button>' +
@@ -1713,7 +1730,7 @@
       var item = addCartaPessoal(chave, tf.value, tv.value);
       if (!item) { mostrarToast(modo === 'cl' ? 'Marque pelo menos uma {{lacuna}} na frase' : 'Escreva a pergunta e a resposta'); return; }
       fechar();
-      mostrarToast('🃏 Flashcard salvo em Meus flashcards!');
+      mostrarToast('Flashcard salvo em Meus flashcards');
     }
     function onK(e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fechar(); }
@@ -1800,7 +1817,7 @@
         cont.appendChild(b);
       }
       var lbl = (!st.tudo && st.aulas === 0) ? 'montar lista' : (st.hoje ? st.hoje + ' hoje' : 'em dia');
-      var h1 = '<span>🃏 Flashcards</span><small>' + lbl + '</small>';
+      var h1 = '<span>Flashcards</span><small>' + lbl + '</small>';
       if (b.dataset.vgH !== h1) { b.innerHTML = h1; b.dataset.vgH = h1; }
 
       var row = p.querySelector('.vgfc-foco-aula');
@@ -1842,7 +1859,7 @@
       var na2 = estaNaLista(S, ba.id);
       if (!bar) {
         bar = D.createElement('div'); bar.className = 'vgfc-aula-bar';
-        bar.innerHTML = '<div class="t"><b></b><small></small></div><div class="bs"><button type="button" class="vgfc-ab-ver">🃏 Flashcards desta aula</button><button type="button" class="vgfc-ab-add"></button></div>';
+        bar.innerHTML = '<div class="t"><b></b><small></small></div><div class="bs"><button type="button" class="vgfc-ab-ver">Flashcards desta aula</button><button type="button" class="vgfc-ab-add"></button></div>';
         bar.querySelector('.vgfc-ab-ver').addEventListener('click', function () {
           abrirModal(K, { soAula: bar.dataset.bid });
         });
@@ -1853,7 +1870,7 @@
         alvo.appendChild(bar);
       }
       if (bar.dataset.bid !== ba.id) bar.dataset.bid = ba.id;
-      var tit = '🃏 ' + ba.t;
+      var tit = ba.t;
       var sub = ba.cards.length + ' cartas prontas · ' + (na2 ? 'já estão na sua lista da disciplina' : 'adicione à lista da disciplina quando terminar esta aula');
       if (bar.querySelector('.t b').textContent !== tit) bar.querySelector('.t b').textContent = tit;
       if (bar.querySelector('.t small').textContent !== sub) bar.querySelector('.t small').textContent = sub;
