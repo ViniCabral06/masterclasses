@@ -19,6 +19,7 @@
   if (window.__vgAbas || html.classList.contains('vidro-aula')) return; window.__vgAbas = true;
 
   const $ = (s, r) => (r || D).querySelector(s), $$ = (s, r) => [...(r || D).querySelectorAll(s)];
+  const VI = n => (window.VGIcone ? window.VGIcone(n, 'vg-i vga-ic') : '');
   const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
   const fq = e => ((e && e.className && String(e.className).match(/vgf-g\d/)) || [''])[0];
   const LS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -278,8 +279,8 @@ ${CSS_SEG}
 
 /* ---- janelinhas: Ajustes, Buscar e o menu de segmentos (visual de antes) ---- */
 #vg-ajustes{position:fixed;z-index:611;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - var(--vga-h) - 60px);overflow-y:auto;padding:10px;box-sizing:border-box;border-radius:18px;
-  background:color-mix(in srgb,var(--ground,var(--vg-ground,#0b0d10)) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(127,127,127,.22);color:var(--ink,inherit);font-family:var(--vg-text,system-ui,sans-serif);
+  background:color-mix(in srgb,var(--vb-surface,var(--vga-solid)) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(127,127,127,.22);color:var(--vb-ink,var(--ink,inherit));font-family:var(--vg-text,system-ui,sans-serif);
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
 #vg-ajustes.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #vg-ajustes .h{padding:4px 6px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,var(--ink-2,#8a94a3))}
@@ -288,6 +289,7 @@ html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:0}
 #vg-ajustes .vga-aj:hover,#vg-ajustes .vga-aj:focus-visible{background:rgba(127,127,127,.14)}
 #vg-ajustes .vga-aj small{display:block;font-size:12px;font-weight:400;color:var(--muted,var(--ink-2,#8a94a3))}
 #vg-ajustes .vga-aj .tx{flex:1;min-width:0}
+#vg-ajustes .vga-aj .vga-ic{width:20px;height:20px;flex:none;opacity:.8}
 #vg-ajustes .vga-sw{flex:none;width:40px;height:24px;border-radius:999px;background:var(--vg-acc,#5aa9ff);position:relative}
 #vg-ajustes .vga-sw::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}
 #vg-ajustes .vga-aj.off .vga-sw{background:rgba(127,127,127,.4)}
@@ -295,7 +297,7 @@ html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:0}
 #vg-ajustes hr{border:0;border-top:1px solid rgba(127,127,127,.22);margin:6px 4px 10px}
 /* 🔍 Buscar */
 #vg-busca{position:fixed;z-index:611;width:min(560px,calc(100vw - 20px));max-height:min(620px,calc(100dvh - 110px));display:flex;flex-direction:column;box-sizing:border-box;padding:12px;border-radius:18px;
-  background:color-mix(in srgb,var(--ground,var(--vg-ground,#0b0d10)) 96%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  background:color-mix(in srgb,var(--vb-surface,var(--vga-solid)) 96%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(127,127,127,.22);color:var(--ink,inherit);font-family:var(--vg-text,system-ui,sans-serif);
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
 #vg-busca.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
@@ -311,7 +313,7 @@ html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:0}
 #vg-busca mark{background:color-mix(in srgb,#f5c542 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 /* menuzinho dos segmentos: passar o mouse em "Aulas" com uma aula aberta */
 #vg-segs{position:fixed;z-index:611;bottom:calc(var(--vga-h) + var(--vga-gap) + 8px);width:min(360px,calc(100vw - 20px));max-height:min(460px,calc(100dvh - var(--vga-h) - 60px));overflow-y:auto;
-  padding:8px;box-sizing:border-box;border-radius:18px;background:color-mix(in srgb,var(--ground,var(--vg-ground,#0b0d10)) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  padding:8px;box-sizing:border-box;border-radius:18px;background:color-mix(in srgb,var(--vb-surface,var(--vga-solid)) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(127,127,127,.22);font-family:var(--vg-text,system-ui,sans-serif);color:var(--ink,inherit);
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
 #vg-segs.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
@@ -682,7 +684,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
   }
 
   function start() {
-    let ligado = false; try { ligado = localStorage.getItem('vidro-modo-foco') === 'true'; } catch (e) {} if (!ligado) return; // só com o 🥷 Modo foco ligado na Personalização
+    let ligado = false; try { ligado = localStorage.getItem('vidro-modo-foco') === 'true'; } catch (e) {} if (!ligado) return; // só com o Modo foco ligado na Personalização
     if (!aulas().length) return;
     D.head.appendChild(st);
     html.classList.add('vga-on');
@@ -727,16 +729,16 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     bar.addEventListener('dblclick', e => { e.preventDefault(); volta(); });
     segsMenu = D.createElement('div'); segsMenu.id = 'vg-segs'; segsMenu.setAttribute('role', 'menu');
     aj = D.createElement('div'); aj.id = 'vg-ajustes'; aj.setAttribute('role', 'dialog'); aj.setAttribute('aria-label', 'Ajustes da matéria');
-    aj.innerHTML = '<div class="h">⚙️ Ajustes da matéria</div>'
-      + '<button type="button" class="vga-aj" data-aj="sair" role="switch" aria-checked="true"><span class="tx">🥷 Modo foco<small>Desligar volta ao master com a barra lateral (recarrega a página)</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
-      + '<button type="button" class="vga-aj" data-aj="tema" role="switch"><span class="tx">☀️ Tema claro<small>Liga o modo foco claro; desligado fica escuro</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
-      + '<button type="button" class="vga-aj" data-aj="pomo" role="switch" hidden><span class="tx">🍅 Pomodoro<small>Foco e pausa com alarme. Chame pelo tomatinho no canto.</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
-      + '<button type="button" class="vga-aj" data-aj="reta" hidden><span class="tx">🔥 Modo Reta Final<small>Plano automático até a data da prova, pelo que mais cai</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="verif" hidden><span class="tx">🎯 Meus pontos frágeis<small>Raio-X de erros, incertezas e micro-questões abertas (Alt+X)</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="flash" hidden><span class="tx">🃏 Flashcards<small>Revisão espaçada e lacunas da matéria</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="val" hidden><span class="tx">🧪 Valores de referência<small>Hemograma, eletrólitos, gasometria, fígado e rim (Alt+V)</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="conc" hidden><span class="tx">📊 Meu rendimento<small>Tempo ativo, horários e fatores que ajudam ou atrapalham</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="pers"><span class="tx">🎨 Personalização<small>Tema claro ou escuro, fundo, fonte e cor</small></span><span aria-hidden="true">›</span></button><hr>';
+    aj.innerHTML = '<div class="h">Ajustes da matéria</div>'
+      + '<button type="button" class="vga-aj" data-aj="sair" role="switch" aria-checked="true">' + VI('olho') + '<span class="tx">Modo foco<small>Desligar volta ao master com a barra lateral (recarrega a página)</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
+      + '<button type="button" class="vga-aj" data-aj="tema" role="switch">' + VI('sol') + '<span class="tx">Tema claro<small>Liga o modo foco claro; desligado fica escuro</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
+      + '<button type="button" class="vga-aj" data-aj="pomo" role="switch" hidden>' + VI('tomate') + '<span class="tx">Pomodoro<small>Foco e pausa com alarme. Chame pelo tomatinho no canto.</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
+      + '<button type="button" class="vga-aj" data-aj="reta" hidden>' + VI('chama') + '<span class="tx">Modo Reta Final<small>Plano automático até a data da prova, pelo que mais cai</small></span><span aria-hidden="true">›</span></button>'
+      + '<button type="button" class="vga-aj" data-aj="verif" hidden>' + VI('alvo') + '<span class="tx">Meus pontos frágeis<small>Raio-X de erros, incertezas e micro-questões abertas (Alt+X)</small></span><span aria-hidden="true">›</span></button>'
+      + '<button type="button" class="vga-aj" data-aj="flash" hidden>' + VI('cartas') + '<span class="tx">Flashcards<small>Revisão espaçada e lacunas da matéria</small></span><span aria-hidden="true">›</span></button>'
+      + '<button type="button" class="vga-aj" data-aj="val" hidden>' + VI('frasco') + '<span class="tx">Valores de referência<small>Hemograma, eletrólitos, gasometria, fígado e rim (Alt+V)</small></span><span aria-hidden="true">›</span></button>'
+      + '<button type="button" class="vga-aj" data-aj="conc" hidden>' + VI('grafico') + '<span class="tx">Meu rendimento<small>Tempo ativo, horários e fatores que ajudam ou atrapalham</small></span><span aria-hidden="true">›</span></button>'
+      + '<button type="button" class="vga-aj" data-aj="pers">' + VI('pincel') + '<span class="tx">Personalização<small>Tema claro ou escuro, fundo, fonte e cor</small></span><span aria-hidden="true">›</span></button><hr>';
     const pintaTema = () => { const b = aj.querySelector('[data-aj=tema]'), on = html.dataset.theme === 'light'; b.setAttribute('aria-checked', String(on)); b.classList.toggle('off', !on); };
     pintaTema(); new MutationObserver(pintaTema).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
     // 🍅 Pomodoro (_tema/pomodoro.js): a chave só aparece onde o script existe

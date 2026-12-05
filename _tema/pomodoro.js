@@ -84,12 +84,12 @@ chama.innerHTML = `<svg class="vgp-anel" viewBox="0 0 36 36" aria-hidden="true">
 
 const card = document.createElement('div');
 card.id = 'vg-pomo'; card.hidden = true; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Pomodoro'); card.setAttribute('data-liquido', '');
-card.innerHTML = `<div class="vgp-top"><b class="vgp-fase">Pomodoro</b><span class="vgp-ciclo"></span><button type="button" class="vgp-ic" data-a="ajustes" aria-label="Ajustes do Pomodoro" title="Ajustes">⚙</button><button type="button" class="vgp-ic" data-a="fechar" aria-label="Fechar">✕</button></div>
+card.innerHTML = `<div class="vgp-top"><b class="vgp-fase">Pomodoro</b><span class="vgp-ciclo"></span><button type="button" class="vgp-ic" data-a="ajustes" aria-label="Ajustes do Pomodoro" title="Ajustes">${window.VGIcone ? window.VGIcone('engrenagem') : ''}</button><button type="button" class="vgp-ic" data-a="fechar" aria-label="Fechar">✕</button></div>
   <div class="vgp-vista">
     <div class="vgp-palco"><canvas width="240" height="240" aria-hidden="true"></canvas><div class="vgp-plano">${TOMATE_SVG}</div><img class="vgp-sapo" alt="Sapo cochilando na pausa" hidden decoding="async"></div>
     <div class="vgp-tempo">20:00</div>
     <div class="vgp-msg" aria-live="polite"></div>
-    <div class="vgp-ctl"><button type="button" data-a="play" class="vgp-pri">▶ Começar</button><button type="button" data-a="pular">⏭ Pular</button><button type="button" data-a="parar">⏹ Parar</button></div>
+    <div class="vgp-ctl"><button type="button" data-a="play" class="vgp-pri">Começar</button><button type="button" data-a="pular">Pular</button><button type="button" data-a="parar">Parar</button></div>
   </div>
   <form class="vgp-aj" hidden>
     <label>Foco <span><input type="number" name="foco" min="1" max="180" inputmode="numeric"> min</span></label>
@@ -97,7 +97,7 @@ card.innerHTML = `<div class="vgp-top"><b class="vgp-fase">Pomodoro</b><span cla
     <label>Pausa longa <span><input type="number" name="longa" min="1" max="180" inputmode="numeric"> min</span></label>
     <label>Pausa longa a cada <span><input type="number" name="cada" min="2" max="12" inputmode="numeric"> focos</span></label>
     <label class="vgp-chk"><input type="checkbox" name="auto"> Começar a próxima fase sozinho</label>
-    <label>Som <span><select name="som"><option value="despertador">Despertador</option><option value="sino">Sino</option><option value="suave">Suave</option></select><button type="button" data-a="testar" class="vgp-ic" aria-label="Testar o som" title="Testar o som">▶</button></span></label>
+    <label>Som <span><select name="som"><option value="despertador">Despertador</option><option value="sino">Sino</option><option value="suave">Suave</option></select><button type="button" data-a="testar" class="vgp-ic" aria-label="Testar o som" title="Testar o som">${window.VGIcone ? window.VGIcone('play') : ''}</button></span></label>
     <label>Volume <input type="range" name="vol" min="0" max="1" step="0.05"></label>
     <div class="vgp-ctl"><button type="button" data-a="padrao">Restaurar padrão</button><button type="button" data-a="voltar" class="vgp-pri">Pronto</button></div>
     <small>Mudanças valem a partir da próxima fase.</small>
@@ -154,10 +154,10 @@ function pintar(st) {
   $('.vgp-fase').textContent = NOME[e.fase];
   // foco: número do foco atual; pausa: quantos focos já foram nesta rodada
   const n = e.fase === 'foco' ? e.ciclo % st.cfg.cada + 1 : e.fase === 'longa' ? st.cfg.cada : e.ciclo % st.cfg.cada;
-  $('.vgp-ciclo').textContent = e.fase === 'parado' ? '' : `🍅 ${n}/${st.cfg.cada}`;
+  $('.vgp-ciclo').textContent = e.fase === 'parado' ? '' : `Foco ${n}/${st.cfg.cada}`;
   $('.vgp-tempo').textContent = mmss(e.fase === 'parado' ? st.cfg.foco * M.MIN : M.restante(e, agora));
   const play = $('[data-a="play"]');
-  play.textContent = e.fase === 'parado' ? '▶ Começar' : e.fim == null ? (p === 0 ? `▶ Começar ${e.fase === 'foco' ? 'foco' : 'pausa'}` : '▶ Continuar') : '⏸ Pausar';
+  play.textContent = e.fase === 'parado' ? 'Começar' : e.fim == null ? (p === 0 ? `Começar ${e.fase === 'foco' ? 'foco' : 'pausa'}` : 'Continuar') : 'Pausar';
   $('[data-a="pular"]').hidden = $('[data-a="parar"]').hidden = e.fase === 'parado';
   const sapo = $('.vgp-sapo');
   if (pausa && !sapo.src) sapo.src = new URL('sapo-pausa.webp' + VER, BASE).href;
@@ -236,9 +236,9 @@ function fimDeFase(st, antes) {
   const e = st.e, pausada = e.fim == null;
   tocar(st.cfg.som, st.cfg.vol);
   let tit, corpo;
-  if (e.fase === 'foco') { tit = 'Pausa acabou! Bora focar 🍅'; corpo = `Foco de ${st.cfg.foco} min${pausada ? '. Toque ▶ para começar.' : ' já começou.'}`; }
+  if (e.fase === 'foco') { tit = 'Pausa acabou! Bora focar'; corpo = `Foco de ${st.cfg.foco} min${pausada ? '. Toque em Começar.' : ' já começou.'}`; }
   else {
-    tit = 'Foco concluído! 🎉'; corpo = `Hora da ${e.fase === 'longa' ? 'pausa longa' : 'pausa'}: ${st.cfg[e.fase]} min${pausada ? '. Toque ▶ para começar.' : '.'}`;
+    tit = 'Foco concluído!'; corpo = `Hora da ${e.fase === 'longa' ? 'pausa longa' : 'pausa'}: ${st.cfg[e.fase]} min${pausada ? '. Toque em Começar.' : '.'}`;
     if (antes && antes.saidas) corpo += ` Você saiu da aba ${antes.saidas} ${antes.saidas === 1 ? 'vez' : 'vezes'} nesse foco.`;
   }
   notificar(tit, corpo);
@@ -276,7 +276,7 @@ document.addEventListener('visibilitychange', () => {
     const st = ler();
     if (st.on && st.e.fase === 'foco' && st.e.fim != null && st.e.saidas > ultimoFim) {
       ultimoFim = st.e.saidas;
-      msg(`Você saiu da aba ${st.e.saidas} ${st.e.saidas === 1 ? 'vez' : 'vezes'} neste foco. Bora voltar 🍅`);
+      msg(`Você saiu da aba ${st.e.saidas} ${st.e.saidas === 1 ? 'vez' : 'vezes'} neste foco. Bora voltar`);
       abrir('aviso'); clearTimeout(fechaT); fechaT = setTimeout(() => { if (modo === 'aviso' && !card.matches(':hover')) fechar(); }, 5000);
     }
   }

@@ -850,3 +850,4 @@ html[data-vidro]:not([data-vidro="th4"])[data-theme]{
 }
 html[data-vidro]:not([data-vidro="th4"]) ::selection{background:var(--vb-brand-soft);color:var(--vb-ink)}
 html[data-vidro] .sb-partes a[aria-current="page"]{background:var(--vg-acc)!important;color:var(--vg-on-acc)!important}
+html[data-vidro] :is(.exam1,.exam2,.exam3,.exam4)>button[data-ref-toggle]{background:inherit!important;border-radius:3px}

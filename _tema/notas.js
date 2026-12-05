@@ -127,7 +127,7 @@
   const barra = D.createElement('div'); barra.className = 'vg-n-ui vg-n-barra';
   const tip = D.createElement('div'); tip.className = 'vg-n-ui vg-n-tip';
   const ed = D.createElement('div'); ed.className = 'vg-n-ui vg-n-ed';
-  ed.innerHTML = '<div class="h">💬 Sua anotação</div><div class="vg-ncores"></div><textarea rows="4" placeholder="Escreva seu comentário sobre o trecho…"></textarea><div class="acoes"><span class="dica">Ctrl+Enter salva · Esc cancela</span><a data-a="cancelar">Cancelar</a><a data-a="salvar" class="pri">Salvar</a></div>';
+  ed.innerHTML = '<div class="h">Sua anotação</div><div class="vg-ncores"></div><textarea rows="4" placeholder="Escreva seu comentário sobre o trecho…"></textarea><div class="acoes"><span class="dica">Ctrl+Enter salva · Esc cancela</span><a data-a="cancelar">Cancelar</a><a data-a="salvar" class="pri">Salvar</a></div>';
   const ta = ed.querySelector('textarea'), edCores = ed.querySelector('.vg-ncores');
   let pendente = null, editando = null, segura = false, tTip = 0;
 
@@ -182,7 +182,7 @@
       const nativoVisivel = nativo && getComputedStyle(nativo).display !== 'none' && nativo.getBoundingClientRect().width > 0;
       const matK = (html.dataset.vidro || '').toLowerCase();
       const temFlash = matK && matK !== 'th4' && matK !== 'dic' && window.VGFlash && typeof window.VGFlash.criarDeTexto === 'function';
-      barra.innerHTML = '<span class="vg-ncores">' + htmlCores(corAtiva) + '</span>' + (nativoVisivel ? '' : '<a data-a="grifar">🖍 Grifar</a>') + '<a data-a="anotar">💬 Anotar</a>' + (temFlash ? '<a data-a="flash">🃏 Card</a>' : '');
+      barra.innerHTML = '<span class="vg-ncores">' + htmlCores(corAtiva) + '</span>' + (nativoVisivel ? '' : '<a data-a="grifar">Grifar</a>') + '<a data-a="anotar">Anotar</a>' + (temFlash ? '<a data-a="flash">Card</a>' : '');
       if (nativoVisivel) { const r = nativo.getBoundingClientRect(); barra.classList.add('on'); barra.style.left = Math.min(innerWidth - barra.offsetWidth - 10, r.right + 6) + 'px'; barra.style.top = r.top + 'px'; }
       else posicionar(barra, s.rg.getBoundingClientRect());
     }, 60);
@@ -239,10 +239,10 @@
     const c = corDe(n.c);
     const matK = (html.dataset.vidro || '').toLowerCase();
     const temFlash = matK && matK !== 'th4' && matK !== 'dic' && window.VGFlash && typeof window.VGFlash.criarDeTexto === 'function';
-    tip.innerHTML = '<div class="h">' + (n.t ? '💬 ' : '🖍 ') + c.nome + '</div>'
+    tip.innerHTML = '<div class="h">' + c.nome + '</div>'
       + '<div class="vg-ncores">' + htmlCores(c.k) + '</div>'
       + (n.t ? '<div class="txt">' + escapar(n.t).replace(/\n/g, '<br>') + '</div>' : '')
-      + '<div class="chips"><a data-a="editar">' + (n.t ? '✎ Editar' : '💬 Anotar') + '</a>' + (temFlash ? '<a data-a="flash">🃏 Virar card</a>' : '') + '<a data-a="exportar">⬇ Exportar notas</a><a data-a="remover">✕ Remover</a></div>';
+      + '<div class="chips"><a data-a="editar">' + (n.t ? 'Editar' : 'Anotar') + '</a>' + (temFlash ? '<a data-a="flash">Virar card</a>' : '') + '<a data-a="exportar">Exportar notas</a><a data-a="remover">Remover</a></div>';
     tip.dataset.n = n.id; html.classList.add('vg-n-aberta');
     const marks = D.querySelectorAll('mark.vg-nota[data-n="' + n.id + '"]');
     posicionar(tip, (marks[0] || m).getBoundingClientRect());

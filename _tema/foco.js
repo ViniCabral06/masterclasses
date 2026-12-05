@@ -121,7 +121,7 @@
   const salva = () => { try { localStorage.setItem(CK, JSON.stringify(cfg)); } catch (e) {} };
   /* subgrupos de "Provas e revisão" (masters de caderno, onde a lista é longa e sempre aberta) */
   const RX_MASTER = { huma: 1, prev: 1, img: 1, lab: 1, port: 1, to: 1 };
-  const RX = [['rx-provas', '📝 Provas anteriores'], ['rx-final', '🎯 Reta final'], ['rx-treino', '🎮 Treinar']];
+  const RX = [['rx-provas', '📝 Provas anteriores'], ['rx-final', 'Reta final'], ['rx-treino', 'Treinar']];
   const rxDe = t => /vai cair/i.test(t) ? 1
     : /parcia|somativa|provas com|das provas|se repetem|raio-x/i.test(t) ? 0
     : /arena|treino|plant[aã]o|flashcard|autora|minha revis|quiz/i.test(t) ? 2
@@ -177,7 +177,7 @@ html.vgf-on .vgf-nav .vgf-x,html.vgf-on .vgf-nav .grp.vgf-x{display:none!importa
 .vgf-b .aviso{font-size:12px;line-height:1.4;padding:7px 9px;border-radius:10px;background:color-mix(in srgb,var(--vg-acc,#5aa9ff) 14%,transparent);box-shadow:inset 3px 0 0 var(--vg-acc,#5aa9ff)}
 .vgf-pv>summary{cursor:pointer;font-weight:600;font-size:12.5px;list-style:none;display:flex;gap:6px;align-items:center}
 .vgf-pv>summary::-webkit-details-marker{display:none}
-.vgf-pv>summary::before{content:"▶";font-size:9px;transition:transform .2s}.vgf-pv[open]>summary::before{transform:rotate(90deg)}
+.vgf-pv>summary::before{content:"›";font-size:14px;line-height:1;display:inline-block;transition:transform .2s}.vgf-pv[open]>summary::before{transform:rotate(90deg)}
 .vgf-pv>summary .m{margin-left:auto;font-weight:400;color:var(--muted,#8a94a3);font-size:11.5px}
 .vgf-pvl{display:grid;gap:3px;margin-top:8px;max-height:46vh;overflow:auto;padding-right:2px}
 .vgf-pvr{display:flex;align-items:center;gap:6px;font-size:12.5px}
@@ -192,7 +192,7 @@ html.vgf-on .vgf-nav .vgf-x,html.vgf-on .vgf-nav .grp.vgf-x{display:none!importa
 html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4{box-shadow:inset 4px 0 0 var(--vgf)!important;background-image:linear-gradient(90deg,color-mix(in srgb,var(--vgf) 22%,transparent),transparent 85%)!important}
 /* nível 5 (o que mais cai): cartão preto com faixa e contorno em ouro, nos dois temas */
 html .vgf-g5{background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 1.5px var(--vgf5-borda)!important}
-html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!important;background:none!important}html .vgf-g5 :is(.lbl,.x,.t,.nm){color:#fff!important}
+html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!important;background:none!important}html .vgf-g5 :is(.lbl,.x,.t,.nm,b,.n,.ct,.tx){color:#fff!important}html .vgf-g5 small{color:#fff!important;opacity:.8}
 `;
   D.head.appendChild(st);
 
@@ -228,13 +228,13 @@ html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!import
     const nm = { todos: 'todas as provas', parciais: 'parciais', somativas: 'somativas', off: 'grifos desligados', prof: 'foco da professora' }[cfg.modo];
     const nMarc = info.filter(a => cfg.prova[a.key]).length;
     const sem = m => (m === 'parciais' && !totP) || (m === 'somativas' && !totS);
-    const h = '<summary>🎯 Foco de estudo<span class="m">' + nm + '</span></summary><div class="vgf-b">' +
+    const h = '<summary>' + (window.VGIcone ? window.VGIcone('alvo') + ' ' : '') + 'Foco de estudo<span class="m">' + nm + '</span></summary><div class="vgf-b">' +
       '<div><div class="lb">Grifos nas aulas</div><div class="vgf-seg">' + MODOS.map(([k, t]) => '<button type="button" data-modo="' + k + '" aria-pressed="' + (cfg.modo === k) + '"' + (sem(k) ? ' disabled title="Não há ' + t.toLowerCase() + ' no acervo deste master"' : '') + '>' + t + '</button>').join('') + '</div>' +
-        (PROF[K] ? '<button type="button" class="vgf-prof" data-modo="prof" aria-pressed="' + (cfg.modo === 'prof') + '">🎯 Foco da professora</button>' : '') + '</div>' +
+        (PROF[K] ? '<button type="button" class="vgf-prof" data-modo="prof" aria-pressed="' + (cfg.modo === 'prof') + '">Foco da professora</button>' : '') + '</div>' +
       (cfg.modo !== 'off' ? '<div class="vgf-leg">cai pouco <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i> cai sempre</div>' : '') +
       (!totP ? '<div class="nota">Este master só tem somativas no acervo.</div>' : '') +
-      (cfg.modo === 'prof' && PROF[K] ? '<div class="aviso">📣 ' + esc(PROF[K].aviso) + '</div>' : '') +
-      (AVISO_PV[K] ? '<div class="aviso">📣 ' + esc(AVISO_PV[K]) + '</div>' : '') +
+      (cfg.modo === 'prof' && PROF[K] ? '<div class="aviso">' + esc(PROF[K].aviso) + '</div>' : '') +
+      (AVISO_PV[K] ? '<div class="aviso">' + esc(AVISO_PV[K]) + '</div>' : '') +
       '<details class="vgf-pv"' + (cfg.pvAberto ? ' open' : '') + '><summary>Em qual prova cai cada aula<span class="m">' + (nMarc ? nMarc + ' marcada' + (nMarc > 1 ? 's' : '') : 'nenhuma marcada') + '</span></summary>' +
       '<div class="nota" style="margin-top:6px">Marque conforme a sua turma: P = parcial, S = somativa, Pós = pós-somativa. A barra lateral se organiza pelo que você marcar. Toque de novo para desmarcar.</div>' +
       '<div class="vgf-pvl">' + info.map(a => '<div class="vgf-pvr"><span title="' + esc(a.rot || a.nome) + '">' + esc(a.rot || a.nome) + '</span><div class="vgf-seg">' +
@@ -317,7 +317,7 @@ html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!import
       const outra = foco === 'p' ? 's' : 'p', ordem = [foco, outra];
       const nome = { p: 'Parciais', s: 'Somativas' }, n = { p: np, s: ns };
       const b = D.createElement('div'); b.className = 'vgf-qtabs'; b.setAttribute('role', 'tablist');
-      b.innerHTML = ordem.map(k => '<button type="button" role="tab" data-vgfq="' + k + '" aria-selected="' + (k === aba) + '">' + (k === 'p' ? '📝 ' : '📚 ') + nome[k] + '<span class="n">' + n[k] + '</span></button>').join('');
+      b.innerHTML = ordem.map(k => '<button type="button" role="tab" data-vgfq="' + k + '" aria-selected="' + (k === aba) + '">' + nome[k] + '<span class="n">' + n[k] + '</span></button>').join('');
       b.dataset.chave = chave;
       pai.insertBefore(b, its[0][0]);
       if (!n[aba]) {
@@ -439,13 +439,13 @@ html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!import
       const qt = n => n + ' aula' + (n > 1 ? 's' : '');
       if (prof) {
         const g = aulas.filter(a => prof.ids.includes(a.key) && !feita(a)), r = aulas.filter(a => !prof.ids.includes(a.key) && !feita(a));
-        if (g.length) grupos.push({ id: 'prof-sim', t: '🎯 Cai na prova', n: qt(g.length), a: g });
+        if (g.length) grupos.push({ id: 'prof-sim', t: 'Cai na prova', n: qt(g.length), a: g });
         if (r.length) grupos.push({ id: 'prof-nao', t: 'Não cai nesta prova', n: qt(r.length), a: r });
       } else if (marcou) {
         PV.forEach(([t, nome]) => { const g = aulas.filter(a => cfg.prova[a.key] === t && !feita(a)); if (g.length) grupos.push({ id: 'pv-' + t, t: nome, n: qt(g.length), a: g }); });
         const r = aulas.filter(a => !cfg.prova[a.key] && !feita(a)); if (r.length) grupos.push({ id: 'pv-resto', t: 'Sem marcação', n: qt(r.length), a: r });
       } else grupos.push({ id: 'todas', t: null, a: aulas.filter(a => !feita(a)) });
-      if (cfg.recolher) { const f = aulas.filter(feita); if (f.length) grupos.push({ id: 'feitas', t: '✅ Já estudadas', n: f.length + ' aula' + (f.length > 1 ? 's' : ''), a: f }); }
+      if (cfg.recolher) { const f = aulas.filter(feita); if (f.length) grupos.push({ id: 'feitas', t: 'Já estudadas', n: f.length + ' aula' + (f.length > 1 ? 's' : ''), a: f }); }
       let o = 0; antes.forEach(c => { ord(c, ++o); });
       grupos.forEach(g => {
         const temCur = g.a.some(a => a.cur);
@@ -456,7 +456,7 @@ html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!import
           headers.delete(g.id);
           const h = anterior || D.createElement('button');
           if (!anterior) { h.type = 'button'; h.className = 'vgf-h'; h.dataset.g = g.id; }
-          if (h.getAttribute('aria-expanded') !== String(ab)) h.setAttribute('aria-expanded', ab); const rotulo = '<span class="c">▶</span><span>' + esc(g.t) + '</span><span class="n">' + esc(g.n || '') + '</span>';
+          if (h.getAttribute('aria-expanded') !== String(ab)) h.setAttribute('aria-expanded', ab); const rotulo = '<span class="c">›</span><span>' + esc(g.t) + '</span><span class="n">' + esc(g.n || '') + '</span>';
           if (h.dataset.rotulo !== rotulo) { h.innerHTML = rotulo; h.dataset.rotulo = rotulo; }
           ord(h, ++o); if (!anterior) nav.appendChild(h);
         }
@@ -467,7 +467,7 @@ html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!import
         const anterior = headers.get(id); headers.delete(id);
         const h = anterior || D.createElement('button');
         if (!anterior) { h.type = 'button'; h.className = 'vgf-h vgf-rx'; h.dataset.g = id; }
-        if (h.getAttribute('aria-expanded') !== String(ab)) h.setAttribute('aria-expanded', ab); const rotulo = '<span class="c">▶</span><span>' + esc(t) + '</span><span class="n">' + esc(n) + '</span>';
+        if (h.getAttribute('aria-expanded') !== String(ab)) h.setAttribute('aria-expanded', ab); const rotulo = '<span class="c">›</span><span>' + esc(t) + '</span><span class="n">' + esc(n) + '</span>';
         if (h.dataset.rotulo !== rotulo) { h.innerHTML = rotulo; h.dataset.rotulo = rotulo; }
         ord(h, ++o); if (!anterior) nav.appendChild(h);
       };

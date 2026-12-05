@@ -8,7 +8,7 @@
 
   const CATS = [
     {
-      id: 'hemo', t: '🩸 Hemograma e Coag.', itens: [
+      id: 'hemo', t: 'Hemograma e Coag.', itens: [
         ['Hemoglobina (Hb)', 'H: 13,5–17,5 · M: 12,0–16,0 g/dL', 'anemia policitemia'],
         ['Hematócrito (Ht)', 'H: 40–52% · M: 36–46%', 'anemia hemoconcentracao dengue'],
         ['VCM (Vol. Corp. Médio)', '80–100 fL', 'microcitica normocitica macrocitica anemia'],
@@ -26,7 +26,7 @@
       ]
     },
     {
-      id: 'renal', t: '⚗️ Eletrólitos e Rim', itens: [
+      id: 'renal', t: 'Eletrólitos e Rim', itens: [
         ['Sódio (Na⁺)', '135–145 mEq/L', 'hiponatremia hipernatremia siadh'],
         ['Potássio (K⁺)', '3,5–5,0 mEq/L', 'hipocalemia hipercalemia ecg diuretico'],
         ['Cloreto (Cl⁻)', '98–107 mEq/L', 'acidose hipercloremica'],
@@ -41,7 +41,7 @@
       ]
     },
     {
-      id: 'gaso', t: '🫁 Gasometria', itens: [
+      id: 'gaso', t: 'Gasometria', itens: [
         ['pH arterial', '7,35–7,45', 'acidose alcalose acidemia alcalemia'],
         ['PaCO₂', '35–45 mmHg', 'respiratoria hipercapnia hipocapnia dpoc'],
         ['HCO₃⁻ (Bicarbonato)', '22–26 mEq/L', 'metabolica cetoacidose'],
@@ -52,7 +52,7 @@
       ]
     },
     {
-      id: 'hep', t: '🟡 Hepática e Inflam.', itens: [
+      id: 'hep', t: 'Hepática e Inflam.', itens: [
         ['TGO (AST) / TGP (ALT)', 'Até ~35–40 U/L (TGP mais específica do fígado)', 'transaminases hepatite lesao hepatocelular'],
         ['Fosfatase alcalina (FA)', '40–130 U/L', 'colestase via biliar osso'],
         ['GGT (Gama-GT)', 'H: < 60 · M: < 40 U/L', 'colestase alcool hepatobiliar'],
@@ -65,7 +65,7 @@
       ]
     },
     {
-      id: 'cardio', t: '🫀 Cardio, Lípides e DM', itens: [
+      id: 'cardio', t: 'Cardio, Lípides e DM', itens: [
         ['Glicemia de jejum', 'Normal: < 100 · Pré-DM: 100–125 · DM: ≥ 126 mg/dL', 'diabetes hiperglicemia'],
         ['HbA1c (Hemogl. glicada)', 'Normal: < 5,7% · Pré-DM: 5,7–6,4% · DM: ≥ 6,5%', 'diabetes controle glicemico'],
         ['TOTG 75g (2h)', 'Normal: < 140 · Pré-DM: 140–199 · DM: ≥ 200 mg/dL', 'diabetes tolerancia glicose'],
@@ -77,7 +77,7 @@
       ]
     },
     {
-      id: 'outros', t: '🦋 Tireoide e Líquidos', itens: [
+      id: 'outros', t: 'Tireoide e Líquidos', itens: [
         ['TSH / T4 livre', 'TSH: 0,4–4,5 mUI/L · T4L: 0,8–1,8 ng/dL', 'hipotireoidismo hipertireoidismo'],
         ['Líquor (LCR) normal', 'Células ≤ 4 (linf.) · Prot. 15–45 mg/dL · Glic. ≥ 2/3 da sérica', 'meningite bacteriana viral fungica'],
         ['Critérios de Light (exsudato)', 'Prot pl/s > 0,5 · LDH pl/s > 0,6 · LDH pl > 2/3 LSN sérico (≥ 1 = exsudato)', 'derrame pleural transudato'],
@@ -129,7 +129,7 @@
     estilo();
     bg = D.createElement('div'); bg.className = 'vgv-bg';
     const gav = D.createElement('div'); gav.className = 'vgv-gav'; gav.setAttribute('role', 'dialog'); gav.setAttribute('aria-modal', 'true'); gav.setAttribute('aria-label', 'Valores de referência');
-    gav.innerHTML = `<div class="vgv-hd"><h2>🧪 Valores de referência</h2><button type="button" class="vgv-x" aria-label="Fechar">✕</button></div>
+    gav.innerHTML = `<div class="vgv-hd"><h2>${window.VGIcone ? window.VGIcone('frasco') : ''} Valores de referência</h2><button type="button" class="vgv-x" aria-label="Fechar">✕</button></div>
       <div class="vgv-busca"><input type="search" placeholder="Buscar exame (ex.: potássio, VCM, pH, TGO, Light…)" autocomplete="off"></div>
       <div class="vgv-tabs"></div><div class="vgv-list"></div>
       <div class="vgv-nota">Referências didáticas de adulto para estudo e simulados (variam levemente conforme laboratório). Atalho: Alt+V.</div>`;
@@ -172,7 +172,7 @@
     D.querySelectorAll('.vgf-panel').forEach(p => {
       if (p.querySelector('.vgv-foco-bt')) return;
       estilo();
-      const b = D.createElement('button'); b.type = 'button'; b.className = 'vgv-foco-bt'; b.textContent = '🧪 Valores de referência';
+      const b = D.createElement('button'); b.type = 'button'; b.className = 'vgv-foco-bt'; b.innerHTML = (window.VGIcone ? window.VGIcone('frasco') + ' ' : '') + 'Valores de referência';
       b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); abrir(); });
       (p.querySelector('.vgf-b') || p).appendChild(b);
     });

@@ -2113,7 +2113,7 @@
       }
       if (b.dataset.tag !== tag) {
         b.dataset.tag = tag;
-        b.innerHTML = '<span>🎯 Pontos frágeis</span><small>' + tag + '</small>';
+        b.innerHTML = '<span>' + VI('alvo') + ' Pontos frágeis</span><small>' + tag + '</small>';
       }
     });
   }

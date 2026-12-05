@@ -13,7 +13,7 @@
 
   const CK = 'vg-reta:' + K;
   const $ = (s, r) => (r || D).querySelector(s), $$ = (s, r) => [...(r || D).querySelectorAll(s)];
-  const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
+  const txt = e => (e ? e.textContent : '').replace(/\p{Extended_Pictographic}️?/gu, '').replace(/\s+/g, ' ').trim();
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fqNum = el => { const m = el && String(el.className || '').match(/vgf-g(\d)/); return m ? +m[1] : 0; };
   const ler = () => { try { return JSON.parse(localStorage.getItem(CK) || 'null') || {}; } catch (_) { return {}; } };
@@ -202,7 +202,7 @@
       if (!filtradas.length) {
         planoHtml = '<div class="vgr-vesp">Marque acima as aulas que caem na sua prova para montar o plano.</div>';
       } else if (!ord.length) {
-        planoHtml = '<div class="vgr-vesp"><b>🎉 Você já concluiu todos os segmentos desse escopo!</b> Agora é hora de fazer simulados cronometrados, revisar os flashcards vencidos e repassar "O que mais cai".</div>';
+        planoHtml = '<div class="vgr-vesp"><b>Você já concluiu todos os segmentos desse escopo!</b> Agora é hora de fazer simulados cronometrados, revisar os flashcards vencidos e repassar "O que mais cai".</div>';
       } else {
         for (let d = 0; d < diasEstudo; d++) {
           const fatia = ord.slice(d * porDia, (d + 1) * porDia);
@@ -211,17 +211,17 @@
           fatia.forEach(s => {
             const idx = itensClick.push(s) - 1;
             const rotFq = s.fq >= 4 ? 'cai muito' : s.fq >= 2 ? 'cai com frequência' : s.fq === 1 ? 'já caiu' : 'base';
-            planoHtml += `<button type="button" class="vgr-item" data-idx="${idx}"><span class="vgr-dot f${s.fq}" title="${rotFq}"></span><span class="tx"><b>${esc(s.titulo)}</b><small>${esc(s.aula)} · ${rotFq}</small></span><span class="go">Abrir →</span></button>`;
+            planoHtml += `<button type="button" class="vgr-item" data-idx="${idx}"><span class="vgr-dot f${s.fq}" title="${rotFq}"></span><span class="tx"><b>${esc(s.titulo)}</b><small>${esc(s.aula)} · ${rotFq}</small></span><span class="go">Abrir</span></button>`;
           });
           planoHtml += '</div>';
         }
         if (dias >= 3) {
-          planoHtml += `<div class="vgr-dia"><div class="vgr-dia-h"><b>Dia ${dias} · Véspera (${fmtDia(dias - 1)})</b><small>Consolidação</small></div><div class="vgr-vesp">⚡ Reserve este dia para <b>1 simulado completo cronometrado</b>, <b>Revisão em 1 hora</b> e os <b>flashcards/erros</b> acumulados.</div></div>`;
+          planoHtml += `<div class="vgr-dia"><div class="vgr-dia-h"><b>Dia ${dias} · Véspera (${fmtDia(dias - 1)})</b><small>Consolidação</small></div><div class="vgr-vesp">Reserve este dia para <b>1 simulado completo cronometrado</b>, <b>Revisão em 1 hora</b> e os <b>flashcards/erros</b> acumulados.</div></div>`;
         }
       }
 
       const rolBox = box.scrollTop, rolSel = ($('.vgr-sel', box) || {}).scrollTop || 0;
-      box.innerHTML = `<div class="vgr-top"><div><h2>🔥 Modo Reta Final</h2><p class="vgr-sub">Plano automático ordenado pelo que mais cai nas provas, usando apenas os segmentos que você ainda não concluiu.</p></div><button type="button" class="vgr-x" aria-label="Fechar">✕</button></div>
+      box.innerHTML = `<div class="vgr-top"><div><h2>${window.VGIcone ? window.VGIcone('chama') : ''} Modo Reta Final</h2><p class="vgr-sub">Plano automático ordenado pelo que mais cai nas provas, usando apenas os segmentos que você ainda não concluiu.</p></div><button type="button" class="vgr-x" aria-label="Fechar">✕</button></div>
         <div class="vgr-ctl">
           <label>Data da prova<input type="date" name="data" value="${esc(cfg.data)}"></label>
           <label>Escopo<select name="escopo">
@@ -276,7 +276,7 @@
         (p.querySelector('.vgf-b') || p).appendChild(b);
       }
       /* só reescreve quando muda: o innerHTML gera mutação childList, que chamaria o observer de novo (laço infinito) */
-      if (b.dataset.tag !== tag) { b.dataset.tag = tag; b.innerHTML = '<span>🔥 Modo Reta Final</span><small>' + tag + '</small>'; }
+      if (b.dataset.tag !== tag) { b.dataset.tag = tag; b.innerHTML = '<span>' + (window.VGIcone ? window.VGIcone('chama') + ' ' : '') + 'Modo Reta Final</span><small>' + tag + '</small>'; }
     });
   }
   new MutationObserver(atualizaBotaoFoco).observe(D.documentElement, { childList: true, subtree: true });

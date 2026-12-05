@@ -11,9 +11,9 @@
   const D = document, html = D.documentElement, K = html.dataset.vidro || '';
   if (window.VGConc || !K || K === 'th4' || /[?&]vgindice/.test(location.search)) return;
   const CK = 'vg-conc', PAUSA = 30 * 60e3, MIN_SESS = 5 * 60, TICK = 15, INATIVO = 5 * 60e3, MIN = 3;
-  const FAT = [['sono', '😴 Dormi bem'], ['cafe', '☕ Café'], ['cel', '📱 Celular longe'], ['exe', '🏃 Fiz exercício'], ['ans', '😰 Ansioso(a)'],
-    ['barulho', '🔊 Barulho'], ['musica', '🎧 Música'], ['fome', '🍽️ Com fome'], ['junto', '👥 Estudei com alguém'], ['pomo', '🍅 Com Pomodoro']];
-  const LOC = [['casa', '🏠 Casa'], ['bib', '📚 Biblioteca'], ['fac', '🏫 Faculdade'], ['outro', '📍 Outro']];
+  const FAT = [['sono', 'Dormi bem'], ['cafe', 'Café'], ['cel', 'Celular longe'], ['exe', 'Fiz exercício'], ['ans', 'Ansioso(a)'],
+    ['barulho', 'Barulho'], ['musica', 'Música'], ['fome', 'Com fome'], ['junto', 'Estudei com alguém'], ['pomo', 'Com Pomodoro']];
+  const LOC = [['casa', 'Casa'], ['bib', 'Biblioteca'], ['fac', 'Faculdade'], ['outro', 'Outro']];
   const FAIXAS = [['Madrugada', 0, 6], ['Manhã', 6, 12], ['Tarde', 12, 18], ['Noite', 18, 24]];
   const NOME = { farmaco: 'Farmacologia', micro: 'Microbiologia', pato: 'Patologia', semio: 'Semiologia', prev: 'Med Prev', huma: 'Humanização', lab: 'Prop. Laboratorial', to: 'Téc. Operatórias', img: 'Prop. de Imagem', port: 'Português', dic: 'DIC IV' };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -134,8 +134,8 @@
     const el = D.createElement('div');
     const fat = new Set(s.fat || []); let nota = s.nota || 0, loc = s.local || '';
     const pinta = () => {
-      el.innerHTML = `<div class="vgc-nota">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="vgc-chip" data-n="${n}" aria-pressed="${n === nota}">${['😵', '😕', '😐', '🙂', '🔥'][n - 1]}</button>`).join('')}</div>
-<div class="vgc-sub">Concentração: 😵 péssima · 🔥 excelente</div>
+      el.innerHTML = `<div class="vgc-nota">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="vgc-chip" data-n="${n}" aria-pressed="${n === nota}">${n}</button>`).join('')}</div>
+<div class="vgc-sub">Concentração: 1 péssima · 5 excelente</div>
 <div class="vgc-chips">${FAT.map(([k, r]) => `<button type="button" class="vgc-chip" data-f="${k}" aria-pressed="${fat.has(k)}">${r}</button>`).join('')}</div>
 <div class="vgc-chips">${LOC.map(([k, r]) => `<button type="button" class="vgc-chip" data-l="${k}" aria-pressed="${loc === k}">${r}</button>`).join('')}</div>
 <div class="vgc-acoes"><button type="button" class="pri" data-ok ${nota ? '' : 'disabled style="opacity:.5"'}>Salvar</button><button type="button" data-pula>Pular</button></div>`;
@@ -234,7 +234,7 @@
       const kp = (v, t) => `<div class="vgc-kpi"><b>${v}</b><span>${t}</span></div>`;
       const barF = (v, maxV, txt) => `<div class="vgc-bar"><i style="width:${v == null ? 0 : Math.max(3, 100 * v / maxV)}%"></i></div><small>${txt}</small>`;
       const maxDif = Math.max(1, ...A.fat.filter(x => x.ok).map(x => Math.abs(x.dif)));
-      box.innerHTML = `<div class="vgc-top"><div><h2>📊 Meu rendimento${demo ? '<span class="vgc-demo">DADOS DE EXEMPLO</span>' : ''}</h2>
+      box.innerHTML = `<div class="vgc-top"><div><h2>${window.VGIcone ? window.VGIcone('grafico') : ''} Meu rendimento${demo ? '<span class="vgc-demo">DADOS DE EXEMPLO</span>' : ''}</h2>
 <p class="vgc-sub">Últimos 30 dias, todas as matérias. ${a ? `Sessão em andamento desde ${hm(a.ini)} (${dur(a.ativo)} ativo).` : 'Nenhuma sessão em andamento.'}</p></div><button type="button" class="vgc-x" aria-label="Fechar">✕</button></div>
 <div class="vgc-kpis">${kp(dur(A.tot), 'estudados')}${kp(sess.length, 'sessões')}${kp(sess.length ? Math.round(100 * media(sess.map(foco))) + '%' : '–', 'do tempo na aba')}${kp(A.com.length ? media(A.com.map(s => s.nota)).toFixed(1).replace(".", ",") : '–', 'nota média (1 a 5)')}</div>
 ${A.fr.length ? `<ul class="vgc-frases">${A.fr.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="vgc-falta" style="margin-top:12px">Ainda não dá para tirar conclusões: cada comparação precisa de pelo menos ${MIN} sessões avaliadas de cada lado. Continue estudando e respondendo o "Como foi?" no fim de cada sessão.</p>`}
@@ -246,9 +246,9 @@ ${A.fat.map(x => x.ok
   ? `<div class="vgc-row"><span>${x.r}</span><div class="vgc-bar dif"><i class="${x.dif < 0 ? 'neg' : 'pos'}" style="width:${50 * Math.abs(x.dif) / maxDif}%"></i></div><small>${x.dif > 0 ? '+' : ''}${x.dif.toFixed(1).replace(".", ",")}</small></div>`
   : `<div class="vgc-row"><span>${x.r}</span><span class="vgc-falta">faltam sessões (${x.qc} com · ${x.qs} sem)</span><small></small></div>`).join('')}
 <h3>Últimas sessões</h3>
-<table class="vgc-lista">${sess.slice().sort((p, q) => q.ini - p.ini).slice(0, 8).map(s => `<tr><td>${dia(s.ini)} ${hm(s.ini)}</td><td>${dur(s.ativo)}</td><td>${(s.ks || []).map(k => NOME[k] || k).join(', ')}</td><td>${s.nota ? ['😵', '😕', '😐', '🙂', '🔥'][s.nota - 1] : (s.pend ? 'a avaliar' : '–')}</td><td>${s.saidas} saídas</td></tr>`).join('') || '<tr><td class="vgc-falta">Nenhuma sessão ainda (conta a partir de 5 min de estudo ativo).</td></tr>'}</table>
+<table class="vgc-lista">${sess.slice().sort((p, q) => q.ini - p.ini).slice(0, 8).map(s => `<tr><td>${dia(s.ini)} ${hm(s.ini)}</td><td>${dur(s.ativo)}</td><td>${(s.ks || []).map(k => NOME[k] || k).join(', ')}</td><td>${s.nota ? s.nota + '/5' : (s.pend ? 'a avaliar' : '–')}</td><td>${s.saidas} saídas</td></tr>`).join('') || '<tr><td class="vgc-falta">Nenhuma sessão ainda (conta a partir de 5 min de estudo ativo).</td></tr>'}</table>
 <p class="vgc-sub" style="margin-top:12px">Mostra associação, não causa: quem estuda de manhã pode ser também quem dormiu melhor. Os dados ficam só neste navegador.</p>
-<div class="vgc-acoes">${a && !demo ? '<button type="button" class="pri" data-enc>⏹ Encerrar sessão agora</button>' : ''}<button type="button" data-demo>${demo ? 'Voltar aos meus dados' : 'Ver com dados de exemplo'}</button>${demo ? '' : '<button type="button" data-apaga>Apagar meus dados</button>'}</div>`;
+<div class="vgc-acoes">${a && !demo ? '<button type="button" class="pri" data-enc>Encerrar sessão agora</button>' : ''}<button type="button" data-demo>${demo ? 'Voltar aos meus dados' : 'Ver com dados de exemplo'}</button>${demo ? '' : '<button type="button" data-apaga>Apagar meus dados</button>'}</div>`;
     };
     box.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -271,7 +271,7 @@ ${A.fat.map(x => x.ok
   function poeBotao() {
     D.querySelectorAll('.vgf-panel').forEach(p => {
       if (p.querySelector('.vgc-bt')) return;
-      const b = D.createElement('button'); b.type = 'button'; b.className = 'vgc-bt'; b.textContent = '📊 Meu rendimento';
+      const b = D.createElement('button'); b.type = 'button'; b.className = 'vgc-bt'; b.textContent = 'Meu rendimento';
       b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); abrir(); });
       const alvo = p.querySelector('.vgf-b') || p; alvo.appendChild(b);
     });
