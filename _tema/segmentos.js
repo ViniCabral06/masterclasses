@@ -249,7 +249,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
             '<button type="button" class="vg-ar-card" data-ar-i="' + i + '">' +
               '<small>' + e(a.tag) + '</small>' +
               '<b>' + e(a.titulo) + '</b>' +
-              '<span>Jogar Arena →</span>' +
+              '<span>Jogar Arena</span>' +
             '</button>'
           ).join('') +
         '</div>' +

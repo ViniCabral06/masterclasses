@@ -926,7 +926,7 @@
           '<div><b>' + esc(ba.t) + '</b> · ' + ba.cards.length + ' cartas</div>' +
           '<div class="vgfc-modo-acts">' +
             '<button type="button" class="vgfc-mbtn ' + (na ? 'ok' : 'pri') + '" data-acao="toggle-aula" data-aid="' + esc(ba.id) + '">' + (na ? '✓ Na lista da disciplina' : '+ Adicionar à lista da disciplina') + '</button>' +
-            '<button type="button" class="vgfc-mbtn" data-acao="ver-disc">Ver lista da disciplina →</button>' +
+            '<button type="button" class="vgfc-mbtn" data-acao="ver-disc">Ver lista da disciplina</button>' +
           '</div></div>';
       }
       if (S.tudo) {
@@ -1591,7 +1591,7 @@
     ov.tabIndex = -1;
     ov.innerHTML =
       '<div class="vgfc-ov-top">' +
-        '<button type="button" class="vgfc-ov-back" data-ov="close">← Voltar ao texto</button>' +
+        '<button type="button" class="vgfc-ov-back" data-ov="close">Voltar ao texto</button>' +
         '<span class="vgfc-ov-t">Flashcards</span>' +
         '<div class="vgfc-ov-r">' +
           '<button type="button" class="vgfc-ov-val vgfc-ov-undo" data-ov="undo" hidden aria-label="Desfazer" title="Desfazer última marcação (Ctrl+Z)">' + ico('desfaz') + '<span class="vgfc-lb">Desfazer</span></button>' +

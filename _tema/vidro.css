@@ -350,6 +350,14 @@ html.vidro-ready #vidro-heart{transform:none;opacity:1}
     0 24px 46px -26px color-mix(in srgb,var(--t) 75%,#000),
     0 3px 8px -4px rgba(0,0,0,.28)!important;
 }
+/* visual novo: caixas de destaque planas (sem brilho), superfície levemente tingida e fio fino; TH IV fica como está */
+:root:is([data-vidro="farmaco"],[data-vidro="pato"]) .box,:root:is([data-vidro="micro"],[data-vidro="semio"]) :is(.prof,.extra,.warn,.pearl,.box2){
+  border-radius:14px!important;
+  background:color-mix(in srgb,var(--t) 9%,var(--vb-surface,var(--vg-under)))!important;
+  border:1px solid color-mix(in srgb,var(--t) 32%,transparent)!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* o "b:first-child" do título da Pérola pegava também o negrito do começo do parágrafo e quebrava a linha */
+:root:is([data-vidro="micro"],[data-vidro="semio"]) .pearl p b:first-child{display:inline;font:inherit;font-weight:700;color:inherit;letter-spacing:inherit;margin:0}
 :root[data-vidro][data-theme="light"] .box{color:var(--vg-ink)}
 :root[data-vidro] :is(mark.fq1,mark.f1){--t:#3ddc84} :root[data-vidro] :is(mark.fq2,mark.f2){--t:#ffd23f}
 :root[data-vidro] :is(mark.fq3,mark.f3){--t:#ff9f43} :root[data-vidro] :is(mark.fq4,mark.f4){--t:#ff6b6b}
@@ -688,7 +696,7 @@ figcaption .fonte,.cap-solta .fonte{display:block;margin-top:.35em;font-size:.86
 .vg-wg .wg-xp.ok{background:var(--wa);color:#06261d}
 .vg-wg .wg-b{padding:16px 18px 18px;font-size:15px;line-height:1.55}
 .vg-wg .wg-b p{margin:.5em 0;color:var(--wt)}
-.vg-wg .wg-btn{appearance:none;border:none;cursor:pointer;margin-top:12px;height:38px;padding:0 16px;border-radius:999px;background:var(--wa);color:#06261d;font:600 14px/1 inherit;transition:transform .16s ease,opacity .15s}
+.vg-wg .wg-btn{appearance:none;border:none;cursor:pointer;margin-top:12px;height:38px;padding:0 16px;border-radius:999px;background:var(--vg-acc,var(--wa));color:var(--vg-on-acc,#fff);font:600 14px/1 inherit;transition:transform .16s ease,opacity .15s}
 .vg-wg .wg-btn:active{transform:scale(.97)}
 .vg-wg .wg-btn:disabled{opacity:.4;cursor:default}
 .vg-wg .wg-start{margin-top:0}

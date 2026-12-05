@@ -49,6 +49,8 @@ Responda sempre em português (Brasil).
 ## Padrão dos masters
 Siga o modelo de Microbiologia descrito no CLAUDE.md e na skill. Rode `python conferir.py` e nunca dê como pronto
 um master com pendência: diga com todas as letras o que falta.
+Visual: base única em `_tema/base.css` (variáveis `--vb-*`, Instrument Sans, tema claro por padrão pelo `_tema/tema-inicial.js`)
+e ícones de traço do `_tema/icones.js` (`VGIcone`) no lugar de emoji de interface.
 
 ## Ao terminar
 Diga quais arquivos mudou, se fez commit/push/PR (e em qual ramo), o que não testou e o que falta.

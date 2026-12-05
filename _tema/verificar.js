@@ -264,6 +264,7 @@
     '.vgq-cta-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
     '.vgq-go{appearance:none;border:0;border-radius:999px;padding:12px 22px;font:600 15px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;' +
       'background:var(--vg-acc,color-mix(in srgb,var(--q-acc) 82%,#000));color:var(--vg-on-acc,#fff);box-shadow:0 8px 24px -10px var(--q-acc);transition:transform .16s cubic-bezier(.23,1,.32,1),filter .16s}',
+    '.vgq-cta{--q-ok:#1e7a34;--q-inc:#c25209;--q-des:#6446e0;--q-bad:#c22d2d}' +
     '.vgq-pt{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.4em;vertical-align:.02em;flex:none}' +
     '.vgq-go:hover{filter:brightness(1.08)}.vgq-go:active{transform:scale(.97)}',
     /* Overlay em tela cheia */
@@ -1181,7 +1182,7 @@
     var sub = sets.semProvaAviso
       ? sets.semProvaAviso + ' Teste seu domínio questão por questão.'
       : (totalResp ? (totalResp + ' de ' + totalQ + ' respondidas · ' + totalOk + ' certas') : 'Questões focadas uma por vez, com diagnóstico de habilidades e reforço aberto.');
-    var btnTxt = totalResp && totalResp < totalQ ? 'Continuar verificação →' : (totalResp >= totalQ && totalQ > 0 ? 'Revisar questões →' : 'Verificar aprendizado →');
+    var btnTxt = totalResp && totalResp < totalQ ? 'Continuar verificação' : (totalResp >= totalQ && totalQ > 0 ? 'Revisar questões' : 'Verificar aprendizado');
 
     var sig = ctx.segId + '|' + pills.join('') + '|' + sub + '|' + btnTxt + '|' + memeOk + '|' + frag;
     if (!cta) {
@@ -1400,7 +1401,7 @@
     var tabs = tabsDisponiveis(OV_SETS);
     var topHtml =
       '<div class="vgq-top">' +
-        '<button type="button" class="vgq-back" data-act="close">← Voltar ao texto</button>' +
+        '<button type="button" class="vgq-back" data-act="close">Voltar ao texto</button>' +
         '<span class="vgq-seg-t" title="' + esc(OV_CTX.titulo) + '">' + esc(OV_CTX.titulo) + '</span>' +
         '<div class="vgq-tabs" role="tablist">' +
           tabs.map(function (t) {
@@ -1429,7 +1430,7 @@
           '<h2>Nenhuma questão neste conjunto</h2>' +
           '<p>' + esc(OV_SETS.semProvaAviso || 'Escolha outra aba acima para praticar.') + '</p>' +
         '</div></div></div>' +
-        '<div class="vgq-foot"><button type="button" class="vgq-btn" data-act="close">← Voltar ao texto</button><span></span><span></span></div>';
+        '<div class="vgq-foot"><button type="button" class="vgq-btn" data-act="close">Voltar ao texto</button><span></span><span></span></div>';
       return;
     }
     if (OV_IDX >= list.length) OV_IDX = list.length - 1;
@@ -1519,11 +1520,11 @@
         posRespHtml +
       '</div></div>' +
       '<div class="vgq-foot">' +
-        '<button type="button" class="vgq-btn" data-act="prev"' + (OV_IDX === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+        '<button type="button" class="vgq-btn" data-act="prev"' + (OV_IDX === 0 ? ' disabled' : '') + '>Anterior</button>' +
         '<span class="vgq-cnt">' + (OV_IDX + 1) + ' / ' + list.length + '</span>' +
         (isLast
-          ? '<button type="button" class="vgq-btn pri" data-act="resumo">Ver resumo →</button>'
-          : '<button type="button" class="vgq-btn pri" data-act="next">Próxima →</button>') +
+          ? '<button type="button" class="vgq-btn pri" data-act="resumo">Ver resumo</button>'
+          : '<button type="button" class="vgq-btn pri" data-act="next">Próxima</button>') +
       '</div>';
     restaurarScroll();
   }
@@ -1598,9 +1599,9 @@
           (st.ev ? renderHabilidadesHtml(q) : '')) +
     '</div></div>' +
     '<div class="vgq-foot">' +
-      '<button type="button" class="vgq-btn" data-act="close">← Voltar ao texto</button>' +
+      '<button type="button" class="vgq-btn" data-act="close">Voltar ao texto</button>' +
       '<span class="vgq-cnt">Questão aberta · 1 / 1</span>' +
-      '<button type="button" class="vgq-btn pri" data-act="resumo">Ver resumo →</button>' +
+      '<button type="button" class="vgq-btn pri" data-act="resumo">Ver resumo</button>' +
     '</div>';
   }
 
@@ -1644,7 +1645,7 @@
     if (memeLiberado) {
       memeBox = '<div class="vgq-sum-box ok"><b>🏆 Meme secreto deste segmento liberado!</b><div class="vgq-sum-acts"><button type="button" class="vgq-btn pri" data-act="vermeme">Ver meme de novo 🏆</button></div></div>';
     } else if (gabaritouAba && temAberta && !abertaOk) {
-      memeBox = '<div class="vgq-sum-box acc"><b>🏆 Quase lá! Você gabaritou este nível.</b><p style="margin:6px 0 0;font-size:14.5px">Responda a questão <b>Aberta</b> do segmento e marque <b>Acertei</b> para liberar o Meme Secreto.</p><div class="vgq-sum-acts"><button type="button" class="vgq-btn pri" data-tab="a">Ir para a Aberta →</button></div></div>';
+      memeBox = '<div class="vgq-sum-box acc"><b>🏆 Quase lá! Você gabaritou este nível.</b><p style="margin:6px 0 0;font-size:14.5px">Responda a questão <b>Aberta</b> do segmento e marque <b>Acertei</b> para liberar o Meme Secreto.</p><div class="vgq-sum-acts"><button type="button" class="vgq-btn pri" data-tab="a">Ir para a Aberta</button></div></div>';
     }
 
     var habBox = '';
@@ -1675,12 +1676,12 @@
       memeBox +
       habBox +
       '<div class="vgq-sum-acts">' +
-        '<button type="button" class="vgq-btn" data-act="voltarq">← Revisar questões</button>' +
+        '<button type="button" class="vgq-btn" data-act="voltarq">Revisar questões</button>' +
         '<button type="button" class="vgq-btn pri" data-act="close">Voltar ao texto</button>' +
       '</div>' +
     '</div></div></div>' +
     '<div class="vgq-foot">' +
-      '<button type="button" class="vgq-btn" data-act="voltarq">← Questões</button>' +
+      '<button type="button" class="vgq-btn" data-act="voltarq">Questões</button>' +
       '<span class="vgq-cnt">Resumo</span>' +
       '<button type="button" class="vgq-btn pri" data-act="close">Concluir e voltar</button>' +
     '</div>';
@@ -1741,9 +1742,9 @@
             '</div>') +
       '</div></div>' +
       '<div class="vgq-foot">' +
-        '<button type="button" class="vgq-btn" data-act="cprev"' + (OV_CIDX === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+        '<button type="button" class="vgq-btn" data-act="cprev"' + (OV_CIDX === 0 ? ' disabled' : '') + '>Anterior</button>' +
         '<span class="vgq-cnt">' + (OV_CIDX + 1) + ' / ' + OV_CONCS.length + '</span>' +
-        '<button type="button" class="vgq-btn" data-act="cnext">Pular →</button>' +
+        '<button type="button" class="vgq-btn" data-act="cnext">Pular</button>' +
       '</div>';
   }
 

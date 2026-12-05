@@ -7,7 +7,7 @@
      ⭐ Mais cai    "O que mais é cobrado" (revisão rápida) da aula aberta
      ⏱️ Simulados   lista dos simulados e das provas anteriores
      📝 Notas       Minha revisão: questões erradas e grifos
-   Dentro do segmento: "← Anterior · Concluir segmento · Próximo →" no início e no fim.
+   Dentro do segmento: "Anterior · Concluir segmento · Próximo" no início e no fim.
    Sem fundo 3D, lâmpada, Foco de estudo nem enfeites. A barra lateral do master continua no DOM, escondida:
    é dela (ou dos dados do master) que o script lê as aulas, e é pelos cliques nela que ele navega.
    Cada master tem um adaptador em AD; master sem adaptador (TH IV) continua como sempre.
@@ -189,8 +189,8 @@ mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;
 .vga-seg button:hover{color:var(--vga-ink,inherit)}
 .vga-seg button:active{transform:scale(.96)}
 .vga-seg button:focus-visible{outline:2px solid var(--vg-acc,#5aa9ff);outline-offset:2px}
-.vga-seg .nx{color:var(--vga-on,var(--vg-acc-ink,var(--vg-acc,inherit)));font-weight:600}
-.vga-seg .nx:hover{color:var(--vga-on,var(--vg-acc-ink,var(--vg-acc,inherit)))}
+.vga-seg .nx{color:var(--vga-on,var(--vb-brand,var(--vg-acc,inherit)));font-weight:600}
+.vga-seg .nx:hover{color:var(--vga-on,var(--vb-brand,var(--vg-acc,inherit)))}
 .vga-seg .nx .fl{fill-opacity:.22}
 .vga-seg .dn.on{color:#30b350;font-weight:600}
 .vga-seg .dn.on .fl{fill-opacity:.2}
@@ -203,7 +203,7 @@ mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;
 html.vga-on{--vga-font:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--vg-text,"Instrument Sans"),system-ui,sans-serif;
   --vga-bg:#111312;--vga-card:#1c1d1f;--vga-card2:#2c2d30;--vga-line:rgba(255,255,255,.1);--vga-ink:#f5f5f7;--vga-ink2:#a1a1a6;
   --vga-bar:rgba(30,31,33,.82);--vga-solid:#1c1d1f;--vga-sh:0 16px 48px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.25);
-  --vga-on:color-mix(in srgb,var(--vg-acc-ink,var(--vg-acc,#0a84ff)) 82%,#fff)}
+  --vga-on:color-mix(in srgb,var(--vb-brand,var(--vg-acc,#0a84ff)) 82%,#fff)}
 html.vga-on[data-theme=light]{--vga-bg:#f5f5f7;--vga-card:#fff;--vga-card2:#ececf0;--vga-line:rgba(0,0,0,.09);--vga-ink:#1d1d1f;--vga-ink2:#6e6e73;
   --vga-bar:rgba(255,255,255,.82);--vga-solid:#fff;--vga-sh:0 16px 48px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.06);
   --vga-on:color-mix(in srgb,var(--vg-acc,#0071e3) 78%,#000)}
@@ -372,7 +372,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
   background:var(--surface,rgba(127,127,127,.08));border:1px solid var(--border,rgba(127,127,127,.2));transition:background-color .15s ease,border-color .15s ease}
 .vga-l:hover{background:var(--surface-2,rgba(127,127,127,.14))}
 .vga-l:focus-visible{outline:2px solid var(--vg-acc,#5aa9ff);outline-offset:2px}
-.vga-l .n{flex:none;width:28px;text-align:center;font:400 24px/1 var(--vg-display,var(--serif,serif));color:var(--vg-acc-ink,var(--vg-acc,inherit))}
+.vga-l .n{flex:none;width:28px;text-align:center;font:400 24px/1 var(--vg-display,var(--serif,serif));color:var(--vb-ink-3,var(--vg-acc,inherit))}
 .vga-l .tx{flex:1;min-width:0}
 .vga-l b{display:block;font-weight:600;font-size:16px;line-height:1.3;color:var(--ink,inherit)}
 .vga-l small{display:block;margin-top:4px;font-size:13px;color:var(--muted,var(--ink-2,#8a94a3))}
@@ -421,7 +421,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     if (qual === 'sim') {
       const ss = avulso('sim');
       lista.innerHTML = `<div class="in"><h1>Simulados</h1><p class="s">Simulados e provas anteriores de ${esc(nome)}.</p>`
-        + (ss.length ? ss.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">→</span></button>`).join('') : '<p class="s">Esta matéria ainda não tem simulados.</p>') + '</div>';
+        + (ss.length ? ss.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">›</span></button>`).join('') : '<p class="s">Esta matéria ainda não tem simulados.</p>') + '</div>';
       return;
     }
     const L = aulas(), au = aulaAberta(), rev = avulso('rev'), prat = avulso('pratica');
@@ -436,8 +436,8 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       + $$('a', sp).map(a => `<a href="${esc(a.getAttribute('href'))}"${a.getAttribute('aria-current') === 'page' ? ' aria-current="page"' : ''}>${esc(a.textContent.trim())}</a>`).join('') + '</nav>' : '';
     lista.innerHTML = `<div class="in"><h1>${esc(nome || 'Aulas')}</h1>${partes}<p class="s">Escolha a aula. Ela abre no segmento em que você parou.</p>`
       + porProva(L).map(g => (g.t ? '<div class="vga-div"><span>' + esc(g.t) + '</span></div>' : '') + g.a.map(([a, i]) => item(a, i + 1)).join('')).join('')
-      + (rev.length ? '<h2>Revisão</h2>' + rev.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">→</span></button>`).join('') : '')
-      + (prat.length ? '<h2>🔬 Provas práticas</h2>' + prat.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">→</span></button>`).join('') : '')
+      + (rev.length ? '<h2>Revisão</h2>' + rev.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">›</span></button>`).join('') : '')
+      + (prat.length ? '<h2>🔬 Provas práticas</h2>' + prat.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">›</span></button>`).join('') : '')
       + '</div>';
   }
   /* barrinhas cinza da divisão: seguem o que a pessoa marcou no Foco de estudo (Parcial, Somativa, Pós-somativa);

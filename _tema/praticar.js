@@ -76,7 +76,7 @@
           if (!certo) ops.querySelector('[data-i="' + q.c + '"]').classList.add('ok');
           var fb = el('div', 'wg-fb ' + (certo ? 'ok' : 'erro'), '<b>' + (certo ? 'Isso.' : 'Não.') + '</b> ' + q.exp);
           bloco.appendChild(fb);
-          var nx = el('button', 'wg-btn', pi < c.perguntas.length - 1 ? 'Próxima pergunta →' : (ci < w.casos.length - 1 ? 'Próximo paciente →' : 'Fechar o plantão')); nx.type = 'button';
+          var nx = el('button', 'wg-btn', pi < c.perguntas.length - 1 ? 'Próxima pergunta' : (ci < w.casos.length - 1 ? 'Próximo paciente' : 'Fechar o plantão')); nx.type = 'button';
           nx.onclick = function () {
             nx.remove();
             if (pi < c.perguntas.length - 1) { pi++; pergunta(c, area); }
@@ -158,7 +158,7 @@
           if (!ok) bt.classList.add('erro');
           var fb = el('div', 'wg-fb ' + (ok ? 'ok' : 'erro'), '<b>' + (ok ? 'Certo.' : 'É ' + w.cats[c[1]] + '.') + '</b>' + (c[2] ? ' ' + c[2] : ''));
           b.appendChild(fb);
-          var nx = el('button', 'wg-btn', k < cards.length - 1 ? 'Próximo cartão →' : 'Ver o resultado'); nx.type = 'button';
+          var nx = el('button', 'wg-btn', k < cards.length - 1 ? 'Próximo cartão' : 'Ver o resultado'); nx.type = 'button';
           nx.onclick = function () { k++; prox(); };
           b.appendChild(nx);
         };
@@ -223,7 +223,7 @@
           [].forEach.call(row.children, function (x, idx) { x.disabled = true; if (ops[idx][0] === it.c) x.classList.add('ok'); });
           if (!ok) bt.classList.add('erro');
           b.appendChild(el('div', 'wg-fb ' + (ok ? 'ok' : 'erro'), '<b>' + (ok ? 'Isso.' : 'É ' + it.c + '.') + '</b>' + (it.exp ? ' ' + it.exp : '')));
-          var nx = el('button', 'wg-btn', k < w.itens.length - 1 ? 'Próximo →' : 'Ver resultado'); nx.type = 'button';
+          var nx = el('button', 'wg-btn', k < w.itens.length - 1 ? 'Próximo' : 'Ver resultado'); nx.type = 'button';
           nx.onclick = function () { k++; passo(); };
           b.appendChild(nx);
         };
@@ -310,7 +310,7 @@
         var mk = el('span', 'wg-hs-pt ' + (ok ? 'ok' : 'erro')); mk.style.left = px + '%'; mk.style.top = py + '%'; wrap.appendChild(mk);
         var alvo = el('span', 'wg-hs-alvo'); alvo.style.left = ps.x + '%'; alvo.style.top = ps.y + '%'; alvo.style.width = (rad * 2) + '%'; alvo.style.height = (rad * 2) + '%'; wrap.appendChild(alvo);
         b.appendChild(el('div', 'wg-fb ' + (ok ? 'ok' : 'erro'), '<b>' + (ok ? 'Na mosca!' : 'Passou perto — veja o círculo verde.') + '</b>' + (ps.exp ? ' ' + ps.exp : '')));
-        var nx = el('button', 'wg-btn', k < w.passos.length - 1 ? 'Próximo achado →' : 'Ver resultado'); nx.type = 'button';
+        var nx = el('button', 'wg-btn', k < w.passos.length - 1 ? 'Próximo achado' : 'Ver resultado'); nx.type = 'button';
         nx.onclick = function () { k++; passo(); };
         b.appendChild(nx);
       };

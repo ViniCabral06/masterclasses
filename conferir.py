@@ -75,6 +75,10 @@ ITENS = [
      'rode python publicar.py --local (o script põe o bloco do tema)'),
     ('Editor do site (editor.js, caneta)', tem(r'_tema/editor\.js'),
      'rode python publicar.py --local: o script inclui o _tema/editor.js (caneta, barra de edição, balões e imagens)'),
+    ('Base visual (base.css, tema-inicial.js, icones.js)',
+     lambda s, d, a: all(re.search(p, s) for p in (r'_tema/base\.css', r'_tema/tema-inicial\.js', r'_tema/icones\.js')),
+     'rode python publicar.py --local: o script põe a base visual (cores, fonte, botões), o tema inicial (claro por padrão) '
+     'e os ícones de traço no bloco do tema'),
     ('Liquid glass (liquido.js)', tem(r'liquido\.js'),
      'rode python publicar.py --local: o script inclui o _tema/liquido.js; peça flutuante nova entra em SEL nesse arquivo'),
     ('Pele de liquid glass no tema', pele_de_vidro,
