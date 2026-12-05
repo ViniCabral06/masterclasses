@@ -213,7 +213,6 @@ main{position:relative;z-index:10;height:100%}
 .cortina small{display:block;margin-top:6px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--ink-2)}
 
 /* modo leve: sem 3D e sem desfoque */
-.modo-leve #gl{display:none}
 .modo-leve .topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
 
 @media (max-width:1100px){.periods{max-width:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -704,9 +703,10 @@ try {
   addEventListener('keydown', e=>{ if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k' && ehPer(current)) { e.preventDefault(); inp.focus(); inp.select(); } });
 })();
 
-/* aparelho fraco, PC que já se mostrou lento ou efeitos desligados na Personalização: sem 3D */
+/* aparelho fraco ou PC que já se mostrou lento: o 3D abre mais leve (o sapão sempre aparece no menu;
+   o "Efeitos 3D" da Personalização vale só para as aulas) */
 window.FRACO = matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency||8) <= 4 || (navigator.deviceMemory||8) <= 4;
-window.LENTO = (()=>{ try { return Date.now() - Number(localStorage.getItem('vidro-lento')) < 3 * 864e5 || localStorage.getItem('vidro-calmo')==='true' || /[?&]leve\b/.test(location.search); } catch (_) { return false; } })();
+window.LENTO = (()=>{ try { return Date.now() - Number(localStorage.getItem('vidro-lento')) < 3 * 864e5 || /[?&]leve\b/.test(location.search); } catch (_) { return false; } })();
 if (window.LENTO) document.documentElement.classList.add('modo-leve');
 if (!window.FRACO && !window.LENTO && navigator.userAgentData && navigator.userAgentData.brands.some(b=>/Chrom/.test(b.brand))) document.documentElement.classList.add('refract');
 
@@ -765,14 +765,12 @@ show(location.hash.slice(1)||'home', false);
 <script src="_tema/palco.js?v=713ea5fe"></script>
 <script src="_tema/liquido.js?v=9082e28b"></script>
 <script type="module">
-// modo leve: sem 3D (o hub continua igual, só sem o fundo animado)
-if (window.LENTO) { document.getElementById('gl').style.display = 'none'; throw new Error('hub em modo leve: 3D desligado'); }
 import * as THREE from 'three';
 const {makeFrog,makeRing,makePills,makeBugs,makeMicroscope,makeVaccine,makeDialogo,makeBook,makeRaiox,makeTubo,makeLeito,makeBisturi,makeHeart,COL} = window.VidroModelos(THREE);
 COL.hub = 0x5f7c4c;
 const {createStage} = window.VidroPalco(THREE, COL);
 /* estúdio claro: fundo transparente (a página dá a cor), sem neblina, sem poeira e sem brilho */
-const W = await createStage(document.getElementById('gl'), {alpha:true, bloom:false, fog:0, dust:0, exposure:1.05, dpr:window.FRACO ? 1 : Math.min(devicePixelRatio, 1.75), fps:window.FRACO ? 30 : 60, start:false});
+const W = await createStage(document.getElementById('gl'), {alpha:true, bloom:false, fog:0, dust:0, exposure:1.05, dpr:(window.FRACO || window.LENTO) ? 1 : Math.min(devicePixelRatio, 1.75), fps:(window.FRACO || window.LENTO) ? 30 : 60, start:false});
 W.onDegrade = () => { document.documentElement.classList.remove('refract'); window.Liquido && Liquido.off(); };
 const hemi = new THREE.HemisphereLight(0xffffff, 0xdbe3d7, 1.35); W.scene.add(hemi);
 const key = new THREE.DirectionalLight(0xffffff, 1.45); key.position.set(4, 6, 8); W.scene.add(key);
@@ -787,7 +785,8 @@ SCENES.ring.traverse(o => { if (o.isSprite && o.material) numeros.push(o.materia
 const corNumeros = () => numeros.forEach(m => m.color.setHex(document.documentElement.dataset.theme === 'dark' ? 0xffffff : 0x2c3e22));
 corNumeros();
 const luzAntiga = window.HUB.luz; window.HUB.luz = () => { luzAntiga(); corNumeros(); };
-/* modo leve automático: mede os quadros; se não passa de ~30 fps, desliga o 3D e lembra disso */
+/* modo leve automático: mede os quadros; se não passa de ~30 fps, tira o vidro refratado e o desfoque e
+   lembra disso (o 3D continua, e o palco já baixa resolução e quadros sozinho) */
 setTimeout(function medir(){
   if (document.hidden || !document.hasFocus()) return setTimeout(medir, 2000);
   const f = []; let last = performance.now(), n = 0;
@@ -798,7 +797,7 @@ setTimeout(function medir(){
     f.sort((a,b)=>a-b);
     if (f[f.length>>1] > 34) {
       try { localStorage.setItem('vidro-lento', String(Date.now())); } catch (_) {} /* vale 3 dias; depois mede de novo */
-      W.running = false; document.getElementById('gl').style.display = 'none';
+      window.Liquido && Liquido.off();
       const h = document.documentElement; h.classList.remove('refract'); h.classList.add('modo-leve');
     }
   })(last);
