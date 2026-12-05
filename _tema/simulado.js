@@ -420,7 +420,7 @@
         '<button type="button" data-vgs="filt" data-f="all" aria-pressed="' + (filt === 'all' && !filtTema) + '">Todas (' + qs.length + ')</button>' +
         (nErr ? '<button type="button" data-vgs="filt" data-f="err" aria-pressed="' + (filt === 'err') + '">Só erradas (' + nErr + ')</button>' : '') +
         (p.brancas ? '<button type="button" data-vgs="filt" data-f="br" aria-pressed="' + (filt === 'br') + '">Em branco (' + p.brancas + ')</button>' : '') +
-        (nFlag ? '<button type="button" data-vgs="filt" data-f="flag" aria-pressed="' + (filt === 'flag') + '">Marcadas 🚩 (' + nFlag + ')</button>' : '') +
+        (nFlag ? '<button type="button" data-vgs="filt" data-f="flag" aria-pressed="' + (filt === 'flag') + '">' + (window.VGIcone ? window.VGIcone('bandeira') + ' ' : '') + 'Marcadas (' + nFlag + ')</button>' : '') +
         (filtTema ? '<button type="button" data-vgs="ftema" data-tema="" aria-pressed="true">Tema: ' + esc(filtTema) + ' ✕</button>' : '') +
         '</div>';
       var mostradas = 0;
@@ -478,7 +478,7 @@
         modBtn('all', 'Todas (' + bk.length + ')') +
         (nPv ? modBtn('prova', '📝 Só de prova (' + nPv + ')') : '') +
         modBtn('err', '✗ Só as que errei (' + nEr + ')') +
-        modBtn('nov', '✨ Inéditas (' + nNov + ')') + '</div>';
+        modBtn('nov', 'Inéditas (' + nNov + ')') + '</div>';
       if (ts.length > 1) {
         h += '<div class="vgs-sec">Temas / provas <small style="font-weight:400;opacity:.7">(' + (selN ? selN + ' selecionado(s)' : 'todos incluídos') + ')</small></div>' +
           '<div class="vgs-mchips">' +

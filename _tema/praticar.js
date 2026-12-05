@@ -323,7 +323,7 @@
   function widget(w, i) {
     var raiz = el('div', 'wg vg-wg'); raiz.dataset.wgid = idDe(w, i); raiz.setAttribute('data-nosiglas', '');
     var feito = feitos[raiz.dataset.wgid];
-    raiz.innerHTML = '<div class="wg-h"><div class="wg-ic">' + (w.ic || '🎮') + '</div><div class="wg-tt"><b>' + w.tit + '</b><span>' + (w.sub || '') + '</span></div>' +
+    raiz.innerHTML = '<div class="wg-h"><div class="wg-ic">' + (window.VGIcone ? window.VGIcone('jogo') : '') + '</div><div class="wg-tt"><b>' + w.tit + '</b><span>' + (w.sub || '') + '</span></div>' +
       '<span class="wg-xp' + (feito ? ' ok' : '') + '">' + badgeTexto(feito) + '</span></div><div class="wg-b"></div><div class="wg-fim" hidden></div>';
     var corpo = raiz.querySelector('.wg-b');
     var abrir = el('button', 'wg-btn wg-start', 'Começar'); abrir.type = 'button';

@@ -3,7 +3,7 @@
    Lê os dados do próprio master (data, examById, sectionRefs, provaItem...) e troca as funções review,
    maisCobrado e o Raio-X. Nenhuma resposta aparece antes de a pessoa conferir: as questões usam o provaItem
    do master, que só mostra o gabarito e a justificativa oficial depois do "Conferir". */
-(function(){
+(function(){const VI=n=>window.VGIcone?window.VGIcone(n):'';
 'use strict';
 const V=document.documentElement.dataset.vidro;
 const CFG={
@@ -12,7 +12,7 @@ const CFG={
     som:{sub:'Semestre inteiro',g:'somativas',prova:'Somativas 80 a 83',
       aviso:'A professora disse que na somativa só cai o que <b>não foi cobrado na parcial</b>. Revise primeiro o que ficou de fora da sua parcial. <b>Foco da professora na teoria:</b> doenças crônicas não transmissíveis, neoplasias, tabagismo e alcoolismo, violência e acidentes por animais peçonhentos. Os <b>conceitos básicos</b> da matéria (Aulas 1 a 4) continuam essenciais.',
       grupos:[
-      {t:'🎯 Foco da professora: as aulas cobradas',ids:['a05','a07','a09','a08','a10'],open:true,badge:['🎯 Foco da professora','foco']},
+      {t:'Foco da professora: as aulas cobradas',ids:['a05','a07','a09','a08','a10'],open:true,badge:[''+VI('alvo')+' Foco da professora','foco']},
       {t:'Conceitos básicos: essenciais',ids:['a01','a02','a03','a04'],open:false,nota:'Base de tudo: promoção e prevenção, determinantes, vigilância e indicadores. A somativa cobra o semestre inteiro.'},
       {t:'Também cai, com menos peso',ids:['a06'],open:false,nota:'Doenças transmissíveis e imunização não estão entre as aulas de foco.'}]}},
   lab:{nome:'Propedêutica laboratorial',
@@ -21,7 +21,7 @@ const CFG={
       aviso:'<b>O foco bem maior é a matéria nova</b> (função hepática, marcadores inflamatórios, autoimunidade, COVID-19 e arboviroses, hepatites, HIV e ISTs, microbiologia e hiperglicemia). A <b>matéria passada</b> (hemograma, rim, lípides) entra como um valor no enunciado, que você precisa saber ler na hora.',
       foco:['a08-1','a11-1','a12-1','a13-1','a08-5','a14-1','a09-1','a10-1'],
       grupos:[
-      {t:'🎯 Foco da professora: a matéria nova',ids:['a08','a09','a10','a11','a12','a13','a14'],open:true,badge:['🎯 Foco da professora','foco']},
+      {t:'Foco da professora: a matéria nova',ids:['a08','a09','a10','a11','a12','a13','a14'],open:true,badge:[''+VI('alvo')+' Foco da professora','foco']},
       {t:'Também cai',ids:['a07'],open:true,nota:'Dislipidemia: a professora avisou cerca de 1 questão.'}]}},
   img:{nome:'Propedêutica de imagem',
     par:{sub:'Aulas 1 a 7 · tórax',ids:['a01','a02','a03','a04','a05','a06','a07'],g:'somativas',prova:'Somativas 77 a 83'},
@@ -51,7 +51,7 @@ const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
 const sh=w=>{const S=new Set();for(let i=0;i+3<=w.length;i++)S.add(w[i]+' '+w[i+1]+' '+w[i+2]);return S};
 const jac=(a,b)=>{let n=0;for(const x of a)if(b.has(x))n++;return n/((a.size+b.size-n)||1)};
 const CL={};let CLS=[];
-(function(){
+(function(){const VI=n=>window.VGIcone?window.VGIcone(n):'';
   const its=Object.values(examById).filter(x=>x.question&&x.question.kind!=='note');
   const F=its.map(x=>{const q=x.question;return{st:sh(nrm((q.stem||'')+' '+(q.command||''))),op:sh(nrm((q.options||[]).join(' '))),wy:sh(nrm(q.why||'')),gab:/^\s*gabarito oficial/i.test(q.why||'')}});
   const p=its.map((_,i)=>i),f=i=>p[i]===i?i:(p[i]=f(p[i]));
@@ -70,7 +70,7 @@ const CL={};let CLS=[];
 })();
 const nCl=x=>CL[x.id]?new Set(CL[x.id].map(y=>y.exam)).size:1;
 const repDe=g=>{const c=g.filter(x=>x.question.kind==='choice');return (c.length?c:g)[(c.length?c:g).length-1]};
-const repChip=g=>'<p class="rx-rep">🔁 <b>Caiu em '+new Set(g.map(x=>x.exam)).size+' provas</b> '+g.map(y=>typeof target==='function'?target(y):E(y.label)).join(' ')+'</p>';
+const repChip=g=>'<p class="rx-rep">'+VI('repetir')+' <b>Caiu em '+new Set(g.map(x=>x.exam)).size+' provas</b> '+g.map(y=>typeof target==='function'?target(y):E(y.label)).join(' ')+'</p>';
 const segRep=s=>refsOf(s).some(x=>CL[x.id]);
 
 /* ---------- peças visuais ---------- */
@@ -89,15 +89,15 @@ function esquemaDe(l){
 }
 function sinaisDe(l){
   const S=(XD.sinais||[]).filter(s=>s.aula===l.id);
-  return S.length?'<div class="rx-esq"><div class="rx-esqt">'+(V==='lab'?'🧮 Valores para saber de cabeça':'🔎 Sinais e conceitos para reconhecer')+'</div><div class="table"><table class="rx-tab"><tbody>'+S.map(s=>'<tr><th scope="row">'+E(s.t)+'</th><td>'+E(s.d)+'</td></tr>').join('')+'</tbody></table></div></div>':'';
+  return S.length?'<div class="rx-esq"><div class="rx-esqt">'+(V==='lab'?'Valores para saber de cabeça':'Sinais e conceitos para reconhecer')+'</div><div class="table"><table class="rx-tab"><tbody>'+S.map(s=>'<tr><th scope="row">'+E(s.t)+'</th><td>'+E(s.d)+'</td></tr>').join('')+'</tbody></table></div></div>':'';
 }
 /* Revisão em 1 hora: imagens de exame, tabelas e fluxogramas de cada aula (campo r1h do extra-data do master) */
 function r1h(l){
   const R=(XD.r1h||{})[l.id];if(!R)return '';
   let h='';
-  if((R.imgs||[]).length)h+='<div class="rx-esq"><div class="rx-esqt">🖼️ Imagens para reconhecer</div><div class="rx-imgs">'+R.imgs.map(i=>'<figure><img src="'+E(i.src)+'" alt="'+E(i.t)+'" loading="lazy" decoding="async"><figcaption>'+E(i.t)+'</figcaption></figure>').join('')+'</div><p class="rx-fonte">Fonte: slides da Aula '+E(l.number)+'. Toque na imagem para ampliar.</p></div>';
-  (R.tabs||[]).forEach(t=>{h+='<div class="rx-esq"><div class="rx-esqt">📋 '+E(t.t)+'</div><div class="table"><table class="rx-tab">'+(t.h?'<thead><tr>'+t.h.map(c=>'<th>'+E(c)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+t.r.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+E(c)+'</td>':'<th scope="row">'+E(c)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div></div>'});
-  (R.fluxos||[]).forEach(f=>{h+='<div class="rx-esq"><div class="rx-esqt">🔀 '+E(f.t)+'</div><ol class="rx-flux">'+f.p.map(p=>'<li>'+E(p)+'</li>').join('')+'</ol></div>'});
+  if((R.imgs||[]).length)h+='<div class="rx-esq"><div class="rx-esqt">Imagens para reconhecer</div><div class="rx-imgs">'+R.imgs.map(i=>'<figure><img src="'+E(i.src)+'" alt="'+E(i.t)+'" loading="lazy" decoding="async"><figcaption>'+E(i.t)+'</figcaption></figure>').join('')+'</div><p class="rx-fonte">Fonte: slides da Aula '+E(l.number)+'. Toque na imagem para ampliar.</p></div>';
+  (R.tabs||[]).forEach(t=>{h+='<div class="rx-esq"><div class="rx-esqt">'+VI('lista')+' '+E(t.t)+'</div><div class="table"><table class="rx-tab">'+(t.h?'<thead><tr>'+t.h.map(c=>'<th>'+E(c)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+t.r.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+E(c)+'</td>':'<th scope="row">'+E(c)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div></div>'});
+  (R.fluxos||[]).forEach(f=>{h+='<div class="rx-esq"><div class="rx-esqt">'+E(f.t)+'</div><ol class="rx-flux">'+f.p.map(p=>'<li>'+E(p)+'</li>').join('')+'</ol></div>'});
   return '<div class="rx-r1h">'+h+'</div>';
 }
 let XD={};try{const el=document.getElementById('extra-data');if(el)XD=JSON.parse(el.textContent)}catch(e){}
@@ -106,10 +106,10 @@ function cartao(l,s,g){
   const rs=refsOf(s),n=nExam(rs,g),foco=bloco==='som'&&C.som.foco&&C.som.foco.includes(s.id);
   const cand=rs.filter(x=>x.question&&x.question.kind!=='note'&&!usadas.has(x.id)).sort((a,b)=>(b.group===g)-(a.group===g)||nCl(b)-nCl(a));
   const q=cand[0];if(q)(CL[q.id]||[q]).forEach(y=>usadas.add(y.id));
-  return '<article class="rx-c'+(foco?' foco':'')+'"><header><h4>'+lk(l.id,'',s.id).replace('></a>','>'+heat(s,rs)+'</a>')+'</h4>'+chip(n,g)+(segRep(s)?'<span class="rx-chip rep" title="Uma questão deste tema se repetiu">🔁 repetiu</span>':'')+(foco?'<span class="rx-chip foco">🎯 foco</span>':'')+'</header>'+
+  return '<article class="rx-c'+(foco?' foco':'')+'"><header><h4>'+lk(l.id,'',s.id).replace('></a>','>'+heat(s,rs)+'</a>')+'</h4>'+chip(n,g)+(segRep(s)?'<span class="rx-chip rep" title="Uma questão deste tema se repetiu">'+VI('repetir')+' repetiu</span>':'')+(foco?'<span class="rx-chip foco">'+VI('alvo')+' foco</span>':'')+'</header>'+
    ((s.keys||[]).length?'<ul class="rx-keys">'+s.keys.map(k=>'<li>'+E(k)+'</li>').join('')+'</ul>':'')+
-   (s.trap?'<p class="rx-trap"><b>⚠️ Pegadinha</b> '+E(s.trap)+'</p>':'')+
-   (q?'<details class="rx-q"><summary>Testar com a questão de prova'+(nCl(q)>1?' · 🔁 caiu em '+nCl(q)+' provas':'')+'</summary>'+provaItem(q)+'</details>':'')+'</article>';
+   (s.trap?'<p class="rx-trap"><b>'+VI('aviso')+' Pegadinha</b> '+E(s.trap)+'</p>':'')+
+   (q?'<details class="rx-q"><summary>Testar com a questão de prova'+(nCl(q)>1?' · '+VI('repetir')+' caiu em '+nCl(q)+' provas':'')+'</summary>'+provaItem(q)+'</details>':'')+'</article>';
 }
 function aulaBloco(l,g,fechada,badge){
   const n=l.sections.reduce((t,s)=>t+refsOf(s).filter(x=>x.group===g).length,0);
@@ -122,18 +122,18 @@ function ranking(ls,g){
   const L=ls.flatMap(l=>l.sections.map(s=>({l,s,rs:refsOf(s)}))).map(o=>({...o,n:nExam(o.rs,g)})).filter(o=>o.n).sort((a,b)=>b.n-a.n||b.rs.length-a.rs.length).slice(0,12);
   if(!L.length)return '';
   return '<section class="rx-box"><h3>O que mais voltou nas '+E(C[bloco].prova)+'</h3><p class="rx-lema">Os temas que mais caíram. Comece por eles.</p><div class="table"><table class="rx-tab"><thead><tr><th>#</th><th>Tema</th><th>Aula</th><th>Caiu em</th></tr></thead><tbody>'+
-   L.map((o,i)=>'<tr><th scope="row">'+(i+1)+'</th><td>'+lk(o.l.id,o.s.title,o.s.id)+(segRep(o.s)?' <span title="Uma questão deste tema se repetiu">🔁</span>':'')+(bloco==='som'&&C.som.foco&&C.som.foco.includes(o.s.id)?' <span title="Foco da professora">🎯</span>':'')+'</td><td>'+o.l.number+'</td><td><span class="rx-chip'+(o.n>=3?' hot':'')+'">'+o.n+' de '+M+'</span></td></tr>').join('')+'</tbody></table></div></section>';
+   L.map((o,i)=>'<tr><th scope="row">'+(i+1)+'</th><td>'+lk(o.l.id,o.s.title,o.s.id)+(segRep(o.s)?' <span title="Uma questão deste tema se repetiu">'+VI('repetir')+'</span>':'')+(bloco==='som'&&C.som.foco&&C.som.foco.includes(o.s.id)?' <span title="Foco da professora">'+VI('alvo')+'</span>':'')+'</td><td>'+o.l.number+'</td><td><span class="rx-chip'+(o.n>=3?' hot':'')+'">'+o.n+' de '+M+'</span></td></tr>').join('')+'</tbody></table></div></section>';
 }
 function revisaoNova(){
   usadas=new Set();const B=C[bloco],g=B.g;
-  const sw='<div class="rx-sw" role="group" aria-label="Qual prova">'+[['par','📘 Parcial',C.par.sub],['som','📕 Somativa',C.som.sub]].map(([k,t,d])=>'<button type="button" data-rxb="'+k+'" class="'+(bloco===k?'on':'')+'" aria-pressed="'+(bloco===k)+'"><b>'+t+'</b><span>'+E(d)+'</span></button>').join('')+'</div>';
+  const sw='<div class="rx-sw" role="group" aria-label="Qual prova">'+[['par','Parcial',C.par.sub],['som','Somativa',C.som.sub]].map(([k,t,d])=>'<button type="button" data-rxb="'+k+'" class="'+(bloco===k?'on':'')+'" aria-pressed="'+(bloco===k)+'"><b>'+t+'</b><span>'+E(d)+'</span></button>').join('')+'</div>';
   let grupos;
   if(bloco==='par')grupos=[{t:'',ids:C.par.ids,open:true}];else grupos=C.som.grupos;
   const ls=ids=>ids.map(i=>lesById[i]).filter(Boolean);
   const todas=grupos.flatMap(gr=>ls(gr.ids));
   const mapa='<nav class="rx-mapa" aria-label="Aulas">'+todas.map(l=>lk('revisao','Aula '+l.number+' · '+l.title,'rx-'+l.id)).join('')+'</nav>';
-  let h=(typeof hero==='function'?hero('Revisão em 1 hora · '+(bloco==='par'?'Parcial':'Somativa'),'Revisão final','O essencial de cada aula em esquemas, tabelas e pontos para gravar. Os grifos coloridos mostram quantas vezes o tema caiu; 🔁 marca questão que se repetiu entre provas.'):'')+'<section class="section rx">'+sw;
-  if(bloco==='som'&&C.som.aviso)h+='<div class="panel rx-aviso"><b>🎯 O que a professora avisou</b><p>'+C.som.aviso+'</p></div>';
+  let h=(typeof hero==='function'?hero('Revisão em 1 hora · '+(bloco==='par'?'Parcial':'Somativa'),'Revisão final','O essencial de cada aula em esquemas, tabelas e pontos para gravar. Os grifos coloridos mostram quantas vezes o tema caiu; a marca de setas em círculo indica questão que se repetiu entre provas.'):'')+'<section class="section rx">'+sw;
+  if(bloco==='som'&&C.som.aviso)h+='<div class="panel rx-aviso"><b>'+VI('alvo')+' O que a professora avisou</b><p>'+C.som.aviso+'</p></div>';
   h+=mapa+ranking(todas,g);
   grupos.forEach(gr=>{const L=ls(gr.ids);if(!L.length)return;
     if(gr.t)h+='<h2 class="rx-gt">'+E(gr.t)+'</h2>'+(gr.nota?'<p class="rx-lema">'+E(gr.nota)+'</p>':'');
@@ -144,35 +144,35 @@ function revisaoNova(){
 }
 const PG_RAIO=window.XPAGES&&XPAGES.repetem?'repetem':window.XPAGES&&XPAGES.raiox?'raiox':'cair';
 
-/* ---------- ⏰ Revisão em 1 hora (Imagem e Laboratorial): imagens, tabelas, fluxogramas e o essencial de cada aula ---------- */
+/* ---------- Revisão em 1 hora (Imagem e Laboratorial): imagens, tabelas, fluxogramas e o essencial de cada aula ---------- */
 function horaPonto(l,s,g){
   const rs=refsOf(s),n=nExam(rs,g),foco=bloco==='som'&&C.som.foco&&C.som.foco.includes(s.id);
-  return '<div class="hx-p'+(n>=2?' quente':'')+'"><h4>'+lk(l.id,s.title,s.id)+'</h4><div class="hx-chips">'+chip(n,g)+(foco?'<span class="rx-chip foco">🎯 foco</span>':'')+'</div>'+
-   ((s.keys||[]).length?'<ul>'+s.keys.slice(0,3).map(k=>'<li>'+E(k)+'</li>').join('')+'</ul>':'')+(s.trap?'<p class="rx-trap"><b>⚠️</b> '+E(s.trap)+'</p>':'')+'</div>';
+  return '<div class="hx-p'+(n>=2?' quente':'')+'"><h4>'+lk(l.id,s.title,s.id)+'</h4><div class="hx-chips">'+chip(n,g)+(foco?'<span class="rx-chip foco">'+VI('alvo')+' foco</span>':'')+'</div>'+
+   ((s.keys||[]).length?'<ul>'+s.keys.slice(0,3).map(k=>'<li>'+E(k)+'</li>').join('')+'</ul>':'')+(s.trap?'<p class="rx-trap"><b>'+VI('aviso')+'</b> '+E(s.trap)+'</p>':'')+'</div>';
 }
 function horaAula(l,g,min,fechada){
   const n=l.sections.reduce((t,s)=>t+refsOf(s).filter(x=>x.group===g).length,0);
   const pts=l.sections.map(s=>({s,n:nExam(refsOf(s),g)})).sort((a,b)=>b.n-a.n).map(o=>horaPonto(l,o.s,g)).join('');
   const cab='<span class="rx-num">Aula '+l.number+' · ≈ '+min+' min</span><h3>'+E(l.title)+'</h3><span class="rx-n">'+(n?n+(n>1?' questões':' questão')+(g==='parciais'?' nas parciais':' nas somativas'):'nunca caiu'+(g==='parciais'?' nas parciais':' nas somativas'))+'</span>';
-  const corpo=(l.review?'<p class="rx-lema">'+E(l.review)+'</p>':'')+r1h(l)+sinaisDe(l)+'<div class="rx-esq"><div class="rx-esqt">✅ Pontos para gravar · do que mais caiu ao que menos caiu</div><div class="hx-pts">'+pts+'</div></div><p class="rx-acts">'+lk(l.id,'Estudar a Aula '+l.number)+' '+lk(l.id,'⭐ O que mais é cobrado',l.id+'-revisao')+'</p>';
+  const corpo=(l.review?'<p class="rx-lema">'+E(l.review)+'</p>':'')+r1h(l)+sinaisDe(l)+'<div class="rx-esq"><div class="rx-esqt">'+VI('check')+' Pontos para gravar · do que mais caiu ao que menos caiu</div><div class="hx-pts">'+pts+'</div></div><p class="rx-acts">'+lk(l.id,'Estudar a Aula '+l.number)+' '+lk(l.id,'⭐ O que mais é cobrado',l.id+'-revisao')+'</p>';
   return fechada?'<details class="rx-aula" id="hx-'+l.id+'"><summary class="rx-hd">'+cab+'</summary>'+corpo+'</details>':'<section class="rx-aula" id="hx-'+l.id+'"><div class="rx-hd">'+cab+'</div>'+corpo+'</section>';
 }
 function horaNova(){
   const B=C[bloco],g=B.g;
-  const sw='<div class="rx-sw" role="group" aria-label="Qual prova">'+[['par','📘 Parcial',C.par.sub],['som','📕 Somativa',C.som.sub]].map(([k,t,d])=>'<button type="button" data-rxb="'+k+'" class="'+(bloco===k?'on':'')+'" aria-pressed="'+(bloco===k)+'"><b>'+t+'</b><span>'+E(d)+'</span></button>').join('')+'</div>';
+  const sw='<div class="rx-sw" role="group" aria-label="Qual prova">'+[['par','Parcial',C.par.sub],['som','Somativa',C.som.sub]].map(([k,t,d])=>'<button type="button" data-rxb="'+k+'" class="'+(bloco===k?'on':'')+'" aria-pressed="'+(bloco===k)+'"><b>'+t+'</b><span>'+E(d)+'</span></button>').join('')+'</div>';
   const grupos=bloco==='par'?[{t:'',ids:C.par.ids,open:true}]:C.som.grupos;
   const ls=ids=>ids.map(i=>lesById[i]).filter(Boolean);
   const abertas=grupos.filter(gr=>gr.open).flatMap(gr=>ls(gr.ids));
   const min=Math.max(3,Math.round(60/Math.max(1,abertas.length)));
   const mapa='<nav class="rx-mapa" aria-label="Aulas">'+grupos.flatMap(gr=>ls(gr.ids)).map(l=>lk('hora','Aula '+l.number+' · '+l.title,'hx-'+l.id)).join('')+'</nav>';
   let h=(typeof hero==='function'?hero('Revisão expressa · '+(bloco==='par'?'Parcial':'Somativa'),'Revisão em 1 hora',(V==='img'?'Em cada aula: as imagens de exame para reconhecer, as tabelas e os fluxogramas, e os pontos-chave':'Em cada aula: as tabelas, os fluxogramas e os valores para saber de cabeça, e os pontos-chave')+' com as pegadinhas, do tema que mais caiu ao que menos caiu. Cerca de '+min+' minutos por aula.'):'')+'<section class="section rx">'+sw;
-  if(bloco==='som'&&C.som.aviso)h+='<div class="panel rx-aviso"><b>🎯 O que a professora avisou</b><p>'+C.som.aviso+'</p></div>';
+  if(bloco==='som'&&C.som.aviso)h+='<div class="panel rx-aviso"><b>'+VI('alvo')+' O que a professora avisou</b><p>'+C.som.aviso+'</p></div>';
   h+=mapa;
   grupos.forEach(gr=>{const L=ls(gr.ids);if(!L.length)return;
     if(gr.t)h+='<h2 class="rx-gt">'+E(gr.t)+'</h2>'+(gr.nota?'<p class="rx-lema">'+E(gr.nota)+'</p>':'');
     h+=L.map(l=>horaAula(l,g,min,!gr.open)).join('');
   });
-  h+='<p class="rx-acts">'+lk('revisao','📚 Revisão final, com as questões de prova')+' '+lk('simulados','Fazer as provas anteriores como simulado')+'</p></section>';
+  h+='<p class="rx-acts">'+lk('revisao','Revisão final, com as questões de prova')+' '+lk('simulados','Fazer as provas anteriores como simulado')+'</p></section>';
   return h;
 }
 
@@ -185,17 +185,17 @@ function maisNovo(l){
   const fg=focoG(),fgOk=fg&&exams(fg).length>0?fg:null;
   const temPar=!fgOk&&exams('parciais').length>0,temSom=fgOk!=='parciais';
   const linhas=l.sections.map(s=>{const rs=refsOf(s).filter(x=>!fgOk||x.group===fgOk);return{s,rs,par:nExam(rs,'parciais'),som:nExam(rs,'somativas'),n:nExam(rs)}}).sort((a,b)=>b.n-a.n||b.rs.length-a.rs.length);
-  const tab='<div class="table"><table class="rx-tab"><thead><tr><th>Tema</th>'+(temPar?'<th>Parciais</th>':'')+(temSom?'<th>Somativas</th>':'<th>Parciais</th>')+'<th>🔁</th></tr></thead><tbody>'+linhas.map(o=>'<tr><td>'+lk(l.id,'',o.s.id).replace('></a>','>'+heat(o.s,o.rs)+'</a>')+'</td>'+(temPar?'<td>'+(o.par||'–')+'</td>':'')+'<td>'+((temSom?o.som:o.par)||'–')+'</td><td>'+(segRep(o.s)?'🔁':'')+'</td></tr>').join('')+'</tbody></table></div>';
+  const tab='<div class="table"><table class="rx-tab"><thead><tr><th>Tema</th>'+(temPar?'<th>Parciais</th>':'')+(temSom?'<th>Somativas</th>':'<th>Parciais</th>')+'<th>'+VI('repetir')+'</th></tr></thead><tbody>'+linhas.map(o=>'<tr><td>'+lk(l.id,'',o.s.id).replace('></a>','>'+heat(o.s,o.rs)+'</a>')+'</td>'+(temPar?'<td>'+(o.par||'–')+'</td>':'')+'<td>'+((temSom?o.som:o.par)||'–')+'</td><td>'+(segRep(o.s)?''+VI('repetir')+'':'')+'</td></tr>').join('')+'</tbody></table></div>';
   const top=linhas.filter(o=>o.n).slice(0,4);const base=top.length?top:linhas.slice(0,3);
-  const grave='<div class="rx-grave"><b>Grave isto</b>'+base.map(o=>'<div><h4>'+E(o.s.title)+(o.n?' <span class="rx-chip'+(o.n>=3?' hot':'')+'">'+o.n+(o.n>1?' provas':' prova')+'</span>':'')+'</h4>'+((o.s.keys||[]).length?'<ul class="rx-keys">'+o.s.keys.slice(0,3).map(k=>'<li>'+E(k)+'</li>').join('')+'</ul>':'')+(o.s.trap?'<p class="rx-trap"><b>⚠️ Pegadinha</b> '+E(o.s.trap)+'</p>':'')+'</div>').join('')+'</div>';
+  const grave='<div class="rx-grave"><b>Grave isto</b>'+base.map(o=>'<div><h4>'+E(o.s.title)+(o.n?' <span class="rx-chip'+(o.n>=3?' hot':'')+'">'+o.n+(o.n>1?' provas':' prova')+'</span>':'')+'</h4>'+((o.s.keys||[]).length?'<ul class="rx-keys">'+o.s.keys.slice(0,3).map(k=>'<li>'+E(k)+'</li>').join('')+'</ul>':'')+(o.s.trap?'<p class="rx-trap"><b>'+VI('aviso')+' Pegadinha</b> '+E(o.s.trap)+'</p>':'')+'</div>').join('')+'</div>';
   const vis=new Set(),qs=[];
   linhas.forEach(o=>o.rs.forEach(x=>{if(vis.has(x.id))return;let g=CL[x.id];if(g&&fgOk){const gg=g.filter(y=>y.group===fgOk);g=gg.length>1?gg:null}if(g){g.forEach(y=>vis.add(y.id));const r=g.filter(y=>ondeItem[y.id]&&ondeItem[y.id][0]===l);qs.push({x:r.length?repDe(r):x,g,n:o.n})}else{vis.add(x.id);qs.push({x,g:null,n:o.n})}}));
   qs.sort((a,b)=>(b.g?new Set(b.g.map(y=>y.exam)).size:1)-(a.g?new Set(a.g.map(y=>y.exam)).size:1)||b.n-a.n);
   const nRep=qs.filter(q=>q.g).length;
   const fin=(data.final||[]).filter(q=>q.aula===l.id),aut=fin.length&&typeof quiz==='function'?quiz(fin,'Questões autorais ✍️'):'';
-  const cab=(fgOk?'<div class="rx-grave"><b>🎯 Foco de estudo: só '+fgOk+'</b><div><p>Esta página mostra só as questões que caíram nas '+fgOk+'. Para ver tudo, escolha <b>Todas</b> no Foco de estudo.</p></div></div>':'')+'<h3 class="rx-sub">Onde a prova bate nesta aula</h3>'+tab+grave;
-  if(!qs.length)return cab+'<div class="panel pvnone"><b>Esta aula não teve questão nas provas do acervo.</b><p>Os pontos acima mostram o essencial. As questões abaixo são autorais (✍️), feitas por nós para fixar.</p></div>'+aut;
-  return cab+'<div class="pv-box"><h3>Questões das provas desta aula · '+qs.length+(nRep?' <span class="rx-chip rep">🔁 '+nRep+(nRep>1?' repetidas':' repetida')+'</span>':'')+'</h3><p class="rx-lema">As que se repetiram entre provas vêm primeiro.</p>'+qs.map(q=>(q.g?repChip(q.g):'')+provaItem(q.x)).join('')+'</div>'+(aut?'<details class="panel pv-aut"><summary>Treinar mais: questões autorais ✍️</summary>'+aut+'</details>':'');
+  const cab=(fgOk?'<div class="rx-grave"><b>'+VI('alvo')+' Foco de estudo: só '+fgOk+'</b><div><p>Esta página mostra só as questões que caíram nas '+fgOk+'. Para ver tudo, escolha <b>Todas</b> no Foco de estudo.</p></div></div>':'')+'<h3 class="rx-sub">Onde a prova bate nesta aula</h3>'+tab+grave;
+  if(!qs.length)return cab+'<div class="panel pvnone"><b>Esta aula não teve questão nas provas do acervo.</b><p>Os pontos acima mostram o essencial. As questões abaixo são autorais, feitas por nós para fixar.</p></div>'+aut;
+  return cab+'<div class="pv-box"><h3>Questões das provas desta aula · '+qs.length+(nRep?' <span class="rx-chip rep">'+VI('repetir')+' '+nRep+(nRep>1?' repetidas':' repetida')+'</span>':'')+'</h3><p class="rx-lema">As que se repetiram entre provas vêm primeiro.</p>'+qs.map(q=>(q.g?repChip(q.g):'')+provaItem(q.x)).join('')+'</div>'+(aut?'<details class="panel pv-aut"><summary>Treinar mais: questões autorais</summary>'+aut+'</details>':'');
 }
 
 /* ---------- 🔁 Questões que se repetem (Raio-X) ---------- */
@@ -205,7 +205,7 @@ function repetidas(){
     return '<div class="rx-repc">'+repChip(g)+(o?'<p class="rx-onde">Tema: '+lk(o[0].id,'Aula '+o[0].number+' · '+o[1].title,o[1].id)+'</p>':'')+provaItem(r)+'</div>'}).join('');
   const temas=data.lessons.flatMap(l=>l.sections.map(s=>({l,s,rs:refsOf(s)}))).map(o=>({...o,ex:[...new Set(o.rs.map(x=>x.exam))]})).filter(o=>o.ex.length>=2).sort((a,b)=>b.ex.length-a.ex.length||b.rs.length-a.rs.length).slice(0,20);
   return '<section class="section rx" id="rx-rep"><h2>🔁 Questões que se repetem</h2><p>'+(CLS.length?'<b>'+CLS.length+(CLS.length>1?' questões voltaram':' questão voltou')+' em mais de uma prova</b>, com o mesmo enunciado, as mesmas alternativas ou a mesma justificativa oficial. Faça cada uma: o gabarito só aparece depois de conferir.':'Nenhuma questão se repetiu igual entre as provas do acervo, mas os temas abaixo voltaram.')+'</p>'+cards+
-   (temas.length?'<h3 class="rx-sub">Temas que voltaram em várias provas</h3><div class="table"><table class="rx-tab"><thead><tr><th>Tema</th><th>Aula</th><th>Provas</th></tr></thead><tbody>'+temas.map(o=>'<tr><td>'+lk(o.l.id,o.s.title,o.s.id)+(segRep(o.s)?' 🔁':'')+'</td><td>'+o.l.number+'</td><td><span class="rx-chip'+(o.ex.length>=3?' hot':'')+'">'+o.ex.length+'</span> <small class="muted">'+o.ex.map(k=>EXN[k]).join(' · ')+'</small></td></tr>').join('')+'</tbody></table></div>':'')+'</section>';
+   (temas.length?'<h3 class="rx-sub">Temas que voltaram em várias provas</h3><div class="table"><table class="rx-tab"><thead><tr><th>Tema</th><th>Aula</th><th>Provas</th></tr></thead><tbody>'+temas.map(o=>'<tr><td>'+lk(o.l.id,o.s.title,o.s.id)+(segRep(o.s)?' '+VI('repetir')+'':'')+'</td><td>'+o.l.number+'</td><td><span class="rx-chip'+(o.ex.length>=3?' hot':'')+'">'+o.ex.length+'</span> <small class="muted">'+o.ex.map(k=>EXN[k]).join(' · ')+'</small></td></tr>').join('')+'</tbody></table></div>':'')+'</section>';
 }
 
 /* ---------- liga no master ---------- */
@@ -226,7 +226,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const css=document.createElement('style');css.textContent=`
 .rx-sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
 .rx-sw button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:18px;border:1px solid var(--border);background:var(--surface)}
-.rx-sw button b{font:600 17px/1.2 var(--sans)}.rx-sw button span{font:400 13px/1.35 var(--sans);color:var(--muted)}
+.rx-sw button b{font:600 17px/1.2 var(--sans)}.rx-sw button span{font:400 13px/1.35 var(--sans);color:var(--vb-ink-2,var(--muted))}
 .rx-sw button.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
 .rx-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .rx-mapa{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}

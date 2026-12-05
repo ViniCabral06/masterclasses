@@ -22,6 +22,8 @@
   if (window.VGVerif || window.__vgIndex) return;
 
   var D = document, html = D.documentElement, K = (html.dataset.vidro || '').toLowerCase();
+  var VI = function (n) { return window.VGIcone ? window.VGIcone(n) : ''; };
+  var DOT = function (c) { return '<i class="vgq-pt" style="background:' + c + '"></i>'; };
   if (!K) return;
   /* Exceção permanente em todos os períodos: DIC e TH */
   if (/^(dic|th)\d*$/i.test(K)) return;
@@ -262,6 +264,7 @@
     '.vgq-cta-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
     '.vgq-go{appearance:none;border:0;border-radius:999px;padding:12px 22px;font:600 15px/1.1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;' +
       'background:var(--vg-acc,color-mix(in srgb,var(--q-acc) 82%,#000));color:var(--vg-on-acc,#fff);box-shadow:0 8px 24px -10px var(--q-acc);transition:transform .16s cubic-bezier(.23,1,.32,1),filter .16s}',
+    '.vgq-pt{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin-right:.4em;vertical-align:.02em;flex:none}' +
     '.vgq-go:hover{filter:brightness(1.08)}.vgq-go:active{transform:scale(.97)}',
     /* Overlay em tela cheia */
     '.vgq-ov{--q-acc:var(--vg-acc,var(--accent,#1b6e66));--q-ok:#238636;--q-inc:#c95e0c;--q-des:#7c5cff;--q-bad:#cf3a3a;' +
@@ -294,7 +297,7 @@
     '.vgq-bar i{display:block;height:100%;background:var(--q-acc);transition:width .24s cubic-bezier(.23,1,.32,1)}',
     '.vgq-dots{display:flex;flex-wrap:wrap;gap:6px;align-items:center}',
     '.vgq-dot{appearance:none;min-width:28px;height:26px;padding:0 7px;border-radius:8px;border:1px solid var(--q-ln);background:transparent;color:inherit;font:600 12px/1 inherit;cursor:pointer;font-variant-numeric:tabular-nums}',
-    '.vgq-dot.cur{border-color:var(--q-acc);box-shadow:inset 0 0 0 1.5px var(--q-acc);color:var(--q-acc)}',
+    '.vgq-dot.cur{border-color:var(--q-acc);box-shadow:inset 0 0 0 1.5px var(--q-acc);color:var(--vb-ink,inherit)}',
     '.vgq-dot.rt{background:color-mix(in srgb,var(--q-ok) 22%,transparent);border-color:var(--q-ok)}',
     '.vgq-dot.wr{background:color-mix(in srgb,var(--q-bad) 20%,transparent);border-color:var(--q-bad)}',
     '.vgq-dot-meta{margin-left:auto;font-size:12.5px;color:var(--q-mut);font-variant-numeric:tabular-nums}',
@@ -863,7 +866,7 @@
           } else if (raw.com) {
             comHtml = '<p>' + raw.com + '</p>';
           }
-          if (raw.ref) comHtml += '<p style="opacity:.78;font-size:13.5px">📚 ' + esc(raw.ref) + '</p>';
+          if (raw.ref) comHtml += '<p style="opacity:.78;font-size:13.5px">' + VI('livro') + ' ' + esc(raw.ref) + '</p>';
         }
         var corHtml = (done && window.VGCorrecao) ? window.VGCorrecao.bloco({
           alts: raw.alts, gab: raw.gab, porque: raw.porque, trecho: raw.trecho, com: raw.com
@@ -1123,9 +1126,9 @@
   var CTXS = new WeakMap();
   var NIVEL_INFO = [
     ['pv', '📝 Das provas'],
-    ['f', '🟢 Fácil'],
-    ['m', '🟡 Médio'],
-    ['d', '🔴 Difícil'],
+    ['f', DOT('var(--q-ok)') + 'Fácil'],
+    ['m', DOT('var(--vgf2,#d4a20a)') + 'Médio'],
+    ['d', DOT('var(--q-bad)') + 'Difícil'],
     ['aut', '✍️ Autorais'],
     ['a', '✍️ Aberta']
   ];
@@ -1199,7 +1202,7 @@
         '<p class="vgq-cta-sub">' + esc(sub) + '</p>' +
         '<div class="vgq-cta-pills">' + pills.join('') +
           (memeOk ? '<span class="vgq-pill ok">🏆 Meme liberado</span>' : '') +
-          (frag ? '<span class="vgq-pill warn">🎯 ' + frag + ' ' + (frag > 1 ? 'pontos frágeis' : 'ponto frágil') + '</span>' : '') +
+          (frag ? '<span class="vgq-pill warn">' + VI('alvo') + ' ' + frag + ' ' + (frag > 1 ? 'pontos frágeis' : 'ponto frágil') + '</span>' : '') +
         '</div>' +
       '</div>' +
       '<div class="vgq-cta-acts">' +
@@ -1483,7 +1486,7 @@
         posRespHtml += '<details class="vgq-acc"><summary>Por que as outras alternativas estão erradas</summary><div class="vgq-acc-in">' + st.corHtml + '</div></details>';
       }
       if (st.justHtml) {
-        posRespHtml += '<details class="vgq-acc"><summary>📄 Justificativa oficial da prova</summary><div class="vgq-acc-in">' + st.justHtml + '</div></details>';
+        posRespHtml += '<details class="vgq-acc"><summary>Justificativa oficial da prova</summary><div class="vgq-acc-in">' + st.justHtml + '</div></details>';
       }
       posRespHtml += renderHabilidadesHtml(q);
     }
@@ -1495,7 +1498,7 @@
           '<button type="button" class="vgq-touch-cfm" data-act="confirm"' + (OV_SEL == null ? ' disabled' : '') + '>' +
             (OV_SEL == null ? 'Selecione uma alternativa para confirmar' : ('Confirmar resposta (' + L[OV_SEL] + ')')) +
           '</button>' +
-          '<span class="vgq-kbd-tip">🖱️ 1º clique seleciona · 2º clique confirma · ⌨️ A–D + Enter · ← → navega · botão direito risca</span>' +
+          '<span class="vgq-kbd-tip">1º clique seleciona · 2º clique confirma · A–D + Enter · ← → navega · botão direito risca</span>' +
         '</div>';
     }
 
@@ -1585,12 +1588,12 @@
             '<h4>Gabarito sugerido (resposta ideal)</h4>' +
             '<p>' + q.resp + '</p>' +
             destacaChaves(q.chaves, st.txt) +
-            (q.ref ? '<p style="opacity:.75;font-size:13px;margin-top:8px">📚 ' + esc(q.ref) + '</p>' : '') +
+            (q.ref ? '<p style="opacity:.75;font-size:13px;margin-top:8px">' + VI('livro') + ' ' + esc(q.ref) + '</p>' : '') +
           '</div>' +
           '<div class="vgq-self">' +
             '<span>Como você foi?</span>' +
-            '<button type="button" class="vgq-sbtn ok' + (st.ev === 'ok' ? ' on' : '') + '" data-open-ev="ok">✅ Acertei</button>' +
-            '<button type="button" class="vgq-sbtn no' + (st.ev === 'no' ? ' on' : '') + '" data-open-ev="no">❌ Errei</button>' +
+            '<button type="button" class="vgq-sbtn ok' + (st.ev === 'ok' ? ' on' : '') + '" data-open-ev="ok">' + VI('check') + ' Acertei</button>' +
+            '<button type="button" class="vgq-sbtn no' + (st.ev === 'no' ? ' on' : '') + '" data-open-ev="no">' + VI('x') + ' Errei</button>' +
           '</div>' +
           (st.ev ? renderHabilidadesHtml(q) : '')) +
     '</div></div>' +
@@ -1649,15 +1652,15 @@
       habBox = '<div class="vgq-sum-box">' +
         '<b>Mapa de habilidades do segmento</b>' +
         '<div class="vgq-cta-pills" style="margin-top:8px">' +
-          '<span class="vgq-pill ok">🟢 Sim · ' + cntH.sim + '</span>' +
-          '<span class="vgq-pill warn">🟠 Incerteza · ' + cntH.inc + '</span>' +
-          '<span class="vgq-pill">🟣 Desatenção · ' + cntH.des + '</span>' +
-          '<span class="vgq-pill" style="border-color:var(--q-bad);color:var(--q-bad)">🔴 Não · ' + cntH.nao + '</span>' +
+          '<span class="vgq-pill ok">' + DOT('var(--q-ok)') + 'Sim · ' + cntH.sim + '</span>' +
+          '<span class="vgq-pill warn">' + DOT('var(--q-inc)') + 'Incerteza · ' + cntH.inc + '</span>' +
+          '<span class="vgq-pill">' + DOT('var(--q-des)') + 'Desatenção · ' + cntH.des + '</span>' +
+          '<span class="vgq-pill" style="border-color:var(--q-bad);color:var(--q-bad)">' + DOT('var(--q-bad)') + 'Não · ' + cntH.nao + '</span>' +
         '</div>' +
-        (cntH.des >= 2 ? '<p style="margin:10px 0 0;font-size:13.5px;opacity:.85">⚠️ Atenção ao comando: você marcou <b>Desatenção</b> em ' + cntH.des + ' habilidades neste segmento.</p>' : '') +
+        (cntH.des >= 2 ? '<p style="margin:10px 0 0;font-size:13.5px;opacity:.85">' + VI('aviso') + ' Atenção ao comando: você marcou <b>Desatenção</b> em ' + cntH.des + ' habilidades neste segmento.</p>' : '') +
         (frageis.length
-          ? '<div class="vgq-sum-acts"><button type="button" class="vgq-btn pri" data-act="conceitos">🎯 Fixar ' + frageis.length + ' ' + (frageis.length > 1 ? 'conceitos frágeis' : 'conceito frágil') + ' agora (perguntas abertas)</button></div>'
-          : '<p style="margin:10px 0 0;font-size:14px;opacity:.82">✅ Nenhum ponto frágil pendente neste segmento!</p>') +
+          ? '<div class="vgq-sum-acts"><button type="button" class="vgq-btn pri" data-act="conceitos">Fixar ' + frageis.length + ' ' + (frageis.length > 1 ? 'conceitos frágeis' : 'conceito frágil') + ' agora (perguntas abertas)</button></div>'
+          : '<p style="margin:10px 0 0;font-size:14px;opacity:.82">' + VI('check') + ' Nenhum ponto frágil pendente neste segmento!</p>') +
       '</div>';
     }
 
@@ -1702,7 +1705,7 @@
   function renderConceitosHtml() {
     if (OV_CIDX >= OV_CONCS.length) {
       return '<div class="vgq-body"><div class="vgq-stage"><div class="vgq-sum">' +
-        '<h2>Reforço de conceitos concluído 🎯</h2>' +
+        '<h2>Reforço de conceitos concluído</h2>' +
         '<p style="margin:0 0 12px;opacity:.85">Você revisou ' + OV_CONCS.length + ' ' + (OV_CONCS.length > 1 ? 'conceitos frágeis' : 'conceito frágil') + '. Os itens marcados como <b>Dominei</b> sobem na sua fila de recuperação.</p>' +
         '<div class="vgq-sum-acts">' +
           '<button type="button" class="vgq-btn pri" data-act="close">Voltar ao estudo</button>' +
@@ -1712,7 +1715,7 @@
     }
     var it = OV_CONCS[OV_CIDX];
     var pct = Math.round(((OV_CIDX + 1) / OV_CONCS.length) * 100);
-    var motivo = it.st === 'nao' ? '🔴 Marcada como "Não"' : (it.st === 'inc' ? '🟠 Marcada como "Incerteza"' : '🟣 Desatenção recorrente');
+    var motivo = it.st === 'nao' ? 'Marcada como "Não"' : (it.st === 'inc' ? 'Marcada como "Incerteza"' : 'Desatenção recorrente');
     return '<div class="vgq-prog-wrap">' +
         '<div class="vgq-bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="vgq-dots"><span class="vgq-badge ' + esc(it.st) + '">' + motivo + '</span>' +
@@ -1720,7 +1723,7 @@
           '<span class="vgq-dot-meta">Conceito ' + (OV_CIDX + 1) + ' de ' + OV_CONCS.length + '</span></div>' +
       '</div>' +
       '<div class="vgq-body"><div class="vgq-stage">' +
-        '<div class="vgq-tag pv">🎯 Verificação rápida de conceito</div>' +
+        '<div class="vgq-tag pv">Verificação rápida de conceito</div>' +
         '<div class="vgq-enun"><p><b>' + esc(it.open.p) + '</b></p></div>' +
         '<textarea class="vgq-ta" style="min-height:86px" data-conc-ta="1" placeholder="Digite em 1–2 linhas (opcional — ou só pense na resposta e clique abaixo)...">' + esc(OV_CDRAFT) + '</textarea>' +
         (!OV_CREV
@@ -1732,9 +1735,9 @@
             '</div>' +
             '<div class="vgq-self">' +
               '<span>Como ficou este conceito?</span>' +
-              '<button type="button" class="vgq-sbtn ok" data-conc-av="ok">✅ Dominei</button>' +
-              '<button type="button" class="vgq-sbtn par" data-conc-av="par">🟡 Parcial</button>' +
-              '<button type="button" class="vgq-sbtn no" data-conc-av="no">❌ Ainda não sabia</button>' +
+              '<button type="button" class="vgq-sbtn ok" data-conc-av="ok">' + VI('check') + ' Dominei</button>' +
+              '<button type="button" class="vgq-sbtn par" data-conc-av="par">Parcial</button>' +
+              '<button type="button" class="vgq-sbtn no" data-conc-av="no">' + VI('x') + ' Ainda não sabia</button>' +
             '</div>') +
       '</div></div>' +
       '<div class="vgq-foot">' +
@@ -2045,15 +2048,15 @@
       bg.innerHTML = '<div class="vgq-pbox">' +
         '<div class="vgq-ph"><div><h2>🎯 Meus pontos frágeis</h2><p style="margin:4px 0 0;font-size:14px;opacity:.78">Raio-X do que você marcou como Lacuna (Não), Incerteza ou Desatenção.</p></div><button type="button" class="vgq-px" data-px="1" aria-label="Fechar">×</button></div>' +
         '<div class="vgq-kpis">' +
-          '<div class="vgq-kpi"><b style="color:var(--q-bad)">' + r.nao + '</b><span>🔴 Não (lacunas)</span></div>' +
-          '<div class="vgq-kpi"><b style="color:var(--q-inc)">' + r.inc + '</b><span>🟠 Incerteza</span></div>' +
-          '<div class="vgq-kpi"><b style="color:var(--q-des)">' + r.des + '</b><span>🟣 Desatenção</span></div>' +
-          '<div class="vgq-kpi"><b style="color:var(--q-ok)">' + r.sim + '</b><span>🟢 Dominadas</span></div>' +
+          '<div class="vgq-kpi"><b style="color:var(--q-bad)">' + r.nao + '</b><span>' + DOT('var(--q-bad)') + 'Não (lacunas)</span></div>' +
+          '<div class="vgq-kpi"><b style="color:var(--q-inc)">' + r.inc + '</b><span>' + DOT('var(--q-inc)') + 'Incerteza</span></div>' +
+          '<div class="vgq-kpi"><b style="color:var(--q-des)">' + r.des + '</b><span>' + DOT('var(--q-des)') + 'Desatenção</span></div>' +
+          '<div class="vgq-kpi"><b style="color:var(--q-ok)">' + r.sim + '</b><span>' + DOT('var(--q-ok)') + 'Dominadas</span></div>' +
         '</div>' +
         barHtml +
         '<div class="vgq-sum-acts" style="margin:14px 0">' +
-          (comAberta.length ? '<button type="button" class="vgq-btn pri" data-ptreino="1">⚡ Treinar ' + comAberta.length + ' conceito' + (comAberta.length > 1 ? 's' : '') + ' aberto' + (comAberta.length > 1 ? 's' : '') + '</button>' : '') +
-          (tot ? '<button type="button" class="vgq-btn" data-pcopy="1">📋 Copiar diagnóstico</button>' : '') +
+          (comAberta.length ? '<button type="button" class="vgq-btn pri" data-ptreino="1">Treinar ' + comAberta.length + ' conceito' + (comAberta.length > 1 ? 's' : '') + ' aberto' + (comAberta.length > 1 ? 's' : '') + '</button>' : '') +
+          (tot ? '<button type="button" class="vgq-btn" data-pcopy="1">' + VI('copiar') + ' Copiar diagnóstico</button>' : '') +
         '</div>' +
         '<div class="vgq-cta-pills">' +
           [['frag', 'Frágeis (' + r.frageis.length + ')'], ['des', 'Desatenção (' + r.des + ')'], ['rec', 'Recuperados (' + r.rec + ')'], ['all', 'Todos (' + tot + ')']].map(function (f) {
@@ -2083,7 +2086,7 @@
         rg.frageis.forEach(function (it, i) {
           linhas.push((i + 1) + '. [' + it.st.toUpperCase() + '] ' + (it.tag ? it.tag + ' — ' : '') + it.t + (it.segTit ? ' (' + it.segTit + ')' : ''));
         });
-        try { navigator.clipboard.writeText(linhas.join('\n')); cp.textContent = '✓ Diagnóstico copiado!'; setTimeout(function () { cp.textContent = '📋 Copiar diagnóstico'; }, 2000); } catch (err) { }
+        try { navigator.clipboard.writeText(linhas.join('\n')); cp.textContent = '✓ Diagnóstico copiado!'; setTimeout(function () { cp.innerHTML = VI('copiar') + ' Copiar diagnóstico'; }, 2000); } catch (err) { }
       }
     });
 

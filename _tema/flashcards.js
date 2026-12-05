@@ -1119,7 +1119,7 @@
       return '<div class="vgfc-aj-h">Meus flashcards (' + cs.length + ')</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
           '<button type="button" class="vgfc-mbtn pri" data-acao="novo-custom">' + (formAberto ? '✕ Fechar editor' : '+ Criar flashcard') + '</button>' +
-          '<span class="vgfc-form-dica">Você também pode selecionar qualquer trecho nas aulas e clicar em <b>🃏 Card</b>.</span>' +
+          '<span class="vgfc-form-dica">Você também pode selecionar qualquer trecho nas aulas e clicar em <b>' + ico('cartas') + ' Card</b>.</span>' +
         '</div>' + form + itens;
     }
 
