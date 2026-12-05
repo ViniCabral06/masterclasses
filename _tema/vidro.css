@@ -50,6 +50,38 @@
   --vg-btn:rgba(255,255,255,.62); --vg-btnh:rgba(255,255,255,.88); --vg-bench:rgba(255,255,255,.55); --vg-canvas:.7;
   color-scheme:light;
 }
+/* TH IV fica fora da reforma: volta às variáveis de antes (fundo e tinta do vidro antigo, títulos em Instrument Serif) */
+:root[data-vidro="th4"]{
+  --vg-ground:#04070b;
+  --vg-ink:#eef4f6;
+  --vg-ink2:rgba(238,244,246,.78);
+  --vg-muted:rgba(238,244,246,.58);
+  --vg-glass:rgba(255,255,255,.055);
+  --vg-glass2:rgba(255,255,255,.085);
+  --vg-glass3:rgba(255,255,255,.12);
+  --vg-edge:rgba(255,255,255,.12);
+  --vg-paper:rgba(250,251,253,.9);
+  --vg-blur:blur(26px) saturate(185%);
+  --vg-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 24px 60px -28px rgba(0,0,0,.7);
+  --vg-paper-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.5),0 30px 70px -30px rgba(0,0,0,.75);
+  --vg-side:rgba(8,12,18,.42); --vg-bar:rgba(8,12,18,.5); --vg-hov:rgba(255,255,255,.07); --vg-rule:rgba(255,255,255,.06);
+  --vg-control:rgba(255,255,255,.2); --vg-faint:rgba(238,244,246,.4); --vg-sidesh:inset -1px 0 0 rgba(255,255,255,.08);
+  --vg-btn:rgba(255,255,255,.09); --vg-btnh:rgba(255,255,255,.15); --vg-bench:rgba(6,10,14,.55); --vg-canvas:.38;
+  --vg-display:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --vg-text:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+:root[data-vidro="th4"][data-theme="light"]{
+  --vg-ground:#e7ecf1; --vg-ink:#0b1015; --vg-ink2:rgba(11,16,21,.8); --vg-muted:rgba(11,16,21,.58);
+  --vg-glass:rgba(255,255,255,.5); --vg-glass2:rgba(255,255,255,.62); --vg-glass3:rgba(255,255,255,.76); --vg-edge:rgba(11,16,21,.09);
+  --vg-paper:rgba(255,255,255,.74);
+  --vg-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 20px 50px -28px rgba(30,45,70,.38);
+  --vg-paper-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 26px 60px -32px rgba(30,45,70,.42);
+  --vg-side:rgba(255,255,255,.46); --vg-bar:rgba(255,255,255,.56); --vg-hov:rgba(11,16,21,.05); --vg-rule:rgba(11,16,21,.07);
+  --vg-control:rgba(11,16,21,.22); --vg-faint:rgba(11,16,21,.4); --vg-sidesh:inset -1px 0 0 rgba(11,16,21,.06);
+  --vg-btn:rgba(255,255,255,.62); --vg-btnh:rgba(255,255,255,.88); --vg-bench:rgba(255,255,255,.55); --vg-canvas:.7;
+  color-scheme:light;
+}
 :root:is([data-vidro="farmaco"],[data-vidro="pato"])[data-theme="light"]{--vg-acc-ink:#c4173a}
 /* texto sobre fundo "tinta" (selos e chips ativos): no claro a tinta é escura, então o texto é claro */
 :root:is([data-vidro="farmaco"],[data-vidro="pato"])[data-theme="light"]{--on-ink:#f7f8f7}

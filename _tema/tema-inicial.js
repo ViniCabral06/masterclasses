@@ -5,7 +5,8 @@
 (function (raiz) {
   var LEGADO = ['patho-theme', 'dic4.theme'];
   function valido(v) { return v === 'light' || v === 'dark' ? v : null; }
-  function temaInicial(ler) {
+  function temaInicial(ler, vidro) {
+    if (vidro === 'th4') return null; /* TH IV fica fora da reforma: o próprio master decide (abre escuro) */
     try {
       var v = valido(ler('vidro-tema'));
       if (v) return v;
@@ -14,7 +15,8 @@
     return 'light';
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = { temaInicial: temaInicial }; return; }
-  var t = temaInicial(function (k) { return raiz.localStorage.getItem(k); });
+  var t = temaInicial(function (k) { return raiz.localStorage.getItem(k); }, raiz.document.documentElement.dataset.vidro);
+  if (!t) return;
   raiz.VGTemaInicial = t;
   raiz.document.documentElement.dataset.theme = t;
 })(typeof window !== 'undefined' ? window : this);

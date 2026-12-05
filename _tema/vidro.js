@@ -33,7 +33,7 @@ const setFxLabel = () => { const sw = document.getElementById('vp-fx'); if (sw) 
 /* preferências de aparência (valem para todos os masters): fundo liso ou degradê e cor de destaque */
 const lerTexto = (k) => { const v = store.get(k, null); return typeof v === 'string' ? v : null; };
 function aplicarPrefs() {
-  const f = lerTexto('vidro-fundo'); html.classList.toggle('vg-liso', f !== 'grad'); /* liso é o padrão; degradê só se a pessoa escolher */ html.classList.toggle('vg-creme', f === 'creme' || lerTexto('vidro-liso-claro') === 'creme'); html.classList.toggle('vg-puro', lerTexto('vidro-liso-escuro') === 'puro');
+  const f = lerTexto('vidro-fundo'); html.classList.toggle('vg-liso', K !== 'th4' && f !== 'grad' || K === 'th4' && (f === 'liso' || f === 'creme')); /* liso é o padrão; degradê só se a pessoa escolher (TH IV mantém o degradê de antes) */ html.classList.toggle('vg-creme', f === 'creme' || lerTexto('vidro-liso-claro') === 'creme'); html.classList.toggle('vg-puro', lerTexto('vidro-liso-escuro') === 'puro');
   const c = lerTexto('vidro-cor'), ok = c && /^#[0-9a-f]{6}$/i.test(c);
   if (ok) {
     const n = parseInt(c.slice(1), 16), lum = (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255;
@@ -324,6 +324,7 @@ new MutationObserver(() => {
   try { if (localStorage.getItem('vidro-tema') !== t) localStorage.setItem('vidro-tema', t); } catch (_) { }
 }).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
 function alinharTema() {
+  if (K === 'th4') return; /* TH IV fica fora da reforma */
   const quer = window.VGTemaInicial;
   if (!quer || html.dataset.theme === quer) return;
   const b = document.querySelector(THEME_SEL);

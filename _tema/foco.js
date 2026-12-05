@@ -193,6 +193,8 @@ html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4{box-shadow:inset 4px 0 0 var
 /* nível 5 (o que mais cai): cartão preto com faixa e contorno em ouro, nos dois temas */
 html .vgf-g5{background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 1.5px var(--vgf5-borda)!important}
 html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!important;background:none!important}html .vgf-g5 :is(.lbl,.x,.t,.nm,b,.n,.ct,.tx){color:#fff!important}html .vgf-g5 small{color:#fff!important;opacity:.8}
+/* item aberto que é nível 5: o cartão preto ganha das peles (senão o texto branco ficava sobre fundo claro); contorno de ouro mais grosso marca que está aberto */
+html:root .vgf-g5.vgf-g5.vgf-g5:is(.active,.on,[aria-current]){background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 2.5px var(--vgf5-borda)!important}
 `;
   D.head.appendChild(st);
 
