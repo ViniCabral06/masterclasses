@@ -455,7 +455,7 @@ Todo master novo (de qualquer período, seja do Vinícius ou do Matheus) nasce i
 - **Seções finais e recompensas**: cada aula fecha com quiz, **"⭐ O que mais é cobrado"** (seguindo o modo do Foco de estudo) e Arena; o master fecha com **Revisão final** (revisão em 1 hora com esquemas, tabelas e fluxogramas), **O que vai cair / Raio-X**, **Simulados**, **Flashcards** e **Minha revisão**; memes em `<pasta>/_img/memes.json` (~60).
 
 ## L.4 Validação antes de dar por pronto
-1. `python publicar.py --local` — aplica tema, otimiza imagens, gera índices de busca e atualiza a vitrine se aplicável.
+1. `python publicar.py --local` — aplica tema, otimiza imagens, gera índices de busca.
 2. `python conferir.py` — **0 pendências** (se algum item não se aplica, registrar em `DISPENSA` com motivo).
 3. `python auditar_verificacao.py` — **0 erros e 0 avisos** em `_tema/questoes/` e `_tema/habilidades/`.
 4. `python auditar.py --detalhes` (ou `python conferir.py --auditar --detalhes`) — conferir 0 imagens quebradas, legendas/fontes, 0 alternativas desequilibradas em questões nossas, cobertura de `VG_PORQUE` e flashcards, 0 edições órfãs.

@@ -1,11 +1,11 @@
 /* ✏️ Editor do site (Vinícius e Matheus) — o publicar.py inclui nos masters e nas aulas.
 
    - Caneta pequena no canto superior direito, só no PC (some no celular e no tablet), só no site principal (vinicabral06.github.io; localhost para teste).
-     Não aparece na vitrine 83B. Abre com a senha dos administradores.
+     Abre com a senha dos administradores.
    - Modo edição: clique num texto do conteúdo para reescrever (Enter termina, Shift+Enter quebra linha, Esc desfaz).
      Selecione um trecho para pôr um 💬 balão (texto que aparece ao passar o mouse).
    - Salva sozinho: cada mudança vira um commit em _tema/edicoes.json pela API do GitHub; todo visitante
-     aplica esse arquivo ao abrir a página (o site também na vitrine, sem a caneta).
+     aplica esse arquivo ao abrir a página.
    - A senha não fica no código: ela decifra o token do GitHub guardado cifrado em _tema/editor-chave.json
      (PBKDF2 + AES-GCM). No primeiro uso, a senha e um token criam esse arquivo.
    - Âncora pelo texto (igual ao notas.js): cada edição guarda o texto original do elemento + o contexto. */
@@ -18,10 +18,9 @@
   const TOPO = window.top === window;
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   let pg = decodeURIComponent(location.pathname).replace(/^\/masterclasses\//, '/').replace(/^\/+/, '');
-  const VITRINE = /^83b\//.test(pg);
-  pg = pg.replace(/^83b\//, ''); if (!pg || pg.endsWith('/')) pg += 'index.html';
+  if (!pg || pg.endsWith('/')) pg += 'index.html';
   const PG = pg;
-  const ADMIN = !VITRINE && (location.hostname === 'vinicabral06.github.io' || LOCAL);
+  const ADMIN = (location.hostname === 'vinicabral06.github.io' || LOCAL);
   const K_TOK = 'vg-ed-tok', K_ON = 'vg-ed-on';
 
   const raiz = () => D.querySelector('main, #main, #view, .main') || D.body;
