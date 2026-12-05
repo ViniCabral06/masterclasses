@@ -108,31 +108,68 @@
   /* ---------- carregamento sob demanda de JSONs externos ---------- */
   var EXT_Q = null;     // _tema/questoes/<K>.json
   var EXT_H = null;     // _tema/habilidades/<K>.json
-  var EXT_LOADED = false;
+  var Q_PROM = null;
+  var H_PROM = null;
   var MEMES = [];
   var MEMES_LOADED = false;
 
-  function fetchJson(url) {
-    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+  function cacheTopo() {
+    try {
+      var topW = window.top || window;
+      if (!topW.__vgVerifCache) topW.__vgVerifCache = {};
+      return topW.__vgVerifCache;
+    } catch (_) { return null; }
+  }
+  function verScript() {
+    var sc = D.querySelector('script[src*="verificar.js"]');
+    return (sc && sc.src.indexOf('?v=') >= 0) ? sc.src.slice(sc.src.indexOf('?v=')) : '';
+  }
+  function fetchJson(url, imutavel) {
+    return fetch(url, { cache: imutavel ? 'default' : 'no-cache' }).then(function (r) {
       if (!r.ok) return null;
       return r.json();
     }).catch(function () { return null; });
   }
-  function carregarExternos() {
-    if (EXT_LOADED) return Promise.resolve();
-    EXT_LOADED = true;
-    var ver = '';
-    var sc = D.querySelector('script[src*="verificar.js"]');
-    if (sc && sc.src.indexOf('?v=') >= 0) ver = sc.src.slice(sc.src.indexOf('?v='));
-    return Promise.all([
-      fetchJson(BASE + 'questoes/' + K + '.json' + ver),
-      fetchJson(BASE + 'habilidades/' + K + '.json' + ver)
-    ]).then(function (res) {
-      EXT_Q = res[0] && typeof res[0] === 'object' ? res[0] : null;
-      EXT_H = res[1] && typeof res[1] === 'object' ? res[1] : null;
+  function carregarQuestoes() {
+    if (Q_PROM) return Q_PROM;
+    var ver = verScript(), ck = 'q:' + K + ver, ct = cacheTopo();
+    if (ct && ct[ck]) {
+      Q_PROM = Promise.resolve(ct[ck]).then(function (d) {
+        EXT_Q = d && typeof d === 'object' ? d : null;
+        varrer();
+        if (OV && OV_CTX) renderOverlay(true);
+      });
+      return Q_PROM;
+    }
+    var p = fetchJson(BASE + 'questoes/' + K + '.json' + ver, !!ver);
+    if (ct) ct[ck] = p;
+    Q_PROM = p.then(function (d) {
+      EXT_Q = d && typeof d === 'object' ? d : null;
       varrer();
       if (OV && OV_CTX) renderOverlay(true);
     });
+    return Q_PROM;
+  }
+  function carregarHabilidades() {
+    if (H_PROM) return H_PROM;
+    var ver = verScript(), ck = 'h:' + K + ver, ct = cacheTopo();
+    if (ct && ct[ck]) {
+      H_PROM = Promise.resolve(ct[ck]).then(function (d) {
+        EXT_H = d && typeof d === 'object' ? d : null;
+        if (OV && OV_CTX) renderOverlay(true);
+      });
+      return H_PROM;
+    }
+    var p = fetchJson(BASE + 'habilidades/' + K + '.json' + ver, !!ver);
+    if (ct) ct[ck] = p;
+    H_PROM = p.then(function (d) {
+      EXT_H = d && typeof d === 'object' ? d : null;
+      if (OV && OV_CTX) renderOverlay(true);
+    });
+    return H_PROM;
+  }
+  function carregarExternos() {
+    return Promise.all([carregarQuestoes(), carregarHabilidades()]);
   }
   function carregarMemes() {
     if (MEMES_LOADED) return Promise.resolve(MEMES);
@@ -1247,6 +1284,8 @@
   }
 
   function abrirOverlay(ctx, abaInicial) {
+    carregarQuestoes();
+    carregarHabilidades();
     estilo();
     OV_CTX = ctx;
     OV_SETS = coletarConjuntos(ctx);
@@ -2142,7 +2181,11 @@
   }
 
   function iniciar() {
-    carregarExternos();
+    /* Na Patologia o shell não tem segmentos próprios (ficam nos iframes); nos demais, adia o banco de questões para tempo ocioso */
+    if (!(K === 'pato' && !html.classList.contains('vidro-aula'))) {
+      var ocioso = window.requestIdleCallback || function (fn) { setTimeout(fn, 250); };
+      ocioso(function () { carregarQuestoes(); });
+    }
     varrer();
     new MutationObserver(function (ms) {
       /* Ignora mutações dentro do próprio overlay ou dos botões/cartões vgq */

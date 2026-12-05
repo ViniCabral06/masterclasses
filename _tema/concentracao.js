@@ -276,10 +276,14 @@ ${A.fat.map(x => x.ok
       const alvo = p.querySelector('.vgf-b') || p; alvo.appendChild(b);
     });
   }
-  new MutationObserver(() => poeBotao()).observe(D.documentElement, { childList: true, subtree: true });
+  let tmBt = 0;
+  const agendarBotao = () => { if (tmBt) return; tmBt = setTimeout(() => { tmBt = 0; poeBotao(); }, 120); };
 
   window.VGConc = { abrir };
   D.dispatchEvent(new CustomEvent('vg-conc-pronto'));
-  const inicia = () => { ligaIframes(); poeBotao(); tick(); setInterval(tick, TICK * 1e3); };
+  const inicia = () => {
+    ligaIframes(); poeBotao(); tick(); setInterval(tick, TICK * 1e3);
+    if (D.body) new MutationObserver(agendarBotao).observe(D.body, { childList: true, subtree: true });
+  };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();

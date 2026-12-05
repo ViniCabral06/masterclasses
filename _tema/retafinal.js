@@ -279,7 +279,12 @@
       if (b.dataset.tag !== tag) { b.dataset.tag = tag; b.innerHTML = '<span>' + (window.VGIcone ? window.VGIcone('chama') + ' ' : '') + 'Modo Reta Final</span><small>' + tag + '</small>'; }
     });
   }
-  new MutationObserver(atualizaBotaoFoco).observe(D.documentElement, { childList: true, subtree: true });
+  let tmRf = 0;
+  const agendarBotao = () => { if (tmRf) return; tmRf = setTimeout(() => { tmRf = 0; atualizaBotaoFoco(); }, 120); };
+  const inicia = () => {
+    atualizaBotaoFoco();
+    if (D.body) new MutationObserver(agendarBotao).observe(D.body, { childList: true, subtree: true });
+  };
   window.VGRetaFinal = { abrir };
-  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', atualizaBotaoFoco); else atualizaBotaoFoco();
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();

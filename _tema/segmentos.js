@@ -559,12 +559,13 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       else if (K === 'huma' || K === 'prev' || K === 'img' || K === 'lab' || K === 'dic' || K === 'to') humaPrev();
     } catch (e) { /* nunca quebra o master */ }
   }
-  let t = 0;
+  let t = 0, sbRaf = 0;
   const later = () => { if (!t) t = setTimeout(() => { t = 0; run(); }, 80); };
+  const sbSoon = () => { if (!sbRaf) sbRaf = requestAnimationFrame(() => { sbRaf = 0; try { sidebar(); } catch (e) {} }); };
   function start() {
     run();
-    // a barra lateral é ajustada na hora (antes de a tela desenhar), senão o título cru pisca e a lista "pula"
-    new MutationObserver(() => { try { sidebar(); } catch (e) {} later(); }).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    // a barra lateral é ajustada antes do próximo quadro desenhar (coalescido por rAF para não rodar dezenas de vezes na mesma mutação)
+    new MutationObserver(() => { sbSoon(); later(); }).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
     addEventListener('hashchange', later);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
