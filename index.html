@@ -20,9 +20,16 @@
   --ease:cubic-bezier(.22,.61,.36,1);
   --bar:rgba(255,255,255,.64);
   --vidro:rgba(255,255,255,.82);
+  --flut:rgba(255,255,255,.72);
+  --flut-sh:inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(15,20,25,.06),0 0 0 1px rgba(15,20,25,.1),0 24px 64px -18px rgba(15,20,25,.22),0 4px 12px rgba(15,20,25,.08);
   --accent:var(--brand);
 }
-:root[data-theme="dark"]{--bar:rgba(18,20,19,.62);--vidro:rgba(28,31,29,.86)}
+:root[data-theme="dark"]{
+  --bar:rgba(18,20,19,.62);
+  --vidro:rgba(28,31,29,.86);
+  --flut:rgba(22,25,24,.66);
+  --flut-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.13),0 28px 72px -18px rgba(0,0,0,.72),0 4px 14px rgba(0,0,0,.35);
+}
 /* cor de cada matéria (claro / escuro) */
 [data-k="farmaco"]{--tint:#d9385a}[data-k="micro"]{--tint:#7642d6}[data-k="pato"]{--tint:#cc3980}[data-k="prev"]{--tint:#c97b14}
 [data-k="huma"]{--tint:#256ec7}[data-k="port"]{--tint:#d15a2e}[data-k="img"],[data-k="prop"]{--tint:#2979b8}[data-k="lab"]{--tint:#128c80}
@@ -175,15 +182,15 @@ main{position:relative;z-index:10;height:100%}
 .voltar{display:inline-flex;align-items:center;gap:4px;border:0;background:none;cursor:pointer;min-height:44px;font-size:14px;font-weight:500;color:var(--ink-2)}
 .voltar:hover{color:var(--ink)}
 .p-busca{position:relative;width:min(380px,100%)}
-.p-busca input{width:100%;height:44px;padding:0 16px 0 42px;border-radius:999px;border:1px solid var(--line);background:var(--vidro);color:var(--ink);font-size:14.5px;outline:none}
+.p-busca input{width:100%;height:44px;padding:0 16px 0 42px;border-radius:999px;border:1px solid var(--line);background:var(--flut);-webkit-backdrop-filter:saturate(175%) blur(18px);backdrop-filter:saturate(175%) blur(18px);color:var(--ink);font-size:14.5px;outline:none;transition:border-color .15s,background-color .15s}
 .p-busca input::placeholder{color:var(--ink-3)}
 .p-busca input:focus{border-color:var(--brand)}
-.p-busca .vg-i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
-.p-busca-res{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:45;max-height:min(380px,58vh);overflow:auto;border-radius:18px;padding:8px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sombra);display:none}
+.p-busca .vg-i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none;z-index:1}
+.p-busca-res{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:45;max-height:min(380px,58vh);overflow:auto;border-radius:22px;padding:8px;background:var(--flut);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);border:0;box-shadow:var(--flut-sh);display:none}
 .p-busca-res.on{display:block}
 .p-busca-st{padding:6px 10px;font-size:12px;color:var(--ink-3)}
-.p-busca-it{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-radius:12px;cursor:pointer}
-.p-busca-it:hover,.p-busca-it:focus-visible{background:var(--bg-soft)}
+.p-busca-it{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background-color .14s}
+.p-busca-it:hover,.p-busca-it:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .p-busca-it small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:2px}
 .p-busca-it small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tint,var(--brand));margin-right:6px;vertical-align:1px}
 .p-busca-it b{display:block;font-size:14.5px;font-weight:600}
@@ -198,18 +205,23 @@ main{position:relative;z-index:10;height:100%}
 .card .meta{display:block;margin-top:5px;font-size:13px;color:var(--ink-2)}
 .dica{margin-top:18px;font-size:13px;color:var(--ink-3)}
 
-/* janela de escolha (Propedêutica, Patologia) */
-#prop-dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.32);opacity:0;transition:opacity .2s}
+/* janela de escolha (Propedêutica, Patologia, TH IV) — liquid glass desenhado sobre o 3D */
+#prop-dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.26);opacity:0;transition:opacity .22s var(--ease)}
+:root[data-theme="dark"] #prop-dlg{background:rgba(0,0,0,.42)}
 #prop-dlg[hidden]{display:none}
 #prop-dlg.on{opacity:1}
-.prop-box{position:relative;width:min(760px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.35)}
+.prop-box{position:relative;width:min(760px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--flut);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);border:0;border-radius:26px;padding:28px;box-shadow:var(--flut-sh);transform:translateY(10px) scale(.985);transition:transform .26s var(--ease)}
+#prop-dlg.on .prop-box{transform:none}
 .prop-box h3{font-weight:700;font-size:28px;letter-spacing:-.03em}
 .prop-sub{font-size:15px;color:var(--ink-2);margin-top:4px}
-.prop-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg-soft);color:var(--ink-2);cursor:pointer;display:grid;place-items:center}
+.prop-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink-2);cursor:pointer;display:grid;place-items:center;transition:background-color .15s,color .15s,transform .14s}
+.prop-x:hover{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink)}
+.prop-x:active{transform:scale(.93)}
 .prop-ops{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .prop-ops.tres{grid-template-columns:repeat(3,1fr)}
-.prop-op{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:18px;border-radius:18px;cursor:pointer;border:1px solid var(--line);background:var(--bg-soft);transition:transform .25s var(--ease),border-color .2s}
-.prop-op:hover,.prop-op:focus-visible{transform:translateY(-3px);border-color:var(--tint)}
+.prop-op{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:18px;border-radius:18px;cursor:pointer;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:color-mix(in srgb,var(--ink) 4.5%,transparent);transition:transform .24s var(--ease),border-color .18s,background-color .18s,box-shadow .18s}
+.prop-op:hover,.prop-op:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tint) 58%,transparent);background:color-mix(in srgb,var(--tint) 10%,color-mix(in srgb,var(--surface) 45%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -12px rgba(15,20,25,.16)}
+:root[data-theme="dark"] .prop-op:hover,:root[data-theme="dark"] .prop-op:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 28px -12px rgba(0,0,0,.5)}
 .prop-op b{font-size:19px;letter-spacing:-.02em}
 .prop-op small{font-size:13.5px;color:var(--ink-2);line-height:1.4}
 .prop-op .abrir{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--ink)}
@@ -221,7 +233,9 @@ main{position:relative;z-index:10;height:100%}
 .cortina small{display:block;margin-top:6px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--ink-2)}
 
 /* modo leve: sem 3D e sem desfoque */
-.modo-leve .topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+.modo-leve :is(.topbar,.prop-box,.p-busca-res,.p-busca input){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.modo-leve .topbar{background:var(--bg)!important}
+.modo-leve :is(.prop-box,.p-busca-res,.p-busca input){background:var(--surface)!important}
 
 @media (max-width:1100px){.periods{max-width:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
@@ -240,6 +254,7 @@ main{position:relative;z-index:10;height:100%}
   .prop-ops,.prop-ops.tres{grid-template-columns:1fr}
   .trilha{display:none!important}
   .card{min-height:0}
+  .prop-box,.p-busca-res{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface);border:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
@@ -393,7 +408,7 @@ main{position:relative;z-index:10;height:100%}
         <div class="p-busca in" style="--i:2" data-periodo="4">
           <span data-ic="busca"></span>
           <input id="p4-q" type="search" placeholder="Buscar no 4º período (Ctrl+K)" aria-label="Buscar nas matérias do 4º período" autocomplete="off">
-          <div class="p-busca-res" id="p4-res" role="listbox"></div>
+          <div class="p-busca-res" id="p4-res" role="listbox" data-liquido></div>
         </div>
       </div>
       <div class="cards" id="cards"></div>
@@ -576,7 +591,7 @@ function montarPeriodo(n){
 
 /* janela de escolha */
 document.body.insertAdjacentHTML('beforeend', `<div id="prop-dlg" hidden>
-  <div class="prop-box" role="dialog" aria-modal="true" aria-labelledby="prop-t">
+  <div class="prop-box" data-liquido role="dialog" aria-modal="true" aria-labelledby="prop-t">
     <button class="prop-x" type="button" aria-label="Fechar">${IC('x')}</button>
     <h3 id="prop-t"></h3>
     <p class="prop-sub"></p>
@@ -593,7 +608,7 @@ function abrirProp(gk){ gk = GRUPO[gk] ? gk : 'prop'; const g = GRUPO[gk], ops =
         <small>${o.sub}</small>
         <span class="abrir">Abrir</span>
       </button>`).join('');
-  propVolta = document.activeElement; propDlg.hidden = false; requestAnimationFrame(()=>propDlg.classList.add('on')); propDlg.querySelector('.prop-op').focus({preventScroll:true}); }
+  propVolta = document.activeElement; propDlg.hidden = false; if (window.Liquido && innerWidth > 680) window.Liquido.scan(propDlg); requestAnimationFrame(()=>propDlg.classList.add('on')); propDlg.querySelector('.prop-op').focus({preventScroll:true}); }
 function fecharProp(){ if (propDlg.hidden) return; propDlg.classList.remove('on'); setTimeout(()=>{propDlg.hidden = true}, 200); if (propVolta && propVolta.focus) propVolta.focus({preventScroll:true}); }
 propDlg.addEventListener('click', e=>{
   e.stopPropagation();
@@ -710,6 +725,7 @@ try {
     res.innerHTML = `<div class="p-busca-st">${hits.length?hits.length+' resultado(s) no '+pn+'º período':'Nada encontrado no '+pn+'º período'}</div>`
       + hits.slice(0,25).map(h=>`<button type="button" class="p-busca-it" data-k="${esc(h.it.k)}" data-href="${esc(encodeURI(h.it.href))}" data-lbl="${esc(h.it.mat)}"><small>${esc(h.it.mat)} · ${esc(h.it.aula)}</small><b>${esc(h.it.titulo)}</b>${h.tr?'<p>'+h.tr+'</p>':''}</button>`).join('');
     res.classList.add('on');
+    if (window.Liquido && innerWidth > 680) window.Liquido.scan(res.parentElement);
   }
   let tm = 0;
   inp.addEventListener('focus', carregar);

@@ -172,19 +172,22 @@ mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;
 .vga-seg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 24px;font-family:var(--vga-font,var(--vg-text,var(--sans,system-ui,sans-serif)))}
 .vga-seg.fim{margin:48px 0 8px;padding-top:22px;border-top:1px solid var(--vga-line,color-mix(in srgb,currentColor 12%,transparent))}
 .vga-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;
-  font:500 14px/1 var(--vga-font,var(--vg-text,var(--sans,system-ui,sans-serif)));letter-spacing:-.005em;white-space:nowrap;color:var(--vga-ink2,inherit);-webkit-tap-highlight-color:transparent;
-  background:var(--vga-card,color-mix(in srgb,currentColor 7%,transparent));border:1px solid var(--vga-line,color-mix(in srgb,currentColor 14%,transparent));
-  box-shadow:var(--vga-btn-sh,0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.1));transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .15s ease}
-.vga-seg button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  font:500 14px/1 var(--vga-font,var(--vg-text,var(--sans,system-ui,sans-serif)));letter-spacing:-.005em;white-space:nowrap;color:var(--vga-ink,inherit);-webkit-tap-highlight-color:transparent;
+  background:var(--vg-pill-bg,linear-gradient(180deg,color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 4%,transparent)));
+  border:1px solid var(--vg-pill-bd,var(--vga-line,color-mix(in srgb,currentColor 15%,transparent)));
+  box-shadow:var(--vg-pill-sh,var(--vga-btn-sh,0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.1)));
+  transition:color .2s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .15s cubic-bezier(.22,.61,.36,1),filter .15s ease}
+.vga-seg button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .vga-seg button .fl{fill:currentColor;fill-opacity:0;transition:fill-opacity .2s ease}
-.vga-seg button:hover{color:var(--vga-ink,inherit)}
+.vga-seg button:hover{background:var(--vg-pill-bgh,var(--vga-card2));box-shadow:var(--vg-pill-shh,var(--vga-btn-sh));transform:translateY(-1px)}
 .vga-seg button:active{transform:scale(.96)}
-.vga-seg button:focus-visible{outline:2px solid var(--vg-acc,#5aa9ff);outline-offset:2px}
-.vga-seg .nx{color:var(--vga-on,color-mix(in srgb,var(--vb-brand) 72%,var(--vb-ink)));font-weight:600}
-.vga-seg .nx:hover{color:var(--vga-on,color-mix(in srgb,var(--vb-brand) 72%,var(--vb-ink)))}
+.vga-seg button:focus-visible{outline:2px solid var(--vb-brand,var(--vg-acc,#5f7c4c));outline-offset:2px}
+.vga-seg .nx{background:var(--vg-pill-pri,var(--vb-brand,#5f7c4c));border-color:transparent;color:var(--vb-on-brand,#fff);font-weight:600;box-shadow:var(--vg-pill-pri-sh,var(--vga-btn-sh))}
+.vga-seg .nx:hover{background:var(--vg-pill-pri,var(--vb-brand,#5f7c4c));color:var(--vb-on-brand,#fff);filter:brightness(1.06);transform:translateY(-1px)}
 .vga-seg .nx .fl{fill-opacity:.22}
-.vga-seg .dn.on{color:#30b350;font-weight:600}
-.vga-seg .dn.on .fl{fill-opacity:.2}
+.vga-seg .dn.on{background:var(--vg-pill-ok,rgba(48,164,108,.16));border-color:var(--vg-pill-ok-bd,rgba(48,164,108,.48));color:var(--vg-pill-ok-ink,#30b350);font-weight:600;box-shadow:var(--vg-pill-ok-sh,var(--vga-btn-sh))}
+.vga-seg .dn.on:hover{background:var(--vg-pill-ok,rgba(48,164,108,.2));filter:brightness(1.04)}
+.vga-seg .dn.on .fl{fill-opacity:.22}
 .vga-seg span{flex:0 0 auto;min-width:1px}
 @media (hover:none){.vga-seg button:hover{color:var(--vga-ink2,inherit)}}
 @media (max-width:480px){.vga-seg{gap:8px}.vga-seg button{height:44px;padding:0 14px;border-radius:999px;font-size:13.5px}.vga-seg .pv{width:44px;padding:0}.vga-seg .pv .lb{display:none}}`;

@@ -1025,3 +1025,66 @@ html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"] .vg-seg-trilho>butto
     background-image:linear-gradient(to left,color-mix(in srgb,var(--vb-ink) 7%,transparent),transparent 18px);
     background-position:right center;background-size:18px 100%;background-repeat:no-repeat;background-attachment:scroll}
 }
+
+/* ===== Acabamento Liquid Glass desenhado para pílulas de ação (12/2026, só CSS, zero backdrop-filter) =====
+   Tokens reutilizados nos botões de segmento (Anterior / Concluir / Próximo), Flashcards e Verificação de questões. */
+html[data-vidro]:not([data-vidro="th4"]){
+  --vg-pill-bg:linear-gradient(180deg,rgba(255,255,255,.98) 0%,color-mix(in srgb,var(--vb-bg-soft) 92%,var(--vb-surface)) 100%);
+  --vg-pill-bgh:linear-gradient(180deg,#ffffff 0%,color-mix(in srgb,var(--vb-ink) 6%,var(--vb-bg-soft)) 100%);
+  --vg-pill-bd:color-mix(in srgb,var(--vb-ink) 13%,transparent);
+  --vg-pill-sh:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(15,20,25,.05),0 1px 2px rgba(15,20,25,.06),0 6px 16px -8px rgba(15,20,25,.14);
+  --vg-pill-shh:inset 0 1px 0 #ffffff,inset 0 -1px 0 rgba(15,20,25,.07),0 2px 4px rgba(15,20,25,.08),0 10px 22px -10px rgba(15,20,25,.18);
+  --vg-pill-pri:linear-gradient(180deg,color-mix(in srgb,#ffffff 11%,var(--vb-brand)) 0%,color-mix(in srgb,#000000 7%,var(--vb-brand)) 100%);
+  --vg-pill-pri-sh:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 5px color-mix(in srgb,var(--vb-brand) 26%,transparent),0 10px 22px -10px color-mix(in srgb,var(--vb-brand) 48%,transparent);
+  --vg-pill-ok:linear-gradient(180deg,color-mix(in srgb,#2f9e44 19%,var(--vb-surface)) 0%,color-mix(in srgb,#2f9e44 11%,var(--vb-surface)) 100%);
+  --vg-pill-ok-bd:color-mix(in srgb,#2f9e44 45%,transparent);
+  --vg-pill-ok-sh:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 color-mix(in srgb,#2f9e44 14%,transparent),0 2px 8px -4px color-mix(in srgb,#2f9e44 35%,transparent);
+  --vg-pill-ok-ink:#1e7a34;
+}
+html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"]{
+  --vg-pill-bg:linear-gradient(180deg,color-mix(in srgb,#ffffff 9%,var(--vb-surface)) 0%,var(--vb-surface) 100%);
+  --vg-pill-bgh:linear-gradient(180deg,color-mix(in srgb,#ffffff 14%,var(--vb-surface)) 0%,color-mix(in srgb,#ffffff 4%,var(--vb-surface)) 100%);
+  --vg-pill-bd:rgba(255,255,255,.15);
+  --vg-pill-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.38),0 2px 5px rgba(0,0,0,.32),0 8px 20px -10px rgba(0,0,0,.55);
+  --vg-pill-shh:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.42),0 4px 10px rgba(0,0,0,.38),0 12px 26px -10px rgba(0,0,0,.64);
+  --vg-pill-pri:linear-gradient(180deg,color-mix(in srgb,#ffffff 16%,var(--vb-brand)) 0%,color-mix(in srgb,#000000 6%,var(--vb-brand)) 100%);
+  --vg-pill-pri-sh:inset 0 1px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.34),0 10px 24px -10px color-mix(in srgb,var(--vb-brand) 42%,transparent);
+  --vg-pill-ok:linear-gradient(180deg,color-mix(in srgb,#3fb950 24%,var(--vb-surface)) 0%,color-mix(in srgb,#3fb950 13%,var(--vb-surface)) 100%);
+  --vg-pill-ok-bd:color-mix(in srgb,#3fb950 48%,transparent);
+  --vg-pill-ok-sh:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.3),0 3px 12px -4px rgba(0,0,0,.45);
+  --vg-pill-ok-ink:#4ade80;
+}
+/* Botões de navegação e conclusão de segmento no modo normal (todas as 5 famílias, fora TH IV) */
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]){
+  border-radius:999px!important;
+  border:1px solid var(--vg-pill-bd)!important;
+  background:var(--vg-pill-bg)!important;
+  color:var(--vb-ink)!important;
+  box-shadow:var(--vg-pill-sh)!important;
+  transition:transform .15s cubic-bezier(.22,.61,.36,1),box-shadow .18s ease,border-color .18s ease,background .18s ease,filter .15s ease;
+}
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]):hover:not(:disabled){
+  background:var(--vg-pill-bgh)!important;
+  border-color:color-mix(in srgb,var(--vb-ink) 22%,transparent)!important;
+  box-shadow:var(--vg-pill-shh)!important;
+  transform:translateY(-1px);
+}
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]):active:not(:disabled){
+  transform:scale(.97);
+}
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.pri,#main .navfoot button.pri,.pane .navfoot button.pri,#tb>.navfoot button.pri){
+  background:var(--vg-pill-pri)!important;
+  border-color:transparent!important;
+  color:var(--vb-on-brand)!important;
+  box-shadow:var(--vg-pill-pri-sh)!important;
+}
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.pri,#main .navfoot button.pri,.pane .navfoot button.pri,#tb>.navfoot button.pri):hover:not(:disabled){
+  filter:brightness(1.06);
+  transform:translateY(-1px);
+}
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.ok,#main .done-t.done,#main .done-t.on,#main .cel-finish.done,.pane .ptop .done-t.done,.pane .done-t.done,.pane .done-t.on,.pane .cel-finish.done,#tb .cbtn.done,#tb .cbtn.on){
+  background:var(--vg-pill-ok)!important;
+  border-color:var(--vg-pill-ok-bd)!important;
+  color:var(--vg-pill-ok-ink)!important;
+  box-shadow:var(--vg-pill-ok-sh)!important;
+}
