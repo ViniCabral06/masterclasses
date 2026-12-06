@@ -638,9 +638,37 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
     }
   }
 
+  /* ---------- contenção de cor: emojis da barra lateral em cinza ----------
+     O emoji continua (cada aula tem o seu desenho; busca e grifos leem o mesmo texto), mas sem cor:
+     vai para um <span class="vg-emo"> que o CSS deixa monocromático. Idempotente: só embrulha emoji solto. */
+  const EMO = /(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}️?)*)/u;
+  if (!D.getElementById('vg-emo-css')) {
+    const st = D.createElement('style'); st.id = 'vg-emo-css';
+    st.textContent = 'html[data-vidro]:not([data-vidro="th4"]) .vg-emo{filter:grayscale(1);opacity:.72}';
+    D.head.appendChild(st);
+  }
+  function emojisCinza() {
+    if (K === 'th4') return;
+    const alvo = SB && D.querySelector(SB);
+    const raizes = new Set();
+    if (alvo) { const r = alvo.closest('nav,aside,#nav,#side,.side,.sidebar,.sb,#sidebar'); if (r) raizes.add(r); }
+    D.querySelectorAll('.vg-sb-std').forEach(r => raizes.add(r));
+    raizes.forEach(r => {
+      const w = D.createTreeWalker(r, NodeFilter.SHOW_TEXT, { acceptNode: n => (EMO.test(n.nodeValue) && !(n.parentNode && n.parentNode.closest && n.parentNode.closest('.vg-emo,script,style'))) ? 1 : 3 });
+      const nos = []; let n; while ((n = w.nextNode())) nos.push(n);
+      nos.forEach(n => {
+        const partes = n.nodeValue.split(EMO);
+        const fr = D.createDocumentFragment();
+        partes.forEach((p, i) => { if (!p) return; if (i % 2) { const s = D.createElement('span'); s.className = 'vg-emo'; s.setAttribute('aria-hidden', 'true'); s.textContent = p; fr.appendChild(s); } else fr.appendChild(D.createTextNode(p)); });
+        n.parentNode.replaceChild(fr, n);
+      });
+    });
+  }
+
   /* ---------- varredura ---------- */
   function run() {
     try { sidebar(); } catch (e) { /* nunca quebra o master */ }
+    try { emojisCinza(); } catch (e) { /* nunca quebra o master */ }
     try { montarSidebarPadrao(); } catch (e) { /* nunca quebra o master */ }
     try {
       if (html.classList.contains('vidro-aula') && K === 'pato') patoAula();
