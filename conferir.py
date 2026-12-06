@@ -91,7 +91,8 @@ def tem_referencias(s, pasta, aulas):
 RE_SLIDE_FONTE = re.compile(
     r'Fonte:\s*(?:aula \d+,\s*)?slides?\b|"(?:Slides da disciplina|Resumo da turma)[^"]*"'
     r'|reproduzid[ao]s? nos slides|citad[ao]s? nos slides'
-    r'|<figcaption[^>]*>\s*Slides? \d|"caption":"Slides? \d|(?:data-caption|alt)="[^"]*\(slides? \d+', re.I)
+    r'|<figcaption[^>]*>\s*Slides? \d|"caption":"Slides? \d|(?:data-caption|alt)="[^"]*\(slides? \d+'
+    r'|"(?:fonte|src|cap|caption)":\s*"(?:Imagem:\s*)?slides?\b|baseado nos slides|tabela dos slides', re.I)
 
 
 def slide_nao_e_fonte(s, pasta, aulas):
