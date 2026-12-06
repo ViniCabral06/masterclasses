@@ -1,6 +1,6 @@
 /* 🍅 Pomodoro dos masters (opcional: liga no painel Personalização do vidro.js).
    - Escondido enquanto roda: um tomatinho discreto acima do botão Personalização chama o cartão.
-   - Foco com tomate 3D (_tema/tomate.glb) que amadurece de verde a vermelho; pausa com o sapo cochilando.
+   - Foco com tomate 2D (SVG) que começa verde e amadurece até vermelho conforme a contagem; pausa com o sapo cochilando.
    - Fim de fase: despertador (WebAudio), cartão aparece e notificação do Chrome.
    - Tempo pela hora real (motor em pomodoro-motor.js), salvo em localStorage "vg-pomo":
      segue certo com a aba escondida, ao trocar de master e ao recarregar.
@@ -75,7 +75,7 @@ function notificar(titulo, corpo) {
 /* ---------- tela ---------- */
 const NOME = { foco: 'Foco', curta: 'Pausa curta', longa: 'Pausa longa', parado: 'Pomodoro' };
 const mmss = ms => { const s = Math.ceil(ms / 1000), m = Math.floor(s / 60); return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
-const TOMATE_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse class="vgp-corpo" cx="32" cy="37" rx="25" ry="21"/><path fill="#3a7d2a" d="M32 18c-3-5-9-6-13-4 4 1 7 3 8 6-5-1-10 1-12 5 5-2 10-2 13 0 0 3-1 6-3 8 4-1 6-3 7-6 1 3 3 5 7 6-2-2-3-5-3-8 3-2 8-2 13 0-2-4-7-6-12-5 1-3 4-5 8-6-4-2-10-1-13 4z"/><rect x="30.5" y="10" width="3" height="9" rx="1.5" fill="#2f6a22"/></svg>`;
+const TOMATE_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><path class="vgp-corpo" d="M32 22.5C27 18.5 19.5 18.5 14 22.5 8.5 26.5 7 33.5 8 41c1.5 10 11 16.5 24 16.5S54.5 51 56 41c1-7.5-.5-14.5-6-18.5-5.5-4-13-4-18 0z"/><path class="vgp-brilho" d="M15.8 34c.8-4.2 3.2-7.2 6.6-8.6" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="3.4" stroke-linecap="round"/><path fill="#2f7a2d" d="M32 22.5c-3-3.5-8-5-12.5-3.5 3.5 1.3 5.7 2.8 6.5 4.5-4.2-.7-8 .5-10.2 3.3 4.2-1 8.4-.8 11.2.8-.4 2-1.2 3.6-2.5 4.9 3.5-.9 6.1-2.5 7.5-4.7 1.4 2.2 4 3.8 7.5 4.7-1.3-1.3-2.1-2.9-2.5-4.9 2.8-1.6 7-1.8 11.2-.8-2.2-2.8-6-4-10.2-3.3.8-1.7 3-3.2 6.5-4.5-4.5-1.5-9.5 0-12.5 3.5z"/><path fill="none" stroke="#215920" stroke-width="3.6" stroke-linecap="round" d="M32 21.5Q32 14 36.5 11"/></svg>`;
 
 const chama = document.createElement('button');
 chama.id = 'vg-pomo-chama'; chama.type = 'button'; chama.hidden = true; chama.setAttribute('data-liquido', '');
@@ -86,7 +86,7 @@ const card = document.createElement('div');
 card.id = 'vg-pomo'; card.hidden = true; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Pomodoro'); card.setAttribute('data-liquido', '');
 card.innerHTML = `<div class="vgp-top"><b class="vgp-fase">Pomodoro</b><span class="vgp-ciclo"></span><button type="button" class="vgp-ic" data-a="ajustes" aria-label="Ajustes do Pomodoro" title="Ajustes">${window.VGIcone ? window.VGIcone('engrenagem') : ''}</button><button type="button" class="vgp-ic" data-a="fechar" aria-label="Fechar">✕</button></div>
   <div class="vgp-vista">
-    <div class="vgp-palco"><canvas width="240" height="240" aria-hidden="true"></canvas><div class="vgp-plano">${TOMATE_SVG}</div><img class="vgp-sapo" alt="Sapo cochilando na pausa" hidden decoding="async"></div>
+    <div class="vgp-palco"><div class="vgp-plano">${TOMATE_SVG}</div><img class="vgp-sapo" alt="Sapo cochilando na pausa" hidden decoding="async"></div>
     <div class="vgp-tempo">20:00</div>
     <div class="vgp-msg" aria-live="polite"></div>
     <div class="vgp-ctl"><button type="button" data-a="play" class="vgp-pri">Começar</button><button type="button" data-a="pular">Pular</button><button type="button" data-a="parar">Parar</button></div>
@@ -104,19 +104,18 @@ card.innerHTML = `<div class="vgp-top"><b class="vgp-fase">Pomodoro</b><span cla
   </form>`;
 
 const $ = s => card.querySelector(s);
-let modo = null, fechaT = 0, tomate = null, tomateP = null, planoAtivo = false;
+let modo = null, fechaT = 0;
 
 function abrir(m) {
   clearTimeout(fechaT);
   if (m === 'hover' && modo && modo !== 'hover') return;
   modo = m; card.hidden = false; chama.setAttribute('aria-expanded', 'true');
-  pintar(ler()); ligar3D();
+  pintar(ler());
   if (m === 'aviso') fechaT = setTimeout(() => { if (modo === 'aviso' && !card.matches(':hover')) fechar(); }, 20000);
 }
 function fechar() {
   clearTimeout(fechaT); modo = null; card.hidden = true; chama.setAttribute('aria-expanded', 'false');
   $('.vgp-aj').hidden = true; $('.vgp-vista').hidden = false;
-  if (tomate) tomate.parar();
 }
 function msg(t) { $('.vgp-msg').textContent = t || ''; }
 
@@ -145,9 +144,11 @@ function pintar(st) {
   titulo(st, agora);
   if (!st.on) { if (!card.hidden) fechar(); return; }
   const p = progresso(st, agora), pausa = e.fase === 'curta' || e.fase === 'longa';
+  const cor = corTomate(e.fase === 'foco' ? p : 1);
   chama.style.setProperty('--p', String(Math.round(p * 100)));
+  chama.style.setProperty('--cor', cor);
   chama.classList.toggle('vgp-pausa', pausa);
-  chama.querySelector('.vgp-corpo').style.fill = corTomate(e.fase === 'foco' ? p : 1);
+  chama.querySelector('.vgp-corpo').style.fill = cor;
   chama.title = e.fase === 'parado' ? 'Pomodoro' : `${NOME[e.fase]}: ${mmss(M.restante(e, agora))}`;
   if (card.hidden) return;
   card.dataset.fase = e.fase;
@@ -162,61 +163,24 @@ function pintar(st) {
   const sapo = $('.vgp-sapo');
   if (pausa && !sapo.src) sapo.src = new URL('sapo-pausa.webp' + VER, BASE).href;
   sapo.hidden = !pausa;
-  $('canvas').hidden = pausa || planoAtivo || !tomate;
-  $('.vgp-plano').hidden = pausa || (!planoAtivo && !!tomate);
-  $('.vgp-plano .vgp-corpo').style.fill = corTomate(e.fase === 'foco' ? p : e.fase === 'parado' ? 0 : 1);
-  if (tomate) tomate.atualizar(e.fase === 'foco' ? p : e.fase === 'parado' ? 0 : 1, e.fase);
+  $('.vgp-plano').hidden = pausa;
+  $('.vgp-plano .vgp-corpo').style.fill = cor;
   if (!$('.vgp-msg').textContent && e.fase === 'foco' && e.saidas) msg(`Você saiu da aba ${e.saidas} ${e.saidas === 1 ? 'vez' : 'vezes'} neste foco.`);
 }
 
-/* verde #6a994e → vermelho #d62828 */
+/* amadurecimento 2D: verde #6ab04c → verde-amarelado → amarelo → laranja → vermelho #e02828 */
+const CORES_TOMATE = [
+  [0x6a, 0xb0, 0x4c],
+  [0x9d, 0xc3, 0x3b],
+  [0xe2, 0xb9, 0x2b],
+  [0xee, 0x6c, 0x24],
+  [0xe0, 0x28, 0x28],
+];
 function corTomate(p) {
-  const a = [0x6a, 0x99, 0x4e], b = [0xd6, 0x28, 0x28];
-  return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * p)).join(',') + ')';
-}
-
-/* ---------- tomate 3D (cai para o SVG plano se não der) ---------- */
-function ligar3D() {
-  if (tomate) { tomate.rodar(); return; }
-  if (tomateP || planoAtivo) return;
-  if (html.classList.contains('vidro-calmo') || html.classList.contains('vidro-semgpu') || matchMedia('(prefers-reduced-motion: reduce)').matches) { planoAtivo = true; pintar(ler()); return; }
-  tomateP = montarTomate($('canvas')).then(t => { tomate = t; if (!card.hidden) t.rodar(); pintar(ler()); })
-    .catch(() => { planoAtivo = true; pintar(ler()); });
-}
-async function montarTomate(cv) {
-  const THREE = await import('three');
-  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-  const r = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
-  r.setPixelRatio(1); r.setSize(240, 240, false); r.outputColorSpace = THREE.SRGBColorSpace;
-  const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 20);
-  cam.position.set(0, .7, 2.5); cam.lookAt(0, -.02, 0);
-  cena.add(new THREE.HemisphereLight(0xffffff, 0x442222, 1.5));
-  const luz = new THREE.DirectionalLight(0xffffff, 2.4); luz.position.set(1.4, 2.2, 2); cena.add(luz);
-  const g = await new GLTFLoader().loadAsync(new URL('tomate.glb' + VER, BASE).href);
-  const obj = g.scene, giro = new THREE.Group(); giro.add(obj); cena.add(giro);
-  let corpo = null; obj.traverse(o => { if (o.isMesh && /^Corpo/.test(o.name)) corpo = o; });
-  if (!corpo) throw new Error('sem Corpo');
-  corpo.material = corpo.material.clone();
-  const verde = new THREE.Color('#6a994e'), verm = new THREE.Color('#d62828');
-  let raf = 0, t0 = performance.now(), pulo = -1, mx = 0, my = 0;
-  card.addEventListener('pointermove', ev => { const b = cv.getBoundingClientRect(); mx = ((ev.clientX - b.left) / b.width - .5); my = ((ev.clientY - b.top) / b.height - .5); });
-  function quadro(t) {
-    raf = requestAnimationFrame(quadro);
-    const s = (t - t0) / 1000;
-    giro.rotation.y += ((s * .5 + mx * 1.2) - giro.rotation.y) * .08;
-    giro.rotation.x += (my * .5 - giro.rotation.x) * .08;
-    let y = Math.sin(s * 1.6) * .02;
-    if (pulo >= 0) { const k = (t - pulo) / 700; if (k > 1) pulo = -1; else y += Math.sin(k * Math.PI) * .22; }
-    giro.position.y = y;
-    r.render(cena, cam);
-  }
-  return {
-    atualizar(p) { corpo.material.color.copy(verde).lerp(verm, p); },
-    pular() { pulo = performance.now(); },
-    rodar() { if (!raf) raf = requestAnimationFrame(quadro); },
-    parar() { cancelAnimationFrame(raf); raf = 0; },
-    destruir() { cancelAnimationFrame(raf); raf = 0; r.dispose(); },
-  };
+  const t = Math.min(1, Math.max(0, p)) * (CORES_TOMATE.length - 1);
+  const i = Math.min(CORES_TOMATE.length - 2, Math.floor(t)), f = t - i;
+  const a = CORES_TOMATE[i], b = CORES_TOMATE[i + 1];
+  return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',') + ')';
 }
 
 /* ---------- relógio ---------- */
@@ -243,7 +207,8 @@ function fimDeFase(st, antes) {
   }
   notificar(tit, corpo);
   abrir('aviso'); msg(tit + ' ' + corpo);
-  if (tomate) tomate.pular();
+  const pl = $('.vgp-plano');
+  if (pl && !pl.hidden) { pl.classList.remove('vgp-pulo'); void pl.offsetWidth; pl.classList.add('vgp-pulo'); }
   avisarMudanca(st);
 }
 function ligarRelogio() {

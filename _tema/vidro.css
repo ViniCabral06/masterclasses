@@ -783,9 +783,9 @@ figcaption .fonte,.cap-solta .fonte{display:block;margin-top:.35em;font-size:.86
 #vg-pomo-chama > svg{grid-area:1/1;width:20px;height:20px}
 #vg-pomo-chama .vgp-anel{width:34px;height:34px;transform:rotate(-90deg)}
 #vg-pomo-chama .vgp-anel circle{fill:none;stroke:var(--vg-control);stroke-width:2.5}
-#vg-pomo-chama .vgp-anel .vgp-prog{stroke:#d62828;stroke-linecap:round;stroke-dasharray:calc(var(--p,0) * 1) 100}
+#vg-pomo-chama .vgp-anel .vgp-prog{stroke:var(--cor,#e02828);stroke-linecap:round;stroke-dasharray:calc(var(--p,0) * 1) 100;transition:stroke .6s}
 #vg-pomo-chama.vgp-pausa .vgp-anel .vgp-prog{stroke:#4fae5b}
-#vg-pomo .vgp-corpo,#vg-pomo-chama .vgp-corpo{fill:#d62828;transition:fill .6s}
+#vg-pomo .vgp-corpo,#vg-pomo-chama .vgp-corpo{fill:#e02828;transition:fill .6s}
 #vidro-pers:not([hidden]) ~ #vg-pomo-chama{opacity:0;pointer-events:none}
 
 #vg-pomo{position:fixed;right:16px;bottom:108px;z-index:96;width:252px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 130px);overflow:auto;
@@ -803,8 +803,9 @@ html.vidro-leve #vg-pomo{background:color-mix(in srgb,var(--vg-ground) 97%,var(-
 #vg-pomo .vgp-ic:hover{background:var(--vg-btn);color:var(--vg-ink)}
 #vg-pomo .vgp-palco{display:grid;place-items:center;height:124px;margin:2px 0}
 #vg-pomo .vgp-palco > *{grid-area:1/1}
-#vg-pomo .vgp-palco canvas{width:120px;height:120px}
-#vg-pomo .vgp-plano svg{width:92px;height:92px}
+#vg-pomo .vgp-plano svg{width:104px;height:104px;display:block}
+#vg-pomo .vgp-plano.vgp-pulo{animation:vgp-pulo .65s cubic-bezier(.34,1.56,.64,1)}
+@keyframes vgp-pulo{0%,100%{transform:none}40%{transform:translateY(-10px) scale(1.06)}70%{transform:translateY(2px) scale(.97)}}
 #vg-pomo .vgp-sapo{width:190px;height:auto;max-height:124px;object-fit:contain}
 #vg-pomo [hidden]{display:none!important}
 #vg-pomo .vgp-tempo{text-align:center;font:600 40px/1 var(--vg-text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -836,7 +837,7 @@ html.vga-on:not([data-vga-lado=t]):not([data-vga-lado=l]):not([data-vga-lado=r])
 html.vga-on:not([data-vga-lado=t]):not([data-vga-lado=l]):not([data-vga-lado=r]) #vg-pomo{bottom:calc(var(--vga-h,62px) + var(--vga-gap,14px) + 56px + env(safe-area-inset-bottom,0px))}
 /* no PC a barra de abas fica no centro: o tomatinho desce para o canto */
 @media (min-width:701px){html.vga-on:not([data-vga-lado=t]):not([data-vga-lado=l]):not([data-vga-lado=r]) #vg-pomo-chama{right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}html.vga-on:not([data-vga-lado=t]):not([data-vga-lado=l]):not([data-vga-lado=r]) #vg-pomo{bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
-@media (prefers-reduced-motion:reduce){#vg-pomo{animation:none}#vg-pomo-chama,#vg-pomo .vgp-corpo{transition:none}}
+@media (prefers-reduced-motion:reduce){#vg-pomo,#vg-pomo .vgp-plano.vgp-pulo{animation:none}#vg-pomo-chama,#vg-pomo .vgp-corpo,#vg-pomo-chama .vgp-anel .vgp-prog{transition:none}}
 
 /* ===== Correção alternativa por alternativa (_tema/correcao.js), igual à Patologia ===== */
 .vg-cor{margin-top:12px;padding:12px 14px 14px;border-radius:12px;border:1px solid #f2c1bb;background:#fdecea;color:#1f201d;font-family:inherit;text-align:left}
