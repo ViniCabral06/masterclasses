@@ -894,3 +894,11 @@ html[data-vidro] .sb-partes a[aria-current="page"]{background:var(--vg-acc)!impo
 html[data-vidro] :is(.exam1,.exam2,.exam3,.exam4)>button[data-ref-toggle]{background:inherit!important;border-radius:3px}
 /* garante proporção ao usar width/height intrínsecos contra CLS sem sobrescrever alturas explícitas */
 :where(html[data-vidro]) img[width][height]:not([style*="height"]){height:auto}
+
+/* ===== Contenção de cor (12/2026): caixas de anotação no conteúdo =====
+   Fundo neutro e borda fina, iguais em todas as matérias; a cor fica só no rótulo da caixa
+   (que já diz o tipo: professora, extra, pegadinha, caso…). Certo/errado das questões não entram aqui. */
+html[data-vidro]:not([data-vidro="th4"]) :is(.prof,.extra,.warn,.pearl,.box2,.pfbox,.doebox,.slide-txt,.panel.alert,.panel.prof,.panel.extra,.panel.case,.panel.trap,.pv-peg,.box.prof,.box.extra,.trap,.examcard,aside.vg-liga):not(button,.btn,.alt,.opt,.option){
+  background:var(--vb-bg-soft)!important;background-image:none!important;
+  border:1px solid var(--vb-line)!important;box-shadow:none!important;color:var(--vb-ink)!important}
+html[data-vidro]:not([data-vidro="th4"]) .pfhead{background:transparent!important}
