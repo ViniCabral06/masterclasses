@@ -258,11 +258,16 @@
 
   /* ---------- início ---------- */
   function iniciar() {
-    fetch(BASE + 'elos.json' + (VER ? '?v=' + VER : '')).then(r => r.ok ? r.json() : null).then(j => {
+    fetch(BASE + 'elos.json' + (VER ? '?v=' + VER : ''), { cache: VER ? 'default' : 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j) return; DADOS = j;
       A.vigia(depois); depois();
       if (alvo) { const t = setInterval(() => { pousar(); if (!alvo) clearInterval(t); }, 300); }
     }).catch(() => {});
   }
-  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+  const agendarInicio = () => {
+    if (alvo) { iniciar(); return; }
+    const ocioso = window.requestIdleCallback || (fn => setTimeout(fn, 300));
+    ocioso(iniciar);
+  };
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', agendarInicio); else agendarInicio();
 })();

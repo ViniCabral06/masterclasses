@@ -177,7 +177,12 @@
       (p.querySelector('.vgf-b') || p).appendChild(b);
     });
   }
-  new MutationObserver(poeBotao).observe(D.documentElement, { childList: true, subtree: true });
+  let tmVal = 0;
+  const agendarBotao = () => { if (tmVal) return; tmVal = setTimeout(() => { tmVal = 0; poeBotao(); }, 120); };
+  const inicia = () => {
+    poeBotao();
+    if (D.body) new MutationObserver(agendarBotao).observe(D.body, { childList: true, subtree: true });
+  };
   window.VGValores = { abrir };
-  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', poeBotao); else poeBotao();
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();
