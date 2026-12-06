@@ -124,9 +124,9 @@
   const depois = () => { if (aplicando || !notas.length) return; clearTimeout(tAplicar); tAplicar = setTimeout(aplicar, 350); };
 
   /* ---------- interface ---------- */
-  const barra = D.createElement('div'); barra.className = 'vg-n-ui vg-n-barra';
-  const tip = D.createElement('div'); tip.className = 'vg-n-ui vg-n-tip';
-  const ed = D.createElement('div'); ed.className = 'vg-n-ui vg-n-ed';
+  const barra = D.createElement('div'); barra.className = 'vg-n-ui vg-n-barra'; barra.setAttribute('data-liquido', '');
+  const tip = D.createElement('div'); tip.className = 'vg-n-ui vg-n-tip'; tip.setAttribute('data-liquido', '');
+  const ed = D.createElement('div'); ed.className = 'vg-n-ui vg-n-ed'; ed.setAttribute('data-liquido', '');
   ed.innerHTML = '<div class="h">Sua anotação</div><div class="vg-ncores"></div><textarea rows="4" placeholder="Escreva seu comentário sobre o trecho…"></textarea><div class="acoes"><span class="dica">Ctrl+Enter salva · Esc cancela</span><a data-a="cancelar">Cancelar</a><a data-a="salvar" class="pri">Salvar</a></div>';
   const ta = ed.querySelector('textarea'), edCores = ed.querySelector('.vg-ncores');
   let pendente = null, editando = null, segura = false, tTip = 0;
@@ -143,12 +143,14 @@
       + 'mark.vg-nota.vg-c-lilas{background:#e6d6ff;box-shadow:inset 0 -2px 0 #b48cff}'
       + 'mark.vg-nota.vg-c-azul{background:#cdeeff;box-shadow:inset 0 -2px 0 #5cc2f2}'
       + '.vg-ncores{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px}'
-      + '.vg-n-barra .vg-ncores{margin:0 2px 0 0;padding:4px 8px;border-radius:999px;background:#1d211f;box-shadow:0 8px 24px rgba(0,0,0,.3)}'
-      + '.vg-nc{width:20px;height:20px;border-radius:50%;border:2px solid var(--ln);background:var(--bg);cursor:pointer;padding:0;transition:transform .12s}'
-      + '.vg-nc:hover{transform:scale(1.12)}.vg-nc.on{box-shadow:0 0 0 2px #1d211f,0 0 0 3.5px #fff}'
-      + '.vg-n-tip .chips a[data-a="remover"]{background:#5a2231;color:#ffd3ea}.vg-n-tip .chips a[data-a="remover"]:hover{background:#7a2c41}'
-      + '.vg-n-tip .chips a{padding:6px 12px;font-size:13px}';
+      + '.vg-n-barra .vg-ncores{margin:0;padding:0 6px 0 4px;border-radius:999px;background:transparent;box-shadow:none;border-right:1px solid color-mix(in srgb,var(--vb-ink,currentColor) 12%,transparent)}'
+      + '.vg-nc{width:19px;height:19px;border-radius:50%;border:2px solid var(--ln);background:var(--bg);cursor:pointer;padding:0;transition:transform .14s cubic-bezier(.22,.61,.36,1),box-shadow .14s}'
+      + '.vg-nc:hover{transform:scale(1.12)}.vg-nc:active{transform:scale(.94)}.vg-nc.on{box-shadow:0 0 0 2px var(--vb-surface,#fff),0 0 0 3.5px var(--vb-ink,#1d1d1f)}'
+      + '.vg-n-tip .chips a[data-a="remover"]{background:color-mix(in srgb,#e03131 14%,transparent);color:#c92a2a}.vg-n-tip .chips a[data-a="remover"]:hover{background:color-mix(in srgb,#e03131 22%,transparent)}'
+      + ':root[data-theme="dark"] .vg-n-tip .chips a[data-a="remover"]{color:#ff8a8a}'
+      + '.vg-n-tip .chips a{padding:6px 12px;font-size:12.5px}';
     D.head.appendChild(st);
+    if (window.Liquido) window.Liquido.scan();
   }
   const esconder = el => { el.classList.remove('on'); if (el === tip) html.classList.remove('vg-n-aberta'); };
   function posicionar(el, rect, acima = true) {

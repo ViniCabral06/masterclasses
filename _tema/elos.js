@@ -183,10 +183,11 @@
   }
   function montarDoc(doc) {
     if (docs.has(doc)) return docs.get(doc);
-    const tip = doc.createElement('div'); tip.className = 'vg-n-ui vg-n-tip vg-elo-tip'; tip.setAttribute('role', 'dialog');
-    doc.body.appendChild(tip);
-    let tHide = 0, preso = null;
     const win = doc.defaultView;
+    const tip = doc.createElement('div'); tip.className = 'vg-n-ui vg-n-tip vg-elo-tip'; tip.setAttribute('data-liquido', ''); tip.setAttribute('role', 'dialog');
+    doc.body.appendChild(tip);
+    if (win && win.Liquido) win.Liquido.scan();
+    let tHide = 0, preso = null;
     const esconder = () => { tip.classList.remove('on'); if (preso) preso.classList.remove('on'); preso = null; };
     function mostrar(sp, fixo) {
       clearTimeout(tHide);

@@ -12,7 +12,7 @@
   var API = window.Liquido = { on: false, off: function () {}, scan: function () {} };
   if (!chromium || fraco || !window.ResizeObserver) return;
 
-  var SEL = '[data-liquido],.glass,#vidro-fx,#vidro-home,#vidro-pers,#vidro-heart,#vg-pomo-chama,#vg-pomo,.sidebar,.mbar,#side,#top,.sb,.top,.tip,#tip';
+  var SEL = '[data-liquido],.glass,#vidro-fx,#vidro-home,#vidro-pers,#vidro-heart,#vg-pomo-chama,#vg-pomo,.vg-n-barra,.vg-n-tip,.vg-n-ed,.vg-sgtip,.vg-elo-tip,.vgv-gav,.vgq-top,.vgq-foot,.vgfc-ov-top,.vgs-bar,.sidebar,.mbar,#side,#top,.sb,.top,.tip,#tip';
   var NS = 'http://www.w3.org/2000/svg';
   var svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('aria-hidden', 'true');

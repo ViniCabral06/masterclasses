@@ -342,6 +342,20 @@ html[data-vga-lado=t] #vg-canto{top:calc(var(--vga-h) + 22px)}
 @media(min-width:701px){html[data-vga-lado=l] #vg-canto{left:98px}}
 #vg-canto>*{width:42px;height:42px;display:grid;place-items:center;box-sizing:border-box;border-radius:999px;border:1px solid var(--vga-line);padding:0;cursor:pointer;text-decoration:none;
   background:var(--vga-bar);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);color:var(--vga-ink2);box-shadow:var(--vga-sh);transition:transform .15s ease,color .2s ease}
+#vg-ctx{position:fixed;top:12px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:614;display:inline-flex;align-items:center;gap:8px;
+  max-width:min(380px,calc(100vw - 240px));height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--vga-line);cursor:pointer;
+  background:var(--vga-bar);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);
+  box-shadow:var(--vga-sh);color:var(--vga-ink);font:500 12.5px/1 var(--vga-font);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .24s cubic-bezier(.22,.61,.36,1)}
+#vg-ctx.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#vg-ctx:active{transform:translateX(-50%) scale(.97)}
+#vg-ctx i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--vb-mat,var(--vb-brand,#5f7c4c))}
+#vg-ctx b{flex:none;font-weight:600;color:var(--vga-ink2);font-variant-numeric:tabular-nums}
+#vg-ctx span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-vga-lado=t] #vg-ctx{top:calc(var(--vga-h) + 22px)}
+html.vga-lista #vg-ctx{opacity:0!important;pointer-events:none!important}
+html.vidro-leve #vg-ctx{background:var(--vga-solid)!important}
+@media (max-width:700px){#vg-ctx{display:none!important}}
 #vg-canto>*[hidden]{display:none}
 #vg-canto>*:hover{color:var(--vga-ink)}
 #vg-canto>*:active{transform:scale(.94)}
@@ -409,7 +423,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     { k: 'busca', t: 'Buscar', a: 'Buscar uma palavra na matéria', i: '<circle class="fl" cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.7-4.7"/>' },
     { k: 'ajustes', t: 'Ajustes', a: 'Ajustes da matéria', i: '<path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle class="fl" cx="15" cy="7.5" r="2.5"/><circle class="fl" cx="9" cy="16.5" r="2.5"/>' },
   ];
-  let segsMenu, tSegs = 0, bar, aviso, lista, folha = '', tAviso = 0, cache = [];
+  let segsMenu, tSegs = 0, bar, aviso, lista, ctxPill, folha = '', tAviso = 0, cache = [];
   const aulas = () => { try { cache = A.aulas(); } catch (e) { } return cache; };
   const aulaDe = (id, L) => (L || aulas()).find(a => a.segs.some(s => s.id === id) || a.cai === id || a.arena === id);
   function aulaAberta() { const L = aulas(); return aulaDe(A.atual(), L) || L.find(a => a.key === mem.aula) || null; }
@@ -490,6 +504,17 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       if (k === 'arena' || k === 'cai') b.hidden = !dentro;
       if (k === 'arena' || k === 'cai') { const base = ABAS.find(x => x.k === k).a, n = na ? (na.rot || na.nome) : ''; b.title = n ? base.replace('da aula aberta', 'da ' + n) : base; b.setAttribute('aria-label', b.title); }
     });
+    if (ctxPill) {
+      const idx = na ? na.segs.findIndex(s => s.id === id) : -1;
+      const chave = (dentro && idx >= 0) ? (idx + 1) + '/' + na.segs.length + '|' + na.segs[idx].titulo : '';
+      if (ctxPill.dataset.k !== chave) {
+        ctxPill.dataset.k = chave;
+        if (chave) {
+          ctxPill.innerHTML = '<i aria-hidden="true"></i><b>' + (idx + 1) + '/' + na.segs.length + '</b><span>' + esc(na.segs[idx].titulo) + '</span>';
+          ctxPill.title = 'Voltar ao topo · ' + na.segs[idx].titulo;
+        } else { ctxPill.classList.remove('on'); }
+      }
+    }
   }
   /* ---------- ⚙️ Ajustes da matéria: o painel do Foco de estudo, numa janelinha ---------- */
   let aj;
@@ -791,6 +816,26 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     bx.querySelector('input').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = bx.querySelector('.r'); if (r) r.click(); } });
     bx.addEventListener('click', e => { const r = e.target.closest('.r'); if (!r) return; const q = bx.querySelector('input').value.trim(); busca(false); fechar(); A.ir(r.dataset.id); grifa(q, r.dataset.id); });
     D.body.append(lista, aviso, bar, segsMenu, aj, bx);
+    ctxPill = D.createElement('button'); ctxPill.id = 'vg-ctx'; ctxPill.type = 'button'; ctxPill.setAttribute('data-liquido', ''); ctxPill.setAttribute('aria-label', 'Voltar ao topo do segmento');
+    let ctxAlvo = null, ctxRaf = 0;
+    ctxPill.addEventListener('click', () => {
+      const el = (ctxAlvo && ctxAlvo.scrollTop > 0) ? ctxAlvo : (D.scrollingElement || D.documentElement);
+      if (el.scrollTo) el.scrollTo({ top: 0, behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    const ctxSync = () => {
+      ctxRaf = 0;
+      const el = (ctxAlvo && ctxAlvo !== D && ctxAlvo !== window && ctxAlvo.scrollHeight > ctxAlvo.clientHeight + 40) ? ctxAlvo : (D.scrollingElement || D.documentElement);
+      const st = el.scrollTop != null ? el.scrollTop : scrollY;
+      const show = !folha && !!ctxPill.dataset.k && st > 140;
+      if (ctxPill.classList.contains('on') !== show) ctxPill.classList.toggle('on', show);
+    };
+    addEventListener('scroll', e => {
+      const t = e && e.target;
+      if (t && t.nodeType === 1 && !t.closest('#vg-lista,#vg-ajustes,#vg-busca,#vg-segs')) ctxAlvo = t;
+      else if (!t || t === D || t === window) ctxAlvo = D.scrollingElement || D.documentElement;
+      if (!ctxRaf) ctxRaf = requestAnimationFrame(ctxSync);
+    }, { passive: true, capture: true });
+    D.body.appendChild(ctxPill);
     if (window.Liquido) window.Liquido.scan();
     { const p = D.querySelector('.vgf-panel'); if (p) { p.open = true; aj.appendChild(p); } setTimeout(pintar, 0); new MutationObserver(() => pintar()).observe(aj, { childList: true }); }
     aj.addEventListener('change', () => setTimeout(() => { if (folha === 'aulas') monta('aulas'); }, 30));

@@ -18,7 +18,10 @@
   /* ---------- estilo ---------- */
   const st = D.createElement('style'); st.id = 'vg-seg-css';
   st.textContent = `
-.vg-segxy{display:block;margin:6px 0 16px;font:500 13.5px/1.2 var(--vg-text,system-ui,sans-serif);letter-spacing:.02em;color:var(--muted,#8a94a3)}
+.vg-segxy{display:block;margin:6px 0 16px;font:500 13.5px/1.2 var(--vg-text,system-ui,sans-serif);letter-spacing:.02em;color:var(--muted,#8a94a3);font-variant-numeric:tabular-nums}
+.vg-readbar{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:620;pointer-events:none;opacity:0;transition:opacity .22s ease}
+.vg-readbar i{display:block;width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--vb-mat,var(--vb-brand,#5f7c4c));will-change:transform}
+@media print{.vg-readbar{display:none}}
 .vg-segxy b{font-weight:600;color:var(--ink-2,var(--ink,inherit))}
 .vg-crumb{display:block;margin:0 0 8px;font:400 13px/1.4 var(--vg-text,system-ui,sans-serif);color:var(--muted,#8a94a3)}
 .vg-crumb b{font-weight:500;color:var(--ink-2,var(--ink,inherit))}
@@ -686,8 +689,36 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
   let t = 0, sbRaf = 0;
   const later = () => { if (!t) t = setTimeout(() => { t = 0; run(); }, 80); };
   const sbSoon = () => { if (!sbRaf) sbRaf = requestAnimationFrame(() => { sbRaf = 0; try { sidebar(); } catch (e) {} }); };
+  /* ---------- barra fina de progresso de leitura (2.5 px no topo, na cor da matéria) ---------- */
+  function initReadBar() {
+    if (!K || K === 'th4' || window.__vgIndex || D.querySelector('.vg-readbar')) return;
+    const rb = D.createElement('div'); rb.className = 'vg-readbar'; rb.setAttribute('aria-hidden', 'true');
+    const fi = D.createElement('i'); rb.appendChild(fi); D.body.appendChild(rb);
+    let raf = 0, vis = false, lastP = -1, alvo = null;
+    const medir = () => {
+      raf = 0;
+      const el = (alvo && alvo !== D && alvo !== window && alvo.scrollHeight > alvo.clientHeight + 40)
+        ? alvo : (D.scrollingElement || D.documentElement);
+      const max = (el.scrollHeight || 0) - (el.clientHeight || innerHeight);
+      const st = el.scrollTop != null ? el.scrollTop : scrollY;
+      const show = max > 180 && st > 14;
+      const p = show ? Math.max(0, Math.min(1, st / max)) : 0;
+      if (show !== vis) { vis = show; rb.style.opacity = show ? '1' : '0'; }
+      if (Math.abs(p - lastP) > 0.002) { lastP = p; fi.style.transform = 'scaleX(' + p.toFixed(4) + ')'; }
+    };
+    const onScroll = e => {
+      const t = e && e.target;
+      if (t && t.nodeType === 1 && !t.closest('nav,aside,#sidebar,#side,.sidebar,.sb,.vg-ar-box,.vgv-gav')) alvo = t;
+      else if (!t || t === D || t === window) alvo = D.scrollingElement || D.documentElement;
+      if (!raf) raf = requestAnimationFrame(medir);
+    };
+    addEventListener('scroll', onScroll, { passive: true, capture: true });
+    addEventListener('hashchange', () => { alvo = null; if (!raf) raf = requestAnimationFrame(medir); });
+  }
+
   function start() {
     run();
+    initReadBar();
     // a barra lateral é ajustada antes do próximo quadro desenhar (coalescido por rAF para não rodar dezenas de vezes na mesma mutação)
     new MutationObserver(() => { sbSoon(); later(); }).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
     addEventListener('hashchange', later);

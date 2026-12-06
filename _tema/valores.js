@@ -91,31 +91,40 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const CSS = `
-.vgv-bg{position:fixed;inset:0;z-index:2147482700;background:rgba(4,6,10,.45);display:flex;justify-content:flex-end}
-.vgv-gav{width:min(460px,100vw);height:100%;display:flex;flex-direction:column;background:var(--vg-ground,#121413);color:var(--vg-ink,inherit);
-  border-left:1px solid var(--vg-edge,rgba(127,127,127,.28));box-shadow:-16px 0 48px rgba(0,0,0,.45);font:400 14px/1.45 var(--vg-text,system-ui,sans-serif);
-  animation:vgv-in .22s cubic-bezier(.2,.8,.2,1)}
+.vgv-bg{position:fixed;inset:0;z-index:2147482700;background:rgba(4,6,10,.36);display:flex;justify-content:flex-end;padding:10px 10px 10px 0;box-sizing:border-box}
+.vgv-gav{width:min(450px,calc(100vw - 20px));height:100%;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;
+  background:color-mix(in srgb,var(--vb-surface,var(--vg-ground,#121413)) 80%,transparent);
+  -webkit-backdrop-filter:var(--vg-blur,blur(22px) saturate(185%));backdrop-filter:var(--vg-blur,blur(22px) saturate(185%));
+  color:var(--vb-ink,var(--vg-ink,inherit));
+  box-shadow:var(--vg-flut-sh,inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(15,20,25,.1),-16px 0 48px rgba(0,0,0,.22));
+  font:400 14px/1.45 var(--vb-fonte,var(--vg-text,system-ui,sans-serif));
+  animation:vgv-in .22s cubic-bezier(.22,.61,.36,1)}
+html.vidro-leve .vgv-gav{background:var(--vb-surface,var(--vg-ground,#121413))!important}
+@media (max-width:600px){.vgv-bg{padding:0}.vgv-gav{width:100vw;border-radius:0;background:var(--vb-surface,var(--vg-ground,#121413))!important}}
 @keyframes vgv-in{from{transform:translateX(28px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.vgv-gav{animation:none}}
-.vgv-hd{padding:16px 18px 12px;border-bottom:1px solid var(--vg-edge,rgba(127,127,127,.2));display:flex;align-items:center;gap:10px}
-.vgv-hd h2{margin:0;font:400 24px/1.1 var(--vg-display,serif);flex:1}
-.vgv-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--vg-edge,rgba(127,127,127,.3));background:transparent;color:inherit;font-size:17px;cursor:pointer}
+.vgv-hd{padding:16px 18px 12px;border-bottom:1px solid var(--vb-line,var(--vg-edge,rgba(127,127,127,.2)));display:flex;align-items:center;gap:10px}
+.vgv-hd h2{margin:0;font:650 19px/1.15 var(--vb-fonte,system-ui,sans-serif);letter-spacing:-.02em;flex:1;display:inline-flex;align-items:center;gap:8px}
+.vgv-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--vb-line,rgba(127,127,127,.25));background:color-mix(in srgb,var(--vb-ink,currentColor) 5%,transparent);color:inherit;font-size:15px;cursor:pointer;display:grid;place-items:center;transition:background-color .14s,transform .14s}
+.vgv-x:hover{background:color-mix(in srgb,var(--vb-ink,currentColor) 10%,transparent)}.vgv-x:active{transform:scale(.94)}
 .vgv-busca{padding:10px 18px 8px}
-.vgv-busca input{width:100%;box-sizing:border-box;height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--vg-edge,rgba(127,127,127,.3));background:var(--vg-glass,rgba(127,127,127,.08));color:inherit;font:inherit;font-size:15px}
-.vgv-busca input:focus{outline:2px solid var(--vg-acc,#5aa9ff);outline-offset:-1px}
-.vgv-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;scrollbar-width:none}
+.vgv-busca input{width:100%;box-sizing:border-box;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--vb-line,rgba(127,127,127,.26));background:color-mix(in srgb,var(--vb-bg-soft,rgba(127,127,127,.08)) 85%,transparent);color:inherit;font:inherit;font-size:14.5px}
+.vgv-busca input:focus{outline:2px solid var(--vb-brand,var(--vg-acc,#5f7c4c));outline-offset:-1px}
+.vgv-tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;margin:0 18px 10px;border-radius:16px;background:color-mix(in srgb,var(--vb-ink,currentColor) 6%,transparent);border:1px solid var(--vb-line,rgba(127,127,127,.18));scrollbar-width:none}
 .vgv-tabs::-webkit-scrollbar{display:none}
 @media (hover:hover) and (pointer:fine){.vgv-tabs{flex-wrap:wrap;overflow-x:visible}}
-.vgv-tabs button{flex:none;border:1px solid var(--vg-edge,rgba(127,127,127,.28));background:transparent;color:inherit;border-radius:999px;padding:6px 11px;font:600 12.5px/1.1 inherit;cursor:pointer;white-space:nowrap}
-.vgv-tabs button[aria-pressed="true"]{background:var(--vg-acc,#5aa9ff);border-color:var(--vg-acc,#5aa9ff);color:var(--vg-on-acc,#04162b)}
+.vgv-tabs button{flex:none;border:0;background:transparent;color:var(--vb-ink-2,inherit);border-radius:999px;padding:6px 11px;font:500 12.5px/1.1 inherit;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,box-shadow .15s,transform .14s}
+.vgv-tabs button:hover{color:var(--vb-ink,inherit)}.vgv-tabs button:active{transform:scale(.97)}
+.vgv-tabs button[aria-pressed="true"]{background:var(--vb-surface,#fff);color:var(--vb-ink,#1d1d1f);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(15,20,25,.12),0 0 0 1px color-mix(in srgb,var(--vb-ink,currentColor) 7%,transparent)}
+:root[data-theme="dark"] .vgv-tabs button[aria-pressed="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 4px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)}
 .vgv-list{flex:1;overflow:auto;padding:4px 18px 24px}
-.vgv-cat{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vg-muted,#888);margin:14px 0 6px}
-.vgv-it{padding:9px 11px;border-radius:12px;border:1px solid var(--vg-edge,rgba(127,127,127,.2));background:var(--vg-glass,transparent);margin:0 0 7px}
-.vgv-it b{display:block;font-size:14px;margin-bottom:2px}
-.vgv-it span{display:block;font-size:13.5px;color:var(--vg-ink2,inherit);opacity:.92}
-.vgv-nota{padding:10px 18px;border-top:1px solid var(--vg-edge,rgba(127,127,127,.2));font-size:11.5px;color:var(--vg-muted,#888)}
-.vgv-foco-bt{display:block;width:calc(100% - 16px);margin:4px 8px 2px;padding:7px 10px;border-radius:11px;border:1px solid var(--vg-edge,rgba(127,127,127,.25));background:var(--vg-glass,rgba(127,127,127,.08));color:inherit;font:600 13px/1.2 var(--vg-text,system-ui,sans-serif);cursor:pointer;text-align:left}
-.vgv-foco-bt:hover{border-color:var(--vg-acc)}
+.vgv-cat{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--vb-ink-3,var(--vg-muted,#888));margin:14px 0 6px}
+.vgv-it{padding:10px 12px;border-radius:14px;border:1px solid var(--vb-line,rgba(127,127,127,.2));background:color-mix(in srgb,var(--vb-bg-soft,transparent) 80%,transparent);margin:0 0 7px}
+.vgv-it b{display:block;font-size:13.5px;font-weight:650;margin-bottom:2px}
+.vgv-it span{display:block;font-size:13.5px;color:var(--vb-ink-2,var(--vg-ink2,inherit));font-variant-numeric:tabular-nums}
+.vgv-nota{padding:10px 18px;border-top:1px solid var(--vb-line,rgba(127,127,127,.2));font-size:11.5px;color:var(--vb-ink-3,var(--vg-muted,#888))}
+.vgv-foco-bt{display:block;width:calc(100% - 16px);margin:4px 8px 2px;padding:7px 10px;border-radius:11px;border:1px solid var(--vb-line,rgba(127,127,127,.25));background:var(--vb-surface,var(--vg-glass,rgba(127,127,127,.08)));color:inherit;font:600 13px/1.2 var(--vb-fonte,var(--vg-text,system-ui,sans-serif));cursor:pointer;text-align:left;transition:border-color .15s,transform .14s}
+.vgv-foco-bt:hover{border-color:var(--vb-brand,var(--vg-acc))}.vgv-foco-bt:active{transform:scale(.98)}
 `;
 
   function estilo() {
@@ -128,12 +137,13 @@
     if (bg) { const i = bg.querySelector('input'); if (i) i.focus(); return; }
     estilo();
     bg = D.createElement('div'); bg.className = 'vgv-bg';
-    const gav = D.createElement('div'); gav.className = 'vgv-gav'; gav.setAttribute('role', 'dialog'); gav.setAttribute('aria-modal', 'true'); gav.setAttribute('aria-label', 'Valores de referência');
+    const gav = D.createElement('div'); gav.className = 'vgv-gav'; gav.setAttribute('data-liquido', ''); gav.setAttribute('role', 'dialog'); gav.setAttribute('aria-modal', 'true'); gav.setAttribute('aria-label', 'Valores de referência');
     gav.innerHTML = `<div class="vgv-hd"><h2>${window.VGIcone ? window.VGIcone('frasco') : ''} Valores de referência</h2><button type="button" class="vgv-x" aria-label="Fechar">✕</button></div>
       <div class="vgv-busca"><input type="search" placeholder="Buscar exame (ex.: potássio, VCM, pH, TGO, Light…)" autocomplete="off"></div>
       <div class="vgv-tabs"></div><div class="vgv-list"></div>
       <div class="vgv-nota">Referências didáticas de adulto para estudo e simulados (variam levemente conforme laboratório). Atalho: Alt+V.</div>`;
     bg.appendChild(gav); D.body.appendChild(bg);
+    if (window.Liquido) window.Liquido.scan(bg);
     const inp = gav.querySelector('input'), tabs = gav.querySelector('.vgv-tabs'), list = gav.querySelector('.vgv-list');
     if (termo) inp.value = termo;
 

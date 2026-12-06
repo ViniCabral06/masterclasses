@@ -585,29 +585,31 @@
     if (pend.length) ocioso(trabalha); else { rodando = false; cacheTxt = new WeakMap(); }
   }
 
-  /* ---------- balão ---------- */
+  /* ---------- balão (liquid glass desenhado) ---------- */
   var css = document.createElement('style');
   css.textContent =
-    'abbr.vg-sg{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--vg-acc,#ff6fb5) 75%,transparent);cursor:help;border:0}' +
-    'abbr.vg-sg:hover,abbr.vg-sg:focus-visible,abbr.vg-sg.on{text-decoration-style:solid;outline:none;background:color-mix(in srgb,var(--vg-acc,#ff6fb5) 14%,transparent);border-radius:4px}' +
-    '.vg-sgtip{position:fixed;z-index:2147483600;max-width:min(300px,calc(100vw - 24px));padding:9px 13px 10px;border-radius:16px;pointer-events:none;' +
-      'font:500 13.5px/1.4 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#eef4f6;' +
-      'background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(255,255,255,.08)),rgba(12,16,22,.72);' +
-      '-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);' +
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.14),0 14px 34px -12px rgba(0,0,0,.55);' +
-      'opacity:0;transform:translateY(4px) scale(.97);transform-origin:var(--o,50% 0);transition:opacity .16s ease,transform .22s cubic-bezier(.2,.8,.2,1)}' +
+    'abbr.vg-sg{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--vb-mat,var(--vg-acc,#5f7c4c)) 68%,transparent);cursor:help;border:0}' +
+    'abbr.vg-sg:hover,abbr.vg-sg:focus-visible,abbr.vg-sg.on{text-decoration-style:solid;outline:none;background:color-mix(in srgb,var(--vb-mat,var(--vg-acc,#5f7c4c)) 13%,transparent);border-radius:4px}' +
+    '.vg-sgtip{position:fixed;z-index:2147483600;max-width:min(310px,calc(100vw - 24px));padding:10px 14px 11px;border-radius:18px;pointer-events:none;' +
+      'font:500 13.5px/1.42 var(--vb-fonte,"Instrument Sans",system-ui,sans-serif);color:var(--vb-ink,#1d1d1f);' +
+      'background:color-mix(in srgb,var(--vb-surface,#ffffff) 88%,transparent);' +
+      '-webkit-backdrop-filter:var(--vg-blur,blur(22px) saturate(185%));backdrop-filter:var(--vg-blur,blur(22px) saturate(185%));' +
+      'box-shadow:var(--vg-flut-sh,inset 0 1px 0 rgba(255,255,255,.92),0 0 0 1px rgba(15,20,25,.1),0 12px 30px -10px rgba(15,20,25,.18));' +
+      'opacity:0;transform:translateY(4px) scale(.97);transform-origin:var(--o,50% 0);transition:opacity .16s ease,transform .22s cubic-bezier(.22,.61,.36,1)}' +
     '.vg-sgtip.on{opacity:1;transform:none}' +
-    '.vg-sgtip b{display:block;font:600 11px/1.2 "Instrument Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--vg-acc-ink,#ffb3d9);margin-bottom:3px}' +
-    ':root[data-theme="light"] .vg-sgtip{color:#14161c;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.45)),rgba(250,251,253,.7);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(16,22,40,.08),0 14px 34px -12px rgba(16,22,40,.35)}' +
-    ':root[data-theme="light"] .vg-sgtip b{color:var(--vg-acc-ink,#c2186f)}' +
+    '.vg-sgtip b{display:block;font:700 11px/1.2 var(--vb-fonte,"Instrument Sans",sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--vb-mat,var(--vb-brand,#5f7c4c));margin-bottom:3px}' +
+    'html.vidro-leve .vg-sgtip{background:var(--vb-surface,#ffffff)!important}' +
+    ':root[data-theme="dark"] .vg-sgtip{background:color-mix(in srgb,var(--vb-surface,#1c1f1d) 80%,transparent)}' +
     '@media (prefers-reduced-motion:reduce){.vg-sgtip{transition:none}}';
   (document.head || document.documentElement).appendChild(css);
 
   var tip = null, atual = null;
   function balao(){
     if (tip) return tip;
-    tip = document.createElement('div'); tip.className = 'vg-sgtip'; tip.setAttribute('role','tooltip');
-    document.body.appendChild(tip); return tip;
+    tip = document.createElement('div'); tip.className = 'vg-sgtip'; tip.setAttribute('data-liquido', ''); tip.setAttribute('role','tooltip');
+    document.body.appendChild(tip);
+    if (window.Liquido) window.Liquido.scan();
+    return tip;
   }
   function mostra(ab){
     var t = balao(); atual = ab;

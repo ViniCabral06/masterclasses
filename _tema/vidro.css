@@ -932,3 +932,56 @@ html[data-vidro]:not([data-vidro="th4"]) :is(.legend .exam3,.legend span.c:nth-o
 html[data-vidro]:not([data-vidro="th4"]) :is(.legend .exam4,.legend span.c:nth-of-type(4),.exam-legend>span:nth-child(4))::before{background:var(--vgf4)}
 html[data-vidro]:not([data-vidro="th4"]) :is(.legend .exam5,.legend span.c:nth-of-type(5),.exam-legend>span:nth-child(5))::before{background:var(--vgf5);box-shadow:0 0 0 1.5px var(--vgf5-borda)}
 html[data-vidro]:not([data-vidro="th4"]) .exam-legend>span:nth-child(6)::before{background:#e0459b}
+
+/* ===== Liquid glass desenhado (12/2026): popovers de leitura (notas.js, elos.js) =====
+   Acompanham claro e escuro com translucidez calibrada, fio especular no topo e ação na cor da marca. */
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-barra{
+  align-items:center;gap:3px;padding:4px 5px;border-radius:999px;
+  background:var(--vg-btn);-webkit-backdrop-filter:var(--vg-blur);backdrop-filter:var(--vg-blur);
+  box-shadow:var(--vg-flut-sh);font-family:var(--vb-fonte)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-barra a{
+  background:transparent;color:var(--vb-ink);padding:7px 12px;border-radius:999px;
+  font:600 13px/1 var(--vb-fonte);box-shadow:none;transition:background-color .14s,transform .14s}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-barra a:hover{background:var(--vg-hov)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-barra a:active{transform:scale(.96)}
+html[data-vidro]:not([data-vidro="th4"]) :is(.vg-n-tip,.vg-n-ed,.vg-elo-tip){
+  background:color-mix(in srgb,var(--vb-surface) 88%,transparent);
+  -webkit-backdrop-filter:var(--vg-blur);backdrop-filter:var(--vg-blur);
+  border-radius:20px;padding:13px 15px;box-shadow:var(--vg-flut-sh);
+  color:var(--vb-ink);font-family:var(--vb-fonte)}
+html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"] :is(.vg-n-tip,.vg-n-ed,.vg-elo-tip){
+  background:color-mix(in srgb,var(--vb-surface) 80%,transparent)}
+html[data-vidro]:not([data-vidro="th4"]) :is(.vg-n-tip,.vg-n-ed) .h,
+html[data-vidro]:not([data-vidro="th4"]) .vg-elo-tip .vg-elo-h{color:var(--vb-ink);font-weight:650;letter-spacing:-.01em}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-tip .txt,
+html[data-vidro]:not([data-vidro="th4"]) .vg-elo-tip .vg-elo-tx{color:var(--vb-ink-2)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-elo-tip .vg-elo-m{color:var(--vb-ink-3)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-elo-tip .vg-elo-m b{color:var(--vb-ink)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-elo-tip .vg-elo-i+.vg-elo-i{border-top-color:var(--vb-line)}
+html[data-vidro]:not([data-vidro="th4"]) :is(.vg-n-tip,.vg-n-ed) a{
+  background:color-mix(in srgb,var(--vb-ink) 7%,transparent);color:var(--vb-ink);font-weight:600}
+html[data-vidro]:not([data-vidro="th4"]) :is(.vg-n-tip,.vg-n-ed) a:hover{background:color-mix(in srgb,var(--vb-ink) 13%,transparent)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-ed textarea{
+  background:color-mix(in srgb,var(--vb-bg-soft) 85%,transparent);border-color:var(--vb-line);color:var(--vb-ink);border-radius:12px}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-ed textarea:focus{border-color:var(--vb-brand)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-ed .dica{color:var(--vb-ink-3)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-ed a.pri,
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-ui.vg-elo-tip a.ir{
+  background:var(--vb-brand);color:var(--vb-on-brand);font-weight:600;padding:6px 13px}
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-ed a.pri:hover,
+html[data-vidro]:not([data-vidro="th4"]) .vg-n-ui.vg-elo-tip a.ir:hover{filter:brightness(.93)}
+html[data-vidro]:not([data-vidro="th4"]).vidro-leve :is(.vg-n-barra,.vg-n-tip,.vg-n-ed,.vg-elo-tip){background:var(--vb-surface)!important}
+
+/* ===== Segmented control único (12/2026): trilho + pílula ativa elevada ===== */
+html[data-vidro]:not([data-vidro="th4"]) .vg-seg-trilho{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;padding:3px;border-radius:999px;
+  background:color-mix(in srgb,var(--vb-ink) 6%,transparent);border:1px solid var(--vb-line)}
+html[data-vidro]:not([data-vidro="th4"]) .vg-seg-trilho>button{
+  border-color:transparent!important;background:transparent!important;color:var(--vb-ink-2)!important;
+  border-radius:999px!important;transition:background-color .16s,color .16s,box-shadow .16s,transform .14s}
+html[data-vidro]:not([data-vidro="th4"]) .vg-seg-trilho>button:hover:not(:disabled){color:var(--vb-ink)!important}
+html[data-vidro]:not([data-vidro="th4"]) .vg-seg-trilho>button:is([aria-pressed="true"],[aria-selected="true"],.on){
+  background:var(--vb-surface)!important;color:var(--vb-ink)!important;font-weight:600!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(15,20,25,.12),0 0 0 1px color-mix(in srgb,var(--vb-ink) 7%,transparent)!important}
+html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"] .vg-seg-trilho>button:is([aria-pressed="true"],[aria-selected="true"],.on){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 4px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)!important}
