@@ -1,19 +1,10 @@
-/* Abas de baixo: a navegação simples dos masters, no lugar da barra lateral (modo direto ao ponto).
-   Uma barra fixa embaixo da tela, com cinco abas:
-     📖 Aulas       lista das aulas: número, título, segmentos e x/N (verde quando todos concluídos),
-                    com a cor de frequência na prova (a mesma do Foco de estudo). Clicar abre a aula
-                    no primeiro segmento ainda não concluído.
-     🎮 Arena       a Arena da aula aberta
-     ⭐ Mais cai    "O que mais é cobrado" (revisão rápida) da aula aberta
-     ⏱️ Simulados   lista dos simulados e das provas anteriores
-     📝 Notas       Minha revisão: questões erradas e grifos
-   Dentro do segmento: "Anterior · Concluir segmento · Próximo" no início e no fim.
-   Sem fundo 3D, lâmpada, Foco de estudo nem enfeites. A barra lateral do master continua no DOM, escondida:
-   é dela (ou dos dados do master) que o script lê as aulas, e é pelos cliques nela que ele navega.
-   Cada master tem um adaptador em AD; master sem adaptador (TH IV) continua como sempre.
-   A última aula aberta fica em "vg-abas:<chave>".
-   Barra com ícones de traço; Anterior · Concluir · Próximo e o canto com o mesmo acabamento dela. No celular a barra de abas
-   fica encaixada embaixo e opaca, e a casinha e a tela cheia viram uma barra fina no topo. */
+/* Abas flutuantes: navegação unificada de 5 abas (Aulas · Treinar · Revisar · Buscar · Mais).
+   - No desktop com Modo Foco ligado: cápsula flutuante em Liquid Glass (arrastável para qualquer borda)
+     com popovers flutuantes em Liquid Glass estilo Control Center / Spotlight (sem cobrir a aula inteira).
+   - No celular (<= 860 px, automático fora do TH IV): cápsula inferior sólida + Bottom Sheets na zona do polegar.
+   Dentro do segmento no Modo Foco: "Anterior · Concluir segmento · Próximo" no início e no fim.
+   A barra lateral do master continua no DOM, escondida: é dela que o script lê as aulas e aciona atalhos.
+   Cada master tem um adaptador em AD; master sem adaptador (TH IV) continua como sempre. */
 (function () {
   const D = document, html = D.documentElement, K = html.dataset.vidro || '';
   if (window.__vgAbas || html.classList.contains('vidro-aula')) return; window.__vgAbas = true;
@@ -197,19 +188,75 @@ mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;
 .vga-seg span{flex:0 0 auto;min-width:1px}
 @media (hover:none){.vga-seg button:hover{color:var(--vga-ink2,inherit)}}
 @media (max-width:480px){.vga-seg{gap:8px}.vga-seg button{height:44px;padding:0 14px;border-radius:999px;font-size:13.5px}.vga-seg .pv{width:44px;padding:0}.vga-seg .pv .lb{display:none}}`;
+  /* ---------- CSS compartilhado entre popovers Liquid Glass (Modo Foco PC) e Bottom Sheets (celular) ---------- */
+  function injetaCssCompartilhado() {
+    if (D.getElementById('vg-nav-shared-css')) return;
+    const s = D.createElement('style'); s.id = 'vg-nav-shared-css';
+    s.textContent = `
+.vgm-sec{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--vb-ink-3,#6e6e73);margin:14px 4px 8px}
+.vgm-sec:first-child{margin-top:2px}
+.vgm-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 14px;margin:0 0 7px;
+  border-radius:16px;background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);color:inherit;cursor:pointer;text-decoration:none;
+  transition:transform .14s,border-color .15s,background-color .15s;-webkit-tap-highlight-color:transparent}
+.vgm-row:hover{background:color-mix(in srgb,var(--vb-ink,#1d1d1f) 7%,var(--vb-bg-soft,#f5f5f7))}
+.vgm-row:active{transform:scale(.985)}
+.vgm-row:focus-visible{outline:2px solid var(--vb-brand,#5f7c4c);outline-offset:1px}
+.vgm-row.at{border-color:color-mix(in srgb,var(--vb-mat,var(--vb-brand)) 48%,var(--vb-line));background:color-mix(in srgb,var(--vb-mat,var(--vb-brand)) 10%,var(--vb-bg-soft))}
+.vgm-row.ok{border-color:color-mix(in srgb,#2f9e44 45%,var(--vb-line))}
+.vgm-row.dest{border-color:color-mix(in srgb,var(--vb-brand,#5f7c4c) 42%,var(--vb-line));background:color-mix(in srgb,var(--vb-brand,#5f7c4c) 9%,var(--vb-bg-soft))}
+.vgm-row .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--vb-surface,#fff);border:1px solid var(--vb-line,#e3e3e6);color:var(--vb-ink-2,#515154)}
+.vgm-row .ic .vg-i{width:18px;height:18px;vertical-align:0}
+.vgm-row .n{width:26px;text-align:center;font:700 14.5px/1 var(--vb-fonte,sans-serif);color:var(--vb-ink-3,#6e6e73);font-variant-numeric:tabular-nums;flex:none}
+.vgm-row .tx{flex:1;min-width:0}
+.vgm-row .tx b{display:block;font:600 14px/1.3 var(--vb-fonte,sans-serif);color:var(--vb-ink,#1d1d1f)}
+.vgm-row .tx small{display:block;margin-top:2px;font-size:12px;color:var(--vb-ink-3,#6e6e73);line-height:1.35}
+.vgm-row .rt{flex:none;font:600 12.5px/1 var(--vb-fonte,sans-serif);color:var(--vb-ink-3,#6e6e73);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:4px}
+.vgm-row .rt .vg-i{width:16px;height:16px;vertical-align:0;opacity:.6}
+.vgm-row .bd{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--vb-brand,#5f7c4c) 16%,transparent);color:var(--vb-brand,#5f7c4c);font:700 11.5px/1.2 var(--vb-fonte,sans-serif);font-variant-numeric:tabular-nums}
+.vgm-row .rt.ok{color:#2f9e44}
+html .vgm-row.vgf-g5,html .vgm-row.vgf-g5 *{color:#fff!important}
+html .vgm-row.vgf-g5 .tx small,html .vgm-row.vgf-g5 .n,html .vgm-row.vgf-g5 .rt{opacity:.85}
+.vgm-segbox{background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);border-radius:18px;padding:10px 10px 6px;margin:0 0 12px}
+.vgm-segbox .vgm-row{background:var(--vb-surface,#fff);min-height:42px;padding:8px 12px;border-radius:12px}
+.vgm-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 4px}
+.vgm-chip{all:unset;box-sizing:border-box;flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;
+  background:var(--vb-surface,#fff);border:1px solid var(--vb-line,#e3e3e6);color:var(--vb-ink,#1d1d1f);font:600 12.5px/1 var(--vb-fonte,sans-serif);cursor:pointer;transition:background-color .14s,border-color .14s,transform .14s}
+.vgm-chip:hover{border-color:color-mix(in srgb,var(--vb-brand,#5f7c4c) 45%,var(--vb-line))}
+.vgm-chip:active{transform:scale(.97)}
+.vgm-chip .vg-i{width:15px;height:15px;vertical-align:0;color:var(--vb-brand,#5f7c4c)}
+.vgm-partes{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);margin:0 0 12px}
+.vgm-partes a{flex:1;text-align:center;padding:8px 6px;border-radius:999px;font:600 13px/1.1 var(--vb-fonte,sans-serif);color:var(--vb-ink-2,#515154);text-decoration:none}
+.vgm-partes a[aria-current="page"]{background:var(--vb-surface,#fff);color:var(--vb-ink,#1d1d1f);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.vgm-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.vgm-qcard{padding:10px 11px;border-radius:16px;background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);display:flex;flex-direction:column;gap:7px}
+.vgm-qcard small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vb-ink-3,#6e6e73)}
+.vgm-qbtn{all:unset;box-sizing:border-box;height:36px;padding:0 10px;border-radius:999px;background:var(--vb-surface,#fff);border:1px solid var(--vb-line,#e3e3e6);
+  display:flex;align-items:center;justify-content:center;gap:7px;font:600 13px/1 var(--vb-fonte,sans-serif);cursor:pointer;transition:transform .14s,border-color .14s}
+.vgm-qbtn:active{transform:scale(.97)}
+.vgm-qbtn .vg-i{width:16px;height:16px;vertical-align:0}
+.vgm-fs{display:grid;grid-template-columns:34px 1fr 34px;gap:5px;align-items:center}
+.vgm-fs button{all:unset;box-sizing:border-box;height:36px;border-radius:999px;background:var(--vb-surface,#fff);border:1px solid var(--vb-line,#e3e3e6);
+  display:grid;place-items:center;font:700 13.5px/1 var(--vb-fonte,sans-serif);cursor:pointer;transition:transform .14s}
+.vgm-fs button:active{transform:scale(.95)}
+.vgm-fs span{text-align:center;font:600 12.5px/1 var(--vb-fonte,sans-serif);font-variant-numeric:tabular-nums}
+.vgm-st{font-size:12px;color:var(--vb-ink-3,#6e6e73);margin:8px 4px 10px}
+`;
+    D.head.appendChild(s);
+  }
+
   const st = D.createElement('style'); st.id = 'vg-abas-css';
   st.textContent = `
 /* ---- cores e fonte do modo foco (liquid glass desenhado) ---- */
 html.vga-on{--vga-font:var(--vb-fonte,var(--vg-text,"Instrument Sans"),system-ui,sans-serif);
   --vga-bg:#121413;--vga-card:#1c1f1d;--vga-card2:#262a28;--vga-line:rgba(255,255,255,.14);--vga-ink:#eceeec;--vga-ink2:#b5bbb6;
-  --vga-bar:rgba(24,27,26,.62);--vga-pop:rgba(24,27,26,.78);--vga-solid:#1c1f1d;
+  --vga-bar:rgba(24,27,26,.64);--vga-pop:rgba(24,27,26,.82);--vga-solid:#1c1f1d;
   --vga-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.36),0 14px 36px -10px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.32);
   --vga-pill-bg:color-mix(in srgb,var(--vb-brand,var(--vg-acc,#8fb877)) 20%,rgba(255,255,255,.07));
   --vga-pill-sh:inset 0 1px 0 rgba(255,255,255,.18),0 1px 3px rgba(0,0,0,.28);
   --vga-btn-sh:inset 0 1px 0 rgba(255,255,255,.1),0 2px 8px rgba(0,0,0,.24);
   --vga-on:var(--vb-brand,var(--vg-acc,#8fb877))}
 html.vga-on[data-theme=light]{--vga-bg:#f5f5f7;--vga-card:#fff;--vga-card2:#ececf0;--vga-line:rgba(15,20,25,.11);--vga-ink:#1d1d1f;--vga-ink2:#515154;
-  --vga-bar:rgba(255,255,255,.64);--vga-pop:rgba(255,255,255,.78);--vga-solid:#fff;
+  --vga-bar:rgba(255,255,255,.68);--vga-pop:rgba(255,255,255,.84);--vga-solid:#fff;
   --vga-sh:inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(15,20,25,.06),0 12px 34px -10px rgba(15,20,25,.18),0 2px 6px rgba(15,20,25,.06);
   --vga-pill-bg:color-mix(in srgb,var(--vb-brand,var(--vg-acc,#5f7c4c)) 13%,rgba(255,255,255,.52));
   --vga-pill-sh:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(15,20,25,.08);
@@ -217,55 +264,38 @@ html.vga-on[data-theme=light]{--vga-bg:#f5f5f7;--vga-card:#fff;--vga-card2:#ecec
   --vga-on:var(--vb-brand-hover,var(--vb-brand,var(--vg-acc,#4e683d)))}
 :root{--vga-h:62px;--vga-gap:14px}
 
-/* ---- barra de abas (cápsula de liquid glass) ---- */
+/* ---- barra de abas (cápsula de liquid glass, 5 abas unificadas com o celular) ---- */
 #vg-abas{position:fixed;left:50%;bottom:calc(var(--vga-gap) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:610;
-  width:min(580px,calc(100vw - 24px));height:var(--vga-h);padding:5px;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
+  width:min(460px,calc(100vw - 24px));height:var(--vga-h);padding:5px;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
   border-radius:999px;background:var(--vga-bar);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);
   border:1px solid var(--vga-line);box-shadow:var(--vga-sh);font-family:var(--vga-font);touch-action:none;user-select:none;-webkit-user-select:none}
-#vg-abas button[hidden]{display:none!important}
-#vg-abas button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
+#vg-abas button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
   border-radius:999px;color:var(--vga-ink2);font:500 11px/1 var(--vga-font);letter-spacing:.005em;-webkit-tap-highlight-color:transparent;
   transition:color .2s ease,background-color .2s ease,box-shadow .2s ease,transform .15s ease}
-#vg-abas button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-#vg-abas button .fl{fill:currentColor;fill-opacity:0;transition:fill-opacity .2s ease}
+#vg-abas button .vg-i{width:21px;height:21px;flex:none;stroke-width:1.75;vertical-align:0}
 #vg-abas button .t{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vg-abas button:hover{color:var(--vga-ink);background:color-mix(in srgb,var(--vga-ink) 6%,transparent)}
 #vg-abas button:active{transform:scale(.94)}
 #vg-abas button:focus-visible{outline:2px solid var(--vga-on);outline-offset:-2px}
 #vg-abas button.on{color:var(--vga-on);font-weight:600;background:var(--vga-pill-bg);box-shadow:var(--vga-pill-sh)}
-#vg-abas button.on svg{stroke-width:1.9}
-#vg-abas button.on .fl{fill-opacity:.2}
+#vg-abas button.on .vg-i{stroke-width:2}
+#vg-abas button .vga-bd{position:absolute;top:5px;right:calc(50% - 18px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:var(--vb-brand,#5f7c4c);color:var(--vb-on-brand,#fff);font:700 9.5px/16px var(--vga-font);text-align:center;font-variant-numeric:tabular-nums}
 #vg-abas.arrasta{cursor:grabbing;opacity:.92;box-shadow:0 22px 60px rgba(0,0,0,.45),0 0 0 2px color-mix(in srgb,var(--vb-brand,var(--vg-acc,#5f7c4c)) 55%,transparent)}
 #vg-abas.arrasta button{pointer-events:none}
-/* sem desfoque (celular e PC fraco: o tema desliga) a barra fica sólida, para o texto não aparecer por trás */
-html.vidro-leve #vg-abas,html.vidro-leve :is(#vg-ajustes,#vg-busca,#vg-segs),html.vidro-leve #vg-canto>*{background:var(--vga-solid)!important}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#vg-abas,#vg-ajustes,#vg-busca,#vg-segs,#vg-canto>*{background:var(--vga-solid)!important}}
+html.vidro-leve #vg-abas,html.vidro-leve :is(#vg-pop,#vg-ajustes,#vg-busca,#vg-segs,#vg-ctx),html.vidro-leve #vg-canto>*{background:var(--vga-solid)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#vg-abas,#vg-pop,#vg-ajustes,#vg-busca,#vg-segs,#vg-ctx,#vg-canto>*{background:var(--vga-solid)!important}}
 /* barra encaixada: embaixo (padrão), em cima ou nas laterais (vertical) */
 html[data-vga-lado=t] #vg-abas{bottom:auto;top:var(--vga-gap)}
-html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas{left:auto;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:74px;height:auto;max-height:calc(100dvh - 20px);border-radius:30px;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:60px}
+html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas{left:auto;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:74px;height:auto;max-height:calc(100dvh - 20px);border-radius:30px;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:58px}
 html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas button{border-radius:20px}
+html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas button .vga-bd{right:10px;top:6px}
 html[data-vga-lado=l] #vg-abas{left:var(--vga-gap)}
 html[data-vga-lado=r] #vg-abas{right:var(--vga-gap)}
 html[data-vga-lado=t].vga-on :is(.main,#main,#view,main){padding-top:calc(var(--vga-h) + 24px)!important}
-html[data-vga-lado=t] #vg-lista .in{padding-top:calc(var(--vga-h) + 56px)}
-@media (min-width:701px){html[data-vga-lado=l].vga-on :is(.main,#main,#view,main),html[data-vga-lado=l] #vg-lista .in{padding-left:112px!important}
-html[data-vga-lado=r].vga-on :is(.main,#main,#view,main),html[data-vga-lado=r] #vg-lista .in{padding-right:112px!important}}
+@media (min-width:861px){html[data-vga-lado=l].vga-on :is(.main,#main,#view,main){padding-left:108px!important}
+html[data-vga-lado=r].vga-on :is(.main,#main,#view,main){padding-right:108px!important}}
 @media (hover:none){#vg-abas button:hover{background:none;color:var(--vga-ink2)}#vg-abas button.on:hover{color:var(--vga-on)}}
-
-/* ---- celular e tablet: barra de abas encaixada na borda, opaca, como nos apps ---- */
-@media (max-width:700px){
-  :root{--vga-h:58px;--vga-gap:0px}
-  #vg-abas,html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:none;
-    height:calc(var(--vga-h) + env(safe-area-inset-bottom,0px));padding:4px 4px env(safe-area-inset-bottom,0px);gap:0;grid-auto-rows:auto;
-    border-radius:0;border:0;border-top:1px solid var(--vga-line);box-shadow:0 -6px 24px rgba(0,0,0,.18);background:var(--vga-solid)}
-  html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas{grid-template-columns:repeat(7,minmax(0,1fr))!important}
-  html[data-vga-lado=t] #vg-abas{top:0;bottom:auto;height:calc(var(--vga-h) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 4px 4px;
-    border-top:0;border-bottom:1px solid var(--vga-line);box-shadow:0 6px 24px rgba(0,0,0,.18)}
-  #vg-abas button{font-size:10px;gap:3px;border-radius:14px}
-  #vg-abas button svg{width:23px;height:23px}
-  #vg-abas button .t{text-overflow:clip}
-  #vg-busca,#vg-ajustes,#vg-segs{max-height:calc(100dvh - var(--vga-h) - 40px)}
-}
 
 /* ---- aviso rápido ---- */
 #vg-abas-aviso{position:fixed;left:50%;bottom:calc(var(--vga-h) + var(--vga-gap) + 16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);z-index:612;
@@ -273,73 +303,121 @@ html[data-vga-lado=r].vga-on :is(.main,#main,#view,main),html[data-vga-lado=r] #
   box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
 #vg-abas-aviso.on{opacity:1;transform:translateX(-50%)}
 
-/* modo direto ao ponto: sem barra lateral, fundo 3D, lâmpada, Foco de estudo nem enfeites */
+/* modo direto ao ponto: sem barra lateral, fundo 3D, lâmpada, Foco de estudo na lateral nem enfeites */
 html.vga-on body{background:var(--ground,var(--vg-ground,#0b0d10))!important}
 html.vga-on :is(#vidro-bg,#vidro-home,#vidro-lamp,#vidro-flash,#vidro-heart,.vg-credito,.vgf-panel,.vidro-inicio){display:none!important}
 ${A.css}
 html.vga-on :is(.app,#app,.layout,.shell,body){grid-template-columns:minmax(0,1fr)!important}
 html.vga-on :is(.main,#main,#view,main){margin-left:0!important;padding-bottom:calc(var(--vga-h) + 64px)!important}
-html.vga-on #vidro-fx{display:none!important} /* no modo foco, a Personalização e a saída moram em Ajustes */
+html.vga-on #vidro-fx{display:none!important}
 html.vga-on #vidro-pers .vp-sec:has(#vp-ninja){display:none}
 html.vga-on #vidro-pers{bottom:calc(var(--vga-h) + var(--vga-gap) + 60px)!important;max-height:calc(100dvh - var(--vga-h) - 96px)!important}
 html.vga-on body{padding-top:56px!important}
 ${A.esconde}
 ${CSS_SEG}
 
-/* ---- janelinhas: Ajustes, Buscar e o menu de segmentos (liquid glass desenhado) ---- */
-#vg-ajustes{position:fixed;z-index:611;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - var(--vga-h) - 60px);overflow-y:auto;padding:10px;box-sizing:border-box;border-radius:22px;
-  background:var(--vga-pop);-webkit-backdrop-filter:saturate(185%) blur(22px);backdrop-filter:saturate(185%) blur(22px);
-  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--vb-ink,var(--ink,inherit));font-family:var(--vga-font,system-ui,sans-serif);
-  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
+/* ---- popovers flutuantes em liquid glass (Aulas · Treinar · Revisar · Buscar · Mais) ---- */
+#vg-pop{position:fixed;z-index:611;width:min(420px,calc(100vw - 24px));max-height:min(580px,calc(100dvh - var(--vga-h) - 64px));
+  display:flex;flex-direction:column;box-sizing:border-box;border-radius:24px;overflow:hidden;
+  background:var(--vga-pop);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);
+  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity .16s ease,transform .18s cubic-bezier(.22,.61,.36,1),visibility 0s linear .18s}
+#vg-pop.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#vg-pop[data-aba="aulas"]{width:min(456px,calc(100vw - 24px))}
+#vg-pop[data-aba="treinar"],#vg-pop[data-aba="revisar"]{width:min(392px,calc(100vw - 24px))}
+#vg-pop .vgp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px 11px;border-bottom:1px solid var(--vga-line);flex:none}
+#vg-pop .vgp-hd h3{margin:0;font:650 17px/1.15 var(--vga-font);letter-spacing:-.02em}
+#vg-pop .vgp-x{all:unset;box-sizing:border-box;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:color-mix(in srgb,var(--vga-ink) 7%,transparent);color:var(--vga-ink2);transition:background-color .14s,transform .14s}
+#vg-pop .vgp-x:hover{background:color-mix(in srgb,var(--vga-ink) 13%,transparent);color:var(--vga-ink)}
+#vg-pop .vgp-x:active{transform:scale(.93)}
+#vg-pop .vgp-x .vg-i{width:15px;height:15px;vertical-align:0}
+#vg-pop .vgp-body{flex:1 1 auto;overflow-y:auto;padding:10px 14px 14px}
+/* superfícies translúcidas delicadas dentro dos popovers de vidro líquido */
+:is(#vg-pop,#vg-ajustes) .vgm-row{background:color-mix(in srgb,var(--vga-ink) 5%,transparent);border-color:color-mix(in srgb,var(--vga-ink) 9%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-row:hover{background:color-mix(in srgb,var(--vga-ink) 10%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-row.at{background:color-mix(in srgb,var(--vb-mat,var(--vb-brand)) 15%,transparent);border-color:color-mix(in srgb,var(--vb-mat,var(--vb-brand)) 48%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-row.dest{background:color-mix(in srgb,var(--vb-brand,#5f7c4c) 14%,transparent);border-color:color-mix(in srgb,var(--vb-brand,#5f7c4c) 44%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-row .ic{background:color-mix(in srgb,var(--vga-card) 72%,transparent);border-color:color-mix(in srgb,var(--vga-ink) 10%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-segbox{background:color-mix(in srgb,var(--vga-ink) 4%,transparent);border-color:color-mix(in srgb,var(--vga-ink) 9%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-segbox .vgm-row{background:color-mix(in srgb,var(--vga-card) 68%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-segbox .vgm-row:hover{background:color-mix(in srgb,var(--vga-card) 92%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-chip{background:color-mix(in srgb,var(--vga-card) 72%,transparent);border-color:color-mix(in srgb,var(--vga-ink) 11%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-partes,:is(#vg-pop,#vg-ajustes) .vgm-qcard{background:color-mix(in srgb,var(--vga-ink) 5%,transparent);border-color:color-mix(in srgb,var(--vga-ink) 10%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-qbtn,:is(#vg-pop,#vg-ajustes) .vgm-fs button{background:color-mix(in srgb,var(--vga-card) 78%,transparent);border-color:color-mix(in srgb,var(--vga-ink) 11%,transparent)}
+:is(#vg-pop,#vg-ajustes) .vgm-qbtn:hover,:is(#vg-pop,#vg-ajustes) .vgm-fs button:hover{background:var(--vga-card)}
+
+/* ---- Mais (#vg-ajustes, estilo Control Center + VGFocoHost) ---- */
+#vg-ajustes{position:fixed;z-index:611;width:min(356px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - var(--vga-h) - 64px));overflow-y:auto;padding:12px;box-sizing:border-box;border-radius:24px;
+  background:var(--vga-pop);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);
+  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity .16s ease,transform .18s cubic-bezier(.22,.61,.36,1),visibility 0s linear .18s}
 #vg-ajustes.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-#vg-ajustes .h{padding:4px 6px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,var(--ink-2,#8a94a3))}
-html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:0}
-#vg-ajustes .vga-aj{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border-radius:12px;font-size:14px;font-weight:500}
-#vg-ajustes .vga-aj:hover,#vg-ajustes .vga-aj:focus-visible{background:rgba(127,127,127,.14)}
-#vg-ajustes .vga-aj small{display:block;font-size:12px;font-weight:400;color:var(--muted,var(--ink-2,#8a94a3))}
+#vg-ajustes .vgp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 10px;margin-bottom:10px;border-bottom:1px solid var(--vga-line)}
+#vg-ajustes .vgp-hd h3{margin:0;font:650 16.5px/1.15 var(--vga-font);letter-spacing:-.02em}
+#vg-ajustes .vgp-x{all:unset;box-sizing:border-box;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:color-mix(in srgb,var(--vga-ink) 7%,transparent);color:var(--vga-ink2)}
+#vg-ajustes .vgp-x:hover{background:color-mix(in srgb,var(--vga-ink) 13%,transparent);color:var(--vga-ink)}
+#vg-ajustes .vgp-x .vg-i{width:14px;height:14px;vertical-align:0}
+#vg-ajustes .vga-pos{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--vga-ink) 6%,transparent);border:1px solid var(--vga-line);margin:0 0 10px}
+#vg-ajustes .vga-pos button{all:unset;box-sizing:border-box;height:30px;border-radius:999px;text-align:center;font:600 12px/30px var(--vga-font);color:var(--vga-ink2);cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+#vg-ajustes .vga-pos button:hover{color:var(--vga-ink)}
+#vg-ajustes .vga-pos button[aria-pressed="true"]{background:var(--vga-card);color:var(--vga-ink);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:4px 0 0}
+#vg-ajustes .vga-aj{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:12px;font-size:13.5px;font-weight:500;transition:background-color .14s}
+#vg-ajustes .vga-aj:hover,#vg-ajustes .vga-aj:focus-visible{background:color-mix(in srgb,var(--vga-ink) 9%,transparent)}
+#vg-ajustes .vga-aj small{display:block;font-size:11.5px;font-weight:400;color:var(--vga-ink2);opacity:.85}
 #vg-ajustes .vga-aj .tx{flex:1;min-width:0}
-#vg-ajustes .vga-aj .vga-ic{width:20px;height:20px;flex:none;opacity:.8}
-#vg-ajustes .vga-sw{flex:none;width:40px;height:24px;border-radius:999px;background:var(--vg-acc,#5aa9ff);position:relative}
-#vg-ajustes .vga-sw::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+#vg-ajustes .vga-aj .vga-ic{width:19px;height:19px;flex:none;opacity:.85}
+#vg-ajustes .vga-sw{flex:none;width:38px;height:22px;border-radius:999px;background:var(--vb-brand,#5f7c4c);position:relative;transition:background-color .16s}
+#vg-ajustes .vga-sw::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .16s,right .16s}
 #vg-ajustes .vga-aj.off .vga-sw{background:rgba(127,127,127,.4)}
 #vg-ajustes .vga-aj.off .vga-sw::after{right:auto;left:3px}
-#vg-ajustes hr{border:0;border-top:1px solid rgba(127,127,127,.22);margin:6px 4px 10px}
-/* Buscar */
-#vg-busca{position:fixed;z-index:611;width:min(560px,calc(100vw - 20px));max-height:min(620px,calc(100dvh - 110px));display:flex;flex-direction:column;box-sizing:border-box;padding:12px;border-radius:22px;
-  background:var(--vga-pop);-webkit-backdrop-filter:saturate(185%) blur(22px);backdrop-filter:saturate(185%) blur(22px);
-  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--ink,inherit);font-family:var(--vga-font,system-ui,sans-serif);
-  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
+#vg-ajustes hr{border:0;border-top:1px solid var(--vga-line);margin:8px 2px 10px}
+
+/* ---- Buscar (#vg-busca, estilo Spotlight) ---- */
+#vg-busca{position:fixed;z-index:611;width:min(540px,calc(100vw - 24px));max-height:min(600px,calc(100dvh - var(--vga-h) - 64px));display:flex;flex-direction:column;box-sizing:border-box;padding:12px;border-radius:24px;
+  background:var(--vga-pop);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);
+  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity .16s ease,transform .18s cubic-bezier(.22,.61,.36,1),visibility 0s linear .18s}
 #vg-busca.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-#vg-busca input{all:unset;box-sizing:border-box;width:100%;height:44px;padding:0 14px;border-radius:12px;font-size:16px;background:rgba(127,127,127,.12);box-shadow:inset 0 0 0 1px rgba(127,127,127,.25);color:var(--ink,inherit)}
-#vg-busca input:focus{box-shadow:inset 0 0 0 2px var(--vg-acc,#5aa9ff)}
-#vg-busca .st{margin:8px 4px 6px;font-size:12.5px;color:var(--muted,var(--ink-2,#8a94a3))}
+#vg-busca .vgb-top{display:flex;align-items:center;gap:8px;padding:0 12px;height:44px;border-radius:999px;
+  background:color-mix(in srgb,var(--vga-ink) 7%,transparent);box-shadow:inset 0 0 0 1px var(--vga-line)}
+#vg-busca .vgb-top:focus-within{box-shadow:inset 0 0 0 2px var(--vb-brand,#5f7c4c)}
+#vg-busca .vgb-top .vg-i{width:17px;height:17px;flex:none;color:var(--vga-ink2);vertical-align:0}
+#vg-busca input{all:unset;box-sizing:border-box;flex:1;min-width:0;height:100%;font-size:15px;color:var(--vga-ink)}
+#vg-busca kbd{flex:none;padding:3px 7px;border-radius:7px;font:600 11px/1 var(--vga-font);color:var(--vga-ink2);background:color-mix(in srgb,var(--vga-ink) 8%,transparent);border:1px solid var(--vga-line)}
+#vg-busca .st{margin:8px 6px 6px;font-size:12px;color:var(--vga-ink2)}
 #vg-busca .rs{overflow-y:auto;min-height:0}
-#vg-busca .r{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 12px;border-radius:10px}
-#vg-busca .r:hover,#vg-busca .r:focus-visible{background:rgba(127,127,127,.14)}
-#vg-busca .r small{display:block;font-size:11.5px;color:var(--muted,var(--ink-2,#8a94a3));margin-bottom:2px}
-#vg-busca .r b{display:block;font-size:14.5px;font-weight:600}
-#vg-busca .r p{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2,inherit)}
-#vg-busca mark{background:color-mix(in srgb,#f5c542 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
-/* menuzinho dos segmentos: passar o mouse em "Aulas" com uma aula aberta */
-#vg-segs{position:fixed;z-index:611;bottom:calc(var(--vga-h) + var(--vga-gap) + 8px);width:min(360px,calc(100vw - 20px));max-height:min(460px,calc(100dvh - var(--vga-h) - 60px));overflow-y:auto;
-  padding:8px;box-sizing:border-box;border-radius:22px;background:var(--vga-pop);-webkit-backdrop-filter:saturate(185%) blur(22px);backdrop-filter:saturate(185%) blur(22px);
-  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);font-family:var(--vga-font,system-ui,sans-serif);color:var(--ink,inherit);
+#vg-busca .r{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 12px;border-radius:12px;transition:background-color .12s}
+#vg-busca .r:hover,#vg-busca .r.sel,#vg-busca .r:focus-visible{background:color-mix(in srgb,var(--vga-ink) 10%,transparent)}
+#vg-busca .r small{display:block;font-size:11.5px;color:var(--vga-ink2);margin-bottom:2px}
+#vg-busca .r b{display:block;font-size:14px;font-weight:600}
+#vg-busca .r p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--vga-ink2)}
+#vg-busca mark{background:var(--vb-brand-soft,#e8f0e2);color:inherit;border-radius:3px;padding:0 2px}
+
+/* ---- hover rápido em "Aulas": segmentos + Mais cai + Arena da aula aberta ---- */
+#vg-segs{position:fixed;z-index:611;bottom:calc(var(--vga-h) + var(--vga-gap) + 8px);width:min(360px,calc(100vw - 24px));max-height:min(460px,calc(100dvh - var(--vga-h) - 64px));overflow-y:auto;
+  padding:8px;box-sizing:border-box;border-radius:22px;background:var(--vga-pop);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);
+  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);font-family:var(--vga-font);color:var(--vga-ink);
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
 #vg-segs.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-#vg-segs .h{padding:6px 10px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,var(--ink-2,#8a94a3))}
-#vg-segs button{margin:1px 0;
-  all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.3}
-#vg-segs button:hover,#vg-segs button:focus-visible{background:rgba(127,127,127,.14)}
-#vg-segs button .n{flex:none;width:20px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted,var(--ink-2,#8a94a3))}
+#vg-segs .h{padding:6px 10px 8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vga-ink2)}
+#vg-segs button{margin:1px 0;all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:11px;font-size:13.5px;line-height:1.3}
+#vg-segs button:hover,#vg-segs button:focus-visible{background:color-mix(in srgb,var(--vga-ink) 10%,transparent)}
+#vg-segs button .n{flex:none;width:20px;text-align:right;font-variant-numeric:tabular-nums;color:var(--vga-ink2)}
 #vg-segs button .x{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vg-segs button .c{flex:none;width:16px;color:#3fb950;font-weight:700}
 #vg-segs button.ok .n{color:#3fb950}
-#vg-segs button.at{background:color-mix(in srgb,var(--vg-acc,#5aa9ff) 20%,transparent);font-weight:600}
+#vg-segs button.at{background:color-mix(in srgb,var(--vb-mat,var(--vb-brand)) 18%,transparent);font-weight:600}
+#vg-segs .vgs-q{display:flex;gap:6px;padding:6px 4px 2px;margin-top:4px;border-top:1px solid var(--vga-line)}
+#vg-segs .vgs-q button{flex:1;justify-content:center;gap:6px;padding:7px 8px;border-radius:999px;font:600 12px/1 var(--vga-font);background:color-mix(in srgb,var(--vga-ink) 7%,transparent)}
+#vg-segs .vgs-q .vg-i{width:14px;height:14px;vertical-align:0;color:var(--vb-brand,#5f7c4c)}
 
 /* ---- casinha e tela cheia (canto de cima em pílulas de liquid glass) ---- */
 #vg-canto{position:fixed;top:12px;left:12px;z-index:615;display:flex;gap:8px}
 html[data-vga-lado=t] #vg-canto{top:calc(var(--vga-h) + 22px)}
-@media(min-width:701px){html[data-vga-lado=l] #vg-canto{left:98px}}
+@media(min-width:861px){html[data-vga-lado=l] #vg-canto{left:98px}}
 #vg-canto>*{width:42px;height:42px;display:grid;place-items:center;box-sizing:border-box;border-radius:999px;border:1px solid var(--vga-line);padding:0;cursor:pointer;text-decoration:none;
   background:var(--vga-bar);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);color:var(--vga-ink2);box-shadow:var(--vga-sh);transition:transform .15s ease,color .2s ease}
 #vg-ctx{position:fixed;top:12px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:614;display:inline-flex;align-items:center;gap:8px;
@@ -353,118 +431,65 @@ html[data-vga-lado=t] #vg-canto{top:calc(var(--vga-h) + 22px)}
 #vg-ctx b{flex:none;font-weight:600;color:var(--vga-ink2);font-variant-numeric:tabular-nums}
 #vg-ctx span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-vga-lado=t] #vg-ctx{top:calc(var(--vga-h) + 22px)}
-html.vga-lista #vg-ctx{opacity:0!important;pointer-events:none!important}
-html.vidro-leve #vg-ctx{background:var(--vga-solid)!important}
-@media (max-width:700px){#vg-ctx{display:none!important}}
 #vg-canto>*[hidden]{display:none}
 #vg-canto>*:hover{color:var(--vga-ink)}
 #vg-canto>*:active{transform:scale(.94)}
 #vg-canto svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:700px){
-  /* casinha e tela cheia viram uma barra fina no topo, sólida: o texto não passa por baixo dos botões */
-  #vg-canto,html[data-vga-lado=t] #vg-canto{top:0;left:0;right:0;height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0;box-sizing:border-box;
-    align-items:center;justify-content:space-between;background:var(--vga-solid);border-bottom:1px solid var(--vga-line)}
-  html[data-vga-lado=t] #vg-canto{top:calc(var(--vga-h) + env(safe-area-inset-top,0px));padding-top:0}
-  #vg-canto>*{width:36px;height:36px;border:0;box-shadow:none;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-  html.vga-on body{padding-top:calc(52px + env(safe-area-inset-top,0px))!important}
-}
-html.vidro-ready body > :is(#vg-canto,#vg-lista,#vg-abas,#vg-segs,#vg-ajustes,#vg-busca,#vg-abas-aviso){animation:none!important}
-html.vidro-ready body > #vg-lista{opacity:1!important}
-
-/* ---- listas (aba "Aulas" e aba "Simulados"): visual de antes ---- */
-/* listas (aba "Aulas" e aba "Simulados") */
-#vg-lista{position:fixed;inset:0;z-index:590;overflow-y:auto;background:var(--ground,var(--vg-ground,#0b0d10));color:var(--ink,inherit);font-family:var(--vg-text,var(--sans,system-ui,sans-serif));display:none}
-html.vga-lista #vg-lista{display:block}
-/* fundo sempre sólido: em alguns masters o tema deixa --ground transparente e o master aparecia por trás */
-#vg-lista{background:var(--vg-ground,#111312)!important;background-color:#111312!important}
-html[data-theme=light] #vg-lista{background-color:#f7f8f7!important}
-html[data-theme=light] .vga-l{background-color:#fff;border-color:rgba(0,0,0,.1)}
-html[data-theme=light] .vga-l:hover{background-color:#f1f3f2}
-#vg-lista{isolation:isolate}
-#vg-lista .in{max-width:740px;margin:0 auto;padding:40px 20px calc(var(--vga-h) + 60px)}
-#vg-lista h1{margin:0 0 6px;font:400 34px/1.1 var(--vg-display,var(--serif,serif));letter-spacing:-.01em;color:var(--ink,inherit)}
-#vg-lista h2{margin:28px 0 10px;font:600 12px/1 var(--vg-text,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,var(--ink-2,#8a94a3))}
-#vg-lista p.s{margin:0 0 18px;color:var(--ink-2,inherit);font-size:14.5px}
-#vg-lista .vga-partes{display:flex;gap:4px;max-width:440px;margin:10px 0 14px;padding:4px;border-radius:999px;background:var(--surface,rgba(127,127,127,.08));border:1px solid var(--border,rgba(127,127,127,.2))}
-#vg-lista .vga-partes a{flex:1;min-width:0;text-align:center;padding:8px 6px;border-radius:999px;font:600 13.5px/1.2 var(--vg-text,system-ui,sans-serif);color:var(--muted,var(--ink-2,#8a94a3));text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .2s,color .2s}
-#vg-lista .vga-partes a:hover{color:var(--ink,inherit)}
-#vg-lista .vga-partes a:focus-visible{outline:2px solid var(--vg-acc,#5aa9ff);outline-offset:2px}
-#vg-lista .vga-partes a[aria-current=page]{background:var(--vg-acc,var(--accent,#e0407b));color:#fff}
-html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:rgba(0,0,0,.1)}
-.vga-l{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;margin:0 0 10px;padding:16px 18px;border-radius:14px;
-  background:var(--surface,rgba(127,127,127,.08));border:1px solid var(--border,rgba(127,127,127,.2));transition:background-color .15s ease,border-color .15s ease}
-.vga-l:hover{background:var(--surface-2,rgba(127,127,127,.14))}
-.vga-l:focus-visible{outline:2px solid var(--vg-acc,#5aa9ff);outline-offset:2px}
-.vga-l .n{flex:none;width:28px;text-align:center;font:400 24px/1 var(--vg-display,var(--serif,serif));color:var(--vb-ink-3,var(--vg-acc,inherit))}
-.vga-l .tx{flex:1;min-width:0}
-.vga-l b{display:block;font-weight:600;font-size:16px;line-height:1.3;color:var(--ink,inherit)}
-.vga-l small{display:block;margin-top:4px;font-size:13px;color:var(--muted,var(--ink-2,#8a94a3))}
-.vga-l .ct{flex:none;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted,var(--ink-2,#8a94a3))}
-.vga-l.ok{background:color-mix(in srgb,#3fb950 14%,var(--surface,transparent));border-color:color-mix(in srgb,#3fb950 55%,transparent)}
-.vga-l .ct .g{color:#3fb950;font-weight:700}
-.vga-l.ok .ct{color:#3fb950;font-weight:600}
-.vga-l.atual{border-color:color-mix(in srgb,var(--vg-acc,#5aa9ff) 60%,transparent)}
-.vga-div{display:flex;align-items:center;gap:12px;margin:18px 0 20px;color:var(--muted,var(--ink-2,#8a94a3));font-size:12px;font-weight:600;letter-spacing:.04em}
-.vga-div::before,.vga-div::after{content:"";flex:1;height:2px;border-radius:2px;background:rgba(140,140,140,.45)}
-.vga-l.sm{padding:12px 16px}
-.vga-l.sm b{font-size:15px;font-weight:500}
-@media (max-width:700px){#vg-lista .in{padding:72px 14px calc(var(--vga-h) + 40px)}#vg-lista h1{font-size:28px}.vga-l{gap:12px;padding:14px 14px}.vga-l b{font-size:15px}}
-@media (prefers-reduced-motion:reduce){#vg-segs,#vg-ajustes,#vg-busca,#vg-abas button,#vg-abas-aviso,.vga-l,.vga-seg button,#vg-ajustes .vga-sw::after{transition:none!important}}
-@media print{#vg-abas,#vg-abas-aviso,#vg-lista,#vg-canto,.vga-seg{display:none!important}}
+html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-busca,#vg-abas-aviso){animation:none!important}
+@media (prefers-reduced-motion:reduce){#vg-pop,#vg-segs,#vg-ajustes,#vg-busca,#vg-abas button,#vg-abas-aviso,.vga-seg button,#vg-ajustes .vga-sw::after{transition:none!important}}
+@media print{#vg-abas,#vg-abas-aviso,#vg-pop,#vg-canto,.vga-seg{display:none!important}}
 `;
 
-  /* ---------- montagem ---------- */
+  /* ---------- helpers compartilhados (Modo Foco PC + Dock Mobile) ---------- */
   const ABAS = [
-    { k: 'aulas', t: 'Aulas', a: 'Lista de aulas', i: '<path class="fl" d="M12 6.6C10.4 5.3 8.2 4.6 5.4 4.6c-.8 0-1.6.1-2.4.2v13.6c.8-.1 1.6-.2 2.4-.2 2.8 0 5 .7 6.6 2 1.6-1.3 3.8-2 6.6-2 .8 0 1.6.1 2.4.2V4.8c-.8-.1-1.6-.2-2.4-.2-2.8 0-5 .7-6.6 2z"/><path d="M12 6.6v13.6"/>' },
-    { k: 'arena', t: 'Arena', a: 'Arena da aula aberta', i: '<path class="fl" d="M7.6 5.5h8.8A4.6 4.6 0 0 1 21 10.1v2.3a4.6 4.6 0 0 1-4.6 4.6c-1.7 0-2.5-1.6-4.4-1.6s-2.7 1.6-4.4 1.6A4.6 4.6 0 0 1 3 12.4v-2.3a4.6 4.6 0 0 1 4.6-4.6z"/><path d="M6.5 11h4M8.5 9v4M15.5 10h.01M17.5 12h.01"/>' },
-    { k: 'cai', t: 'Mais cai', a: 'O que mais cai em prova: revisão rápida da aula aberta', i: '<path class="fl" d="m12 3.6 2.6 5.3 5.8.9-4.2 4.1 1 5.8L12 17l-5.2 2.7 1-5.8-4.2-4.1 5.8-.9z"/>' },
-    { k: 'sim', t: 'Simulados', a: 'Simulados e provas anteriores', i: '<circle class="fl" cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 1.6M9.5 2.8h5M12 2.8V6M18.3 7.2l1.4-1.4"/>' },
-    { k: 'notas', t: 'Notas', a: 'Notas: questões erradas e grifos', i: '<path class="fl" d="M14 3.5H7.2A2.7 2.7 0 0 0 4.5 6.2v11.6a2.7 2.7 0 0 0 2.7 2.7h9.6a2.7 2.7 0 0 0 2.7-2.7V9z"/><path d="M14 3.5V9h5.5M8.5 13h7M8.5 16.5h4.5"/>' },
-    { k: 'busca', t: 'Buscar', a: 'Buscar uma palavra na matéria', i: '<circle class="fl" cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.7-4.7"/>' },
-    { k: 'ajustes', t: 'Ajustes', a: 'Ajustes da matéria', i: '<path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle class="fl" cx="15" cy="7.5" r="2.5"/><circle class="fl" cx="9" cy="16.5" r="2.5"/>' },
+    { k: 'aulas', t: 'Aulas', ic: 'livro', a: 'Aulas e segmentos' },
+    { k: 'treinar', t: 'Treinar', ic: 'relogio', a: 'Provas, simulados, flashcards e arena' },
+    { k: 'revisar', t: 'Revisar', ic: 'chama', a: 'Revisão, Raio-X, pontos frágeis e notas' },
+    { k: 'buscar', t: 'Buscar', ic: 'busca', a: 'Buscar na matéria (Ctrl+K)' },
+    { k: 'mais', t: 'Mais', ic: 'engrenagem', a: 'Tema, fonte, posição e ferramentas' },
   ];
-  let segsMenu, tSegs = 0, bar, aviso, lista, ctxPill, folha = '', tAviso = 0, cache = [];
+  let segsMenu, tSegs = 0, bar, aviso, pop, popTit, popBody, popAba = '', ctxPill, tAviso = 0, cache = [];
   const aulas = () => { try { cache = A.aulas(); } catch (e) { } return cache; };
   const aulaDe = (id, L) => (L || aulas()).find(a => a.segs.some(s => s.id === id) || a.cai === id || a.arena === id);
   function aulaAberta() { const L = aulas(); return aulaDe(A.atual(), L) || L.find(a => a.key === mem.aula) || null; }
   function avulso(tipo) { try { return A.avulsos().filter(x => x.tipo === tipo); } catch (e) { return []; } }
 
-  function avisar(msg) { aviso.textContent = msg; aviso.classList.add('on'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('on'), 2400); }
-
-  function abrir(qual) {
-    folha = qual; html.classList.add('vga-lista'); monta(qual); pintar();
-    setTimeout(() => { if (folha === qual) monta(qual); }, 900); // o Foco de estudo pode pintar as cores depois
-    lista.scrollTop = 0; const f = $('.vga-l.atual', lista) || $('.vga-l', lista); if (f) f.focus({ preventScroll: true });
+  function hubHref() {
+    const sc = D.querySelector('script[src*="_tema/abas.js"]');
+    try { return new URL('../index.html#p4', sc ? sc.src : location.href).href; } catch (_) { return '../index.html#p4'; }
   }
-  D.addEventListener('vgfoco', () => { if (!bar) return; if (folha) monta(folha); pintar(); }); // filtro do Foco mudou: cores novas na lista
-  function fechar() { if (!folha) return; folha = ''; html.classList.remove('vga-lista'); pintar(); }
-
-  function monta(qual) {
-    const nome = (D.title || '').replace(/^(🍅|☕|⏸)( ⏸)? \d+:\d\d · /u, '').split(/\s[:—–-]\s|·|:/)[0].trim();
-    if (qual === 'sim') {
-      const ss = avulso('sim');
-      lista.innerHTML = `<div class="in"><h1>Simulados</h1><p class="s">Simulados e provas anteriores de ${esc(nome)}.</p>`
-        + (ss.length ? ss.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">›</span></button>`).join('') : '<p class="s">Esta matéria ainda não tem simulados.</p>') + '</div>';
-      return;
-    }
-    const L = aulas(), au = aulaAberta(), rev = avulso('rev'), prat = avulso('pratica');
-    const item = (a, n) => {
-      const tot = a.segs.length, f = a.segs.filter(s => s.feito).length, ok = tot > 0 && f === tot;
-      return `<button type="button" class="vga-l${a.freq ? ' ' + a.freq : ''}${ok ? ' ok' : ''}${au && au.key === a.key ? ' atual' : ''}" data-aula="${esc(a.key)}">`
-        + `<span class="n">${n}</span><span class="tx"><b>${esc(a.nome)}</b><small>${a.rot ? esc(a.rot) + ' · ' : ''}${tot} ${tot === 1 ? 'segmento' : 'segmentos'}</small></span>`
-        + `<span class="ct"><span class="f${f ? ' g' : ''}">${f}</span>/${tot}</span></button>`;
-    };
-    /* seletor de partes da barra lateral (.sb-partes: Matéria / Prática 1 / Prática 2 na Patologia, Laboratorial / Imagem na Propedêutica), copiado para baixo do título */
-    const sp = $('.sb-partes'), partes = sp ? `<nav class="vga-partes" aria-label="${esc(sp.getAttribute('aria-label') || 'Trocar de parte')}">`
-      + $$('a', sp).map(a => `<a href="${esc(a.getAttribute('href'))}"${a.getAttribute('aria-current') === 'page' ? ' aria-current="page"' : ''}>${esc(a.textContent.trim())}</a>`).join('') + '</nav>' : '';
-    lista.innerHTML = `<div class="in"><h1>${esc(nome || 'Aulas')}</h1>${partes}<p class="s">Escolha a aula. Ela abre no segmento em que você parou.</p>`
-      + porProva(L).map(g => (g.t ? '<div class="vga-div"><span>' + esc(g.t) + '</span></div>' : '') + g.a.map(([a, i]) => item(a, i + 1)).join('')).join('')
-      + (rev.length ? '<h2>Revisão</h2>' + rev.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">›</span></button>`).join('') : '')
-      + (prat.length ? '<h2>🔬 Provas práticas</h2>' + prat.map(x => `<button type="button" class="vga-l sm" data-id="${esc(x.id)}"><span class="tx"><b>${esc(x.titulo)}</b></span><span class="ct">›</span></button>`).join('') : '')
-      + '</div>';
+  function fragCount() {
+    try {
+      const r = window.VGVerif && typeof window.VGVerif.resumo === 'function' ? window.VGVerif.resumo() : null;
+      return (r && r.frageis && r.frageis.length) || 0;
+    } catch (_) { return 0; }
   }
-  /* barrinhas cinza da divisão: seguem o que a pessoa marcou no Foco de estudo (Parcial, Somativa, Pós-somativa);
-     sem marcação, a lista fica em ordem, sem divisão */
+  function fonteAtual() {
+    try { const v = Number(JSON.parse(localStorage.getItem('vidro-fonte') || '100')); return v >= 85 && v <= 135 ? v : 100; } catch (_) { return 100; }
+  }
+  function mudaFonte(d) {
+    const f = Math.max(85, Math.min(135, fonteAtual() + d));
+    try { localStorage.setItem('vidro-fonte', JSON.stringify(f)); } catch (_) {}
+    if (f === 100) { html.style.removeProperty('--vg-fs'); delete html.dataset.vgfonte; }
+    else { html.style.setProperty('--vg-fs', String(f / 100)); html.dataset.vgfonte = String(f); }
+    D.querySelectorAll('iframe').forEach(fr => { try { fr.contentWindow && fr.contentWindow.dispatchEvent(new Event('vg-prefs')); } catch (_) {} });
+    D.querySelectorAll('[data-m-fv]').forEach(sp => { sp.textContent = f + '%'; });
+  }
+  function alternaTema(apos) {
+    const t = D.querySelector('[data-act="theme"],#btnTheme,.themebtn,#themeBtn');
+    if (t) { t.click(); }
+    else { html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'; }
+    setTimeout(() => {
+      try { if (html.dataset.theme) localStorage.setItem('vidro-tema', html.dataset.theme); } catch (_) {}
+      if (apos) apos();
+    }, 60);
+  }
+  function acionarStd(id) {
+    const b = D.querySelector('.vg-sb-std [data-vg-std="' + id + '"]');
+    if (b) { b.click(); return true; }
+    return false;
+  }
+
   function porProva(L) {
     const pv = (LS('vg-foco:' + K) || {}).prova || {}, ix = L.map((a, i) => [a, i]);
     if (!L.some(a => pv[a.key])) return [{ t: null, a: ix }];
@@ -472,41 +497,177 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     G.push({ t: 'Sem marcação', a: ix.filter(([a]) => !pv[a.key]) });
     return G.filter(g => g.a.length);
   }
-  const CORTE0 = { to: 9, dic: 5, huma: 4, prev: 5, img: 7, micro: 3, semio: 4, farmaco: 3, port: 4, pato: 7 }; // o mesmo padrão do foco.js
-  function corte() {
-    const c = LS('vg-foco:' + K) || {}; if (c.div === false) return 0;
-    const n = aulas().length; return Math.max(1, Math.min(n || 1, c.corte || CORTE0[K] || Math.ceil((n || 2) / 2)));
-  }
   function abreAula(key) {
     const a = aulas().find(x => x.key === key); if (!a) return;
     const alvo = a.segs.find(s => !s.feito) || a.segs[0];
-    fechar(); if (alvo) A.ir(alvo.id);
+    fecharTudo(); if (alvo) A.ir(alvo.id);
+  }
+
+  function htmlAulas() {
+    const L = aulas(), au = aulaAberta(), curId = A.atual();
+    const sp = $('.sb-partes');
+    const partes = sp ? '<nav class="vgm-partes">' + $$('a', sp).map(a =>
+      `<a href="${esc(a.getAttribute('href'))}"${a.getAttribute('aria-current') === 'page' ? ' aria-current="page"' : ''}>${esc(a.textContent.trim())}</a>`
+    ).join('') + '</nav>' : '';
+    const chipsAula = au && (au.cai || au.arena)
+      ? '<div class="vgm-chips">'
+        + (au.cai ? `<button type="button" class="vgm-chip" data-m-go="${esc(au.cai)}">${VI('chama')}O que mais cai</button>` : '')
+        + (au.arena ? `<button type="button" class="vgm-chip" data-m-go="${esc(au.arena)}">${VI('jogo')}Arena da aula</button>` : '')
+        + '</div>' : '';
+    const segsAtual = (au && au.segs && au.segs.length)
+      ? '<div class="vgm-sec">Nesta aula · ' + esc(au.rot ? au.rot + ' · ' + au.nome : au.nome) + '</div><div class="vgm-segbox">'
+        + au.segs.map((s, i) =>
+          `<button type="button" class="vgm-row${s.freq ? ' ' + s.freq : ''}${s.id === curId ? ' at' : ''}${s.feito ? ' ok' : ''}" data-m-go="${esc(s.id)}">`
+          + `<span class="n">${i + 1}</span><span class="tx"><b>${esc(s.titulo)}</b></span>`
+          + `<span class="rt${s.feito ? ' ok' : ''}">${s.feito ? VI('check') : VI('seta-dir')}</span></button>`
+        ).join('') + chipsAula + '</div>' : '';
+    const grupos = porProva(L).map(g =>
+      (g.t ? '<div class="vgm-sec">' + esc(g.t) + '</div>' : '')
+      + g.a.map(([a, i]) => {
+        const tot = a.segs.length, f = a.segs.filter(s => s.feito).length, ok = tot > 0 && f === tot;
+        return `<button type="button" class="vgm-row${a.freq ? ' ' + a.freq : ''}${au && au.key === a.key ? ' at' : ''}${ok ? ' ok' : ''}" data-m-aula="${esc(a.key)}">`
+          + `<span class="n">${i + 1}</span>`
+          + `<span class="tx"><b>${esc(a.nome)}</b><small>${a.rot ? esc(a.rot) + ' · ' : ''}${tot} ${tot === 1 ? 'segmento' : 'segmentos'}</small></span>`
+          + `<span class="rt${ok ? ' ok' : ''}">${f}/${tot}${VI('seta-dir')}</span></button>`;
+      }).join('')
+    ).join('');
+    return partes + segsAtual + '<div class="vgm-sec">Todas as aulas</div>' + (grupos || '<p class="vgm-st">Nenhuma aula listada nesta tela.</p>');
+  }
+
+  function htmlTreinar() {
+    const temStd = !!D.querySelector('.vg-sb-std'), au = aulaAberta();
+    let h = '';
+    if (au && au.arena) {
+      h += '<div class="vgm-sec">Nesta aula</div>'
+        + `<button type="button" class="vgm-row dest" data-m-go="${esc(au.arena)}"><span class="ic">${VI('jogo')}</span><span class="tx"><b>Arena desta aula</b><small>${esc(au.rot ? au.rot + ' · ' + au.nome : au.nome)}</small></span><span class="rt">${VI('seta-dir')}</span></button>`
+        + '<div class="vgm-sec">Matéria completa</div>';
+    }
+    if (temStd) {
+      const itens = [
+        { id: 'provas', ic: 'nota', t: 'Provas anteriores', s: 'Parciais e somativas na íntegra' },
+        { id: 'simulados', ic: 'relogio', t: 'Simulados', s: 'Cronômetro, gabarito e Monte seu simulado' },
+        { id: 'flashcards', ic: 'cartas', t: 'Flashcards', s: 'Repetição espaçada por aula' },
+        { id: 'arena', ic: 'jogo', t: 'Arena', s: 'Desafios rápidos de raciocínio' }
+      ];
+      h += itens.map(it =>
+        `<button type="button" class="vgm-row" data-m-std="${it.id}"><span class="ic">${VI(it.ic)}</span><span class="tx"><b>${it.t}</b><small>${it.s}</small></span><span class="rt">${VI('seta-dir')}</span></button>`
+      ).join('');
+    } else {
+      const av = avulso('sim').concat(avulso('arena'));
+      h += av.map(x => `<button type="button" class="vgm-row" data-m-go="${esc(x.id)}"><span class="ic">${VI('relogio')}</span><span class="tx"><b>${esc(x.titulo)}</b></span><span class="rt">${VI('seta-dir')}</span></button>`).join('');
+    }
+    const prats = avulso('pratica');
+    if (prats.length) {
+      h += '<div class="vgm-sec">Provas práticas</div>' + prats.map(x =>
+        `<button type="button" class="vgm-row" data-m-go="${esc(x.id)}"><span class="ic">${VI('microscopio')}</span><span class="tx"><b>${esc(x.titulo)}</b></span><span class="rt">${VI('seta-dir')}</span></button>`
+      ).join('');
+    }
+    return h || '<p class="vgm-st">Sem itens de treino nesta matéria.</p>';
+  }
+
+  function htmlRevisar() {
+    const temStd = !!D.querySelector('.vg-sb-std'), nFr = fragCount(), au = aulaAberta();
+    let h = '';
+    if (au && au.cai) {
+      h += '<div class="vgm-sec">Nesta aula</div>'
+        + `<button type="button" class="vgm-row dest" data-m-go="${esc(au.cai)}"><span class="ic">${VI('chama')}</span><span class="tx"><b>O que mais cai nesta aula</b><small>${esc(au.rot ? au.rot + ' · ' + au.nome : au.nome)}</small></span><span class="rt">${VI('seta-dir')}</span></button>`
+        + '<div class="vgm-sec">Revisão geral</div>';
+    }
+    if (temStd) {
+      const itens = [
+        { id: 'revisao', ic: 'raio', t: 'Revisão em 1 hora', s: 'Esquemas, tabelas e pontos-chave' },
+        { id: 'raiox', ic: 'chama', t: 'O que mais cai · Raio-X', s: 'Ranking de frequência nas provas' },
+        { id: 'frageis', ic: 'alvo', t: 'Meus pontos frágeis', s: 'Erros, incertezas e micro-perguntas', bd: nFr },
+        { id: 'minha', ic: 'lapis', t: 'Minha revisão', s: 'Grifos, anotações e questões salvas' },
+        { id: 'refs', ic: 'livro', t: 'Referências', s: 'Bibliografia ABNT por aula' }
+      ];
+      h += itens.map(it =>
+        `<button type="button" class="vgm-row" data-m-std="${it.id}"><span class="ic">${VI(it.ic)}</span><span class="tx"><b>${it.t}</b><small>${it.s}</small></span><span class="rt">${it.bd ? '<span class="bd">' + it.bd + '</span>' : ''}${VI('seta-dir')}</span></button>`
+      ).join('');
+    } else {
+      const av = avulso('rev').concat(avulso('notas'));
+      h += av.map(x => `<button type="button" class="vgm-row" data-m-go="${esc(x.id)}"><span class="ic">${VI('chama')}</span><span class="tx"><b>${esc(x.titulo)}</b></span><span class="rt">${VI('seta-dir')}</span></button>`).join('');
+    }
+    return h || '<p class="vgm-st">Sem itens de revisão nesta matéria.</p>';
+  }
+
+  function avisar(msg) { if (!aviso) return; aviso.textContent = msg; aviso.classList.add('on'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('on'), 2400); }
+
+  function posPop(el, btn, w0) {
+    if (!el || !btn || !bar) return;
+    const b = btn.getBoundingClientRect(), br = bar.getBoundingClientRect(), w = el.offsetWidth || w0, h = el.offsetHeight || 340, lado = html.dataset.vgaLado || 'b';
+    el.style.left = el.style.right = el.style.top = el.style.bottom = 'auto';
+    if (lado === 'l' || lado === 'r') {
+      if (lado === 'l') el.style.left = (br.right + 10) + 'px'; else el.style.right = (innerWidth - br.left + 10) + 'px';
+      el.style.top = Math.max(12, Math.min(innerHeight - h - 12, b.top + b.height / 2 - h / 2)) + 'px';
+    } else {
+      el.style.left = Math.max(12, Math.min(innerWidth - w - 12, b.left + b.width / 2 - w / 2)) + 'px';
+      if (lado === 't') el.style.top = (br.bottom + 10) + 'px'; else el.style.bottom = (innerHeight - br.top + 10) + 'px';
+    }
+  }
+
+  let aj, bx, pintaExtrasFn = null;
+  const ajAberto = () => !!(aj && aj.classList.contains('on'));
+  const buscaAberta = () => !!(bx && bx.classList.contains('on'));
+  const popAberto = () => !!(pop && pop.classList.contains('on'));
+
+  function fecharPop() { if (!pop || !popAba) return; popAba = ''; pop.classList.remove('on'); pintar(); }
+  function fecharTudo() {
+    if (segsMenu) segsMenu.classList.remove('on');
+    if (pop && popAba) { popAba = ''; pop.classList.remove('on'); }
+    if (aj && aj.classList.contains('on')) aj.classList.remove('on');
+    if (bx && bx.classList.contains('on')) bx.classList.remove('on');
+    pintar();
+  }
+  function renderPop(qual) {
+    if (!pop) return;
+    pop.dataset.aba = qual;
+    popTit.textContent = qual === 'aulas' ? 'Aulas' : qual === 'treinar' ? 'Treinar' : 'Revisar';
+    popBody.innerHTML = qual === 'aulas' ? htmlAulas() : qual === 'treinar' ? htmlTreinar() : htmlRevisar();
+    popBody.scrollTop = 0;
+  }
+  function abrirPop(qual) {
+    if (!pop) return;
+    if (popAba === qual && popAberto()) { fecharPop(); return; }
+    if (segsMenu) segsMenu.classList.remove('on');
+    if (aj) aj.classList.remove('on');
+    if (bx) bx.classList.remove('on');
+    popAba = qual;
+    renderPop(qual);
+    posPop(pop, bar.querySelector('[data-k="' + qual + '"]'), qual === 'aulas' ? 456 : 392);
+    pop.classList.add('on');
+    requestAnimationFrame(() => posPop(pop, bar.querySelector('[data-k="' + qual + '"]'), qual === 'aulas' ? 456 : 392));
+    pintar();
   }
 
   function pintar() {
-    const id = A.atual(), au = aulaAberta(), na = aulaDe(id);
-    const t = (avulso('notas')[0] || {}).id, ar = avulso('arena').map(x => x.id), sims = avulso('sim').map(x => x.id);
-    let on = 'aulas';
-    if (folha) on = folha;
-    else if (id === t) on = 'notas';
-    else if (sims.indexOf(id) !== -1) on = 'sim';
-    else if ((na && id === na.arena) || ar.indexOf(id) !== -1) on = 'arena';
-    else if (na && id === na.cai) on = 'cai';
-    const dentro = !!na && folha !== 'aulas' && folha !== 'sim'; // Arena e Mais cai só com uma aula aberta na tela
-    const bA = bar.querySelector('[data-k=ajustes]'); bA.hidden = !temAjustes(); bA.classList.toggle('on', ajAberto()); bA.setAttribute('aria-expanded', String(ajAberto()));
-    const nB = (dentro ? 6 : 4) + (temAjustes() ? 1 : 0);
-    { const bb = bar.querySelector('[data-k=busca]'); bb.classList.toggle('on', buscaAberta()); bb.setAttribute('aria-expanded', String(buscaAberta())); }
-    bar.style.gridTemplateColumns = 'repeat(' + nB + ',minmax(0,1fr))'; // nas laterais o CSS põe uma coluna só
+    if (!bar) return;
+    const id = A.atual(), na = aulaDe(id);
+    const notasIds = avulso('notas').map(x => x.id), revIds = avulso('rev').map(x => x.id);
+    const arIds = avulso('arena').map(x => x.id), sims = avulso('sim').map(x => x.id), prats = avulso('pratica').map(x => x.id);
+    let pag = 'aulas';
+    if (sims.indexOf(id) !== -1 || arIds.indexOf(id) !== -1 || prats.indexOf(id) !== -1 || (na && id === na.arena)) pag = 'treinar';
+    else if (notasIds.indexOf(id) !== -1 || revIds.indexOf(id) !== -1 || (na && id === na.cai)) pag = 'revisar';
+    const aberto = popAberto() ? popAba : buscaAberta() ? 'buscar' : ajAberto() ? 'mais' : '';
+    const on = aberto || pag;
+    const nFr = fragCount();
     bar.querySelectorAll('button').forEach(b => {
-      const k = b.dataset.k, sel = k === on; if (k === 'ajustes' || k === 'busca') return;
+      const k = b.dataset.k, sel = k === on, exp = k === aberto;
       b.classList.toggle('on', sel);
-      if (sel) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-      if (k === 'arena' || k === 'cai') b.hidden = !dentro;
-      if (k === 'arena' || k === 'cai') { const base = ABAS.find(x => x.k === k).a, n = na ? (na.rot || na.nome) : ''; b.title = n ? base.replace('da aula aberta', 'da ' + n) : base; b.setAttribute('aria-label', b.title); }
+      b.setAttribute('aria-expanded', String(exp));
+      if (!aberto && k === pag) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      if (k === 'revisar') {
+        let bd = b.querySelector('.vga-bd');
+        if (nFr > 0) {
+          if (!bd) { bd = D.createElement('span'); bd.className = 'vga-bd'; b.appendChild(bd); }
+          const want = nFr > 99 ? '99+' : String(nFr);
+          if (bd.textContent !== want) bd.textContent = want;
+        } else if (bd) bd.remove();
+      }
     });
     if (ctxPill) {
       const idx = na ? na.segs.findIndex(s => s.id === id) : -1;
-      const chave = (dentro && idx >= 0) ? (idx + 1) + '/' + na.segs.length + '|' + na.segs[idx].titulo : '';
+      const chave = (na && idx >= 0) ? (idx + 1) + '/' + na.segs.length + '|' + na.segs[idx].titulo : '';
       if (ctxPill.dataset.k !== chave) {
         ctxPill.dataset.k = chave;
         if (chave) {
@@ -516,44 +677,26 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       }
     }
   }
-  /* ---------- ⚙️ Ajustes da matéria: o painel do Foco de estudo, numa janelinha ---------- */
-  let aj;
-  const temAjustes = () => !!aj; // sempre: tem a saída do modo foco e a Personalização
-  const ajAberto = () => !!(aj && aj.classList.contains('on'));
-  /* janelinha ao lado da barra, do lado de dentro da tela, conforme a borda em que a barra está */
-  function posPop(el, btn, w0) {
-    const b = btn.getBoundingClientRect(), br = bar.getBoundingClientRect(), w = el.offsetWidth || w0, h = el.offsetHeight || 300, lado = innerWidth <= 700 && /[lr]/.test(html.dataset.vgaLado || '') ? 'b' : (html.dataset.vgaLado || 'b');
-    el.style.left = el.style.right = el.style.top = el.style.bottom = 'auto';
-    if (lado === 'l' || lado === 'r') {
-      if (lado === 'l') el.style.left = (br.right + 8) + 'px'; else el.style.right = (innerWidth - br.left + 8) + 'px';
-      el.style.top = Math.max(10, Math.min(innerHeight - h - 10, b.top + b.height / 2 - h / 2)) + 'px';
-    } else {
-      el.style.left = Math.max(10, Math.min(innerWidth - w - 10, b.left + b.width / 2 - w / 2)) + 'px';
-      if (lado === 't') el.style.top = (br.bottom + 8) + 'px'; else el.style.bottom = (innerHeight - br.top + 8) + 'px';
-    }
-  }
-  function posAj() { posPop(aj, bar.querySelector('[data-k=ajustes]'), 320); }
-  let pintaExtrasFn = null;
+  D.addEventListener('vgfoco', () => { if (!bar) return; if (popAba && popAberto()) renderPop(popAba); pintar(); });
+
+  function posAj() { posPop(aj, bar.querySelector('[data-k=mais]'), 356); }
   function ajustes(abre) {
     if (!aj) return; abre = abre == null ? !ajAberto() : abre;
-    if (abre) { if (pintaExtrasFn) pintaExtrasFn(); const p = aj.querySelector('.vgf-panel'); if (p) p.open = true; posAj(); }
+    if (abre) {
+      if (segsMenu) segsMenu.classList.remove('on');
+      if (pop) { popAba = ''; pop.classList.remove('on'); }
+      if (bx) bx.classList.remove('on');
+      if (pintaExtrasFn) pintaExtrasFn();
+      const p = aj.querySelector('.vgf-panel'); if (p) p.open = true;
+      posAj();
+      requestAnimationFrame(posAj);
+    }
     aj.classList.toggle('on', abre); pintar();
   }
   function toque(k) {
-    if (k === 'ajustes') { busca(false); ajustes(); return; }
-    if (k === 'busca') { ajustes(false); busca(); return; }
-    ajustes(false); busca(false);
-    if (k === 'sim') { /* Simulados abre direto na grade de cartões, sem lista antes */
-      if (AD[K] === caderno) { fechar(); A.ir('#simulados'); return; }
-      const ss = avulso('sim'), alvo = ss.find(x => /^simulados?$/i.test(x.titulo.replace(/^[^\wÀ-ú]+/, '').trim())) || ss.find(x => /simulad/i.test(x.titulo)) || ss[0];
-      if (alvo) { fechar(); A.ir(alvo.id); return; }
-    }
-    if (k === 'aulas' || k === 'sim') { if (folha === k) fechar(); else abrir(k); return; }
-    fechar();
-    if (k === 'notas') { const n = avulso('notas')[0]; if (n) A.ir(n.id); else avisar('Esta matéria ainda não tem a página de notas'); return; }
-    const au = aulaDe(A.atual()); if (!au) return;
-    if (k === 'arena') { const id = au && au.arena; if (id) A.ir(id); else { abrir('aulas'); avisar('Escolha uma aula para abrir a Arena dela'); } return; }
-    if (k === 'cai') { const id = au && au.cai; if (id) A.ir(id); else { abrir('aulas'); avisar('Escolha uma aula para ver o que mais cai nela'); } }
+    if (k === 'mais') { ajustes(); return; }
+    if (k === 'buscar') { busca(); return; }
+    abrirPop(k);
   }
 
   /* ---------- 🔍 Buscar: índice de todo o texto da matéria ----------
@@ -567,7 +710,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
   }
   const textoDe = el => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('script,style,.vga-seg,.vg-crumb,.vg-segxy,button').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
   const nomeAula = a => a.rot ? a.rot + ' · ' + a.nome : a.nome;
-  const alvos = () => aulas().flatMap(a => a.segs.map(sg => ({ id: sg.id, titulo: sg.titulo, aula: nomeAula(a) })).concat(a.cai ? [{ id: a.cai, titulo: '⭐ O que mais cai', aula: nomeAula(a) }] : []));
+  const alvos = () => aulas().flatMap(a => a.segs.map(sg => ({ id: sg.id, titulo: sg.titulo, aula: nomeAula(a) })).concat(a.cai ? [{ id: a.cai, titulo: 'O que mais cai', aula: nomeAula(a) }] : []));
   async function indexar() { // roda dentro da cópia escondida
     const T = alvos(), pa = window.parent; let ant = '';
     pa.postMessage({ vgIdx: 'ini', n: T.length }, '*');
@@ -584,8 +727,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     }
     pa.postMessage({ vgIdx: 'fim' }, '*');
   }
-  let bx, IDX = null, idxN = 0, idxFr = null, mobBuscaCb = null;
-  const buscaAberta = () => !!(bx && bx.classList.contains('on'));
+  let IDX = null, idxN = 0, idxFr = null, mobBuscaCb = null;
   const avisarBusca = () => { if (buscaAberta()) roda(); if (mobBuscaCb) mobBuscaCb(); };
   async function criaIndice() {
     if (IDX) return; IDX = [];
@@ -632,6 +774,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
   let tRoda = 0;
   function roda() { clearTimeout(tRoda); tRoda = setTimeout(rodaJa, 150); }
   function rodaJa() {
+    if (!bx) return;
     const q = bx.querySelector('input').value.trim(), nq = norm(q), rs = bx.querySelector('.rs');
     const lendo = idxN >= 0 && IDX ? ' · lendo a matéria… ' + IDX.length + '/' + (idxN || '?') : '';
     if (nq.length < 2) { rs.innerHTML = ''; stBusca('Digite pelo menos 2 letras' + lendo); return; }
@@ -646,12 +789,22 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       if (j) { j.trecho = trecho; j.n = n; } else res.push({ id: x.id, titulo: x.titulo, aula: x.aula, n, trecho });
     });
     stBusca((res.length ? res.length + (res.length === 1 ? ' segmento' : ' segmentos') : 'Nada encontrado') + lendo);
-    rs.innerHTML = res.slice(0, 80).map(r => `<button type="button" class="r" data-id="${esc(r.id)}"><small>${esc(r.aula)}${r.n > 1 ? ' · ' + r.n + ' vezes' : ''}</small><b>${esc(r.titulo)}</b>${r.trecho ? '<p>' + r.trecho + '</p>' : ''}</button>`).join('');
+    rs.innerHTML = res.slice(0, 80).map((r, i) => `<button type="button" class="r${i === 0 ? ' sel' : ''}" data-id="${esc(r.id)}"><small>${esc(r.aula)}${r.n > 1 ? ' · ' + r.n + ' vezes' : ''}</small><b>${esc(r.titulo)}</b>${r.trecho ? '<p>' + r.trecho + '</p>' : ''}</button>`).join('');
   }
   function busca(abre) {
     if (!bx) return; abre = abre == null ? !buscaAberta() : abre;
+    if (abre) {
+      if (segsMenu) segsMenu.classList.remove('on');
+      if (pop) { popAba = ''; pop.classList.remove('on'); }
+      if (aj) aj.classList.remove('on');
+    }
     bx.classList.toggle('on', abre);
-    if (abre) { posPop(bx, bar.querySelector('[data-k=busca]'), 560); criaIndice(); rodaJa(); setTimeout(() => { const i = bx.querySelector('input'); i.focus(); i.select(); }, 30); }
+    if (abre) {
+      posPop(bx, bar.querySelector('[data-k=buscar]'), 540);
+      requestAnimationFrame(() => posPop(bx, bar.querySelector('[data-k=buscar]'), 540));
+      criaIndice(); rodaJa();
+      setTimeout(() => { const i = bx.querySelector('input'); if (i) { i.focus(); i.select(); } }, 30);
+    }
     pintar();
   }
   function grifa(q, id) { // depois de abrir o resultado: marca a palavra no texto e rola até ela
@@ -714,36 +867,39 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       tRef = 0;
       const au = aulaDe(A.atual()); if (au && mem.aula !== au.key) { mem.aula = au.key; salva(); }
       pintar(); navSeg();
-      if (folha === 'aulas') monta('aulas');
+      if (popAba && popAberto()) renderPop(popAba);
     }, 40);
   }
 
   function start() {
-    let ligado = false; try { ligado = localStorage.getItem('vidro-modo-foco') === 'true'; } catch (e) {} if (!ligado) return; // só com o Modo foco ligado na Personalização
+    let ligado = false; try { ligado = localStorage.getItem('vidro-modo-foco') === 'true'; } catch (e) {} if (!ligado) return;
     if (!aulas().length) return;
+    injetaCssCompartilhado();
     D.head.appendChild(st);
     html.classList.add('vga-on');
-    lista = D.createElement('div'); lista.id = 'vg-lista'; lista.setAttribute('role', 'dialog'); lista.setAttribute('aria-label', 'Aulas');
-    lista.addEventListener('click', e => { const b = e.target.closest('.vga-l'); if (!b) return; if (b.dataset.aula) abreAula(b.dataset.aula); else { fechar(); A.ir(b.dataset.id); } });
+
     aviso = D.createElement('div'); aviso.id = 'vg-abas-aviso'; aviso.setAttribute('role', 'status');
-    { /* canto de cima à esquerda: casinha (volta ao hub) e tela cheia, só ícones */
-      const sc = D.querySelector('script[src*="_tema/abas.js"]');
-      let hub = '../index.html'; try { hub = new URL('../index.html', sc.src).href; } catch (e) {}
-      const cn = D.createElement('div'); cn.id = 'vg-canto';
-      cn.innerHTML = `<a href="${hub}" data-liquido title="Menu principal" aria-label="Menu principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg></a><button type="button" data-liquido title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
+    { /* canto de cima à esquerda: casinha (volta ao hub) e tela cheia, em pílulas de liquid glass */
+      const cn = D.createElement('div'); cn.id = 'vg-canto'; cn.setAttribute('data-nosiglas', '');
+      cn.innerHTML = `<a href="${esc(hubHref())}" data-liquido title="Menu principal" aria-label="Menu principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg></a><button type="button" data-liquido title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
       const fs = cn.querySelector('button');
       if (!D.documentElement.requestFullscreen) fs.hidden = true;
       fs.addEventListener('click', () => { if (D.fullscreenElement) D.exitFullscreen(); else D.documentElement.requestFullscreen().catch(() => {}); });
       D.addEventListener('fullscreenchange', () => { const on = !!D.fullscreenElement; fs.title = fs.ariaLabel = on ? 'Sair da tela cheia' : 'Tela cheia'; fs.querySelector('path').setAttribute('d', on ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'); });
       D.body.appendChild(cn);
     }
-    bar = D.createElement('nav'); bar.id = 'vg-abas'; bar.setAttribute('data-liquido', ''); bar.setAttribute('aria-label', 'Navegação da masterclass');
-    bar.innerHTML = ABAS.map(x => `<button type="button" data-k="${x.k}" title="${x.a}" aria-label="${x.a}"><svg viewBox="0 0 24 24" aria-hidden="true">${x.i}</svg><span class="t">${x.t}</span></button>`).join('');
+
+    bar = D.createElement('nav'); bar.id = 'vg-abas'; bar.setAttribute('data-liquido', ''); bar.setAttribute('data-nosiglas', ''); bar.setAttribute('aria-label', 'Navegação da masterclass');
+    bar.innerHTML = ABAS.map(x => `<button type="button" data-k="${x.k}" title="${x.a}" aria-label="${x.a}" aria-expanded="false">${VI(x.ic)}<span class="t">${x.t}</span></button>`).join('');
     bar.addEventListener('click', e => { if (arrastou) { arrastou = false; return; } const b = e.target.closest('button'); if (b) toque(b.dataset.k); });
-    /* barra móvel: segurar e arrastar até uma borda (embaixo, em cima, esquerda ou direita); nas laterais ela fica vertical.
-       A borda fica salva para todos os masters; duplo clique volta para baixo. */
+
+    /* barra móvel: arrastar para qualquer borda (ou escolher em Mais > Posição); duplo clique volta para baixo */
     const PK = 'vg-abas-lado';
-    const lado = l => { if (l && l !== 'b') html.dataset.vgaLado = l; else delete html.dataset.vgaLado; };
+    let pintaPos = () => {};
+    const lado = l => {
+      if (l && l !== 'b') html.dataset.vgaLado = l; else delete html.dataset.vgaLado;
+      pintaPos();
+    };
     { let l0 = null; try { l0 = localStorage.getItem(PK); } catch (e) {} if (/^[tlr]$/.test(l0 || '')) lado(l0); }
     const borda = (x, y) => { const d = { b: innerHeight - y, t: y, l: x, r: innerWidth - x }; return Object.keys(d).reduce((m, k) => d[k] < d[m] ? k : m, 'b'); };
     const volta = () => { lado('b'); try { localStorage.removeItem(PK); } catch (e) {} };
@@ -752,7 +908,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     addEventListener('pointermove', e => {
       if (!ini) return;
       if (!ini.mov && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) < 12) return;
-      if (!ini.mov) { ini.mov = true; bar.classList.add('arrasta'); segsMenu.classList.remove('on'); ajustes(false); busca(false); try { bar.setPointerCapture(ini.id); } catch (x) {} }
+      if (!ini.mov) { ini.mov = true; bar.classList.add('arrasta'); fecharTudo(); try { bar.setPointerCapture(ini.id); } catch (x) {} }
       lado(borda(e.clientX, e.clientY));
     });
     addEventListener('pointerup', () => {
@@ -762,62 +918,124 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     });
     try { localStorage.removeItem('vg-abas-pos'); } catch (e) {}
     bar.addEventListener('dblclick', e => { e.preventDefault(); volta(); });
-    segsMenu = D.createElement('div'); segsMenu.id = 'vg-segs'; segsMenu.setAttribute('data-liquido', ''); segsMenu.setAttribute('role', 'menu');
-    aj = D.createElement('div'); aj.id = 'vg-ajustes'; aj.setAttribute('data-liquido', ''); aj.setAttribute('role', 'dialog'); aj.setAttribute('aria-label', 'Ajustes da matéria');
-    aj.innerHTML = '<div class="h">Ajustes da matéria</div>'
-      + '<button type="button" class="vga-aj" data-aj="sair" role="switch" aria-checked="true">' + VI('olho') + '<span class="tx">Modo foco<small>Desligar volta ao master com a barra lateral (recarrega a página)</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
-      + '<button type="button" class="vga-aj" data-aj="tema" role="switch">' + VI('sol') + '<span class="tx">Tema claro<small>Liga o modo foco claro; desligado fica escuro</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
-      + '<button type="button" class="vga-aj" data-aj="pomo" role="switch" hidden>' + VI('tomate') + '<span class="tx">Pomodoro<small>Foco e pausa com alarme. Chame pelo tomatinho no canto.</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
-      + '<button type="button" class="vga-aj" data-aj="reta" hidden>' + VI('chama') + '<span class="tx">Modo Reta Final<small>Plano automático até a data da prova, pelo que mais cai</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="verif" hidden>' + VI('alvo') + '<span class="tx">Meus pontos frágeis<small>Raio-X de erros, incertezas e micro-questões abertas (Alt+X)</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="flash" hidden>' + VI('cartas') + '<span class="tx">Flashcards<small>Revisão espaçada e lacunas da matéria</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="val" hidden>' + VI('frasco') + '<span class="tx">Valores de referência<small>Hemograma, eletrólitos, gasometria, fígado e rim (Alt+V)</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="conc" hidden>' + VI('grafico') + '<span class="tx">Meu rendimento<small>Tempo ativo, horários e fatores que ajudam ou atrapalham</small></span><span aria-hidden="true">›</span></button>'
-      + '<button type="button" class="vga-aj" data-aj="pers">' + VI('pincel') + '<span class="tx">Personalização<small>Tema claro ou escuro, fundo, fonte e cor</small></span><span aria-hidden="true">›</span></button><hr>';
-    const pintaTema = () => { const b = aj.querySelector('[data-aj=tema]'), on = html.dataset.theme === 'light'; b.setAttribute('aria-checked', String(on)); b.classList.toggle('off', !on); };
-    pintaTema(); new MutationObserver(pintaTema).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
-    // 🍅 Pomodoro (_tema/pomodoro.js): a chave só aparece onde o script existe
-    const pintaPomo = () => { const b = aj.querySelector('[data-aj=pomo]'), P = window.VGPomo; b.hidden = !P; if (!P) return; const on = P.ligado(); b.setAttribute('aria-checked', String(on)); b.classList.toggle('off', !on); };
+
+    /* popover flutuante unificado (Aulas · Treinar · Revisar) em Liquid Glass */
+    pop = D.createElement('div'); pop.id = 'vg-pop'; pop.setAttribute('data-liquido', ''); pop.setAttribute('data-nosiglas', '');
+    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Navegação');
+    pop.innerHTML = '<div class="vgp-hd"><h3></h3><button type="button" class="vgp-x" aria-label="Fechar">' + VI('x') + '</button></div><div class="vgp-body"></div>';
+    popTit = pop.querySelector('h3'); popBody = pop.querySelector('.vgp-body');
+    pop.querySelector('.vgp-x').addEventListener('click', fecharPop);
+    popBody.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.mGo) { fecharPop(); A.ir(b.dataset.mGo); return; }
+      if (b.dataset.mAula) { abreAula(b.dataset.mAula); return; }
+      if (b.dataset.mStd) { fecharPop(); acionarStd(b.dataset.mStd); return; }
+    });
+
+    /* hover rápido em Aulas: segmentos + Mais cai + Arena */
+    segsMenu = D.createElement('div'); segsMenu.id = 'vg-segs'; segsMenu.setAttribute('data-liquido', ''); segsMenu.setAttribute('data-nosiglas', ''); segsMenu.setAttribute('role', 'menu');
+
+    /* popover Mais (#vg-ajustes, estilo Control Center + VGFocoHost) */
+    aj = D.createElement('div'); aj.id = 'vg-ajustes'; aj.setAttribute('data-liquido', ''); aj.setAttribute('data-nosiglas', ''); aj.setAttribute('role', 'dialog'); aj.setAttribute('aria-label', 'Mais e ajustes');
+    const ajTop = D.createElement('div'); ajTop.className = 'vga-aj-top';
+    ajTop.innerHTML = '<div class="vgp-hd"><h3>Mais e ajustes</h3><button type="button" class="vgp-x" data-aj="fechar" aria-label="Fechar">' + VI('x') + '</button></div>'
+      + '<div class="vgm-quick">'
+      + '<div class="vgm-qcard"><small>Tema</small><button type="button" class="vgm-qbtn" data-aj="tema">' + VI('sol') + '<span data-aj-tlb>Claro</span></button></div>'
+      + '<div class="vgm-qcard"><small>Texto</small><div class="vgm-fs"><button type="button" data-aj="f-" aria-label="Diminuir fonte">A−</button><span data-m-fv>' + fonteAtual() + '%</span><button type="button" data-aj="f+" aria-label="Aumentar fonte">A+</button></div></div>'
+      + '</div>'
+      + '<div class="vgm-sec">Posição da barra</div>'
+      + '<div class="vga-pos" role="group" aria-label="Posição da barra">'
+      + '<button type="button" data-vga-pos="b" aria-pressed="true">Baixo</button>'
+      + '<button type="button" data-vga-pos="t" aria-pressed="false">Topo</button>'
+      + '<button type="button" data-vga-pos="l" aria-pressed="false">Esq.</button>'
+      + '<button type="button" data-vga-pos="r" aria-pressed="false">Dir.</button>'
+      + '</div>'
+      + '<button type="button" class="vga-aj" data-aj="sair" role="switch" aria-checked="true">' + VI('olho') + '<span class="tx">Modo foco<small>Desligar volta à sidebar flutuante (recarrega)</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
+      + '<button type="button" class="vga-aj" data-aj="pomo" role="switch" hidden>' + VI('tomate') + '<span class="tx">Pomodoro<small>Foco e pausa com alarme</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
+      + '<button type="button" class="vga-aj" data-aj="val" hidden>' + VI('frasco') + '<span class="tx">Valores de referência<small>Hemograma, eletrólitos, gasometria e rim (Alt+V)</small></span><span aria-hidden="true">›</span></button>'
+      + '<button type="button" class="vga-aj" data-aj="reta" hidden>' + VI('chama') + '<span class="tx">Modo Reta Final<small>Plano automático até a data da prova</small></span><span aria-hidden="true">›</span></button>'
+      + '<button type="button" class="vga-aj" data-aj="conc" hidden>' + VI('grafico') + '<span class="tx">Meu rendimento<small>Tempo ativo, horários e fatores</small></span><span aria-hidden="true">›</span></button>'
+      + '<button type="button" class="vga-aj" data-aj="pers">' + VI('pincel') + '<span class="tx">Personalização<small>Fundo, fonte e cor de destaque</small></span><span aria-hidden="true">›</span></button><hr>';
+    aj.appendChild(ajTop);
+
+    const pintaTema = () => {
+      const b = ajTop.querySelector('[data-aj=tema]'); if (!b) return;
+      const escu = html.dataset.theme === 'dark';
+      b.innerHTML = VI(escu ? 'lua' : 'sol') + '<span data-aj-tlb>' + (escu ? 'Escuro' : 'Claro') + '</span>';
+    };
+    pintaPos = () => {
+      const cur = html.dataset.vgaLado || 'b';
+      ajTop.querySelectorAll('[data-vga-pos]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vgaPos === cur)));
+    };
+    pintaTema(); pintaPos();
+    new MutationObserver(pintaTema).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+
+    const pintaPomo = () => { const b = ajTop.querySelector('[data-aj=pomo]'), P = window.VGPomo; if (!b) return; b.hidden = !P; if (!P) return; const on = P.ligado(); b.setAttribute('aria-checked', String(on)); b.classList.toggle('off', !on); };
     const pintaExtras = () => {
-      const c = aj.querySelector('[data-aj=conc]'); if (c) c.hidden = !window.VGConc;
-      const r = aj.querySelector('[data-aj=reta]'); if (r) r.hidden = !window.VGRetaFinal;
-      const vf = aj.querySelector('[data-aj=verif]'); if (vf) vf.hidden = !(window.VGVerif && VGVerif.abrirPainel);
-      const v = aj.querySelector('[data-aj=val]'); if (v) v.hidden = !window.VGValores;
-      const f = aj.querySelector('[data-aj=flash]'); if (f) f.hidden = !(window.VGFlash && VGFlash.disponivel && VGFlash.disponivel());
+      const c = ajTop.querySelector('[data-aj=conc]'); if (c) c.hidden = !window.VGConc;
+      const r = ajTop.querySelector('[data-aj=reta]'); if (r) r.hidden = !window.VGRetaFinal;
+      const v = ajTop.querySelector('[data-aj=val]'); if (v) v.hidden = !window.VGValores;
+      const fv = ajTop.querySelector('[data-m-fv]'); if (fv) fv.textContent = fonteAtual() + '%';
+      pintaTema(); pintaPos();
     };
     pintaExtrasFn = pintaExtras;
-    pintaPomo(); pintaExtras(); addEventListener('load', () => { pintaPomo(); pintaExtras(); }); addEventListener('vgpomo', pintaPomo); D.addEventListener('vg-flash-pronto', pintaExtras); D.addEventListener('vg-verif-pronto', pintaExtras); D.addEventListener('vg-conc-pronto', pintaExtras);
+    pintaPomo(); pintaExtras();
+    addEventListener('load', () => { pintaPomo(); pintaExtras(); pintar(); });
+    addEventListener('vgpomo', pintaPomo);
+    D.addEventListener('vg-verif-pronto', () => { pintaExtras(); pintar(); });
+    D.addEventListener('vg-conc-pronto', pintaExtras);
+
     aj.addEventListener('click', e => {
+      const pb = e.target.closest('[data-vga-pos]');
+      if (pb) {
+        const l = pb.dataset.vgaPos;
+        lado(l);
+        try { if (l === 'b') localStorage.removeItem(PK); else localStorage.setItem(PK, l); } catch (_) {}
+        requestAnimationFrame(posAj);
+        return;
+      }
       const b = e.target.closest('[data-aj]'); if (!b) return;
-      if (b.dataset.aj === 'pomo') {
+      const ac = b.dataset.aj;
+      if (ac === 'fechar') { ajustes(false); return; }
+      if (ac === 'tema') { alternaTema(pintaTema); return; }
+      if (ac === 'f-') { mudaFonte(-5); return; }
+      if (ac === 'f+') { mudaFonte(5); return; }
+      if (ac === 'pomo') {
         const P = window.VGPomo; if (!P) return;
         if (P.ligado()) P.desligar(); else { ajustes(false); P.ligar(); }
         setTimeout(pintaPomo, 50); return;
       }
-      if (b.dataset.aj === 'reta') { if (window.VGRetaFinal) { ajustes(false); VGRetaFinal.abrir(); } return; }
-      if (b.dataset.aj === 'verif') { if (window.VGVerif && VGVerif.abrirPainel) { ajustes(false); VGVerif.abrirPainel(); } return; }
-      if (b.dataset.aj === 'flash') { if (window.VGFlash) { ajustes(false); (VGFlash.abrir || VGFlash.abrirModal)(K); } return; }
-      if (b.dataset.aj === 'val') { if (window.VGValores) { ajustes(false); VGValores.abrir(); } return; }
-      if (b.dataset.aj === 'conc') {
-        if (window.VGConc && VGConc.abrir) { ajustes(false); VGConc.abrir(); }
-        return;
-      }
-      if (b.dataset.aj === 'tema') {
-        // o botão de tema do master fica escondido no modo foco: clica nele direto
-        const t = D.querySelector('[data-act="theme"],#btnTheme,.themebtn');
-        if (t) t.click(); setTimeout(pintaTema, 50); return;
-      }
-      if (b.dataset.aj === 'sair') { try { localStorage.setItem('vidro-modo-foco', 'false'); } catch (x) {} location.reload(); }
-      else { ajustes(false); const fx = D.getElementById('vidro-fx'); if (fx) setTimeout(() => fx.click(), 0); }
+      if (ac === 'reta') { if (window.VGRetaFinal) { ajustes(false); VGRetaFinal.abrir(); } return; }
+      if (ac === 'val') { if (window.VGValores) { ajustes(false); VGValores.abrir(); } return; }
+      if (ac === 'conc') { if (window.VGConc && VGConc.abrir) { ajustes(false); VGConc.abrir(); } return; }
+      if (ac === 'sair') { try { localStorage.setItem('vidro-modo-foco', 'false'); } catch (x) {} location.reload(); return; }
+      if (ac === 'pers') { ajustes(false); const fx = D.getElementById('vidro-fx'); if (fx) setTimeout(() => fx.click(), 0); }
     });
     window.VGFocoHost = aj;
-    bx = D.createElement('div'); bx.id = 'vg-busca'; bx.setAttribute('data-liquido', ''); bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-label', 'Buscar na matéria');
-    bx.innerHTML = '<input type="search" placeholder="Buscar na matéria…" aria-label="Palavra para buscar" autocomplete="off"><div class="st"></div><div class="rs"></div>';
-    bx.querySelector('input').addEventListener('input', roda);
-    bx.querySelector('input').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = bx.querySelector('.r'); if (r) r.click(); } });
-    bx.addEventListener('click', e => { const r = e.target.closest('.r'); if (!r) return; const q = bx.querySelector('input').value.trim(); busca(false); fechar(); A.ir(r.dataset.id); grifa(q, r.dataset.id); });
-    D.body.append(lista, aviso, bar, segsMenu, aj, bx);
-    ctxPill = D.createElement('button'); ctxPill.id = 'vg-ctx'; ctxPill.type = 'button'; ctxPill.setAttribute('data-liquido', ''); ctxPill.setAttribute('aria-label', 'Voltar ao topo do segmento');
+
+    /* popover Buscar (#vg-busca, estilo Spotlight) */
+    bx = D.createElement('div'); bx.id = 'vg-busca'; bx.setAttribute('data-liquido', ''); bx.setAttribute('data-nosiglas', ''); bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-label', 'Buscar na matéria');
+    bx.innerHTML = '<div class="vgb-top">' + VI('busca') + '<input type="search" placeholder="Buscar tema, fármaco ou conceito…" aria-label="Palavra para buscar" autocomplete="off"><kbd>Esc</kbd></div><div class="st"></div><div class="rs"></div>';
+    const bInp = bx.querySelector('input');
+    bInp.addEventListener('input', roda);
+    bInp.addEventListener('keydown', e => {
+      const rs = $$('.r', bx);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!rs.length) return;
+        e.preventDefault();
+        const cur = rs.findIndex(x => x.classList.contains('sel'));
+        const next = e.key === 'ArrowDown' ? (cur + 1) % rs.length : (cur <= 0 ? rs.length - 1 : cur - 1);
+        rs.forEach((x, i) => x.classList.toggle('sel', i === next));
+        rs[next].scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      if (e.key === 'Enter') { const r = bx.querySelector('.r.sel') || rs[0]; if (r) r.click(); }
+    });
+    bx.addEventListener('click', e => { const r = e.target.closest('.r'); if (!r) return; const q = bInp.value.trim(); busca(false); A.ir(r.dataset.id); grifa(q, r.dataset.id); });
+
+    D.body.append(aviso, bar, pop, segsMenu, aj, bx);
+
+    ctxPill = D.createElement('button'); ctxPill.id = 'vg-ctx'; ctxPill.type = 'button'; ctxPill.setAttribute('data-liquido', ''); ctxPill.setAttribute('data-nosiglas', ''); ctxPill.setAttribute('aria-label', 'Voltar ao topo do segmento');
     let ctxAlvo = null, ctxRaf = 0;
     ctxPill.addEventListener('click', () => {
       const el = (ctxAlvo && ctxAlvo.scrollTop > 0) ? ctxAlvo : (D.scrollingElement || D.documentElement);
@@ -827,32 +1045,49 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       ctxRaf = 0;
       const el = (ctxAlvo && ctxAlvo !== D && ctxAlvo !== window && ctxAlvo.scrollHeight > ctxAlvo.clientHeight + 40) ? ctxAlvo : (D.scrollingElement || D.documentElement);
       const st = el.scrollTop != null ? el.scrollTop : scrollY;
-      const show = !folha && !!ctxPill.dataset.k && st > 140;
+      const show = !!ctxPill.dataset.k && st > 140;
       if (ctxPill.classList.contains('on') !== show) ctxPill.classList.toggle('on', show);
     };
     addEventListener('scroll', e => {
       const t = e && e.target;
-      if (t && t.nodeType === 1 && !t.closest('#vg-lista,#vg-ajustes,#vg-busca,#vg-segs')) ctxAlvo = t;
+      if (t && t.nodeType === 1 && !t.closest('#vg-pop,#vg-ajustes,#vg-busca,#vg-segs')) ctxAlvo = t;
       else if (!t || t === D || t === window) ctxAlvo = D.scrollingElement || D.documentElement;
       if (!ctxRaf) ctxRaf = requestAnimationFrame(ctxSync);
     }, { passive: true, capture: true });
     D.body.appendChild(ctxPill);
     if (window.Liquido) window.Liquido.scan();
+
     { const p = D.querySelector('.vgf-panel'); if (p) { p.open = true; aj.appendChild(p); } setTimeout(pintar, 0); new MutationObserver(() => pintar()).observe(aj, { childList: true }); }
-    aj.addEventListener('change', () => setTimeout(() => { if (folha === 'aulas') monta('aulas'); }, 30));
-    D.addEventListener('pointerdown', e => { if (ajAberto() && !aj.contains(e.target) && !e.target.closest('#vg-abas [data-k=ajustes]')) ajustes(false); });
-    addEventListener('keydown', e => {
-      if (e.key === 'Escape' && ajAberto()) ajustes(false);
-      if (e.key === 'Escape' && buscaAberta()) busca(false);
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ajustes(false); busca(true); }
+    aj.addEventListener('change', () => setTimeout(() => { if (popAba === 'aulas' && popAberto()) renderPop('aulas'); }, 30));
+
+    D.addEventListener('pointerdown', e => {
+      if (popAberto() && !pop.contains(e.target) && !e.target.closest('#vg-abas')) fecharPop();
+      if (ajAberto() && !aj.contains(e.target) && !e.target.closest('#vg-abas [data-k=mais]')) ajustes(false);
+      if (buscaAberta() && !bx.contains(e.target) && !e.target.closest('#vg-abas [data-k=buscar]')) busca(false);
     });
-    D.addEventListener('pointerdown', e => { if (buscaAberta() && !bx.contains(e.target) && !e.target.closest('#vg-abas [data-k=busca]')) busca(false); });
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape' && (popAberto() || ajAberto() || buscaAberta())) { fecharTudo(); const b = bar.querySelector('button.on'); if (b) b.focus(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !html.classList.contains('vgm-on')) { e.preventDefault(); busca(true); }
+    });
+    addEventListener('resize', () => {
+      if (popAberto()) posPop(pop, bar.querySelector('[data-k="' + popAba + '"]'), popAba === 'aulas' ? 456 : 392);
+      if (ajAberto()) posAj();
+      if (buscaAberta()) posPop(bx, bar.querySelector('[data-k=buscar]'), 540);
+    });
+
+    /* hover rápido sobre Aulas: lista compacta de segmentos + atalhos Mais cai e Arena */
     const bAulas = bar.querySelector('[data-k=aulas]');
     const mostra = () => {
-      clearTimeout(tSegs); if (folha) return;
+      clearTimeout(tSegs);
+      if (popAberto() || ajAberto() || buscaAberta()) return;
       const id = A.atual(), au = aulaDe(id); if (!au) return;
+      const qx = (au.cai || au.arena)
+        ? '<div class="vgs-q">'
+          + (au.cai ? `<button type="button" data-id="${esc(au.cai)}">${VI('chama')}Mais cai</button>` : '')
+          + (au.arena ? `<button type="button" data-id="${esc(au.arena)}">${VI('jogo')}Arena</button>` : '')
+          + '</div>' : '';
       segsMenu.innerHTML = `<div class="h">${esc(au.rot ? au.rot + ' · ' : '')}${esc(au.nome)}</div>` + au.segs.map((s, i) =>
-        `<button type="button" role="menuitem" data-id="${esc(s.id)}" class="${s.freq || ''}${s.feito ? ' ok' : ''}${s.id === id ? ' at' : ''}"><span class="n">${i + 1}</span><span class="x" title="${esc(s.titulo)}">${esc(s.titulo)}</span><span class="c">${s.feito ? '✓' : ''}</span></button>`).join('');
+        `<button type="button" role="menuitem" data-id="${esc(s.id)}" class="${s.freq || ''}${s.feito ? ' ok' : ''}${s.id === id ? ' at' : ''}"><span class="n">${i + 1}</span><span class="x" title="${esc(s.titulo)}">${esc(s.titulo)}</span><span class="c">${s.feito ? '✓' : ''}</span></button>`).join('') + qx;
       posPop(segsMenu, bAulas, 360);
       segsMenu.classList.add('on');
     };
@@ -863,32 +1098,25 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     segsMenu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; segsMenu.classList.remove('on'); A.ir(b.dataset.id); });
 
     A.vigia(atualiza);
-    addEventListener('keydown', e => { if (e.key === 'Escape' && folha) { fechar(); const b = bar.querySelector('button.on'); if (b) b.focus(); } });
     pintar(); navSeg();
-    // ao entrar no master no PC: abre na lista de aulas; no celular fica direto no conteúdo com o dock inferior
-    if (!matchMedia('(max-width: 860px)').matches) abrir('aulas');
   }
 
   /* ---------- Navegação Mobile App (<= 860px, automática fora TH IV): dock flutuante de 5 abas + bottom sheets ----------
      Zona do polegar, máximo de 5 destinos (Aulas · Treinar · Revisar · Buscar · Mais), auto-hide suave ao rolar para baixo,
-     sem blur pesado no celular (desempenho). No desktop (> 860px) some completamente sem afetar a sidebar flutuante. */
+     sem blur pesado no celular (desempenho). No desktop (> 860px) some completamente sem afetar a sidebar ou o Modo Foco. */
   function initMobileDock() {
     if (!K || K === 'th4' || html.classList.contains('vidro-aula')) return;
     const mq = matchMedia('(max-width: 860px)');
     let montado = false, dock = null, bg = null, sh = null, shTit = null, shBody = null, abaAtiva = '', tBuscaM = 0;
 
-    function hubHref() {
-      const sc = D.querySelector('script[src*="_tema/abas.js"]');
-      try { return new URL('../index.html#p4', sc ? sc.src : location.href).href; } catch (_) { return '../index.html#p4'; }
-    }
-
     function injetaCssMobile() {
+      injetaCssCompartilhado();
       if (D.getElementById('vgm-css')) return;
       const m = D.createElement('style'); m.id = 'vgm-css';
       m.textContent = `
 @media (min-width:861px){#vgm-dock,#vgm-bg{display:none!important}}
 @media (max-width:860px){
-  html.vgm-on :is(.mbar,#top,body>header.top,.mtop,.drawer-btn,.sidebar,#side,#scrim,.sb-scrim,#vidro-fx,#vidro-home,#vg-pomo-chama,#vg-abas,#vg-canto,#vg-ctx,#vg-segs,#vg-ajustes,#vg-busca){display:none!important}
+  html.vgm-on :is(.mbar,#top,body>header.top,.mtop,.drawer-btn,.sidebar,#side,#scrim,.sb-scrim,#vidro-fx,#vidro-home,#vg-pomo-chama,#vg-abas,#vg-pop,#vg-canto,#vg-ctx,#vg-segs,#vg-ajustes,#vg-busca){display:none!important}
   html.vgm-on body{padding-top:0!important}
   html.vgm-on :is(.app,#app,.layout,.shell){grid-template-columns:minmax(0,1fr)!important}
   html.vgm-on :is(main,#main,#view,.main){margin-left:0!important;width:100%!important;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
@@ -905,7 +1133,7 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
 :root[data-theme="dark"] #vgm-dock{background:rgba(26,29,28,.96);border-color:rgba(255,255,255,.14);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 32px -8px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.32)}
 #vgm-dock.hide{transform:translateY(calc(100% + 28px + env(safe-area-inset-bottom,0px)));opacity:.15;pointer-events:none}
-#vgm-dock button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;min-width:0;
+#vgm-dock button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;min-width:0;
   border-radius:999px;color:var(--vb-ink-2,#515154);font:500 10.5px/1 var(--vb-fonte,"Instrument Sans",system-ui,sans-serif);
   -webkit-tap-highlight-color:transparent;transition:color .16s,background-color .16s,transform .14s}
 #vgm-dock button .vg-i{width:20px;height:20px;stroke-width:1.85;vertical-align:0}
@@ -914,7 +1142,6 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
 :root[data-theme="dark"] #vgm-dock button.on{color:var(--vb-brand,#8fb877)}
 #vgm-dock button .vgm-bd{position:absolute;top:5px;right:calc(50% - 17px);min-width:15px;height:15px;padding:0 4px;border-radius:999px;
   background:var(--vb-brand,#5f7c4c);color:var(--vb-on-brand,#fff);font:700 9.5px/15px var(--vb-fonte,sans-serif);text-align:center;font-variant-numeric:tabular-nums}
-#vgm-dock button{position:relative}
 html.vgfc-open #vgm-dock,body:has(.vgv-bg) #vgm-dock,body:has(.vgq-ov.on) #vgm-dock{display:none!important}
 /* Bottom sheet */
 #vgm-bg{position:fixed;inset:0;z-index:655;background:rgba(8,12,15,.44);display:flex;align-items:flex-end;justify-content:center;
@@ -934,92 +1161,14 @@ html.vgfc-open #vgm-dock,body:has(.vgv-bg) #vgm-dock,body:has(.vgq-ov.on) #vgm-d
 #vgm-sheet .vgm-x:active{transform:scale(.94)}
 #vgm-sheet .vgm-x .vg-i{width:17px;height:17px;vertical-align:0}
 #vgm-sheet .vgm-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 20px}
-.vgm-sec{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--vb-ink-3,#6e6e73);margin:14px 4px 8px}
-.vgm-sec:first-child{margin-top:2px}
-.vgm-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:10px 14px;margin:0 0 7px;
-  border-radius:16px;background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);color:inherit;cursor:pointer;
-  transition:transform .14s,border-color .15s,background-color .15s;-webkit-tap-highlight-color:transparent}
-.vgm-row:active{transform:scale(.985)}
-.vgm-row.at{border-color:color-mix(in srgb,var(--vb-mat,var(--vb-brand)) 48%,var(--vb-line));background:color-mix(in srgb,var(--vb-mat,var(--vb-brand)) 10%,var(--vb-bg-soft))}
-.vgm-row.ok{border-color:color-mix(in srgb,#2f9e44 45%,var(--vb-line))}
-.vgm-row .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--vb-surface,#fff);border:1px solid var(--vb-line,#e3e3e6);color:var(--vb-ink-2,#515154)}
-.vgm-row .ic .vg-i{width:18px;height:18px;vertical-align:0}
-.vgm-row .n{width:26px;text-align:center;font:700 15px/1 var(--vb-fonte,sans-serif);color:var(--vb-ink-3,#6e6e73);font-variant-numeric:tabular-nums;flex:none}
-.vgm-row .tx{flex:1;min-width:0}
-.vgm-row .tx b{display:block;font:600 14.5px/1.3 var(--vb-fonte,sans-serif);color:var(--vb-ink,#1d1d1f)}
-.vgm-row .tx small{display:block;margin-top:2px;font-size:12.5px;color:var(--vb-ink-3,#6e6e73);line-height:1.35}
-.vgm-row .rt{flex:none;font:600 12.5px/1 var(--vb-fonte,sans-serif);color:var(--vb-ink-3,#6e6e73);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:4px}
-.vgm-row .rt .vg-i{width:16px;height:16px;vertical-align:0;opacity:.6}
-.vgm-row .bd{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--vb-brand,#5f7c4c) 16%,transparent);color:var(--vb-brand,#5f7c4c);font:700 11.5px/1.2 var(--vb-fonte,sans-serif);font-variant-numeric:tabular-nums}
-.vgm-row .rt.ok{color:#2f9e44}
-html .vgm-row.vgf-g5,html .vgm-row.vgf-g5 *{color:#fff!important}
-html .vgm-row.vgf-g5 .tx small,html .vgm-row.vgf-g5 .n,html .vgm-row.vgf-g5 .rt{opacity:.85}
-.vgm-segbox{background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);border-radius:18px;padding:10px 10px 4px;margin:0 0 12px}
-.vgm-segbox .vgm-row{background:var(--vb-surface,#fff);min-height:44px;padding:8px 12px;border-radius:12px}
-.vgm-partes{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);margin:0 0 12px}
-.vgm-partes a{flex:1;text-align:center;padding:8px 6px;border-radius:999px;font:600 13px/1.1 var(--vb-fonte,sans-serif);color:var(--vb-ink-2,#515154);text-decoration:none}
-.vgm-partes a[aria-current="page"]{background:var(--vb-surface,#fff);color:var(--vb-ink,#1d1d1f);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-/* Buscar no sheet */
 .vgm-in{width:100%;box-sizing:border-box;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--vb-line,#e3e3e6);
   background:var(--vb-bg-soft,#f5f5f7);color:var(--vb-ink,#1d1d1f);font:400 15px/1 var(--vb-fonte,sans-serif);outline:none}
 .vgm-in:focus{border-color:var(--vb-brand,#5f7c4c)}
-.vgm-st{font-size:12px;color:var(--vb-ink-3,#6e6e73);margin:8px 4px 10px}
 .vgm-rs mark{background:var(--vb-brand-soft,#e8f0e2);color:inherit;border-radius:3px;padding:0 2px}
-/* Controles rápidos (Tema + Fonte A-/A+) no topo do Mais */
-.vgm-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
-.vgm-qcard{padding:11px 12px;border-radius:16px;background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);display:flex;flex-direction:column;gap:8px}
-.vgm-qcard small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vb-ink-3,#6e6e73)}
-.vgm-qbtn{all:unset;box-sizing:border-box;height:38px;padding:0 12px;border-radius:999px;background:var(--vb-surface,#fff);border:1px solid var(--vb-line,#e3e3e6);
-  display:flex;align-items:center;justify-content:center;gap:7px;font:600 13.5px/1 var(--vb-fonte,sans-serif);cursor:pointer}
-.vgm-qbtn:active{transform:scale(.97)}
-.vgm-qbtn .vg-i{width:17px;height:17px;vertical-align:0}
-.vgm-fs{display:grid;grid-template-columns:36px 1fr 36px;gap:6px;align-items:center}
-.vgm-fs button{all:unset;box-sizing:border-box;height:38px;border-radius:999px;background:var(--vb-surface,#fff);border:1px solid var(--vb-line,#e3e3e6);
-  display:grid;place-items:center;font:700 14px/1 var(--vb-fonte,sans-serif);cursor:pointer}
-.vgm-fs button:active{transform:scale(.95)}
-.vgm-fs span{text-align:center;font:600 13px/1 var(--vb-fonte,sans-serif);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#vgm-dock,#vgm-bg,#vgm-sheet{transition:none!important}}
 @media print{#vgm-dock,#vgm-bg{display:none!important}}
 `;
       D.head.appendChild(m);
-    }
-
-    function fragCount() {
-      try {
-        const r = window.VGVerif && typeof window.VGVerif.resumo === 'function' ? window.VGVerif.resumo() : null;
-        return (r && r.frageis && r.frageis.length) || 0;
-      } catch (_) { return 0; }
-    }
-
-    function fonteAtual() {
-      try { const v = Number(JSON.parse(localStorage.getItem('vidro-fonte') || '100')); return v >= 85 && v <= 135 ? v : 100; } catch (_) { return 100; }
-    }
-    function mudaFonte(d) {
-      const f = Math.max(85, Math.min(135, fonteAtual() + d));
-      try { localStorage.setItem('vidro-fonte', JSON.stringify(f)); } catch (_) {}
-      if (f === 100) { html.style.removeProperty('--vg-fs'); delete html.dataset.vgfonte; }
-      else { html.style.setProperty('--vg-fs', String(f / 100)); html.dataset.vgfonte = String(f); }
-      D.querySelectorAll('iframe').forEach(fr => { try { fr.contentWindow && fr.contentWindow.dispatchEvent(new Event('vg-prefs')); } catch (_) {} });
-      const sp = shBody && shBody.querySelector('[data-m-fv]'); if (sp) sp.textContent = f + '%';
-    }
-
-    function alternaTema() {
-      const t = D.querySelector('[data-act="theme"],#btnTheme,.themebtn,#themeBtn');
-      if (t) { t.click(); }
-      else {
-        const prox = html.dataset.theme === 'dark' ? 'light' : 'dark';
-        html.dataset.theme = prox;
-      }
-      setTimeout(() => {
-        try { if (html.dataset.theme) localStorage.setItem('vidro-tema', html.dataset.theme); } catch (_) {}
-        if (abaAtiva === 'mais') renderSheet('mais');
-      }, 60);
-    }
-
-    function acionarStd(id) {
-      const b = D.querySelector('.vg-sb-std [data-vg-std="' + id + '"]');
-      if (b) { b.click(); return true; }
-      return false;
     }
 
     function pintarDock() {
@@ -1058,84 +1207,9 @@ html .vgm-row.vgf-g5 .tx small,html .vgm-row.vgf-g5 .n,html .vgm-row.vgf-g5 .rt{
 
     function renderSheet(k) {
       mobBuscaCb = null;
-      if (k === 'aulas') {
-        shTit.textContent = 'Aulas';
-        const L = aulas(), au = aulaAberta(), curId = A.atual();
-        const sp = $('.sb-partes');
-        const partes = sp ? '<nav class="vgm-partes">' + $$('a', sp).map(a =>
-          `<a href="${esc(a.getAttribute('href'))}"${a.getAttribute('aria-current') === 'page' ? ' aria-current="page"' : ''}>${esc(a.textContent.trim())}</a>`
-        ).join('') + '</nav>' : '';
-        const segsAtual = (au && au.segs && au.segs.length)
-          ? '<div class="vgm-sec">Nesta aula · ' + esc(au.rot ? au.rot + ' · ' + au.nome : au.nome) + '</div><div class="vgm-segbox">'
-            + au.segs.map((s, i) =>
-              `<button type="button" class="vgm-row${s.freq ? ' ' + s.freq : ''}${s.id === curId ? ' at' : ''}${s.feito ? ' ok' : ''}" data-m-go="${esc(s.id)}">`
-              + `<span class="n">${i + 1}</span><span class="tx"><b>${esc(s.titulo)}</b></span>`
-              + `<span class="rt${s.feito ? ' ok' : ''}">${s.feito ? VI('check') : VI('seta-dir')}</span></button>`
-            ).join('') + '</div>' : '';
-        const grupos = porProva(L).map(g =>
-          (g.t ? '<div class="vgm-sec">' + esc(g.t) + '</div>' : '')
-          + g.a.map(([a, i]) => {
-            const tot = a.segs.length, f = a.segs.filter(s => s.feito).length, ok = tot > 0 && f === tot;
-            return `<button type="button" class="vgm-row${a.freq ? ' ' + a.freq : ''}${au && au.key === a.key ? ' at' : ''}${ok ? ' ok' : ''}" data-m-aula="${esc(a.key)}">`
-              + `<span class="n">${i + 1}</span>`
-              + `<span class="tx"><b>${esc(a.nome)}</b><small>${a.rot ? esc(a.rot) + ' · ' : ''}${tot} ${tot === 1 ? 'segmento' : 'segmentos'}</small></span>`
-              + `<span class="rt${ok ? ' ok' : ''}">${f}/${tot}${VI('seta-dir')}</span></button>`;
-          }).join('')
-        ).join('');
-        shBody.innerHTML = partes + segsAtual + '<div class="vgm-sec">Todas as aulas</div>' + (grupos || '<p class="vgm-st">Nenhuma aula listada nesta tela.</p>');
-        return;
-      }
-
-      if (k === 'treinar') {
-        shTit.textContent = 'Treinar';
-        const temStd = !!D.querySelector('.vg-sb-std');
-        let h = '';
-        if (temStd) {
-          const itens = [
-            { id: 'provas', ic: 'nota', t: 'Provas anteriores', s: 'Parciais e somativas na íntegra' },
-            { id: 'simulados', ic: 'relogio', t: 'Simulados', s: 'Cronômetro, gabarito e Monte seu simulado' },
-            { id: 'flashcards', ic: 'cartas', t: 'Flashcards', s: 'Repetição espaçada por aula' },
-            { id: 'arena', ic: 'jogo', t: 'Arena', s: 'Desafios rápidos de raciocínio' }
-          ];
-          h += itens.map(it =>
-            `<button type="button" class="vgm-row" data-m-std="${it.id}"><span class="ic">${VI(it.ic)}</span><span class="tx"><b>${it.t}</b><small>${it.s}</small></span><span class="rt">${VI('seta-dir')}</span></button>`
-          ).join('');
-        } else {
-          const av = avulso('sim').concat(avulso('arena'));
-          h += av.map(x => `<button type="button" class="vgm-row" data-m-go="${esc(x.id)}"><span class="ic">${VI('relogio')}</span><span class="tx"><b>${esc(x.titulo)}</b></span><span class="rt">${VI('seta-dir')}</span></button>`).join('');
-        }
-        const prats = avulso('pratica');
-        if (prats.length) {
-          h += '<div class="vgm-sec">Provas práticas</div>' + prats.map(x =>
-            `<button type="button" class="vgm-row" data-m-go="${esc(x.id)}"><span class="ic">${VI('microscopio')}</span><span class="tx"><b>${esc(x.titulo)}</b></span><span class="rt">${VI('seta-dir')}</span></button>`
-          ).join('');
-        }
-        shBody.innerHTML = h || '<p class="vgm-st">Sem itens de treino nesta matéria.</p>';
-        return;
-      }
-
-      if (k === 'revisar') {
-        shTit.textContent = 'Revisar';
-        const temStd = !!D.querySelector('.vg-sb-std'), nFr = fragCount();
-        let h = '';
-        if (temStd) {
-          const itens = [
-            { id: 'revisao', ic: 'raio', t: 'Revisão em 1 hora', s: 'Esquemas, tabelas e pontos-chave' },
-            { id: 'raiox', ic: 'chama', t: 'O que mais cai · Raio-X', s: 'Ranking de frequência nas provas' },
-            { id: 'frageis', ic: 'alvo', t: 'Meus pontos frágeis', s: 'Erros, incertezas e micro-perguntas', bd: nFr },
-            { id: 'minha', ic: 'lapis', t: 'Minha revisão', s: 'Grifos, anotações e questões salvas' },
-            { id: 'refs', ic: 'livro', t: 'Referências', s: 'Bibliografia ABNT por aula' }
-          ];
-          h += itens.map(it =>
-            `<button type="button" class="vgm-row" data-m-std="${it.id}"><span class="ic">${VI(it.ic)}</span><span class="tx"><b>${it.t}</b><small>${it.s}</small></span><span class="rt">${it.bd ? '<span class="bd">' + it.bd + '</span>' : ''}${VI('seta-dir')}</span></button>`
-          ).join('');
-        } else {
-          const av = avulso('rev').concat(avulso('notas'));
-          h += av.map(x => `<button type="button" class="vgm-row" data-m-go="${esc(x.id)}"><span class="ic">${VI('chama')}</span><span class="tx"><b>${esc(x.titulo)}</b></span><span class="rt">${VI('seta-dir')}</span></button>`).join('');
-        }
-        shBody.innerHTML = h || '<p class="vgm-st">Sem itens de revisão nesta matéria.</p>';
-        return;
-      }
+      if (k === 'aulas') { shTit.textContent = 'Aulas'; shBody.innerHTML = htmlAulas(); return; }
+      if (k === 'treinar') { shTit.textContent = 'Treinar'; shBody.innerHTML = htmlTreinar(); return; }
+      if (k === 'revisar') { shTit.textContent = 'Revisar'; shBody.innerHTML = htmlRevisar(); return; }
 
       if (k === 'buscar') {
         shTit.textContent = 'Buscar na matéria';
@@ -1190,19 +1264,12 @@ html .vgm-row.vgf-g5 .tx small,html .vgm-row.vgf-g5 .n,html .vgm-row.vgf-g5 .rt{
     function montarMobile() {
       if (montado) return; montado = true;
       injetaCssMobile();
-      dock = D.createElement('nav'); dock.id = 'vgm-dock'; dock.setAttribute('aria-label', 'Navegação principal');
-      const TABS = [
-        { k: 'aulas', ic: 'livro', t: 'Aulas' },
-        { k: 'treinar', ic: 'relogio', t: 'Treinar' },
-        { k: 'revisar', ic: 'chama', t: 'Revisar' },
-        { k: 'buscar', ic: 'busca', t: 'Buscar' },
-        { k: 'mais', ic: 'engrenagem', t: 'Mais' }
-      ];
-      dock.innerHTML = TABS.map(x => `<button type="button" data-mk="${x.k}" aria-label="${x.t}">${VI(x.ic)}<span>${x.t}</span></button>`).join('');
+      dock = D.createElement('nav'); dock.id = 'vgm-dock'; dock.setAttribute('data-nosiglas', ''); dock.setAttribute('aria-label', 'Navegação principal');
+      dock.innerHTML = ABAS.map(x => `<button type="button" data-mk="${x.k}" aria-label="${x.t}">${VI(x.ic)}<span>${x.t}</span></button>`).join('');
       dock.addEventListener('click', e => { const b = e.target.closest('[data-mk]'); if (b) abrirSheet(b.dataset.mk); });
 
       bg = D.createElement('div'); bg.id = 'vgm-bg'; bg.setAttribute('role', 'dialog'); bg.setAttribute('aria-modal', 'true');
-      sh = D.createElement('div'); sh.id = 'vgm-sheet';
+      sh = D.createElement('div'); sh.id = 'vgm-sheet'; sh.setAttribute('data-nosiglas', '');
       sh.innerHTML = '<div class="vgm-grip" aria-hidden="true"></div><div class="vgm-hd"><h3></h3><button type="button" class="vgm-x" aria-label="Fechar">' + VI('x') + '</button></div><div class="vgm-body"></div>';
       shTit = sh.querySelector('h3'); shBody = sh.querySelector('.vgm-body');
       bg.appendChild(sh);
@@ -1226,7 +1293,7 @@ html .vgm-row.vgf-g5 .tx small,html .vgm-row.vgf-g5 .n,html .vgm-row.vgf-g5 .rt{
           fecharSheet(); A.ir(b.dataset.mBusca); if (q) grifa(q, b.dataset.mBusca); return;
         }
         const ac = b.dataset.mAct; if (!ac) return;
-        if (ac === 'tema') { alternaTema(); return; }
+        if (ac === 'tema') { alternaTema(() => { if (abaAtiva === 'mais') renderSheet('mais'); }); return; }
         if (ac === 'f-') { mudaFonte(-5); return; }
         if (ac === 'f+') { mudaFonte(5); return; }
         fecharSheet();
@@ -1264,14 +1331,14 @@ html .vgm-row.vgf-g5 .tx small,html .vgm-row.vgf-g5 .n,html .vgm-row.vgf-g5 .rt{
       addEventListener('scroll', e => {
         if (!html.classList.contains('vgm-on') || abaAtiva) return;
         const t = e && e.target;
-        if (t && t.nodeType === 1 && t.closest('#vgm-bg,#vg-lista,#vidro-pers,.vgv-bg,.vgq-ov,.vgfc-ov')) return;
+        if (t && t.nodeType === 1 && t.closest('#vgm-bg,#vg-pop,#vidro-pers,.vgv-bg,.vgq-ov,.vgfc-ov')) return;
         scTarget = (t && t.nodeType === 1) ? t : (D.scrollingElement || D.documentElement);
         if (!scRaf) scRaf = requestAnimationFrame(checarScroll);
       }, { passive: true, capture: true });
     }
 
     const sync = () => {
-      if (mq.matches) { montarMobile(); if (folha) fechar(); html.classList.add('vgm-on'); pintarDock(); }
+      if (mq.matches) { montarMobile(); fecharTudo(); html.classList.add('vgm-on'); pintarDock(); }
       else { html.classList.remove('vgm-on'); fecharSheet(); }
     };
     sync();
