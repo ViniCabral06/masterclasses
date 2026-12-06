@@ -189,7 +189,8 @@ html.vgf-on .vgf-nav .vgf-x,html.vgf-on .vgf-nav .grp.vgf-x{display:none!importa
 .vgf-leg i.g1{background:var(--vgf1)}.vgf-leg i.g2{background:var(--vgf2)}.vgf-leg i.g3{background:var(--vgf3)}.vgf-leg i.g4{background:var(--vgf4)}.vgf-leg i.g5{background:var(--vgf5);box-shadow:0 0 0 1.5px var(--vgf5-borda)}
 :is(.vgf-g1,.vgf-g2,.vgf-g3,.vgf-g4,.vgf-g5){position:relative}
 .vgf-g1{--vgf:var(--vgf1)}.vgf-g2{--vgf:var(--vgf2)}.vgf-g3{--vgf:var(--vgf3)}.vgf-g4{--vgf:var(--vgf4)}.vgf-g5{--vgf:var(--vgf5)}
-html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4{box-shadow:inset 4px 0 0 var(--vgf)!important;background-image:linear-gradient(90deg,color-mix(in srgb,var(--vgf) 22%,transparent),transparent 85%)!important}
+/* contenção de cor: o nível 1–4 é só a barrinha à esquerda, sem pintar o fundo do item */
+html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4{box-shadow:inset 3px 0 0 var(--vgf)!important;background-image:none!important}
 /* nível 5 (o que mais cai): cartão preto com faixa e contorno em ouro, nos dois temas */
 html .vgf-g5{background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 1.5px var(--vgf5-borda)!important}
 html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!important;background:none!important}html .vgf-g5 :is(.lbl,.x,.t,.nm,b,.n,.ct,.tx){color:#fff!important}html .vgf-g5 small{color:#fff!important;opacity:.8}
