@@ -898,19 +898,33 @@ html[data-vidro] :is(.exam1,.exam2,.exam3,.exam4)>button[data-ref-toggle]{backgr
 /* ===== Contenção de cor (12/2026): caixas de anotação no conteúdo =====
    Fundo neutro e borda fina, iguais em todas as matérias; a cor fica só no rótulo da caixa
    (que já diz o tipo: professora, extra, pegadinha, caso…). Certo/errado das questões não entram aqui. */
-html[data-vidro]:not([data-vidro="th4"]) :is(.prof,.extra,.warn,.pearl,.box2,.pfbox,.doebox,.slide-txt,.panel.alert,.panel.prof,.panel.extra,.panel.case,.panel.trap,.pv-peg,.box.prof,.box.extra,.trap,.examcard,aside.vg-liga):not(button,.btn,.alt,.opt,.option){
+html[data-vidro]:not([data-vidro="th4"]) :is(.prof,.extra,.warn,.pearl,.box2,.pfbox,.doebox,.slide-txt,.panel.alert,.panel.prof,.panel.extra,.panel.case,.panel.trap,.pv-peg,.box.prof,.box.extra,.box.liga,.box.corr,.box.leia,.box.clin,.box.integ,.note-extra,.note-fix,.note-link,.trap,.examcard,aside.vg-liga):not(button,.btn,.alt,.opt,.option,.esq-leaf,.c13-grp){
   background:var(--vb-bg-soft)!important;background-image:none!important;
   border:1px solid var(--vb-line)!important;box-shadow:none!important;color:var(--vb-ink)!important}
 html[data-vidro]:not([data-vidro="th4"]) .pfhead{background:transparent!important}
 
-/* ===== Contenção de cor (12/2026): legenda de frequência numa linha só =====
-   Sem caixa: pontinhos de 8 px e letra pequena; se não couber (celular), rola de lado. */
-html[data-vidro]:not([data-vidro="th4"]) .legend{
-  display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:0 14px!important;
+/* ===== Contenção de cor (12/2026): legenda de frequência sem caixa =====
+   Sem caixa nem pílula colorida: pontinhos de 8 px e letra pequena; quebra em linha limpa quando precisar,
+   sem esconder os níveis 4 e 5 atrás de rolagem invisível. */
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend,.exam-legend){
+  display:flex!important;flex-wrap:wrap!important;align-items:center;gap:6px 14px!important;
   background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;
   padding:0 0 10px!important;margin:0 0 22px!important;border-bottom:1px solid var(--vb-line)!important;
-  font-size:12px!important;line-height:1.4;color:var(--vb-ink-3)!important;
-  overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-html[data-vidro]:not([data-vidro="th4"]) .legend::-webkit-scrollbar{display:none}
-html[data-vidro]:not([data-vidro="th4"]) .legend>*{flex:none}
-html[data-vidro]:not([data-vidro="th4"]) .legend span.sw{width:8px!important;height:8px!important;border-radius:50%!important;margin-right:5px!important;vertical-align:1px!important}
+  font-size:12px!important;line-height:1.45;color:var(--vb-ink-3)!important}
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend,.exam-legend)>*{flex:0 0 auto}
+html[data-vidro]:not([data-vidro="th4"]) .legend span.sw{
+  display:inline-block;width:8px!important;height:8px!important;border-radius:50%!important;
+  margin-right:5px!important;vertical-align:0!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vb-ink) 16%,transparent)}
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend :is(.exam1,.exam2,.exam3,.exam4,.exam5,span.c),.exam-legend>span){
+  display:inline-flex!important;align-items:center;gap:6px;
+  background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;border-radius:0!important;color:var(--vb-ink-2)!important;font-weight:500!important}
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend :is(.exam1,.exam2,.exam3,.exam4,.exam5,span.c),.exam-legend>span)::before{
+  content:"";width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend .exam1,.legend span.c:nth-of-type(1),.exam-legend>span:nth-child(1))::before{background:var(--vgf1)}
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend .exam2,.legend span.c:nth-of-type(2),.exam-legend>span:nth-child(2))::before{background:var(--vgf2)}
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend .exam3,.legend span.c:nth-of-type(3),.exam-legend>span:nth-child(3))::before{background:var(--vgf3)}
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend .exam4,.legend span.c:nth-of-type(4),.exam-legend>span:nth-child(4))::before{background:var(--vgf4)}
+html[data-vidro]:not([data-vidro="th4"]) :is(.legend .exam5,.legend span.c:nth-of-type(5),.exam-legend>span:nth-child(5))::before{background:var(--vgf5);box-shadow:0 0 0 1.5px var(--vgf5-borda)}
+html[data-vidro]:not([data-vidro="th4"]) .exam-legend>span:nth-child(6)::before{background:#e0459b}

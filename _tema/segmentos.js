@@ -52,7 +52,7 @@ html[data-vidro="micro"] #nav .grp,html[data-vidro="semio"] #nav .grp{margin-bot
 /* contenção de cor: segmentos da barra lateral em letra menor, como texto secundário */
 html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
 .vg-sb-std-lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vg-sb-std-bd{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 20%,transparent);color:var(--vg-acc,var(--accent,inherit))}
+.vg-sb-std-bd{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--vb-mat,var(--vg-acc,var(--accent,#1b6e66))) 16%,transparent);color:var(--vb-mat,var(--vg-acc,var(--accent,inherit)))}
 body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed .vg-sb-std-bd{display:none}
 /* Modal seletor de Arenas por aula */
 .vg-ar-bg{position:fixed;inset:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,6,10,.64);font-family:var(--vg-text,"Instrument Sans",system-ui,sans-serif)}
@@ -643,10 +643,13 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
   /* ---------- contenção de cor: emojis da barra lateral em cinza ----------
      O emoji continua (cada aula tem o seu desenho; busca e grifos leem o mesmo texto), mas sem cor:
      vai para um <span class="vg-emo"> que o CSS deixa monocromático. Idempotente: só embrulha emoji solto. */
-  const EMO = /(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}️?)*)/u;
+  const EMO = /(\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic}\uFE0F?)*)/u;
   if (!D.getElementById('vg-emo-css')) {
     const st = D.createElement('style'); st.id = 'vg-emo-css';
-    st.textContent = 'html[data-vidro]:not([data-vidro="th4"]) .vg-emo{filter:grayscale(1);opacity:.72}';
+    st.textContent =
+      'html[data-vidro]:not([data-vidro="th4"]) .vg-emo{filter:grayscale(1);opacity:.72}' +
+      'html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"] .vg-emo,' +
+      'html[data-vidro]:not([data-vidro="th4"]) .vgf-g5 .vg-emo{filter:grayscale(1) brightness(1.35);opacity:.82}';
     D.head.appendChild(st);
   }
   function emojisCinza() {
@@ -671,8 +674,8 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
   /* ---------- varredura ---------- */
   function run() {
     try { sidebar(); } catch (e) { /* nunca quebra o master */ }
-    try { emojisCinza(); } catch (e) { /* nunca quebra o master */ }
     try { montarSidebarPadrao(); } catch (e) { /* nunca quebra o master */ }
+    try { emojisCinza(); } catch (e) { /* nunca quebra o master */ }
     try {
       if (html.classList.contains('vidro-aula') && K === 'pato') patoAula();
       else if (K === 'farmaco') farmaco();
