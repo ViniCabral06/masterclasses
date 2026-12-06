@@ -88,7 +88,10 @@ def tem_referencias(s, pasta, aulas):
     return all(i in tem_ids for i in ids if i not in ('pega', 'doc'))
 
 
-RE_SLIDE_FONTE = re.compile(r'Fonte:\s*(?:aula \d+,\s*)?slides?\b|"(?:Slides da disciplina|Resumo da turma)[^"]*"', re.I)
+RE_SLIDE_FONTE = re.compile(
+    r'Fonte:\s*(?:aula \d+,\s*)?slides?\b|"(?:Slides da disciplina|Resumo da turma)[^"]*"'
+    r'|reproduzid[ao]s? nos slides|citad[ao]s? nos slides'
+    r'|<figcaption[^>]*>\s*Slides? \d|"caption":"Slides? \d|(?:data-caption|alt)="[^"]*\(slides? \d+', re.I)
 
 
 def slide_nao_e_fonte(s, pasta, aulas):
