@@ -902,3 +902,15 @@ html[data-vidro]:not([data-vidro="th4"]) :is(.prof,.extra,.warn,.pearl,.box2,.pf
   background:var(--vb-bg-soft)!important;background-image:none!important;
   border:1px solid var(--vb-line)!important;box-shadow:none!important;color:var(--vb-ink)!important}
 html[data-vidro]:not([data-vidro="th4"]) .pfhead{background:transparent!important}
+
+/* ===== Contenção de cor (12/2026): legenda de frequência numa linha só =====
+   Sem caixa: pontinhos de 8 px e letra pequena; se não couber (celular), rola de lado. */
+html[data-vidro]:not([data-vidro="th4"]) .legend{
+  display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:0 14px!important;
+  background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+  padding:0 0 10px!important;margin:0 0 22px!important;border-bottom:1px solid var(--vb-line)!important;
+  font-size:12px!important;line-height:1.4;color:var(--vb-ink-3)!important;
+  overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+html[data-vidro]:not([data-vidro="th4"]) .legend::-webkit-scrollbar{display:none}
+html[data-vidro]:not([data-vidro="th4"]) .legend>*{flex:none}
+html[data-vidro]:not([data-vidro="th4"]) .legend span.sw{width:8px!important;height:8px!important;border-radius:50%!important;margin-right:5px!important;vertical-align:1px!important}

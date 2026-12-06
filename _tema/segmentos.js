@@ -45,10 +45,12 @@ html[data-vidro="micro"] #nav .grp,html[data-vidro="semio"] #nav .grp{margin-bot
 .vg-sb-std{margin:14px 8px 10px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 13%,transparent);font-family:var(--vg-text,"Instrument Sans",system-ui,sans-serif)}
 .vg-sb-std-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.58;padding:10px 10px 5px;margin:0}
 .vg-sb-std-h:first-child{padding-top:2px}
-.vg-sb-std-btn{appearance:none;width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:500 13.5px/1.25 inherit;text-align:left;cursor:pointer;transition:background .14s,border-color .14s}
+.vg-sb-std-btn{appearance:none;width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:500 13px/1.25 inherit;text-align:left;cursor:pointer;transition:background .14s,border-color .14s}
 .vg-sb-std-btn:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
-.vg-sb-std-btn.on{background:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 16%,transparent);border-color:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 42%,transparent);font-weight:600}
-.vg-sb-std-ic{flex:none;width:20px;text-align:center;font-size:14.5px;line-height:1}
+.vg-sb-std-btn.on{background:color-mix(in srgb,var(--vb-mat,var(--vg-acc,#1b6e66)) 11%,transparent);border-color:transparent;box-shadow:inset 3px 0 0 var(--vb-mat,var(--vg-acc,#1b6e66));font-weight:600}
+.vg-sb-std-ic{flex:none;width:20px;text-align:center;font-size:14.5px;line-height:1;opacity:.62;display:inline-flex;justify-content:center}.vg-sb-std-ic .vg-i{width:16px;height:16px}
+/* contenção de cor: segmentos da barra lateral em letra menor, como texto secundário */
+html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
 .vg-sb-std-lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vg-sb-std-bd{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 20%,transparent);color:var(--vg-acc,var(--accent,inherit))}
 body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed .vg-sb-std-bd{display:none}
@@ -586,22 +588,22 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       box.setAttribute('aria-label', 'Treinar e Revisar');
       const itens = [
         { sec: 'Treinar' },
-        { id: 'provas', ic: '📝', lb: 'Provas anteriores' },
-        { id: 'simulados', ic: '⏱️', lb: 'Simulados' },
-        { id: 'flashcards', ic: '🃏', lb: 'Flashcards' },
-        { id: 'arena', ic: '🎮', lb: 'Arena' },
+        { id: 'provas', ic: 'nota', lb: 'Provas anteriores' },
+        { id: 'simulados', ic: 'relogio', lb: 'Simulados' },
+        { id: 'flashcards', ic: 'cartas', lb: 'Flashcards' },
+        { id: 'arena', ic: 'jogo', lb: 'Arena' },
         { sec: 'Revisar' },
-        { id: 'revisao', ic: '⚡', lb: 'Revisão em 1 hora' },
-        { id: 'raiox', ic: '🔥', lb: 'O que mais cai · Raio-X' },
-        { id: 'frageis', ic: '🎯', lb: 'Meus pontos frágeis' },
-        { id: 'minha', ic: '📝', lb: 'Minha revisão' },
+        { id: 'revisao', ic: 'raio', lb: 'Revisão em 1 hora' },
+        { id: 'raiox', ic: 'chama', lb: 'O que mais cai · Raio-X' },
+        { id: 'frageis', ic: 'alvo', lb: 'Meus pontos frágeis' },
+        { id: 'minha', ic: 'lapis', lb: 'Minha revisão' },
         { sec: 'Fontes' },
-        { id: 'refs', ic: '📚', lb: 'Referências' }
+        { id: 'refs', ic: 'livro', lb: 'Referências' }
       ];
       box.innerHTML = itens.map(it => it.sec
         ? '<div class="vg-sb-std-h">' + it.sec + '</div>'
         : '<button type="button" class="vg-sb-std-btn" data-vg-std="' + it.id + '"' + (it.id === 'frageis' ? ' title="Atalho: Alt+X"' : '') + '>' +
-            '<span class="vg-sb-std-ic">' + it.ic + '</span>' +
+            '<span class="vg-sb-std-ic">' + (window.VGIcone ? window.VGIcone(it.ic) : '') + '</span>' +
             '<span class="vg-sb-std-lb">' + it.lb + '</span>' +
             (it.id === 'frageis' ? '<span class="vg-sb-std-bd" data-vg-fr-bd style="display:none"></span>' : '') +
           '</button>'
@@ -652,6 +654,7 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
     const alvo = SB && D.querySelector(SB);
     const raizes = new Set();
     if (alvo) { const r = alvo.closest('nav,aside,#nav,#side,.side,.sidebar,.sb,#sidebar'); if (r) raizes.add(r); }
+    try { const nv = acharNavSidebar(); if (nv) raizes.add(nv); } catch (e) {}
     D.querySelectorAll('.vg-sb-std').forEach(r => raizes.add(r));
     raizes.forEach(r => {
       const w = D.createTreeWalker(r, NodeFilter.SHOW_TEXT, { acceptNode: n => (EMO.test(n.nodeValue) && !(n.parentNode && n.parentNode.closest && n.parentNode.closest('.vg-emo,script,style'))) ? 1 : 3 });
