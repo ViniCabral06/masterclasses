@@ -42,9 +42,9 @@
     atual: () => location.hash || '#home',
     ir: id => { const h = String(id || '').startsWith('#') ? id : '#' + id; if (location.hash === h) return; location.hash = h; },
     feito: id => { const i = $('#nav .it[href="' + id + '"] input'); return !!(i && i.checked); },
-    concluir: id => { const b = $('#main [data-read="' + id.split('/').pop() + '"]'); if (b) b.click(); },
+    concluir: id => { const b = $('#main [data-read="' + id.split('/').pop() + '"]') || $('#main #rd'); if (b) b.click(); },
     pagina: () => { const s = $('#main .section[id]'); if (!s) return null; const h = $('h2', s); return { doc: D, cont: s, topo: h && h.nextElementSibling && h.nextElementSibling.classList.contains('vg-segxy') ? h.nextElementSibling : h, fim: null }; },
-    esconde: '#main .navfoot,#main .done-t,#main .cel-finish{display:none!important}',
+    esconde: '#main .navfoot,#main .done-t,#main .cel-fin,#main .cel-finish,#main .done-bar{display:none!important}',
     css: '#side,.side,.sidebar,aside,.drawer-btn,.mbar,.topbar,body>header.top{display:none!important}', // header.top: cabeçalho do celular (☰ e tema), substituído pelas abas
     vigia: fn => { addEventListener('hashchange', () => setTimeout(fn, 30)); new MutationObserver(fn).observe($('#main'), { childList: true }); },
   };
@@ -71,7 +71,7 @@
       feito: id => { const i = $('.sb-nav .it[data-id="' + id + '"] input'); return !!(i && i.checked); },
       concluir: id => { const b = $('#pane-' + id + ' .ptop .done-t'); if (b) b.click(); },
       pagina: () => { const p = $('.pane.active'); return p ? { doc: D, cont: p, topo: $('.ptop', p), fim: $('.navfoot', p) } : null; },
-      esconde: '.navfoot,.pane .ptop .done-t{display:none!important}',
+      esconde: '.navfoot,.pane .done-t,.pane .cel-fin,.pane .cel-finish,.cel-fin,.cel-finish{display:none!important}',
       css: '#sidebar,.mbar,.sb-scrim{display:none!important}',
       vigia: fn => D.addEventListener('pane', () => setTimeout(fn, 0)),
     },
@@ -117,7 +117,7 @@
       feito: id => !!((AD.port.ls().done || {})[id]),
       concluir: id => { const b = $('#tb .cbtn[data-done="' + id + '"]'); if (b) b.click(); },
       pagina: () => { const tb = $('#tb'); if (!tb || !$('.cbtn[data-done]', tb)) return null; const p = $('.paper', tb); return { doc: D, cont: tb, topo: p ? p.previousElementSibling : null, antes: p, fim: $('.navfoot', tb) }; },
-      esconde: '#tb>.steps2,#tb>.navfoot,#tb>.done{display:none!important}',
+      esconde: '#tb>.steps2,#tb>.navfoot,#tb .done{display:none!important}',
       css: '#sb,aside,.side,.mtop,.topbar{display:none!important}',
       vigia: fn => new MutationObserver(fn).observe($('main') || D.body, { childList: true, subtree: true }),
     },
@@ -149,7 +149,7 @@
         const h = $('h1', p), x = h && h.nextElementSibling;
         return { doc: d, cont: p, topo: x && x.classList.contains('vg-segxy') ? x : h, fim: null };
       },
-      esconde: '.pane .done-t,.pane .cel-finish,.pane .navfoot,.pane .pane-nav,.pane .nav-btns{display:none!important}',
+      esconde: '.done-t,.cel-fin,.cel-finish,.navfoot,.segnav,.pane-nav,.nav-btns{display:none!important}',
       css: '#sidebar,.sidebar,aside,.mbar,.topbar{display:none!important}',
       vigia: fn => { new MutationObserver(fn).observe($('#tabbtns'), { attributes: true, subtree: true, attributeFilter: ['class'] }); D.addEventListener('load', e => { if (e.target.tagName === 'IFRAME') { setTimeout(fn, 60); try { e.target.contentWindow.addEventListener('hashchange', () => setTimeout(fn, 30)); } catch (x) {} } }, true); },
     },
@@ -313,7 +313,7 @@ ${A.css}
 html.vga-on :is(.app,#app,.layout,.shell,body){grid-template-columns:minmax(0,1fr)!important}
 html.vga-on :is(.main,#main,#view,main){margin-left:0!important;padding-bottom:calc(var(--vga-h) + 64px)!important}
 html.vga-on #vidro-fx{display:none!important}
-html.vga-on #vidro-pers .vp-sec:has(#vp-ninja){display:none}
+html.vga-on:not(.vgm-on) #vidro-pers .vp-sec:has(#vp-ninja){display:none}
 html.vga-on #vidro-pers{bottom:calc(var(--vga-h) + var(--vga-gap) + 60px)!important;max-height:calc(100dvh - var(--vga-h) - 96px)!important}
 html.vga-on body{padding-top:56px!important}
 ${A.esconde}

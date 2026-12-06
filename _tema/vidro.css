@@ -1055,7 +1055,7 @@ html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"]{
   --vg-pill-ok-ink:#4ade80;
 }
 /* Botões de navegação e conclusão de segmento no modo normal (todas as 5 famílias, fora TH IV) */
-html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]){
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .navfoot a.nf,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .segnav :is(button,a),.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]){
   border-radius:999px!important;
   border:1px solid var(--vg-pill-bd)!important;
   background:var(--vg-pill-bg)!important;
@@ -1063,26 +1063,26 @@ html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .
   box-shadow:var(--vg-pill-sh)!important;
   transition:transform .15s cubic-bezier(.22,.61,.36,1),box-shadow .18s ease,border-color .18s ease,background .18s ease,filter .15s ease;
 }
-html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]):hover:not(:disabled){
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .navfoot a.nf,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .segnav :is(button,a),.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]):hover:not(:disabled){
   background:var(--vg-pill-bgh)!important;
   border-color:color-mix(in srgb,var(--vb-ink) 22%,transparent)!important;
   box-shadow:var(--vg-pill-shh)!important;
   transform:translateY(-1px);
 }
-html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]):active:not(:disabled){
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button,#main .navfoot button,#main .navfoot a.nf,#main .done-t,#main .cel-finish,.pane .navfoot button,.pane .segnav :is(button,a),.pane .ptop .done-t,.pane .cel-finish,.pane .pane-nav button,.pane .nav-btns button,#tb>.steps2 button,#tb>.navfoot button,#tb .cbtn[data-done]):active:not(:disabled){
   transform:scale(.97);
 }
-html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.pri,#main .navfoot button.pri,.pane .navfoot button.pri,#tb>.navfoot button.pri){
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.pri,#main .navfoot button.pri,#main .navfoot a.nf.next,.pane .navfoot button.pri,#tb>.navfoot button.pri){
   background:var(--vg-pill-pri)!important;
   border-color:transparent!important;
   color:var(--vb-on-brand)!important;
   box-shadow:var(--vg-pill-pri-sh)!important;
 }
-html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.pri,#main .navfoot button.pri,.pane .navfoot button.pri,#tb>.navfoot button.pri):hover:not(:disabled){
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.pri,#main .navfoot button.pri,#main .navfoot a.nf.next,.pane .navfoot button.pri,#tb>.navfoot button.pri):hover:not(:disabled){
   filter:brightness(1.06);
   transform:translateY(-1px);
 }
-html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.ok,#main .done-t.done,#main .done-t.on,#main .cel-finish.done,.pane .ptop .done-t.done,.pane .done-t.done,.pane .done-t.on,.pane .cel-finish.done,#tb .cbtn.done,#tb .cbtn.on){
+html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.ok,#main .done-t.done,#main .done-t.on,#main .cel-finish.done,#main .cel-finish.on,.pane .ptop .done-t.done,.pane .ptop .done-t.on,.pane .done-t.done,.pane .done-t.on,.pane .cel-finish.done,.pane .cel-finish.on,#tb .cbtn.done,#tb .cbtn.on,#tb .cbtn.is){
   background:var(--vg-pill-ok)!important;
   border-color:var(--vg-pill-ok-bd)!important;
   color:var(--vg-pill-ok-ink)!important;
