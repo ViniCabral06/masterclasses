@@ -394,7 +394,7 @@ async function lampInit() {
   addEventListener('pointerup', endDrag, true); addEventListener('pointercancel', endDrag, true);
   // clique no botão (ou toque/teclado): a lâmpada desce e a cordinha é puxada sozinha
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest(THEME_SEL); if (!b || lampMine || alinhandoTema || html.classList.contains('vga-on')) return; /* troca automática (tema do aparelho) passa direto */ // modo foco (abas.js): sem lâmpada, troca na hora
+    const b = e.target.closest && e.target.closest(THEME_SEL); if (!b || lampMine || alinhandoTema || html.classList.contains('vga-on') || html.classList.contains('vgm-on')) return; /* troca automática (tema do aparelho), modo foco e mobile passam direto */
     e.preventDefault(); e.stopImmediatePropagation(); btn = b;
     if (reduce) { flip(); return; }
     const was = shown; show(); setTimeout(() => ud.autoPull(), was ? 0 : 520); hideSoon(1500);
@@ -406,7 +406,7 @@ async function lampInit() {
     const sv = document.startViewTransition, had = 'startViewTransition' in document;
     document.startViewTransition = f => { f && f(); const p = Promise.resolve(); return { ready: new Promise(() => { }), finished: p, updateCallbackDone: p, skipTransition() { } }; };
     lampMine = true;
-    try { (btn && btn.isConnected ? btn : themeBtn()).click(); } finally { lampMine = false; if (had) document.startViewTransition = sv; else delete document.startViewTransition; }
+    try { const bt = (btn && btn.isConnected ? btn : themeBtn()); if (bt) bt.click(); } finally { lampMine = false; if (had) document.startViewTransition = sv; else delete document.startViewTransition; }
   }
   function flip() {
     if (busy) return; busy = true;

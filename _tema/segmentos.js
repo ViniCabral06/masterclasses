@@ -56,7 +56,7 @@ html[data-vidro="micro"] #nav .grp,html[data-vidro="semio"] #nav .grp{margin-bot
 html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
 .vg-sb-std-lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vg-sb-std-bd{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--vb-mat,var(--vg-acc,var(--accent,#1b6e66))) 16%,transparent);color:var(--vb-mat,var(--vg-acc,var(--accent,inherit)))}
-body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed .vg-sb-std-bd{display:none}
+:is(body.sb-collapsed,.sidebar.collapsed,body.sb-off,#app.collapsed) :is(.vg-sb-std-h,.vg-sb-std-lb,.vg-sb-std-bd){display:none}
 /* Modal seletor de Arenas por aula */
 .vg-ar-bg{position:fixed;inset:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,6,10,.64);font-family:var(--vg-text,"Instrument Sans",system-ui,sans-serif)}
 .vg-ar-box{width:min(760px,100%);max-height:86vh;overflow:auto;border-radius:22px;padding:22px 22px 24px;background:var(--surface,#15181e);color:var(--ink,#eef2f5);border:1px solid color-mix(in srgb,currentColor 14%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.45)}

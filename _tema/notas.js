@@ -186,7 +186,10 @@
       const temFlash = matK && matK !== 'th4' && matK !== 'dic' && window.VGFlash && typeof window.VGFlash.criarDeTexto === 'function';
       barra.innerHTML = '<span class="vg-ncores">' + htmlCores(corAtiva) + '</span>' + (nativoVisivel ? '' : '<a data-a="grifar">Grifar</a>') + '<a data-a="anotar">Anotar</a>' + (temFlash ? '<a data-a="flash">Card</a>' : '');
       if (nativoVisivel) { const r = nativo.getBoundingClientRect(); barra.classList.add('on'); barra.style.left = Math.min(innerWidth - barra.offsetWidth - 10, r.right + 6) + 'px'; barra.style.top = r.top + 'px'; }
-      else posicionar(barra, s.rg.getBoundingClientRect());
+      else {
+        const mob = matchMedia('(pointer: coarse), (max-width: 860px)').matches;
+        posicionar(barra, s.rg.getBoundingClientRect(), !mob);
+      }
     }, 60);
   }
   D.addEventListener('mouseup', aoSoltar);

@@ -985,3 +985,43 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-seg-trilho>button:is([aria-pressed=
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(15,20,25,.12),0 0 0 1px color-mix(in srgb,var(--vb-ink) 7%,transparent)!important}
 html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"] .vg-seg-trilho>button:is([aria-pressed="true"],[aria-selected="true"],.on){
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 4px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)!important}
+
+/* ===== Sidebar flutuante em liquid glass (12/2026, só desktop >= 901px, fora TH IV e Modo Foco) =====
+   Descolada 12 px das bordas com cantos 24 px, fio especular e sombra neutra (--vg-flut-sh):
+   o liquido.js passa a desenhar o bisel de refração nos 4 cantos arredondados da barra lateral. */
+@media (min-width:901px){
+  html[data-vidro]:not([data-vidro="th4"]):not(.vga-on) :is(.sidebar,#side){
+    border-radius:24px!important;box-shadow:var(--vg-flut-sh)!important;border:0!important;overflow-x:hidden}
+  html[data-vidro]:not([data-vidro="th4"]):not([data-vidro="port"]):not(.vga-on) :is(.sidebar,#side){overflow:hidden}
+  html[data-vidro="port"]:not(.vga-on) #side{overflow-y:auto}
+  html[data-vidro]:not([data-vidro="th4"]):not(.vga-on)[data-theme="dark"] :is(.sidebar,#side){
+    background:color-mix(in srgb,var(--vb-surface) 74%,transparent)!important}
+  html.vidro-leve[data-vidro]:not([data-vidro="th4"]):not(.vga-on) :is(.sidebar,#side){
+    background:var(--vb-bg-soft)!important}
+  html.vidro-leve[data-vidro]:not([data-vidro="th4"]):not(.vga-on)[data-theme="dark"] :is(.sidebar,#side){
+    background:var(--vb-surface)!important}
+  /* Farmacologia, Patologia, Microbiologia, Semiologia e Português (flex / grid / sticky) */
+  html:is([data-vidro="farmaco"],[data-vidro="pato"],[data-vidro="micro"],[data-vidro="semio"],[data-vidro="port"]):not(.vga-on) :is(.sidebar,#side){
+    margin:12px 0 12px 12px!important;height:calc(100dvh - 24px)!important}
+  html:is([data-vidro="farmaco"],[data-vidro="port"]):not(.vga-on) :is(.sidebar,#side){top:12px!important}
+  html[data-vidro="pato"]:not(.vga-on) .sidebar.collapsed{width:64px!important}
+  html:is([data-vidro="micro"],[data-vidro="semio"]):not(.vga-on) body.sb-off #app{grid-template-columns:76px 1fr!important}
+  html[data-vidro="port"]:not(.vga-on) #app.collapsed{grid-template-columns:76px minmax(0,1fr)!important}
+  /* Cadernos e DIC IV (sidebar fixa com main em margin-left: var(--sw)) */
+  html:is([data-vidro="huma"],[data-vidro="prev"],[data-vidro="img"],[data-vidro="lab"],[data-vidro="to"],[data-vidro="dic"]):not(.vga-on) .sidebar{
+    top:12px!important;left:12px!important;bottom:12px!important;height:auto!important;width:calc(var(--sw,300px) - 12px)}
+  html:is([data-vidro="huma"],[data-vidro="prev"],[data-vidro="img"],[data-vidro="lab"],[data-vidro="to"]):not(.vga-on) body.sb-collapsed .sidebar{width:64px!important}
+  html:is([data-vidro="huma"],[data-vidro="prev"],[data-vidro="img"],[data-vidro="lab"],[data-vidro="to"]):not(.vga-on) body.sb-collapsed main{margin-left:80px!important}
+  html.sb-off[data-vidro="dic"]:not(.vga-on){--sw:76px}
+}
+
+/* ===== Ergonomia mobile (12/2026, <= 860px, fora TH IV): folga para o dock, toque >= 46 px e tabelas legíveis ===== */
+@media (max-width:860px){
+  html.vidro-aula[data-vidro]:not([data-vidro="th4"]) body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+  html[data-vidro]:not([data-vidro="th4"]) :is(.navfoot button,.done-t,.cel-finish){min-height:46px;border-radius:999px}
+  html[data-vidro]:not([data-vidro="th4"]) :is(main,#main,#view,.main) .tw,
+  html[data-vidro]:not([data-vidro="th4"]) :is(main,#main,#view,.main) .table{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;
+    background-image:linear-gradient(to left,color-mix(in srgb,var(--vb-ink) 7%,transparent),transparent 18px);
+    background-position:right center;background-size:18px 100%;background-repeat:no-repeat;background-attachment:scroll}
+}

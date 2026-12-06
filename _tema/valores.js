@@ -100,7 +100,16 @@
   font:400 14px/1.45 var(--vb-fonte,var(--vg-text,system-ui,sans-serif));
   animation:vgv-in .22s cubic-bezier(.22,.61,.36,1)}
 html.vidro-leve .vgv-gav{background:var(--vb-surface,var(--vg-ground,#121413))!important}
-@media (max-width:600px){.vgv-bg{padding:0}.vgv-gav{width:100vw;border-radius:0;background:var(--vb-surface,var(--vg-ground,#121413))!important}}
+.vgv-grip{display:none;width:38px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--vb-ink,#1d1d1f) 18%,transparent);margin:9px auto 0;flex:none}
+@media (max-width:860px){
+  .vgv-bg{padding:0;align-items:flex-end;justify-content:center;background:rgba(4,6,10,.5)}
+  .vgv-gav{width:100vw;max-width:520px;height:86dvh;max-height:86dvh;border-radius:24px 24px 0 0;background:var(--vb-surface,#ffffff)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    padding-bottom:env(safe-area-inset-bottom,0px);animation:vgv-up .22s cubic-bezier(.22,.61,.36,1)}
+  :root[data-theme="dark"] .vgv-gav{background:var(--vb-surface,#1c1f1d)!important}
+  .vgv-grip{display:block}
+}
+@keyframes vgv-up{from{transform:translateY(40px)}}
 @keyframes vgv-in{from{transform:translateX(28px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.vgv-gav{animation:none}}
 .vgv-hd{padding:16px 18px 12px;border-bottom:1px solid var(--vb-line,var(--vg-edge,rgba(127,127,127,.2)));display:flex;align-items:center;gap:10px}
@@ -138,12 +147,12 @@ html.vidro-leve .vgv-gav{background:var(--vb-surface,var(--vg-ground,#121413))!i
     estilo();
     bg = D.createElement('div'); bg.className = 'vgv-bg';
     const gav = D.createElement('div'); gav.className = 'vgv-gav'; gav.setAttribute('data-liquido', ''); gav.setAttribute('role', 'dialog'); gav.setAttribute('aria-modal', 'true'); gav.setAttribute('aria-label', 'Valores de referência');
-    gav.innerHTML = `<div class="vgv-hd"><h2>${window.VGIcone ? window.VGIcone('frasco') : ''} Valores de referência</h2><button type="button" class="vgv-x" aria-label="Fechar">✕</button></div>
+    gav.innerHTML = `<div class="vgv-grip" aria-hidden="true"></div><div class="vgv-hd"><h2>${window.VGIcone ? window.VGIcone('frasco') : ''} Valores de referência</h2><button type="button" class="vgv-x" aria-label="Fechar">✕</button></div>
       <div class="vgv-busca"><input type="search" placeholder="Buscar exame (ex.: potássio, VCM, pH, TGO, Light…)" autocomplete="off"></div>
       <div class="vgv-tabs"></div><div class="vgv-list"></div>
       <div class="vgv-nota">Referências didáticas de adulto para estudo e simulados (variam levemente conforme laboratório). Atalho: Alt+V.</div>`;
     bg.appendChild(gav); D.body.appendChild(bg);
-    if (window.Liquido) window.Liquido.scan(bg);
+    if (window.Liquido && !matchMedia('(max-width:860px)').matches) window.Liquido.scan(bg);
     const inp = gav.querySelector('input'), tabs = gav.querySelector('.vgv-tabs'), list = gav.querySelector('.vgv-list');
     if (termo) inp.value = termo;
 
