@@ -884,11 +884,15 @@ html[data-vidro]:not([data-vidro="th4"])[data-theme]{
   --vg-glass:var(--vb-bg-soft); --vg-glass2:var(--vb-bg-soft); --vg-glass3:var(--vb-surface);
   --vg-edge:var(--vb-line); --vg-rule:var(--vb-line); --vg-paper:var(--vb-surface);
   --vg-shadow:0 0 0 1px var(--vb-line); --vg-paper-shadow:0 0 0 1px var(--vb-line);
-  --vg-side:color-mix(in srgb,var(--vb-bg-soft) 88%,transparent); --vg-bar:color-mix(in srgb,var(--vb-bg) 86%,transparent);
-  --vg-hov:color-mix(in srgb,var(--vb-ink) 6%,transparent); --vg-btn:var(--vb-surface); --vg-btnh:var(--vb-bg-soft);
+  --vg-side:color-mix(in srgb,var(--vb-bg-soft) 74%,transparent); --vg-bar:color-mix(in srgb,var(--vb-bg) 68%,transparent);
+  --vg-hov:color-mix(in srgb,var(--vb-ink) 6%,transparent); --vg-btn:color-mix(in srgb,var(--vb-surface) 66%,transparent); --vg-btnh:color-mix(in srgb,var(--vb-surface) 84%,transparent);
   --vg-faint:var(--vb-ink-3); --vg-control:color-mix(in srgb,var(--vb-ink) 24%,transparent); --vg-sidesh:inset -1px 0 0 var(--vb-line); --vg-bench:var(--vb-bg-soft);
-  --vg-blur:blur(20px) saturate(160%);
+  --vg-blur:blur(22px) saturate(185%); --vg-flut-sh:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(15,20,25,.05),0 0 0 1px color-mix(in srgb,var(--vb-ink) 10%,transparent),0 10px 28px -10px rgba(15,20,25,.16),0 2px 6px rgba(15,20,25,.06);
 }
+html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"]{--vg-side:color-mix(in srgb,var(--vb-bg-soft) 70%,transparent);--vg-bar:color-mix(in srgb,var(--vb-bg) 64%,transparent);--vg-btn:color-mix(in srgb,var(--vb-surface) 58%,transparent);--vg-btnh:color-mix(in srgb,var(--vb-surface) 78%,transparent);--vg-flut-sh:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.36),0 0 0 1px rgba(255,255,255,.12),0 14px 34px -10px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.3)}
+html[data-vidro]:not([data-vidro="th4"]) :is(#vidro-fx,#vidro-home,#vg-pomo-chama){box-shadow:var(--vg-flut-sh)}
+html[data-vidro]:not([data-vidro="th4"]) :is(#vidro-pers,#vg-pomo){background:color-mix(in srgb,var(--vb-surface) 76%,transparent);box-shadow:var(--vg-flut-sh)}
+html[data-vidro]:not([data-vidro="th4"]).vidro-leve :is(#vidro-fx,#vidro-home,#vg-pomo-chama,#vidro-pers,#vg-pomo){background:var(--vb-surface)!important}
 html[data-vidro]:not([data-vidro="th4"]) ::selection{background:var(--vb-brand-soft);color:var(--vb-ink)}
 html[data-vidro] .sb-partes a[aria-current="page"]{background:var(--vg-acc)!important;color:var(--vg-on-acc)!important}
 html[data-vidro] :is(.exam1,.exam2,.exam3,.exam4)>button[data-ref-toggle]{background:inherit!important;border-radius:3px}

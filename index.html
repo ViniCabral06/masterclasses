@@ -18,11 +18,11 @@
 :root{
   --gutter:clamp(20px,4.5vw,64px);
   --ease:cubic-bezier(.22,.61,.36,1);
-  --bar:rgba(255,255,255,.8);
+  --bar:rgba(255,255,255,.64);
   --vidro:rgba(255,255,255,.82);
   --accent:var(--brand);
 }
-:root[data-theme="dark"]{--bar:rgba(18,20,19,.78);--vidro:rgba(28,31,29,.86)}
+:root[data-theme="dark"]{--bar:rgba(18,20,19,.62);--vidro:rgba(28,31,29,.86)}
 /* cor de cada matéria (claro / escuro) */
 [data-k="farmaco"]{--tint:#d9385a}[data-k="micro"]{--tint:#7642d6}[data-k="pato"]{--tint:#cc3980}[data-k="prev"]{--tint:#c97b14}
 [data-k="huma"]{--tint:#256ec7}[data-k="port"]{--tint:#d15a2e}[data-k="img"],[data-k="prop"]{--tint:#2979b8}[data-k="lab"]{--tint:#128c80}
@@ -787,7 +787,7 @@ show(location.hash.slice(1)||'home', false);
 </script>
 <script defer src="_tema/modelos.js?v=97065084"></script>
 <script defer src="_tema/palco.js?v=713ea5fe"></script>
-<script defer src="_tema/liquido.js?v=9082e28b"></script>
+<script defer src="_tema/liquido.js?v=cb18ff49"></script>
 <script type="module">
 import * as THREE from 'three';
 const {makeFrog,makeRing,makePills,makeBugs,makeMicroscope,makeVaccine,makeDialogo,makeBook,makeRaiox,makeTubo,makeLeito,makeBisturi,makeHeart,COL} = window.VidroModelos(THREE);

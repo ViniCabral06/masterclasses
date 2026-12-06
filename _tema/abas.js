@@ -177,13 +177,13 @@
      (o tema tira o desfoque no celular, então nada de vidro transparente por trás do texto). */
   const CSS_SEG = `
 mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;border-radius:3px;padding:0 1px;scroll-margin:120px}
-/* Anterior · Concluir · Próximo: o mesmo acabamento da barra de abas (superfície, borda fina, sombra, ícone de traço) */
+/* Anterior · Concluir · Próximo: o mesmo acabamento desenhado da barra de abas (pílula, borda fina, luz no topo, ícone de traço) */
 .vga-seg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 24px;font-family:var(--vga-font,var(--vg-text,var(--sans,system-ui,sans-serif)))}
 .vga-seg.fim{margin:48px 0 8px;padding-top:22px;border-top:1px solid var(--vga-line,color-mix(in srgb,currentColor 12%,transparent))}
-.vga-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 18px;border-radius:18px;
-  font:500 14px/1 var(--vga-font,var(--vg-text,var(--sans,system-ui,sans-serif)));letter-spacing:.005em;white-space:nowrap;color:var(--vga-ink2,inherit);-webkit-tap-highlight-color:transparent;
+.vga-seg button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;
+  font:500 14px/1 var(--vga-font,var(--vg-text,var(--sans,system-ui,sans-serif)));letter-spacing:-.005em;white-space:nowrap;color:var(--vga-ink2,inherit);-webkit-tap-highlight-color:transparent;
   background:var(--vga-card,color-mix(in srgb,currentColor 7%,transparent));border:1px solid var(--vga-line,color-mix(in srgb,currentColor 14%,transparent));
-  box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.1);transition:color .2s ease,background-color .2s ease,transform .15s ease}
+  box-shadow:var(--vga-btn-sh,0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.1));transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .15s ease}
 .vga-seg button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .vga-seg button .fl{fill:currentColor;fill-opacity:0;transition:fill-opacity .2s ease}
 .vga-seg button:hover{color:var(--vga-ink,inherit)}
@@ -196,45 +196,54 @@ mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;
 .vga-seg .dn.on .fl{fill-opacity:.2}
 .vga-seg span{flex:0 0 auto;min-width:1px}
 @media (hover:none){.vga-seg button:hover{color:var(--vga-ink2,inherit)}}
-@media (max-width:480px){.vga-seg{gap:8px}.vga-seg button{height:44px;padding:0 14px;border-radius:17px;font-size:13.5px}.vga-seg .pv{width:44px;padding:0}.vga-seg .pv .lb{display:none}}`;
+@media (max-width:480px){.vga-seg{gap:8px}.vga-seg button{height:44px;padding:0 14px;border-radius:999px;font-size:13.5px}.vga-seg .pv{width:44px;padding:0}.vga-seg .pv .lb{display:none}}`;
   const st = D.createElement('style'); st.id = 'vg-abas-css';
   st.textContent = `
-/* ---- cores e fonte do modo foco ---- */
-html.vga-on{--vga-font:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--vg-text,"Instrument Sans"),system-ui,sans-serif;
-  --vga-bg:#111312;--vga-card:#1c1d1f;--vga-card2:#2c2d30;--vga-line:rgba(255,255,255,.1);--vga-ink:#f5f5f7;--vga-ink2:#a1a1a6;
-  --vga-bar:rgba(30,31,33,.82);--vga-solid:#1c1d1f;--vga-sh:0 16px 48px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.25);
-  --vga-on:color-mix(in srgb,var(--vb-brand,var(--vg-acc,#0a84ff)) 82%,#fff)}
-html.vga-on[data-theme=light]{--vga-bg:#f5f5f7;--vga-card:#fff;--vga-card2:#ececf0;--vga-line:rgba(0,0,0,.09);--vga-ink:#1d1d1f;--vga-ink2:#6e6e73;
-  --vga-bar:rgba(255,255,255,.82);--vga-solid:#fff;--vga-sh:0 16px 48px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.06);
-  --vga-on:color-mix(in srgb,var(--vg-acc,#0071e3) 78%,#000)}
+/* ---- cores e fonte do modo foco (liquid glass desenhado) ---- */
+html.vga-on{--vga-font:var(--vb-fonte,var(--vg-text,"Instrument Sans"),system-ui,sans-serif);
+  --vga-bg:#121413;--vga-card:#1c1f1d;--vga-card2:#262a28;--vga-line:rgba(255,255,255,.14);--vga-ink:#eceeec;--vga-ink2:#b5bbb6;
+  --vga-bar:rgba(24,27,26,.62);--vga-pop:rgba(24,27,26,.78);--vga-solid:#1c1f1d;
+  --vga-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.36),0 14px 36px -10px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.32);
+  --vga-pill-bg:color-mix(in srgb,var(--vb-brand,var(--vg-acc,#8fb877)) 20%,rgba(255,255,255,.07));
+  --vga-pill-sh:inset 0 1px 0 rgba(255,255,255,.18),0 1px 3px rgba(0,0,0,.28);
+  --vga-btn-sh:inset 0 1px 0 rgba(255,255,255,.1),0 2px 8px rgba(0,0,0,.24);
+  --vga-on:var(--vb-brand,var(--vg-acc,#8fb877))}
+html.vga-on[data-theme=light]{--vga-bg:#f5f5f7;--vga-card:#fff;--vga-card2:#ececf0;--vga-line:rgba(15,20,25,.11);--vga-ink:#1d1d1f;--vga-ink2:#515154;
+  --vga-bar:rgba(255,255,255,.64);--vga-pop:rgba(255,255,255,.78);--vga-solid:#fff;
+  --vga-sh:inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(15,20,25,.06),0 12px 34px -10px rgba(15,20,25,.18),0 2px 6px rgba(15,20,25,.06);
+  --vga-pill-bg:color-mix(in srgb,var(--vb-brand,var(--vg-acc,#5f7c4c)) 13%,rgba(255,255,255,.52));
+  --vga-pill-sh:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(15,20,25,.08);
+  --vga-btn-sh:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,20,25,.05),0 6px 16px -8px rgba(15,20,25,.14);
+  --vga-on:var(--vb-brand-hover,var(--vb-brand,var(--vg-acc,#4e683d)))}
 :root{--vga-h:62px;--vga-gap:14px}
 
-/* ---- barra de abas ---- */
+/* ---- barra de abas (cápsula de liquid glass) ---- */
 #vg-abas{position:fixed;left:50%;bottom:calc(var(--vga-gap) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:610;
-  width:min(580px,calc(100vw - 24px));height:var(--vga-h);padding:6px;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
-  border-radius:26px;background:var(--vga-bar);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);
+  width:min(580px,calc(100vw - 24px));height:var(--vga-h);padding:5px;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
+  border-radius:999px;background:var(--vga-bar);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);
   border:1px solid var(--vga-line);box-shadow:var(--vga-sh);font-family:var(--vga-font);touch-action:none;user-select:none;-webkit-user-select:none}
 #vg-abas button[hidden]{display:none!important}
 #vg-abas button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
-  border-radius:20px;color:var(--vga-ink2);font:500 11px/1 var(--vga-font);letter-spacing:.01em;-webkit-tap-highlight-color:transparent;
-  transition:color .2s ease,background-color .2s ease,transform .15s ease}
-#vg-abas button svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  border-radius:999px;color:var(--vga-ink2);font:500 11px/1 var(--vga-font);letter-spacing:.005em;-webkit-tap-highlight-color:transparent;
+  transition:color .2s ease,background-color .2s ease,box-shadow .2s ease,transform .15s ease}
+#vg-abas button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #vg-abas button .fl{fill:currentColor;fill-opacity:0;transition:fill-opacity .2s ease}
 #vg-abas button .t{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vg-abas button:hover{color:var(--vga-ink);background:color-mix(in srgb,var(--vga-ink) 6%,transparent)}
 #vg-abas button:active{transform:scale(.94)}
 #vg-abas button:focus-visible{outline:2px solid var(--vga-on);outline-offset:-2px}
-#vg-abas button.on{color:var(--vga-on);font-weight:600}
+#vg-abas button.on{color:var(--vga-on);font-weight:600;background:var(--vga-pill-bg);box-shadow:var(--vga-pill-sh)}
 #vg-abas button.on svg{stroke-width:1.9}
-#vg-abas button.on .fl{fill-opacity:.22}
-#vg-abas.arrasta{cursor:grabbing;opacity:.92;box-shadow:0 22px 60px rgba(0,0,0,.45),0 0 0 2px color-mix(in srgb,var(--vg-acc,#0a84ff) 55%,transparent)}
+#vg-abas button.on .fl{fill-opacity:.2}
+#vg-abas.arrasta{cursor:grabbing;opacity:.92;box-shadow:0 22px 60px rgba(0,0,0,.45),0 0 0 2px color-mix(in srgb,var(--vb-brand,var(--vg-acc,#5f7c4c)) 55%,transparent)}
 #vg-abas.arrasta button{pointer-events:none}
 /* sem desfoque (celular e PC fraco: o tema desliga) a barra fica sólida, para o texto não aparecer por trás */
 html.vidro-leve #vg-abas,html.vidro-leve :is(#vg-ajustes,#vg-busca,#vg-segs),html.vidro-leve #vg-canto>*{background:var(--vga-solid)!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#vg-abas,#vg-ajustes,#vg-busca,#vg-segs,#vg-canto>*{background:var(--vga-solid)!important}}
 /* barra encaixada: embaixo (padrão), em cima ou nas laterais (vertical) */
 html[data-vga-lado=t] #vg-abas{bottom:auto;top:var(--vga-gap)}
-html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas{left:auto;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:74px;height:auto;max-height:calc(100dvh - 20px);grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:60px}
+html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas{left:auto;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:74px;height:auto;max-height:calc(100dvh - 20px);border-radius:30px;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:60px}
+html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas button{border-radius:20px}
 html[data-vga-lado=l] #vg-abas{left:var(--vga-gap)}
 html[data-vga-lado=r] #vg-abas{right:var(--vga-gap)}
 html[data-vga-lado=t].vga-on :is(.main,#main,#view,main){padding-top:calc(var(--vga-h) + 24px)!important}
@@ -277,10 +286,10 @@ html.vga-on body{padding-top:56px!important}
 ${A.esconde}
 ${CSS_SEG}
 
-/* ---- janelinhas: Ajustes, Buscar e o menu de segmentos (visual de antes) ---- */
-#vg-ajustes{position:fixed;z-index:611;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - var(--vga-h) - 60px);overflow-y:auto;padding:10px;box-sizing:border-box;border-radius:18px;
-  background:color-mix(in srgb,var(--vb-surface,var(--vga-solid)) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(127,127,127,.22);color:var(--vb-ink,var(--ink,inherit));font-family:var(--vg-text,system-ui,sans-serif);
+/* ---- janelinhas: Ajustes, Buscar e o menu de segmentos (liquid glass desenhado) ---- */
+#vg-ajustes{position:fixed;z-index:611;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - var(--vga-h) - 60px);overflow-y:auto;padding:10px;box-sizing:border-box;border-radius:22px;
+  background:var(--vga-pop);-webkit-backdrop-filter:saturate(185%) blur(22px);backdrop-filter:saturate(185%) blur(22px);
+  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--vb-ink,var(--ink,inherit));font-family:var(--vga-font,system-ui,sans-serif);
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
 #vg-ajustes.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #vg-ajustes .h{padding:4px 6px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,var(--ink-2,#8a94a3))}
@@ -295,10 +304,10 @@ html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:0}
 #vg-ajustes .vga-aj.off .vga-sw{background:rgba(127,127,127,.4)}
 #vg-ajustes .vga-aj.off .vga-sw::after{right:auto;left:3px}
 #vg-ajustes hr{border:0;border-top:1px solid rgba(127,127,127,.22);margin:6px 4px 10px}
-/* 🔍 Buscar */
-#vg-busca{position:fixed;z-index:611;width:min(560px,calc(100vw - 20px));max-height:min(620px,calc(100dvh - 110px));display:flex;flex-direction:column;box-sizing:border-box;padding:12px;border-radius:18px;
-  background:color-mix(in srgb,var(--vb-surface,var(--vga-solid)) 96%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(127,127,127,.22);color:var(--ink,inherit);font-family:var(--vg-text,system-ui,sans-serif);
+/* Buscar */
+#vg-busca{position:fixed;z-index:611;width:min(560px,calc(100vw - 20px));max-height:min(620px,calc(100dvh - 110px));display:flex;flex-direction:column;box-sizing:border-box;padding:12px;border-radius:22px;
+  background:var(--vga-pop);-webkit-backdrop-filter:saturate(185%) blur(22px);backdrop-filter:saturate(185%) blur(22px);
+  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--ink,inherit);font-family:var(--vga-font,system-ui,sans-serif);
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
 #vg-busca.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #vg-busca input{all:unset;box-sizing:border-box;width:100%;height:44px;padding:0 14px;border-radius:12px;font-size:16px;background:rgba(127,127,127,.12);box-shadow:inset 0 0 0 1px rgba(127,127,127,.25);color:var(--ink,inherit)}
@@ -313,8 +322,8 @@ html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:0}
 #vg-busca mark{background:color-mix(in srgb,#f5c542 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 /* menuzinho dos segmentos: passar o mouse em "Aulas" com uma aula aberta */
 #vg-segs{position:fixed;z-index:611;bottom:calc(var(--vga-h) + var(--vga-gap) + 8px);width:min(360px,calc(100vw - 20px));max-height:min(460px,calc(100dvh - var(--vga-h) - 60px));overflow-y:auto;
-  padding:8px;box-sizing:border-box;border-radius:18px;background:color-mix(in srgb,var(--vb-surface,var(--vga-solid)) 94%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 0 0 1px rgba(127,127,127,.22);font-family:var(--vg-text,system-ui,sans-serif);color:var(--ink,inherit);
+  padding:8px;box-sizing:border-box;border-radius:22px;background:var(--vga-pop);-webkit-backdrop-filter:saturate(185%) blur(22px);backdrop-filter:saturate(185%) blur(22px);
+  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);font-family:var(--vga-font,system-ui,sans-serif);color:var(--ink,inherit);
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s ease,transform .15s ease,visibility 0s linear .15s}
 #vg-segs.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #vg-segs .h{padding:6px 10px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,var(--ink-2,#8a94a3))}
@@ -327,12 +336,12 @@ html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:0}
 #vg-segs button.ok .n{color:#3fb950}
 #vg-segs button.at{background:color-mix(in srgb,var(--vg-acc,#5aa9ff) 20%,transparent);font-weight:600}
 
-/* ---- casinha e tela cheia (canto de cima) ---- */
+/* ---- casinha e tela cheia (canto de cima em pílulas de liquid glass) ---- */
 #vg-canto{position:fixed;top:12px;left:12px;z-index:615;display:flex;gap:8px}
 html[data-vga-lado=t] #vg-canto{top:calc(var(--vga-h) + 22px)}
 @media(min-width:701px){html[data-vga-lado=l] #vg-canto{left:98px}}
-#vg-canto>*{width:42px;height:42px;display:grid;place-items:center;box-sizing:border-box;border-radius:16px;border:1px solid var(--vga-line);padding:0;cursor:pointer;text-decoration:none;
-  background:var(--vga-bar);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);color:var(--vga-ink2);box-shadow:var(--vga-sh);transition:transform .15s ease,color .2s ease}
+#vg-canto>*{width:42px;height:42px;display:grid;place-items:center;box-sizing:border-box;border-radius:999px;border:1px solid var(--vga-line);padding:0;cursor:pointer;text-decoration:none;
+  background:var(--vga-bar);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);color:var(--vga-ink2);box-shadow:var(--vga-sh);transition:transform .15s ease,color .2s ease}
 #vg-canto>*[hidden]{display:none}
 #vg-canto>*:hover{color:var(--vga-ink)}
 #vg-canto>*:active{transform:scale(.94)}
@@ -695,14 +704,14 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       const sc = D.querySelector('script[src*="_tema/abas.js"]');
       let hub = '../index.html'; try { hub = new URL('../index.html', sc.src).href; } catch (e) {}
       const cn = D.createElement('div'); cn.id = 'vg-canto';
-      cn.innerHTML = `<a href="${hub}" title="Menu principal" aria-label="Menu principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg></a><button type="button" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
+      cn.innerHTML = `<a href="${hub}" data-liquido title="Menu principal" aria-label="Menu principal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg></a><button type="button" data-liquido title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
       const fs = cn.querySelector('button');
       if (!D.documentElement.requestFullscreen) fs.hidden = true;
       fs.addEventListener('click', () => { if (D.fullscreenElement) D.exitFullscreen(); else D.documentElement.requestFullscreen().catch(() => {}); });
       D.addEventListener('fullscreenchange', () => { const on = !!D.fullscreenElement; fs.title = fs.ariaLabel = on ? 'Sair da tela cheia' : 'Tela cheia'; fs.querySelector('path').setAttribute('d', on ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'); });
       D.body.appendChild(cn);
     }
-    bar =D.createElement('nav'); bar.id = 'vg-abas'; bar.setAttribute('aria-label', 'Navegação da masterclass');
+    bar = D.createElement('nav'); bar.id = 'vg-abas'; bar.setAttribute('data-liquido', ''); bar.setAttribute('aria-label', 'Navegação da masterclass');
     bar.innerHTML = ABAS.map(x => `<button type="button" data-k="${x.k}" title="${x.a}" aria-label="${x.a}"><svg viewBox="0 0 24 24" aria-hidden="true">${x.i}</svg><span class="t">${x.t}</span></button>`).join('');
     bar.addEventListener('click', e => { if (arrastou) { arrastou = false; return; } const b = e.target.closest('button'); if (b) toque(b.dataset.k); });
     /* barra móvel: segurar e arrastar até uma borda (embaixo, em cima, esquerda ou direita); nas laterais ela fica vertical.
@@ -727,8 +736,8 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
     });
     try { localStorage.removeItem('vg-abas-pos'); } catch (e) {}
     bar.addEventListener('dblclick', e => { e.preventDefault(); volta(); });
-    segsMenu = D.createElement('div'); segsMenu.id = 'vg-segs'; segsMenu.setAttribute('role', 'menu');
-    aj = D.createElement('div'); aj.id = 'vg-ajustes'; aj.setAttribute('role', 'dialog'); aj.setAttribute('aria-label', 'Ajustes da matéria');
+    segsMenu = D.createElement('div'); segsMenu.id = 'vg-segs'; segsMenu.setAttribute('data-liquido', ''); segsMenu.setAttribute('role', 'menu');
+    aj = D.createElement('div'); aj.id = 'vg-ajustes'; aj.setAttribute('data-liquido', ''); aj.setAttribute('role', 'dialog'); aj.setAttribute('aria-label', 'Ajustes da matéria');
     aj.innerHTML = '<div class="h">Ajustes da matéria</div>'
       + '<button type="button" class="vga-aj" data-aj="sair" role="switch" aria-checked="true">' + VI('olho') + '<span class="tx">Modo foco<small>Desligar volta ao master com a barra lateral (recarrega a página)</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
       + '<button type="button" class="vga-aj" data-aj="tema" role="switch">' + VI('sol') + '<span class="tx">Tema claro<small>Liga o modo foco claro; desligado fica escuro</small></span><span class="vga-sw" aria-hidden="true"></span></button>'
@@ -776,12 +785,13 @@ html[data-theme=light] #vg-lista .vga-partes{background-color:#fff;border-color:
       else { ajustes(false); const fx = D.getElementById('vidro-fx'); if (fx) setTimeout(() => fx.click(), 0); }
     });
     window.VGFocoHost = aj;
-    bx = D.createElement('div'); bx.id = 'vg-busca'; bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-label', 'Buscar na matéria');
+    bx = D.createElement('div'); bx.id = 'vg-busca'; bx.setAttribute('data-liquido', ''); bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-label', 'Buscar na matéria');
     bx.innerHTML = '<input type="search" placeholder="Buscar na matéria…" aria-label="Palavra para buscar" autocomplete="off"><div class="st"></div><div class="rs"></div>';
     bx.querySelector('input').addEventListener('input', roda);
     bx.querySelector('input').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = bx.querySelector('.r'); if (r) r.click(); } });
     bx.addEventListener('click', e => { const r = e.target.closest('.r'); if (!r) return; const q = bx.querySelector('input').value.trim(); busca(false); fechar(); A.ir(r.dataset.id); grifa(q, r.dataset.id); });
     D.body.append(lista, aviso, bar, segsMenu, aj, bx);
+    if (window.Liquido) window.Liquido.scan();
     { const p = D.querySelector('.vgf-panel'); if (p) { p.open = true; aj.appendChild(p); } setTimeout(pintar, 0); new MutationObserver(() => pintar()).observe(aj, { childList: true }); }
     aj.addEventListener('change', () => setTimeout(() => { if (folha === 'aulas') monta('aulas'); }, 30));
     D.addEventListener('pointerdown', e => { if (ajAberto() && !aj.contains(e.target) && !e.target.closest('#vg-abas [data-k=ajustes]')) ajustes(false); });
