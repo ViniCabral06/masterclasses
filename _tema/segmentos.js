@@ -7,6 +7,8 @@
 (function () {
   const D = document, html = D.documentElement, K = html.dataset.vidro || '';
   if (window.__vgSeg) return; window.__vgSeg = true;
+  /* endereço deste script: o referencias.json mora ao lado (_tema/) */
+  const SRC_SEG = (D.currentScript && D.currentScript.src) || '';
   const STAR = '⭐';
   const reMais = /o que mais (cai|foi cobrado|é cobrado)/i;
   const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
@@ -63,6 +65,23 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
 .vg-ar-card:hover{border-color:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 65%,transparent);background:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 10%,transparent);transform:translateY(-1px)}
 .vg-ar-card small{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--vg-acc,var(--accent,inherit));opacity:.9}
 .vg-ar-card b{font-size:14.5px;line-height:1.3;font-weight:600}
+/* 📚 Referências (ABNT) por aula */
+.vg-refs-box{width:min(820px,100%);background:var(--vb-bg,#15181e)!important;color:var(--vb-ink,#eef2f5)!important}
+.vg-refs-msg{margin:6px 0;font-size:14px;opacity:.75}
+.vg-refs-aula{border:1px solid color-mix(in srgb,currentColor 13%,transparent);border-radius:14px;margin:0 0 8px;background:color-mix(in srgb,currentColor 3%,transparent)}
+.vg-refs-aula[open]{border-color:color-mix(in srgb,var(--vg-acc,var(--accent,#1b6e66)) 45%,transparent)}
+.vg-refs-aula summary{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.3;list-style:none}
+.vg-refs-aula summary::-webkit-details-marker{display:none}
+.vg-refs-aula summary::before{content:"▸";flex:none;opacity:.55;transition:transform .15s}
+.vg-refs-aula[open] summary::before{transform:rotate(90deg)}
+.vg-refs-aula summary span{flex:1;min-width:0}
+.vg-refs-aula summary em{flex:none;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--vg-acc,var(--accent,inherit))}
+.vg-refs-aula summary small{flex:none;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.vg-refs-aula ul{list-style:none;margin:0;padding:2px 16px 14px 16px;text-align:left;font-size:13.5px;line-height:1.55}
+.vg-refs-aula li{margin:0 0 9px;overflow-wrap:anywhere}
+.vg-refs-aula li b{font-weight:700}
+.vg-refs-aula a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+@media (max-width:600px){.vg-refs-box{padding:16px 14px 18px}.vg-refs-aula ul{padding:2px 12px 12px}}
 .vg-ar-card span{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:600;opacity:.75}
 `;
   D.head.appendChild(st);
@@ -276,6 +295,73 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
     return true;
   }
 
+  /* ---------- 📚 Referências (ABNT) por aula ----------
+     Dados em _tema/referencias.json, gerados pelo referencias.py. Slide não é fonte: só livro,
+     artigo, diretriz/manual, lei/resolução e site de instituição. A aula aberta vem primeiro, aberta. */
+  let refsCache = null;
+  function carregarRefs() {
+    if (refsCache) return refsCache;
+    const url = SRC_SEG ? new URL('referencias.json', SRC_SEG).href : '../_tema/referencias.json';
+    refsCache = fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(e => { refsCache = null; throw e; });
+    return refsCache;
+  }
+  function aulaAtualRefs(aulas) {
+    const ids = new Set(aulas.map(a => a.id));
+    const h = (location.hash || '').replace(/^#/, '');
+    let m = /^(a\d+|vir|pega)\b/.exec(h);
+    if (m && ids.has(m[1])) return m[1];
+    if (K === 'pato') {
+      const on = D.querySelector('.grp.on[data-key], .it.active[data-key]');
+      const k = on && on.getAttribute('data-key');
+      if (k && ids.has(k)) return k;
+    }
+    if (K === 'farmaco') {
+      const on = D.querySelector('.it.on[data-id], .it.active[data-id]');
+      m = /^([a-z])\d+$/.exec((on && on.getAttribute('data-id')) || h);
+      if (m && ids.has(m[1])) return m[1];
+    }
+    /* reserva: o item ativo da barra lateral diz "Aula N" */
+    const nav = acharNavSidebar();
+    const at = nav && nav.querySelector('.on, .active, .open');
+    m = at && /aula\s*(\d+)/i.exec(txt(at.closest('.grp') || at));
+    if (m) { const a = aulas.find(x => new RegExp('^Aulas?\\s*' + m[1] + '\\b|\\b' + m[1] + '\\s*[–-]', 'i').test(x.t)); if (a) return a.id; }
+    return '';
+  }
+  function abrirReferencias() {
+    D.querySelector('.vg-ar-bg')?.remove();
+    const bg = D.createElement('div');
+    bg.className = 'vg-ar-bg vg-refs-bg';
+    bg.setAttribute('role', 'dialog');
+    bg.setAttribute('aria-modal', 'true');
+    bg.setAttribute('aria-label', 'Referências bibliográficas');
+    bg.innerHTML = '<div class="vg-ar-box vg-refs-box"><div class="vg-ar-top"><div><h2>📚 Referências</h2>' +
+      '<p>Fontes de cada aula, em ABNT (NBR 6023). Slides são guia de montagem do material, não fonte.</p></div>' +
+      '<button type="button" class="vg-ar-x" aria-label="Fechar">×</button></div><div class="vg-refs-corpo"><p class="vg-refs-msg">Carregando…</p></div></div>';
+    function fechar() { bg.remove(); D.removeEventListener('keydown', onKey, true); }
+    function onKey(ev) { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fechar(); } }
+    bg.addEventListener('click', ev => { if (ev.target === bg || ev.target.closest('.vg-ar-x')) fechar(); });
+    D.addEventListener('keydown', onKey, true);
+    D.body.appendChild(bg);
+    fecharSidebarMobile();
+    const corpo = bg.querySelector('.vg-refs-corpo');
+    const e = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    /* o texto vem do nosso JSON (só <b> e entidades); links viram <a> */
+    const lig = s => s.replace(/(https?:\/\/[^\s<]+?)(\.?)(?=\s|$|<)/g, (m, u, p) => '<a href="' + u.replace(/"/g, '%22') + '" target="_blank" rel="noopener">' + u + '</a>' + p);
+    carregarRefs().then(dados => {
+      const mat = dados[K];
+      if (!mat || !mat.aulas || !mat.aulas.length) { corpo.innerHTML = '<p class="vg-refs-msg">As referências desta matéria ainda não foram cadastradas.</p>'; return; }
+      const atual = aulaAtualRefs(mat.aulas);
+      const ord = atual ? [mat.aulas.find(a => a.id === atual), ...mat.aulas.filter(a => a.id !== atual)] : mat.aulas;
+      corpo.innerHTML = ord.map(a =>
+        '<details class="vg-refs-aula"' + (a.id === atual ? ' open' : '') + '>' +
+          '<summary><span>' + e(a.t) + '</span>' + (a.id === atual ? '<em>aula aberta</em>' : '') + '<small>' + a.r.length + '</small></summary>' +
+          '<ul>' + a.r.map(r => '<li>' + lig(r) + '</li>').join('') + '</ul>' +
+        '</details>').join('');
+    }).catch(() => { corpo.innerHTML = '<p class="vg-refs-msg">Não foi possível carregar as referências agora. Tente de novo em instantes.</p>'; });
+    return true;
+  }
+
   /* Mapa explícito e determinístico das 8 rotas para cada arquitetura */
   function setSimModo(m) {
     window.__vgSimModo = m || '';
@@ -293,6 +379,8 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
       if (window.VGVerif && typeof window.VGVerif.abrirPainel === 'function') { fecharSidebarMobile(); window.VGVerif.abrirPainel(); return; }
       return;
     }
+
+    if (id === 'refs') { abrirReferencias(); return; }
 
     if (id === 'arena' && abrirSeletorArenas(nav)) return;
 
@@ -506,7 +594,9 @@ body.sb-collapsed .vg-sb-std-h,body.sb-collapsed .vg-sb-std-lb,body.sb-collapsed
         { id: 'revisao', ic: '⚡', lb: 'Revisão em 1 hora' },
         { id: 'raiox', ic: '🔥', lb: 'O que mais cai · Raio-X' },
         { id: 'frageis', ic: '🎯', lb: 'Meus pontos frágeis' },
-        { id: 'minha', ic: '📝', lb: 'Minha revisão' }
+        { id: 'minha', ic: '📝', lb: 'Minha revisão' },
+        { sec: 'Fontes' },
+        { id: 'refs', ic: '📚', lb: 'Referências' }
       ];
       box.innerHTML = itens.map(it => it.sec
         ? '<div class="vg-sb-std-h">' + it.sec + '</div>'
