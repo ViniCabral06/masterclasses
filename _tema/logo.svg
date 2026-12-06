@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 19 64 62" fill="none">
+  <style>
+    .cap { fill: #1d2f19; }
+    .cap-b { fill: #1d2f19; }
+    .gold { fill: #d4a20a; }
+    @media (prefers-color-scheme: dark) {
+      .cap { fill: #49683d; }
+      .cap-b { fill: #37502e; }
+      .gold { fill: #e8b923; }
+    }
+  </style>
+  <!-- Capelo -->
+  <path class="cap" d="M46.5 22.1L70.3 25L61.5 30.5L61.1 29.2Q48.6 28.4 36.2 34.5L36.6 35.9L25.9 34.8Z"/>
+  <path class="cap-b" d="M37.9 35.4Q49 30.2 60 30.6L61.6 37.6Q58.5 38.4 56.5 40.9Q50 39.6 43.4 40.9Q41.3 38.4 38.3 37.6Z"/>
+  <!-- Pingente dourado -->
+  <path class="gold" d="M65 24.35L66.5 24.54V30.8H65Z"/>
+  <circle class="gold" cx="65.75" cy="31.8" r="1.65"/>
+  <path class="gold" d="M64.6 33.1H66.9L67.6 36.7H63.9Z"/>
+  <!-- Rosto do sapo / páginas do livro em origami -->
+  <path fill="#749062" d="M50 41.5Q46.2 41.8 42.6 42.4A7.1 7.1 0 1 0 29.8 49.4L23.9 56.4C33.6 61.3 44.2 66.2 50 73.5Z"/>
+  <path fill="#a1bc8a" d="M50 41.5Q53.8 41.8 57.4 42.4A7.1 7.1 0 1 1 70.2 49.4L76.1 56.4C66.4 61.3 55.8 66.2 50 73.5Z"/>
+  <!-- Dobra superior de origami -->
+  <path fill="#5f784f" d="M42.6 42.4L50 41.5V51Z"/>
+  <path fill="#789465" d="M57.4 42.4L50 41.5V51Z"/>
+  <!-- Capa inferior do livro aberto -->
+  <path fill="#5f774f" d="M22.2 58.8Q37 67.4 50 75.4V77.9L20.1 62.5Z"/>
+  <path fill="#96b180" d="M77.8 58.8Q63 67.4 50 75.4V77.9L79.9 62.5Z"/>
+  <!-- Olhos, narinas e sorriso -->
+  <circle cx="36.2" cy="45.8" r="2.45" fill="#1b2d18"/>
+  <circle cx="63.8" cy="45.8" r="2.45" fill="#1b2d18"/>
+  <circle cx="46.6" cy="52.9" r=".95" fill="#1b2d18"/>
+  <circle cx="53.4" cy="52.9" r=".95" fill="#1b2d18"/>
+  <path d="M35.2 54.6Q50 61.8 64.8 54.6" stroke="#1b2d18" stroke-width="1.5" stroke-linecap="butt"/>
+</svg>
