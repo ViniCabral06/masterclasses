@@ -70,6 +70,32 @@ def tem_ferramentas_estudo(s, pasta, aulas):
     return bool(re.search(r'_tema/retafinal\.js', s, re.I) and re.search(r'_tema/valores\.js', s, re.I))
 
 
+def tem_referencias(s, pasta, aulas):
+    """Regra: toda aula tem referências ABNT na sidebar (referencias.py -> _tema/referencias.json),
+    uma por aula do baralho _tema/flash/<chave>.txt, nenhuma vazia."""
+    k = CHAVE.get(pasta.name)
+    if not k:
+        return True
+    try:
+        d = json.loads((ROOT / '_tema' / 'referencias.json').read_text(encoding='utf-8')).get(k)
+    except Exception:
+        return False
+    if not d or any(not a.get('r') for a in d['aulas']):
+        return False
+    fl = ROOT / '_tema' / 'flash' / f'{k}.txt'
+    ids = re.findall(r'^# (\S+) \|', fl.read_text(encoding='utf-8'), re.M) if fl.exists() else []
+    tem_ids = {a['id'] for a in d['aulas']}
+    return all(i in tem_ids for i in ids if i not in ('pega', 'doc'))
+
+
+RE_SLIDE_FONTE = re.compile(r'Fonte:\s*(?:aula \d+,\s*)?slides?\b|"(?:Slides da disciplina|Resumo da turma)[^"]*"', re.I)
+
+
+def slide_nao_e_fonte(s, pasta, aulas):
+    """Regra: slide e resumo de turma não são fonte (nem em legenda, nem em lista de referências)."""
+    return not RE_SLIDE_FONTE.search(s + aulas)
+
+
 ITENS = [
     ('Tema de vidro aplicado', tem(r'<!--vidro:cabeca-->|<!--vidro:'),
      'rode python publicar.py --local (o script põe o bloco do tema)'),
@@ -128,6 +154,11 @@ ITENS = [
     ('Memes ao gabaritar', lambda s, pasta, aulas: (pasta / '_img' / 'memes.json').exists()
         or bool(re.search(r'id="meme-js"|window\.MEMES|data-memes="proprio"|"tipo":"Meme"', s)),
      'ponha a lista de memes em <pasta>/_img/memes.json (o _tema/memes.js faz o resto); ~60 por master'),
+    ('Referências ABNT por aula na sidebar', tem_referencias,
+     'acrescente cada aula em AULAS no referencias.py (livro, artigo, diretriz, lei, site; em ABNT) e rode python referencias.py'),
+    ('Slide não é fonte', slide_nao_e_fonte,
+     'tire "Fonte: slides da aula…" das legendas e "Slides da disciplina"/"Resumo da turma" das referências; '
+     'sem origem real identificada, a imagem fica sem linha de fonte'),
     ('Crédito Vinícius e Matheus', tem(r'Vin[ií]cius[^<]{0,40}Matheus|Matheus[^<]{0,40}Vin[ií]cius'),
      'ponha "by Vinícius Cabral e Matheus Tavares" no topo da sidebar'),
 ]
@@ -140,10 +171,10 @@ DISPENSA = {
                                    'Origem de cada questão marcada', 'Seções finais (revisão final, o que vai cair, simulados, minha revisão)',
                                    'Simulado padrão (_tema/simulado.js)', 'Flashcards por aula (_tema/flash/<chave>.txt)',
                                    'Modo Reta Final e Valores de Referência', 'Verificação de aprendizado (_tema/verificar.js)',
-                                   'Correção alternativa por alternativa'}, 'prova prática (OSCE), sem provas escritas'),
+                                   'Correção alternativa por alternativa', 'Referências ABNT por aula na sidebar'}, 'prova prática (OSCE), sem provas escritas'),
     'DIC_IV_Masterclass.html': ({'Crédito Vinícius e Matheus', 'Correção alternativa por alternativa',
                                  'Flashcards por aula (_tema/flash/<chave>.txt)', 'Modo Reta Final e Valores de Referência',
-                                 'Verificação de aprendizado (_tema/verificar.js)'},
+                                 'Verificação de aprendizado (_tema/verificar.js)', 'Referências ABNT por aula na sidebar'},
                                 'master do Thiaginho: o crédito é "Made by Thiaginho"; os exercícios dele não são múltipla escolha no formato do site'),
 }
 

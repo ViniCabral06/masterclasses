@@ -462,7 +462,7 @@ def otimizar_fonte(m):
 
 
 def arquivos_do_site(ms):
-    fixos = [".gitignore", ".nojekyll", "index.html", "gerar_busca.py", "publicar.py", "conferir.py", "auditar.py", "auditar_verificacao.py", "gerar_lotes_verificacao.py", "mesclar_edicoes.py", "elos.py", "LEIAME.md", "CLAUDE.md", "AGENTS.md", ".claude/skills", "_tema", "Resumos"]
+    fixos = [".gitignore", ".nojekyll", "index.html", "gerar_busca.py", "publicar.py", "conferir.py", "auditar.py", "auditar_verificacao.py", "gerar_lotes_verificacao.py", "mesclar_edicoes.py", "elos.py", "referencias.py", "LEIAME.md", "CLAUDE.md", "AGENTS.md", ".claude/skills", "_tema", "Resumos"]
     out = [f for f in fixos if (ROOT / f).exists()]
     for m in ms:
         src = ROOT / m["arquivo"]
@@ -522,6 +522,17 @@ def main():
         gerar_busca.gerar()
     except Exception as e:
         print("(não consegui gerar os índices de busca:", e, ")")
+    # referências ABNT de cada aula (sidebar: Fontes › 📚 Referências); slide não é fonte
+    try:
+        import referencias
+        dados, erros = referencias.montar()
+        for e in erros:
+            print("REFERÊNCIAS:", e)
+        if not erros:
+            import json as _json
+            (ROOT / "_tema" / "referencias.json").write_text(_json.dumps(dados, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as e:
+        print("(não consegui gerar as referências:", e, ")")
     (ROOT / ".nojekyll").touch()
     # compara cada master com o padrão do site (skill masterclass-medica, seção L); só avisa, não impede
     try:
