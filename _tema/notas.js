@@ -65,7 +65,7 @@
   }
 
   const raiz = () => D.querySelector('main, #main, #view, .main') || D.body;
-  const FORA = 'input,textarea,button,select,a,summary,script,style,nav,aside,.sidebar,#sidebar,#side,.sb,.top,#top,.mbar,.tip,#tip,#hlbtn,.hlbtn,.vg-n-ui,#vidro-fx,#vidro-pers,#vidro-home,#vidro-load,[contenteditable]';
+  const FORA = 'input,textarea,button,select,a,summary,script,style,nav,aside,.sidebar,#sidebar,#side,.sb,.top,#top,.mbar,.tip,#tip,#hlbtn,.hlbtn,#hbtn,.vg-n-ui,#vidro-fx,#vidro-pers,#vidro-home,#vidro-load,[contenteditable]';
 
   /* ---------- texto <-> posição ---------- */
   function textNodes(root) {
@@ -147,7 +147,7 @@
     } finally { aplicando = false; }
   }
   let tAplicar = 0;
-  const depois = () => { if (aplicando || !notas.length) return; clearTimeout(tAplicar); tAplicar = setTimeout(aplicar, 350); };
+  const depois = () => { if (aplicando || !notas.length || tAplicar) return; tAplicar = setTimeout(() => { tAplicar = 0; aplicar(); }, 180); };
 
   /* ---------- interface ---------- */
   const barra = D.createElement('div'); barra.className = 'vg-n-ui vg-n-barra'; barra.setAttribute('data-liquido', '');
@@ -164,7 +164,7 @@
   function montar() {
     D.body.append(barra, tip, ed);
     const st = D.createElement('style'); st.id = 'vg-n-css';
-    st.textContent = '#hl-pop:not(:has(.del[style*="flex"])){display:none!important}#hl-pop .add{display:none!important}'
+    st.textContent = '#hl-pop:not(:has(.del[style*="flex"])){display:none!important}#hl-pop .add,#hbtn{display:none!important}'
       + 'html.vg-n-aberta #mc-tooltip,html.vg-n-aberta #tip,html.vg-n-aberta .tip{display:none!important}'
       + 'mark.vg-nota.vg-c-lilas{background:#e6d6ff;box-shadow:inset 0 -2px 0 #b48cff}'
       + 'mark.vg-nota.vg-c-azul{background:#cdeeff;box-shadow:inset 0 -2px 0 #5cc2f2}'

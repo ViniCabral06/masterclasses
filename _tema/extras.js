@@ -100,7 +100,9 @@
 @media (prefers-reduced-motion:reduce){.vg-zoom{transition:none}}
 .vg-credito{position:fixed;left:10px;bottom:8px;z-index:50;font:11px/1.3 system-ui,sans-serif;color:var(--muted,#8a94a3);
   opacity:.75;pointer-events:none;letter-spacing:.01em}
-@media print{.vg-credito{position:static;opacity:1}}`;
+/* no celular e tablet o crédito já está na barra lateral e na tela de carregamento; solto, ele cobria a barra de baixo */
+@media (max-width:900px),(pointer:coarse){.vg-credito{display:none}}
+@media print{.vg-credito{display:block;position:static;opacity:1}}`;
   D.head.appendChild(css);
 
   const pode = img => html.dataset.zoom !== 'proprio' && img.tagName === 'IMG' && !img.closest(FORA) &&
@@ -339,6 +341,9 @@
     pintar(false);
   }
   let t = 0; const depois = () => { clearTimeout(t); t = setTimeout(credito, 600); };
-  if (D.readyState === 'complete') setTimeout(() => credito(true), 1500); else addEventListener('load', () => setTimeout(() => credito(true), 1500));
+  /* confere de novo depois da tela de carregamento sair: a primeira olhada podia vir antes da barra lateral aparecer */
+  const inicio = () => { setTimeout(() => credito(true), 1500); setTimeout(() => credito(true), 5000); };
+  if (D.readyState === 'complete') inicio(); else addEventListener('load', inicio);
+  addEventListener('resize', depois, { passive: true });
   addEventListener('hashchange', depois); D.addEventListener('click', depois, true);
 })();

@@ -871,7 +871,7 @@ textarea.inp{border-radius:16px}
 <script src="../_tema/tema-inicial.js?v=d6aa2bf2"></script><script src="../_tema/icones.js?v=07b653da"></script><link rel="stylesheet" href="../_tema/base.css?v=13404925">
 <link rel="stylesheet" href="../_tema/vidro.css?v=b5dbf72e">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script defer src="../_tema/modelos.js?v=f0d1a2f6"></script><script defer src="../_tema/palco.js?v=414950ab"></script><script defer src="../_tema/vidro.js?v=d82ab5de"></script><script defer src="../_tema/notas.js?v=0e2d9e03"></script><script defer src="../_tema/editor.js?v=d4036fb4"></script><script defer src="../_tema/segmentos.js?v=c8113413"></script><script defer src="../_tema/extras.js?v=f96dbc0f"></script><script defer src="../_tema/memes.js?v=35ffaae6"></script><script defer src="../_tema/liquido.js?v=83db6cce"></script><script src="../_tema/correcao.js?v=1c1fe387"></script><script defer src="../_tema/simulado.js?v=13b9c7b2"></script><script defer src="../_tema/flashcards.js?v=cb7dd862"></script><script defer src="../_tema/verificar.js?v=f350f2c1"></script><script defer src="../_tema/revisao.js?v=bee6d39f"></script><script defer src="../_tema/foco.js?v=5538e181"></script><script defer src="../_tema/concentracao.js?v=6a6cd58e"></script><script defer src="../_tema/valores.js?v=782076a5"></script><script defer src="../_tema/retafinal.js?v=5351230d"></script><script defer src="../_tema/elos.js?v=7bdfb0cf" data-v="127870c8"></script><script defer src="../_tema/abas.js?v=da09a955"></script><script defer src="../_tema/siglas.js?v=1f304184"></script><script defer src="../_tema/praticar.js?v=13f792e1"></script><script defer src="../_tema/pomodoro-motor.js?v=e71df261"></script><script defer src="../_tema/pomodoro.js?v=8f86ceb1"></script>
+<script defer src="../_tema/modelos.js?v=f0d1a2f6"></script><script defer src="../_tema/palco.js?v=414950ab"></script><script defer src="../_tema/vidro.js?v=b26f7484"></script><script defer src="../_tema/notas.js?v=5adaa73c"></script><script defer src="../_tema/editor.js?v=d4036fb4"></script><script defer src="../_tema/segmentos.js?v=d3c0061c"></script><script defer src="../_tema/extras.js?v=136fa545"></script><script defer src="../_tema/memes.js?v=35ffaae6"></script><script defer src="../_tema/liquido.js?v=83db6cce"></script><script src="../_tema/correcao.js?v=1c1fe387"></script><script defer src="../_tema/simulado.js?v=b50f193d"></script><script defer src="../_tema/flashcards.js?v=cb7dd862"></script><script defer src="../_tema/verificar.js?v=f350f2c1"></script><script defer src="../_tema/revisao.js?v=bee6d39f"></script><script defer src="../_tema/foco.js?v=b13cb2d6"></script><script defer src="../_tema/concentracao.js?v=bef08e5d"></script><script defer src="../_tema/valores.js?v=782076a5"></script><script defer src="../_tema/retafinal.js?v=5351230d"></script><script defer src="../_tema/elos.js?v=7bdfb0cf" data-v="127870c8"></script><script defer src="../_tema/abas.js?v=f9ab4785"></script><script defer src="../_tema/siglas.js?v=1f304184"></script><script defer src="../_tema/praticar.js?v=13f792e1"></script><script defer src="../_tema/pomodoro-motor.js?v=e71df261"></script><script defer src="../_tema/pomodoro.js?v=8f86ceb1"></script>
 <!--/vidro:cabeca-->
 </head>
 <body>
@@ -1009,7 +1009,7 @@ textarea.inp{border-radius:16px}
 
 
 <div id="app">
-  <aside id="side" aria-label="Navegação"><div class="wm"><span class="wl">Feito por: Vinicius Cabral e Matheus Tavares</span><span class="ws">VC<br>e MT</span></div>
+  <aside id="side" aria-label="Navegação"><div class="wm"><span class="wl">Feito por: Vinícius Cabral e Matheus Tavares</span><span class="ws">VC<br>e MT</span></div>
     <div class="s-head">
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-35 16 16)"><rect x="3" y="10.5" width="21" height="11" rx="5.5" fill="currentColor" fill-opacity=".16"/><circle cx="9.5" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="17.6" r="1.2" fill="currentColor" stroke="none"/><path d="M24 16c1.9-2.8 3.3 2.8 5.2 0"/><path d="M8 10.5V8.2M13 10.5V8.2M18 10.5V8.2M8 21.5v2.3M13 21.5v2.3M18 21.5v2.3"/></g></svg></span>
       <div class="brand"><b>Microbiologia</b><span>Masterclass · 4º período</span></div>
@@ -1075,12 +1075,15 @@ const MODIC={a8:'<svg viewBox="0 0 24 24"><path d="M5 19l9-9"/><path d="M14 10l2
 function toolsHTML(side){return `<button class="ibtn" data-act="theme" aria-label="Alternar tema claro e escuro" title="Tema">${IC.th}</button><button class="ibtn" data-act="fs" aria-label="Tela cheia" title="Tela cheia">${IC.fs}</button>`+(side?`<button class="ibtn" id="bcol" data-act="col" aria-label="Recolher barra lateral" title="Recolher">${IC.col}</button>`:'')}
 $('#tools-side').innerHTML=toolsHTML(true);$('#tools-top').innerHTML=toolsHTML(false);
 /* ===================== tema, tela cheia ===================== */
+let vtAtiva=false;
 function setTheme(t,x,y){
   const apply=()=>{document.documentElement.dataset.theme=t;S.theme=t;save()};
-  if(document.startViewTransition&&!reduced()&&x!=null){
+  if(document.startViewTransition&&!vtAtiva&&!reduced()&&x!=null){
+    vtAtiva=true;
     const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
     const vt=document.startViewTransition(apply);
     vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:460,easing:'cubic-bezier(.23,1,.32,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+    vt.finished.finally(()=>{vtAtiva=false});
   }else apply();
 }
 function toggleFs(){

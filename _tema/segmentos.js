@@ -425,12 +425,13 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
     /* 1. Cadernos JSON (huma, prev, img, lab, to) */
     if (CADERNO_K[K]) {
       const temCair = (K === 'huma' || K === 'prev' || K === 'to');
+      const temHora = (K === 'img' || K === 'lab');
       const mapa = {
         provas: '#simulados',
         simulados: '#simulados',
         arena: '#arena',
-        revisao: '#revisao',
-        raiox: temCair ? '#cair' : '#revisao',
+        revisao: temHora ? '#hora' : '#revisao',
+        raiox: temCair ? '#cair' : (temHora ? '#raiox' : '#revisao'),
         minha: '#minha'
       };
       irHash(mapa[id]);
@@ -515,8 +516,8 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
       if (h === 'somativas' || h === 'parciais') return 'provas';
       if (h === 'simulados') return sm;
       if (h === 'arena') return 'arena';
-      if (h === 'cair') return 'raiox';
-      if (h === 'revisao') return 'revisao';
+      if (h === 'cair' || h === 'raiox' || h === 'cai' || h === 'repetem') return 'raiox';
+      if (h === 'revisao' || h === 'hora') return 'revisao';
       if (h === 'minha') return 'minha';
       return '';
     }

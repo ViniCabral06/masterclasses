@@ -483,13 +483,18 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
     D.querySelectorAll('[data-m-fv]').forEach(sp => { sp.textContent = f + '%'; });
   }
   function alternaTema(apos) {
-    const t = D.querySelector('[data-act="theme"],#btnTheme,.themebtn,#themeBtn');
-    if (t) { t.click(); }
-    else { html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'; }
-    setTimeout(() => {
-      try { if (html.dataset.theme) localStorage.setItem('vidro-tema', html.dataset.theme); } catch (_) {}
-      if (apos) apos();
-    }, 60);
+    const todos = $$('[data-act="theme"],#btnTheme,.themebtn,#themeBtn,#theme');
+    const t = todos.find(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; }) || todos[0];
+    if (t) {
+      const sv = D.startViewTransition, had = 'startViewTransition' in D;
+      D.startViewTransition = undefined;
+      try { t.click(); } catch (_) {}
+      finally { if (had) D.startViewTransition = sv; else delete D.startViewTransition; }
+    } else {
+      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    }
+    try { if (html.dataset.theme) localStorage.setItem('vidro-tema', html.dataset.theme); } catch (_) {}
+    if (apos) setTimeout(apos, 20);
   }
   function acionarStd(id) {
     const b = D.querySelector('.vg-sb-std [data-vg-std="' + id + '"]');
@@ -746,7 +751,15 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
       if (r.ok) {
         const arr = await r.json();
         if (Array.isArray(arr) && arr.length && !(K === 'dic' && arr.length <= 1 && alvos().length > 2)) {
-          arr.forEach(x => IDX.push({ id: x.id, titulo: x.titulo, aula: x.aula, texto: x.texto, n: norm(x.texto) }));
+          const pmPato = K === 'pato' ? /[?&]parte=(pratica\d+)/i.exec(location.search) : null;
+          const partePato = pmPato ? pmPato[1].toLowerCase() : '';
+          const filt = K === 'pato'
+            ? arr.filter(x => {
+                const sid = String(x.id || '').toLowerCase();
+                return partePato ? sid.startsWith(partePato + '/') : !/^pratica\d+\//.test(sid);
+              })
+            : arr;
+          filt.forEach(x => IDX.push({ id: x.id, titulo: x.titulo, aula: x.aula, texto: x.texto, n: norm(x.texto) }));
           idxN = -1; avisarBusca(); return;
         }
       }

@@ -10,6 +10,7 @@
 (function () {
   const D = document, html = D.documentElement, K = html.dataset.vidro || '';
   if (window.VGConc || !K || K === 'th4' || /[?&]vgindice/.test(location.search)) return;
+  const T0 = Date.now();
   const CK = 'vg-conc', PAUSA = 30 * 60e3, MIN_SESS = 5 * 60, TICK = 15, INATIVO = 5 * 60e3, MIN = 3;
   const FAT = [['sono', 'Dormi bem'], ['cafe', 'Café'], ['cel', 'Celular longe'], ['exe', 'Fiz exercício'], ['ans', 'Ansioso(a)'],
     ['barulho', 'Barulho'], ['musica', 'Música'], ['fome', 'Com fome'], ['junto', 'Estudei com alguém'], ['pomo', 'Com Pomodoro']];
@@ -66,7 +67,8 @@
     }
     ultimoTick = agora;
     if (mudou) grava(d);
-    if (!aberto) checkin();
+    /* não pergunta logo ao abrir: espera a pessoa se acomodar (2 min na página) */
+    if (!aberto && Date.now() - T0 > 120000) checkin();
   }
   /* conta focos concluídos do Pomodoro (uma vez por alarme real) */
   let ultimoAlarmeContado = 0;
@@ -132,7 +134,7 @@
 .vgc-demo{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#e5534b;color:#fff;vertical-align:middle}
 .vgc-card{position:fixed;right:16px;bottom:76px;z-index:2147482000;width:min(380px,calc(100vw - 32px));border-radius:18px;border:1px solid var(--vg-edge,rgba(127,127,127,.3));background:var(--vg-ground,#121413);color:var(--vg-ink,inherit);font:400 14px/1.4 var(--vg-text,system-ui,sans-serif);padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .vgc-card b.t{display:block;font-size:15px;margin-bottom:2px}
-@media (max-width:600px){.vgc-kpis{grid-template-columns:repeat(2,1fr)}.vgc-row{grid-template-columns:84px 1fr 62px}.vgc-box{padding:14px}.vgc-card{right:8px;left:8px;bottom:8px;width:auto}}
+@media (max-width:600px){.vgc-kpis{grid-template-columns:repeat(2,1fr)}.vgc-row{grid-template-columns:84px 1fr 62px}.vgc-box{padding:14px}.vgc-card{right:8px;left:8px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:auto}}
 `;
   D.head.appendChild(st);
 
@@ -264,7 +266,12 @@ ${A.fat.map(x => x.ok
       const b = e.target.closest('button'); if (!b) return;
       if (b.classList.contains('vgc-x')) return fechar();
       if (b.hasAttribute('data-demo')) { demo = !demo; pinta(); }
-      if (b.hasAttribute('data-apaga') && confirm('Apagar todas as sessões guardadas neste navegador? Não dá para desfazer.')) { grava({ v: 1, sess: [], atual: null }); pinta(); }
+      /* apagar pede um segundo toque no mesmo botão (sem o confirm() do navegador) */
+      if (b.hasAttribute('data-apaga')) {
+        if (b.dataset.certeza) { grava({ v: 1, sess: [], atual: null }); pinta(); }
+        else { b.dataset.certeza = '1'; b.dataset.txt = b.textContent; b.textContent = 'Toque de novo para apagar tudo (não dá para desfazer)';
+          setTimeout(() => { if (b.isConnected && b.dataset.certeza) { delete b.dataset.certeza; b.textContent = b.dataset.txt; } }, 4000); }
+      }
       if (b.hasAttribute('data-enc')) {
         const d = ler(), at = d.atual; if (!at) return;
         if (at.ativo < MIN_SESS) { d.atual = null; grava(d); return pinta(); }

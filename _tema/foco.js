@@ -189,16 +189,17 @@ html.vgf-on .vgf-nav .vgf-x,html.vgf-on .vgf-nav .grp.vgf-x{display:none!importa
 .vgf-pvr .vgf-seg button{padding:3px 7px;font-size:11.5px}
 .vgf-pvx{all:unset;cursor:pointer;font-size:12px;color:var(--muted,#8a94a3);text-decoration:underline;margin-top:6px;display:inline-block}
 /* cores do grifo: base.css (--vgf1..5 e --vgf5-borda, claro e escuro) */
-.vgf-leg i.g1{background:var(--vgf1)}.vgf-leg i.g2{background:var(--vgf2)}.vgf-leg i.g3{background:var(--vgf3)}.vgf-leg i.g4{background:var(--vgf4)}.vgf-leg i.g5{background:var(--vgf5);box-shadow:0 0 0 1.5px var(--vgf5-borda)}
+.vgf-leg i.g1{background:var(--vgf1)}.vgf-leg i.g2{background:var(--vgf2)}.vgf-leg i.g3{background:var(--vgf3)}.vgf-leg i.g4{background:var(--vgf4)}.vgf-leg i.g5{background:color-mix(in srgb,var(--vgf5-borda) 30%,transparent);box-shadow:inset 3px 0 0 var(--vgf5-borda),0 0 0 1px var(--vgf5-borda)}
 :is(.vgf-g1,.vgf-g2,.vgf-g3,.vgf-g4,.vgf-g5){position:relative}
 .vgf-g1{--vgf:var(--vgf1)}.vgf-g2{--vgf:var(--vgf2)}.vgf-g3{--vgf:var(--vgf3)}.vgf-g4{--vgf:var(--vgf4)}.vgf-g5{--vgf:var(--vgf5)}
 /* contenção de cor: o nível 1–4 é só a barrinha à esquerda, sem pintar o fundo do item */
 html .vgf-g1,html .vgf-g2,html .vgf-g3,html .vgf-g4{box-shadow:inset 3px 0 0 var(--vgf)!important;background-image:none!important}
-/* nível 5 (o que mais cai): cartão preto com faixa e contorno em ouro, nos dois temas */
-html .vgf-g5{background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 1.5px var(--vgf5-borda)!important}
-html .vgf-g5 :is(.cnt,.ga,.no,.chev,.em){color:#fff!important;opacity:.85!important;background:none!important}html .vgf-g5 :is(.lbl,.x,.t,.nm,b,.n,.ct,.tx){color:#fff!important}html .vgf-g5 small{color:#fff!important;opacity:.8}
-/* item aberto que é nível 5: o cartão preto ganha das peles (senão o texto branco ficava sobre fundo claro); contorno de ouro mais grosso marca que está aberto */
-html:root .vgf-g5.vgf-g5.vgf-g5:is(.active,.on,[aria-current]){background-color:var(--vgf5)!important;color:#fff!important;background-image:none!important;box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 2.5px var(--vgf5-borda)!important}
+/* nível 5 (o que mais cai): faixa de ouro grossa e fundo levemente dourado, com o texto na cor normal.
+   Antes era um cartão preto de texto branco, que se confundia com o item aberto da barra lateral.
+   Item aberto continua com a pele do master; se for nível 5, mantém a faixa de ouro. */
+html .vgf-g5:not(.active,.on,[aria-current]){background-image:none!important;background-color:color-mix(in srgb,var(--vgf5-borda) 13%,transparent)!important;box-shadow:inset 4px 0 0 var(--vgf5-borda)!important}
+html .vgf-g5 :is(.lbl,.x,.t,.nm,.tx){font-weight:650}
+html:root .vgf-g5.vgf-g5:is(.active,.on,[aria-current]){box-shadow:inset 4px 0 0 var(--vgf5-borda),inset 0 0 0 1.5px color-mix(in srgb,var(--vgf5-borda) 60%,transparent)!important}
 `;
   D.head.appendChild(st);
 

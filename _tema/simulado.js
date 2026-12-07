@@ -55,6 +55,12 @@
     'html.vidro-leve .vgsim .vgs-bar{background:var(--vb-surface,var(--vg-ground,#fff))!important}' +
     '.vgsim .vgs-tm{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}' +
     '.vgsim .vgs-tm.over{color:var(--s-bad)}' +
+    '.vgsim .vgs-q,.vgsim .vgs-grid,.vgsim .vgs-gf{scroll-margin-top:86px}' +
+    '.vgs-conf{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(10,12,11,.38)}' +
+    '.vgs-conf-box{width:min(420px,100%);padding:20px 20px 16px;border-radius:22px;border:1px solid var(--s-ln,rgba(127,127,127,.3));background:var(--vb-surface,var(--vg-ground,#fff));color:var(--vb-ink,inherit);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}' +
+    '.vgs-conf-box p{margin:0 0 14px;font-size:16px;line-height:1.45;font-weight:600}' +
+    '.vgs-conf-box .vgs-acts{justify-content:flex-end;margin:0}' +
+    '.vgs-conf-box .perigo{background:var(--s-bad);border-color:var(--s-bad)}' +
     '.vgsim .vgs-ct{font-size:13.5px;opacity:.8;flex:1 1 140px;font-variant-numeric:tabular-nums}' +
     '.vgsim .vgs-grid{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}' +
     '.vgsim .vgs-grid button{appearance:none;width:34px;height:34px;min-height:0;padding:0;margin:0;border-radius:10px;border:1px solid var(--s-ln);background:transparent;color:inherit;font-family:inherit;font-weight:600;font-size:12.5px;line-height:1;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:none}' +
@@ -397,7 +403,7 @@
         val++; var a = run.ans[k], c = certa(q, a);
         if (c) { ok++; cer.push(q.id); } else err.push(q.id);
         if (a == null) br++;
-        if (q.grupo) { (g[q.grupo] = g[q.grupo] || [0, 0])[1]++; if (c) g[q.grupo][0]++; }
+        if (q.grupo) { var gg = (g[q.grupo] = g[q.grupo] || [0, 0, 0]); gg[1]++; if (c) gg[0]++; else if (a == null) gg[2]++; }
       });
       return { ok: ok, total: val, brancas: br, discTotal: discTotal, discBrancas: discBrancas, pct: val ? Math.round(ok / val * 100) : 0, grupos: g, erradas: err, certas: cer };
     }
@@ -462,10 +468,10 @@
       h += tGradeFim();
       if (p.total > 0 && qs.length > p.total) h += '<p class="vgs-p">' + (qs.length - p.total) + ' questão(ões) sem gabarito objetivo ficaram fora da nota: confira pelo comentário e faça sua autoavaliação abaixo.</p>';
       if (gk.length > 1 && gk.length <= p.total / 2) {
-        h += '<div class="vgs-sec">Desempenho por tema <small style="font-weight:400;opacity:.7">(clique num tema para filtrar a correção)</small></div><table class="vgs-tab"><tr><td><b>Tema</b></td><td><b>Acertos</b></td><td><b>% de erro</b></td></tr>';
+        h += '<div class="vgs-sec">Desempenho por tema <small style="font-weight:400;opacity:.7">(clique num tema para filtrar a correção)</small></div><table class="vgs-tab"><tr><td><b>Tema</b></td><td><b>Acertos</b></td><td><b>Erros</b></td><td><b>Em branco</b></td></tr>';
         gk.sort(function (x, y) { return p.grupos[x][0] / p.grupos[x][1] - p.grupos[y][0] / p.grupos[y][1]; }).forEach(function (k) {
           var v = p.grupos[k], on = filtTema === k;
-          h += '<tr class="clic' + (on ? ' on' : '') + '" data-vgs="ftema" data-tema="' + esc(k) + '"><td>' + esc(k) + '</td><td>' + v[0] + ' de ' + v[1] + '</td><td>' + Math.round((v[1] - v[0]) / v[1] * 100) + '%</td></tr>';
+          h += '<tr class="clic' + (on ? ' on' : '') + '" data-vgs="ftema" data-tema="' + esc(k) + '"><td>' + esc(k) + '</td><td>' + v[0] + ' de ' + v[1] + '</td><td>' + (v[1] - v[0] - (v[2] || 0)) + '</td><td>' + (v[2] || 0) + '</td></tr>';
         });
         h += '</table>';
       }
@@ -591,11 +597,28 @@
       if (custom) run.soErradas = true;
       filt = 'all'; filtTema = ''; tela = 'run'; salvar(); desenhar(true);
     }
+    /* confirmação no visual do site (antes era o confirm() do navegador) */
+    var entregarOk = false;
+    function perguntar(msg, sim, aoSim, perigo) {
+      var v = document.querySelector('.vgs-conf'); if (v) v.remove();
+      var o = document.createElement('div'); o.className = 'vgs-conf'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+      o.innerHTML = '<div class="vgs-conf-box" data-liquido><p>' + esc(msg) + '</p><div class="vgs-acts"><button class="vgs-b" type="button" data-c="nao">Voltar</button><button class="vgs-b pri' + (perigo ? ' perigo' : '') + '" type="button" data-c="sim">' + esc(sim) + '</button></div></div>';
+      var volta = document.activeElement;
+      function fecha() { document.removeEventListener('keydown', tecla, true); o.remove(); try { volta && volta.focus(); } catch (e) { } }
+      function tecla(e) { if (e.key === 'Escape') { e.stopPropagation(); fecha(); } }
+      o.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (e.target === o || (b && b.dataset.c === 'nao')) fecha(); else if (b) { fecha(); aoSim(); } });
+      document.addEventListener('keydown', tecla, true);
+      (host.closest('.vgsim') || host).appendChild(o);
+      o.querySelector('[data-c=sim]').focus();
+    }
     function entregar() {
       var respN = 0;
       qs.forEach(function (q, k) { if (run.ans[k] != null || ((run.txt || {})[k] || '').trim()) respN++; });
       var br = qs.length - respN;
-      if (!confirm((br ? br + ' em branco. ' : '') + (run.modo === 'q' ? 'Encerrar e ver a nota?' : 'Entregar a prova agora?'))) return;
+      if (!entregarOk) {
+        return perguntar((br ? (br === 1 ? '1 questão em branco. ' : br + ' questões em branco. ') : '') + (run.modo === 'q' ? 'Encerrar e ver a nota?' : 'Entregar a prova agora?'),
+          run.modo === 'q' ? 'Ver a nota' : 'Entregar', function () { entregarOk = true; try { entregar(); } finally { entregarOk = false; } });
+      }
       run.used = Math.floor((Date.now() - run.t0) / 1000); run.done = true; tela = 'end'; filt = 'all'; filtTema = '';
       var p = placar(), dataHoje = new Date().toLocaleDateString('pt-BR');
       /* registra desempenho por questão (alimenta "Só as que errei" e "Inéditas" no Monte seu simulado) */
@@ -668,7 +691,7 @@
       else if (a === 'prox') irPara(run.i + 1);
       else if (a === 'fim') entregar();
       else if (a === 'val') { var va = valoresApi(); if (va) va.abrir(); }
-      else if (a === 'sair') { if (confirm('Abandonar este simulado? As respostas serão apagadas.')) largar(); }
+      else if (a === 'sair') { perguntar('Abandonar este simulado? As respostas serão apagadas.', 'Abandonar', largar, true); }
       else if (a === 'refaz') { run = null; salvar(); abrir(item); }
       else if (a === 'refazerr') {
         var sub = errIdx().map(function (k) { return qs[k]; });
@@ -766,6 +789,8 @@
     um: function (host, cfg) {
       var c = {}; for (var k in cfg) c[k] = cfg[k];
       c.unico = true; c.grupos = [{ titulo: '', itens: [cfg.item] }];
+      /* registra o item para quem junta o banco de várias páginas (grade de simulados da Patologia) */
+      (window.VGSimItens = window.VGSimItens || []).push(cfg.item);
       return new Sessao(host, c);
     },
     /* Lê uma questão já montada na página (padrão das aulas de Patologia: .q-stem, .opt-text, .q-why). */

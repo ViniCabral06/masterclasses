@@ -269,6 +269,17 @@ main{position:relative;z-index:10;height:100%}
   .card{min-height:0}
   .prop-box,.p-busca-res{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface);border:1px solid var(--line)}
 }
+@media (min-width:681px) and (max-width:1024px) and (orientation:landscape){.hero-copy{max-width:52%}}
+/* tablet em pé (681–1024): texto em cima, sapo no meio, botões embaixo; antes o sapo ficava por cima do texto */
+@media (min-width:681px) and (max-width:1024px) and (orientation:portrait){
+  .hero{min-height:100svh;min-height:100dvh;align-items:stretch;flex-direction:column;justify-content:space-between;padding:104px var(--gutter) max(22px,env(safe-area-inset-bottom))}
+  .hero-in{flex:1;display:flex;flex-direction:column}
+  .hero-copy{flex:1;max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero-copy .lede,.hero-copy .what{margin-left:auto;margin-right:auto;max-width:44ch}
+  .hero .cta{margin-top:auto;padding-top:34svh;justify-content:center}
+  .hero .credito{position:static;margin-top:16px;text-align:center}
+  .cue{display:none}
+}
 @media (hover:none){.dica{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
@@ -677,13 +688,14 @@ function show(name, push=true){
 }
 addEventListener('popstate', ()=>show(location.hash.slice(1)||'home', false));
 document.addEventListener('click', e=>{
+  if (!e.target || !e.target.closest) return;
   const n = e.target.closest('[data-nav]'); if (n) { show(n.dataset.nav); return; }
   const p = e.target.closest('.period');
   if (p) { if (p.classList.contains('live')) show('p'+p.dataset.p); else { p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); } return; }
   const sc = e.target.closest('[data-scroll]'); if (sc) { document.getElementById(sc.dataset.scroll).scrollIntoView({behavior:'smooth'}); return; }
   const c = e.target.closest('.card'); if (c) { if (GRUPO[c.dataset.k]) abrirProp(c.dataset.k); else openSubject(c.dataset.k); }
 });
-addEventListener('keydown', e=>{ if (e.key === 'Escape' && !e.target.closest('.p-busca')) { if (ehPer(current)) show('periodos'); else if (current === 'periodos') show('home'); } });
+addEventListener('keydown', e=>{ if (e.key === 'Escape' && !(e.target && e.target.closest && e.target.closest('.p-busca'))) { if (ehPer(current)) show('periodos'); else if (current === 'periodos') show('home'); } });
 
 function focusSubject(k){
   const g = GRUPO[k]; if (g) k = g.de[0];
@@ -914,10 +926,11 @@ let active = 'frog';
 window.HUB.setScene = k => { active = ensureScene(k); W.l1.color.set(COL[active] || COL.hub); };
 window.HUB.setScene(window.HUB.want);
 W.onResize = (w, h) => {
-  const wide = w > 1024, mob = w < 680;
-  W.world.position.x = wide ? 2.65 : 0;
-  W.world.position.y = wide ? -.1 : (mob ? (h && h < 740 ? -.56 : -.42) : 0);
-  W.world.userData.base = wide ? 1.02 : (mob ? (h && h < 740 ? .43 : .49) : .84);
+  const wide = w > 1024, mob = w < 680, tabEmPe = !wide && !mob && h > w;
+  /* tablet deitado: sapo à direita do texto, menor; tablet em pé: entre o texto e os botões */
+  W.world.position.x = wide ? 2.65 : (mob || tabEmPe ? 0 : 2.35);
+  W.world.position.y = wide ? -.1 : (mob ? (h && h < 740 ? -.56 : -.42) : (tabEmPe ? -.3 : -.05));
+  W.world.userData.base = wide ? 1.02 : (mob ? (h && h < 740 ? .43 : .49) : (tabEmPe ? .5 : .7));
 };
 W.resize();
 await W.aquecer(); W.running = true;

@@ -14,8 +14,10 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 
 /* lembra onde a pessoa parou (o hash do master); o <head> restaura na próxima visita */
 if (!html.classList.contains('vidro-aula')) {
+  const pmPos = /[?&]parte=([\w-]+)/.exec(location.search);
+  const posKey = 'vidro-pos:' + location.pathname + (pmPos ? '?parte=' + pmPos[1] : '');
   const h0 = location.hash; // na primeira visita só guarda depois que a pessoa sair do ponto inicial
-  const savePos = () => { const h = location.hash; if (window.VIDRO_NOVO && h === h0) return; window.VIDRO_NOVO = false; if (h && h.length > 1) try { localStorage.setItem('vidro-pos:' + location.pathname, h); } catch (_) { } };
+  const savePos = () => { const h = location.hash; if (window.VIDRO_NOVO && h === h0) return; window.VIDRO_NOVO = false; if (h && h.length > 1) try { localStorage.setItem(posKey, h); } catch (_) { } };
   addEventListener('hashchange', savePos); addEventListener('pagehide', savePos);
   document.addEventListener('visibilitychange', () => document.hidden && savePos());
 }
@@ -206,7 +208,7 @@ addEventListener('storage', e => { if (!e.key || !e.key.startsWith('vidro-')) re
 painel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.classList.contains('vp-x')) { abrirPainel(false); fx.focus(); return; }
-  if (b.dataset.tema) { if ((b.dataset.tema === 'light') !== (html.dataset.theme === 'light')) { const t = temaBtnQualquer(); if (t) { lampMine = true; try { t.click(); } finally { lampMine = false; } } } return; }
+  if (b.dataset.tema) { if ((b.dataset.tema === 'light') !== (html.dataset.theme === 'light')) { const t = temaBtnQualquer(); if (t) clicarTemaSemVT(t, true); } return; }
   const caixaTons = painel.querySelector('.vp-tons');
   if (b.dataset.tom) { store.set('vidro-fundo', 'liso'); store.set(html.dataset.theme === 'light' ? 'vidro-liso-claro' : 'vidro-liso-escuro', b.dataset.tom); aplicarPrefs(); pintarPainel(); caixaTons.hidden = true; return; }
   if (b.dataset.fundo) {
@@ -324,6 +326,17 @@ new MutationObserver(() => {
   const t = html.dataset.theme === 'dark' ? 'dark' : 'light';
   try { if (localStorage.getItem('vidro-tema') !== t) localStorage.setItem('vidro-tema', t); } catch (_) { }
 }).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+function clicarTemaSemVT(b, marcarMine) {
+  if (!b) return;
+  const sv = document.startViewTransition, had = 'startViewTransition' in document;
+  document.startViewTransition = undefined;
+  if (marcarMine) lampMine = true;
+  try { b.click(); } catch (_) { }
+  finally {
+    if (marcarMine) lampMine = false;
+    if (had) document.startViewTransition = sv; else delete document.startViewTransition;
+  }
+}
 function alinharTema() {
   if (K === 'th4') return; /* TH IV fica fora da reforma */
   const quer = window.VGTemaInicial;
@@ -332,9 +345,7 @@ function alinharTema() {
   /* o clique no botão do master grava a chave antiga dele (patho-theme, dic4.theme), que contaria como escolha da pessoa: guarda e devolve */
   const leg = (window.VGTemaLegado || []).map(k => { try { return [k, localStorage.getItem(k)]; } catch (_) { return [k, undefined]; } });
   alinhandoTema = true;
-  const vt = document.startViewTransition; // sem a animação de círculo: é só o ajuste ao abrir
-  try { document.startViewTransition = undefined; if (b) b.click(); } catch (_) { }
-  document.startViewTransition = vt;
+  clicarTemaSemVT(b, false);
   alinhandoTema = false;
   leg.forEach(([k, v]) => { try { if (v === undefined) return; if (v === null) localStorage.removeItem(k); else if (localStorage.getItem(k) !== v) localStorage.setItem(k, v); } catch (_) { } });
   if (html.dataset.theme !== quer) html.dataset.theme = quer;
