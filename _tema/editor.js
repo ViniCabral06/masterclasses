@@ -51,6 +51,7 @@
       const c = contexto(root, el), p = pontos(c.pre, e.pre, true) + pontos(c.pos, e.pos, false);
       if (p > best) { best = p; melhor = el; }
     });
+    if ((e.pre || e.pos) && best <= 0) return null;
     return melhor;
   }
   function textNodes(root) { const w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT), a = []; let n; while ((n = w.nextNode())) a.push(n); return a; }
@@ -83,8 +84,10 @@
       }
       for (const m of dados.i) {
         if (D.querySelector('img[data-vgi="' + m.id + '"]')) continue;
-        const l = [...root.querySelectorAll('img')].filter(x => x.getAttribute('src') === m.src && !x.dataset.vgi && !x.closest('.rx-r1h'));
-        const img = l[Math.min(m.n || 0, l.length - 1)]; if (!img) continue;
+        const todas = [...root.querySelectorAll('img')].filter(x => (x.dataset.vgiSrc || x.getAttribute('src')) === m.src && !x.closest('.rx-r1h'));
+        let img = todas[m.n || 0];
+        if (!img || img.dataset.vgi) img = todas.find(x => !x.dataset.vgi);
+        if (!img) continue;
         img.dataset.vgi = m.id; aplicarImg(img, m);
       }
       for (const b of dados.b) {
@@ -94,7 +97,7 @@
           const p = pontos(txt.slice(Math.max(0, i - b.pre.length), i), b.pre, true) + pontos(txt.slice(i + b.q.length, i + b.q.length + b.pos.length), b.pos, false);
           if (p > best) { best = p; melhor = i; } i = txt.indexOf(b.q, i + 1);
         }
-        if (melhor >= 0) envolver(root, melhor, melhor + b.q.length, b.id);
+        if (melhor >= 0 && (!(b.pre || b.pos) || best > 0)) envolver(root, melhor, melhor + b.q.length, b.id);
       }
     } finally { aplicando = false; }
   }
@@ -149,7 +152,7 @@
     + '#vge-btn i{position:absolute;right:-2px;top:-2px;width:9px;height:9px;border-radius:50%;background:transparent}'
     + '#vge-btn.salvando i,#vge-btn.publicando i{background:#f2c14e}#vge-btn.publicando i{animation:vgePisca 1s ease-in-out infinite}#vge-btn.salvo i{background:#3fbf7f}#vge-btn.erro i{background:#e5484d}'
     + '@keyframes vgePisca{50%{opacity:.25}}'
-    + 'html.vge-on .vg-n-barra{display:none!important}'
+    + 'html.vge-on .vg-n-barra:not(.vge-ui){display:none!important}'
     + 'html.vge-on :is(' + BLOCO + '):not(.vge-ui *):hover{outline:1px dashed rgba(243,154,198,.7);outline-offset:2px;cursor:text}'
     + '[contenteditable].vge-ed{outline:2px solid #f39ac6!important;outline-offset:3px;border-radius:3px;cursor:text}'
     + '#vge-aviso{position:fixed;right:48px;top:12px;z-index:2147481500;font:12px/1.3 system-ui,sans-serif;background:#1d211f;color:#eef0ec;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:none}'
@@ -270,9 +273,28 @@
     c.querySelectorAll('mark.vg-nota,mark.vge-bal,mark.vg-elo-alvo,.vg-sg,.vg-elo').forEach(x => { const p = x.parentNode; while (x.firstChild) p.insertBefore(x.firstChild, x); x.remove(); });
     c.querySelectorAll('.vge-sel').forEach(x => x.classList.remove('vge-sel'));
     c.querySelectorAll('img[data-vge-src]').forEach(x => { x.setAttribute('src', 'vge:' + x.dataset.vgeSrc); x.removeAttribute('data-vge-src'); });
-    c.querySelectorAll('*').forEach(x => { if (x.getAttribute('class') === '') x.removeAttribute('class'); [...x.attributes].forEach(a => { if (/^on/i.test(a.name) || (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) x.removeAttribute(a.name); }); });
+    c.querySelectorAll('*').forEach(x => {
+      if (x.getAttribute('class') === '') x.removeAttribute('class');
+      [...x.attributes].forEach(a => {
+        if (/^on/i.test(a.name) || /^(jscontroller|jsaction|jsname|data-sfc-|data-ved|data-hveid|data-mstc|data-cid|data-lhcontainer)/i.test(a.name) || (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) x.removeAttribute(a.name);
+      });
+      if (x.hasAttribute('style')) {
+        const stLimpo = x.getAttribute('style').split(';').map(p => p.trim()).filter(p => p && !/^(scrollbar-color|--[a-z0-9-]+|mso-|font-family\s*:\s*["']?(?:calibri|arial|times|google|roboto))/i.test(p)).join('; ');
+        if (stLimpo) x.setAttribute('style', stLimpo); else x.removeAttribute('style');
+      }
+    });
     c.normalize(); return c.innerHTML.trim();
   }
+  /* cola limpo dentro de blocos editáveis: remove lixo de Google/Word mantendo texto e quebras */
+  D.addEventListener('paste', e => {
+    if (!atual || !atual.el.contains(e.target)) return;
+    const htmlClip = e.clipboardData && e.clipboardData.getData('text/html');
+    const txtClip = e.clipboardData && e.clipboardData.getData('text/plain');
+    if (htmlClip && /(jscontroller|jsaction|data-sfc-|mso-|Calibri|scrollbar-color|<!--StartFragment-->)/i.test(htmlClip) && txtClip != null) {
+      e.preventDefault();
+      D.execCommand('insertText', false, txtClip);
+    }
+  }, true);
   let atual = null; // {el, antes, q, pre, pos, id}
   function editar(el) {
     if (atual && atual.el === el) return; terminar();
@@ -616,7 +638,7 @@
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
         ok(c.toDataURL('image/webp', 0.86));
       };
-      im.onerror = () => erro(new Error('imagem inválida')); im.src = u;
+      im.onerror = () => { URL.revokeObjectURL(u); erro(new Error('imagem inválida')); }; im.src = u;
     });
   }
   // sobe a imagem para _tema/edicoes-img/ e devolve {url (para mostrar já), rel}
@@ -643,7 +665,7 @@
   function itemImg(img) {
     if (img.dataset.vgi) return dados.i.find(x => x.id === img.dataset.vgi);
     const src0 = img.dataset.vgiSrc || img.getAttribute('src');
-    const l = [...raiz().querySelectorAll('img')].filter(x => (x.dataset.vgiSrc || x.getAttribute('src')) === src0);
+    const l = [...raiz().querySelectorAll('img')].filter(x => (x.dataset.vgiSrc || x.getAttribute('src')) === src0 && !x.closest('.rx-r1h'));
     const m = { id: 'g' + Date.now().toString(36), src: src0, n: Math.max(0, l.indexOf(img)) };
     img.dataset.vgi = m.id; img.dataset.vgiSrc = src0; dados.i.push(m); return m;
   }
@@ -657,13 +679,35 @@
   }
   function selecionarImg(img) {
     terminar(); soltarImg(); imgSel = img; img.classList.add('vge-sel');
-    moldura.classList.add('on'); html.classList.add('vge-img'); posImg(); atualizarBarra();
+    moldura.classList.add('on'); html.classList.add('vge-img'); const t = htmlTopo(); if (t) t.classList.add('vge-img'); posImg(); atualizarBarra();
   }
-  function soltarImg() { if (imgSel) imgSel.classList.remove('vge-sel'); imgSel = null; moldura.classList.remove('on'); html.classList.remove('vge-img'); }
+  function soltarImg() { if (imgSel) imgSel.classList.remove('vge-sel'); imgSel = null; moldura.classList.remove('on'); html.classList.remove('vge-img'); const t = htmlTopo(); if (t) t.classList.remove('vge-img'); }
+  function salvarMutacaoTexto(el, mutar) {
+    if (!el) { mutar(); return; }
+    editar(el);
+    mutar();
+    terminar();
+  }
   // posição e tamanho moram no style da imagem: width/height e translate (arrastar)
   const desloc = img => { const m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(img.style.transform || ''); return m ? [+m[1], +m[2]] : [0, 0]; };
-  function fimImg(img) {
-    if (doTexto(img)) { const el = img.closest('[data-vge]') || img.closest(BLOCO); if (el) { editar(el); terminar(); } return; }
+  function fimImg(img, limpoPrev) {
+    if (doTexto(img)) {
+      const el = img.closest('[data-vge]') || img.closest(BLOCO);
+      if (el) {
+        const novo = limpar(el);
+        if (limpoPrev != null && novo !== limpoPrev) {
+          const id = el.dataset.vge || ('e' + Date.now().toString(36));
+          const ex = dados.t.find(x => x.id === id);
+          const c = ex ? { pre: ex.pre, pos: ex.pos } : contexto(raiz(), el);
+          const item = { id, tag: ex ? ex.tag : el.tagName.toLowerCase(), q: ex ? ex.q : norm(el.textContent), pre: c.pre, pos: c.pos, r: novo, d: Date.now() };
+          const stNow = el.getAttribute('style') || '';
+          if (stNow) item.st = stNow;
+          const idx = dados.t.findIndex(x => x.id === id); if (idx >= 0) dados.t[idx] = item; else dados.t.push(item);
+          el.dataset.vge = id; agendar({ k: 't', item });
+        }
+      }
+      return;
+    }
     const m = itemImg(img), d = desloc(img);
     m.w = img.style.width ? Math.round(parseFloat(img.style.width)) : 0;
     m.h = img.style.height && img.style.height !== 'auto' ? Math.round(parseFloat(img.style.height)) : 0;
@@ -672,25 +716,35 @@
     m.d = Date.now(); agendar({ k: 'i', item: Object.assign({}, m) });
   }
   function apagarImg(img) {
-    if (doTexto(img)) { const el = img.closest('[data-vge]') || img.closest(BLOCO); img.remove(); soltarImg(); if (el) { editar(el); terminar(); } return; }
+    if (doTexto(img)) { const el = img.closest('[data-vge]') || img.closest(BLOCO); soltarImg(); salvarMutacaoTexto(el, () => img.remove()); return; }
     const m = itemImg(img); m.del = 1; aplicarImg(img, m); m.d = Date.now(); agendar({ k: 'i', item: Object.assign({}, m) }); soltarImg();
   }
   function trocarImg(img, s) {
-    if (doTexto(img)) { img.src = s.url; if (s.rel) img.dataset.vgeSrc = s.rel; else img.removeAttribute('data-vge-src'); fimImg(img); return; }
+    if (doTexto(img)) {
+      const el = img.closest('[data-vge]') || img.closest(BLOCO);
+      salvarMutacaoTexto(el, () => { img.src = s.url; if (s.rel) img.dataset.vgeSrc = s.rel; else img.removeAttribute('data-vge-src'); });
+      return;
+    }
     const m = itemImg(img); m.ns = s.rel ? 'vge:' + s.rel : s.url; delete m.del; img.src = s.url; img.removeAttribute('srcset'); m.d = Date.now(); agendar({ k: 'i', item: Object.assign({}, m) });
   }
   function originalImg(img) {
-    if (doTexto(img)) { img.style.width = img.style.height = img.style.transform = ''; fimImg(img); posImg(); return; }
+    if (doTexto(img)) {
+      const el = img.closest('[data-vge]') || img.closest(BLOCO);
+      salvarMutacaoTexto(el, () => { img.style.width = img.style.height = img.style.transform = ''; });
+      posImg(); return;
+    }
     const m = itemImg(img); dados.i = dados.i.filter(x => x.id !== m.id); aplicarImg(img, { src: m.src }); img.style.height = img.style.transform = ''; img.removeAttribute('data-vgi'); agendar({ k: 'i', del: 1, item: m }); posImg();
   }
   // bolinhas: os cantos mantêm a proporção, as laterais esticam um lado só (como no Word)
   moldura.addEventListener('mousedown', e => {
     if (!imgSel) return; e.preventDefault(); e.stopPropagation();
     const img = imgSel, h = e.target.closest('i[data-d]'), x0 = e.clientX, y0 = e.clientY, p0 = desloc(img), r0 = img.getBoundingClientRect();
+    const txtEl = doTexto(img) ? (img.closest('[data-vge]') || img.closest(BLOCO)) : null;
+    const limpoPrev = txtEl ? limpar(txtEl) : null;
     if (!h) {                                                          // no meio: arrasta a imagem pela página
       imgFoiMovida = false;
       const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (Math.abs(dx) + Math.abs(dy) > 3) imgFoiMovida = true; img.style.transform = 'translate(' + Math.round(p0[0] + dx) + 'px,' + Math.round(p0[1] + dy) + 'px)'; moldura.classList.add('arrasta'); posImg(); };
-      const up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); moldura.classList.remove('arrasta'); if (imgFoiMovida) fimImg(img); };
+      const up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); moldura.classList.remove('arrasta'); if (imgFoiMovida) fimImg(img, limpoPrev); };
       addEventListener('mousemove', mv); addEventListener('mouseup', up); return;
     }
     const d = h.dataset.d, k = r0.height / r0.width;
@@ -707,7 +761,7 @@
       img.style.transform = nx || ny ? 'translate(' + Math.round(nx) + 'px,' + Math.round(ny) + 'px)' : '';
       posImg();
     };
-    const up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); fimImg(img); };
+    const up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); fimImg(img, limpoPrev); };
     addEventListener('mousemove', mv); addEventListener('mouseup', up);
   });
   moldura.addEventListener('wheel', () => { moldura.style.pointerEvents = 'none'; setTimeout(() => { moldura.style.pointerEvents = ''; }, 150); }, { passive: true });

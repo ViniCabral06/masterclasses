@@ -3,8 +3,8 @@
    Lê os dados do próprio master (data, examById, sectionRefs, provaItem...) e troca as funções review,
    maisCobrado e o Raio-X. Nenhuma resposta aparece antes de a pessoa conferir: as questões usam o provaItem
    do master, que só mostra o gabarito e a justificativa oficial depois do "Conferir". */
-(function(){const VI=n=>window.VGIcone?window.VGIcone(n):'';
-'use strict';
+(function(){'use strict';
+const VI=n=>window.VGIcone?window.VGIcone(n):'';
 const V=document.documentElement.dataset.vidro;
 const CFG={
   prev:{nome:'Medicina Preventiva',
@@ -22,9 +22,10 @@ const CFG={
       foco:['a08-1','a11-1','a12-1','a13-1','a08-5','a14-1','a09-1','a10-1'],
       grupos:[
       {t:'Foco da professora: a matéria nova',ids:['a08','a09','a10','a11','a12','a13','a14'],open:true,badge:[''+VI('alvo')+' Foco da professora','foco']},
-      {t:'Também cai',ids:['a07'],open:true,nota:'Dislipidemia: a professora avisou cerca de 1 questão.'}]}},
+      {t:'Também cai',ids:['a07'],open:true,nota:'Dislipidemia: a professora avisou cerca de 1 questão.'},
+      {t:'Matéria anterior (Aulas 1 a 6): valores de referência na prova',ids:['a01','a02','a03','a04','a05','a06'],open:false,nota:'Hemograma, função renal e fundamentos entram como valores no enunciado.'}]}},
   img:{nome:'Propedêutica de imagem',
-    par:{sub:'Aulas 1 a 7 · tórax',ids:['a01','a02','a03','a04','a05','a06','a07'],g:'somativas',prova:'Somativas 77 a 83'},
+    par:{sub:'Aulas 1 a 7 · tórax',ids:['a01','a02','a03','a04','a05','a06','a07'],g:'parciais',prova:'Parciais 80 a 83'},
     som:{sub:'Semestre inteiro',g:'somativas',prova:'Somativas 77 a 83',grupos:[
       {t:'Matéria nova: osso e abdome',ids:['a08','a10','a11','a12','a13','a14'],open:true},
       {t:'Tórax e princípios (Aulas 1 a 7): também caem',ids:['a01','a02','a03','a04','a05','a06','a07'],open:false,nota:'A somativa cobra o semestre inteiro. Abra cada aula para revisar.'}]}}
@@ -51,16 +52,20 @@ const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
 const sh=w=>{const S=new Set();for(let i=0;i+3<=w.length;i++)S.add(w[i]+' '+w[i+1]+' '+w[i+2]);return S};
 const jac=(a,b)=>{let n=0;for(const x of a)if(b.has(x))n++;return n/((a.size+b.size-n)||1)};
 const CL={};let CLS=[];
-(function(){const VI=n=>window.VGIcone?window.VGIcone(n):'';
+(function(){
   const its=Object.values(examById).filter(x=>x.question&&x.question.kind!=='note');
   const F=its.map(x=>{const q=x.question;return{st:sh(nrm((q.stem||'')+' '+(q.command||''))),op:sh(nrm((q.options||[]).join(' '))),wy:sh(nrm(q.why||'')),gab:/^\s*gabarito oficial/i.test(q.why||'')}});
   const p=its.map((_,i)=>i),f=i=>p[i]===i?i:(p[i]=f(p[i]));
-  for(let i=0;i<its.length;i++)for(let j=i+1;j<its.length;j++){
-    const A=F[i],B=F[j];
-    if(its[i].exam===its[j].exam){if(A.st.size>=8&&jac(A.st,B.st)>=.9&&(!A.op.size&&!B.op.size||jac(A.op,B.op)>=.75))GEMEA[its[j].id]=its[i].id;continue;}
-    const a=jac(A.st,B.st);
-    const ok=(a>=.6&&A.st.size>=8)||(!A.gab&&!B.gab&&A.wy.size&&B.wy.size&&((jac(A.wy,B.wy)>=.45&&A.wy.size>=10&&B.wy.size>=10)||(jac(A.wy,B.wy)>=.9&&A.wy.size>=6)))||(A.op.size>=20&&a>=.15&&jac(A.op,B.op)>=.75);
-    if(ok)p[f(i)]=f(j);
+  for(let i=0;i<its.length;i++){
+    if(GEMEA[its[i].id])continue;
+    for(let j=i+1;j<its.length;j++){
+      if(GEMEA[its[j].id])continue;
+      const A=F[i],B=F[j];
+      if(its[i].exam===its[j].exam){if(A.st.size>=8&&B.st.size>=8&&jac(A.st,B.st)>=.9&&(!A.op.size&&!B.op.size||jac(A.op,B.op)>=.75))GEMEA[its[j].id]=its[i].id;continue;}
+      const a=jac(A.st,B.st);
+      const ok=(a>=.6&&A.st.size>=8&&B.st.size>=8)||(!A.gab&&!B.gab&&A.wy.size&&B.wy.size&&((jac(A.wy,B.wy)>=.45&&A.wy.size>=10&&B.wy.size>=10)||(jac(A.wy,B.wy)>=.9&&A.wy.size>=6&&B.wy.size>=6)))||(A.op.size>=20&&B.op.size>=20&&a>=.15&&jac(A.op,B.op)>=.75);
+      if(ok)p[f(i)]=f(j);
+    }
   }
   const G={};its.forEach((x,i)=>(G[f(i)]=G[f(i)]||[]).push(x));
   const ord=Object.fromEntries(data.exams.map((e,i)=>[e.key,i]));
@@ -76,9 +81,9 @@ const segRep=s=>refsOf(s).some(x=>CL[x.id]);
 /* ---------- peças visuais ---------- */
 /* Grifo do título com o balão das provas (mesma caixinha escura dos grifos do texto). Fica dentro de um link,
    então as provas vão como etiquetas (span), não como links. */
-function heat(s,rs){const n=nExam(rs);if(!n)return E(s.title);
-  const pv=[...new Map(rs.map(x=>[x.exam+'|'+(x.label||''),x])).values()];
-  return '<span class="ref-wrap rx-rw"><mark class="exam'+Math.min(5,n)+' rx-mk" data-refs="'+rs.map(x=>x.id).join(',')+'">'+E(s.title)+'</mark><span class="ref-pop rx-pop"><strong>Caiu em '+n+' '+(n>1?'provas':'prova')+'</strong>'+pv.map(x=>'<span class="rx-pv">'+E(x.label||x.exam)+'</span>').join('')+'</span></span>'}
+function heat(s,rs,g){const flt=g?rs.filter(x=>x.group===g):rs,n=nExam(flt);if(!n)return E(s.title);
+  const pv=[...new Map(flt.map(x=>[x.exam+'|'+(x.label||''),x])).values()];
+  return '<span class="ref-wrap rx-rw"><mark class="exam'+Math.min(5,n)+' rx-mk" data-refs="'+flt.map(x=>x.id).join(',')+'">'+E(s.title)+'</mark><span class="ref-pop rx-pop"><strong>Caiu em '+n+' '+(n>1?'provas':'prova')+'</strong>'+pv.map(x=>'<span class="rx-pv">'+E(x.label||x.exam)+'</span>').join('')+'</span></span>'}
 function chip(n,g){if(!n)return '<span class="rx-chip zero">nunca caiu</span>';const t=g==='parciais'?(n>1?'parciais':'parcial'):(n>1?'somativas':'somativa');return '<span class="rx-chip'+(n>=3?' hot':'')+'">caiu em '+n+' '+t+'</span>'}
 function esquemaDe(l){
   if(typeof ESQUEMAS==='string'){
@@ -95,7 +100,7 @@ function sinaisDe(l){
 function r1h(l){
   const R=(XD.r1h||{})[l.id];if(!R)return '';
   let h='';
-  if((R.imgs||[]).length)h+='<div class="rx-esq"><div class="rx-esqt">Imagens para reconhecer</div><div class="rx-imgs">'+R.imgs.map(i=>'<figure><img src="'+E(i.src)+'" alt="'+E(i.t)+'" loading="lazy" decoding="async"><figcaption>'+E(i.t)+'</figcaption></figure>').join('')+'</div><p class="rx-fonte">Fonte: slides da Aula '+E(l.number)+'. Toque na imagem para ampliar.</p></div>';
+  if((R.imgs||[]).length)h+='<div class="rx-esq"><div class="rx-esqt">Imagens para reconhecer</div><div class="rx-imgs">'+R.imgs.map(i=>'<figure><img src="'+E(i.src)+'" alt="'+E(i.t)+'" loading="lazy" decoding="async"><figcaption>'+E(i.t)+'</figcaption></figure>').join('')+'</div><p class="rx-fonte">Toque na imagem para ampliar.</p></div>';
   (R.tabs||[]).forEach(t=>{h+='<div class="rx-esq"><div class="rx-esqt">'+VI('lista')+' '+E(t.t)+'</div><div class="table"><table class="rx-tab">'+(t.h?'<thead><tr>'+t.h.map(c=>'<th>'+E(c)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+t.r.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+E(c)+'</td>':'<th scope="row">'+E(c)+'</th>').join('')+'</tr>').join('')+'</tbody></table></div></div>'});
   (R.fluxos||[]).forEach(f=>{h+='<div class="rx-esq"><div class="rx-esqt">'+E(f.t)+'</div><ol class="rx-flux">'+f.p.map(p=>'<li>'+E(p)+'</li>').join('')+'</ol></div>'});
   return '<div class="rx-r1h">'+h+'</div>';
@@ -106,7 +111,7 @@ function cartao(l,s,g){
   const rs=refsOf(s),n=nExam(rs,g),foco=bloco==='som'&&C.som.foco&&C.som.foco.includes(s.id);
   const cand=rs.filter(x=>x.question&&x.question.kind!=='note'&&!usadas.has(x.id)).sort((a,b)=>(b.group===g)-(a.group===g)||nCl(b)-nCl(a));
   const q=cand[0];if(q)(CL[q.id]||[q]).forEach(y=>usadas.add(y.id));
-  return '<article class="rx-c'+(foco?' foco':'')+'"><header><h4>'+lk(l.id,'',s.id).replace('></a>','>'+heat(s,rs)+'</a>')+'</h4>'+chip(n,g)+(segRep(s)?'<span class="rx-chip rep" title="Uma questão deste tema se repetiu">'+VI('repetir')+' repetiu</span>':'')+(foco?'<span class="rx-chip foco">'+VI('alvo')+' foco</span>':'')+'</header>'+
+  return '<article class="rx-c'+(foco?' foco':'')+'"><header><h4>'+lk(l.id,'',s.id).replace('></a>','>'+heat(s,rs,g)+'</a>')+'</h4>'+chip(n,g)+(segRep(s)?'<span class="rx-chip rep" title="Uma questão deste tema se repetiu">'+VI('repetir')+' repetiu</span>':'')+(foco?'<span class="rx-chip foco">'+VI('alvo')+' foco</span>':'')+'</header>'+
    ((s.keys||[]).length?'<ul class="rx-keys">'+s.keys.map(k=>'<li>'+E(k)+'</li>').join('')+'</ul>':'')+
    (s.trap?'<p class="rx-trap"><b>'+VI('aviso')+' Pegadinha</b> '+E(s.trap)+'</p>':'')+
    (q?'<details class="rx-q"><summary>Testar com a questão de prova'+(nCl(q)>1?' · '+VI('repetir')+' caiu em '+nCl(q)+' provas':'')+'</summary>'+provaItem(q)+'</details>':'')+'</article>';
@@ -185,7 +190,8 @@ function maisNovo(l){
   const fg=focoG(),fgOk=fg&&exams(fg).length>0?fg:null;
   const temPar=!fgOk&&exams('parciais').length>0,temSom=fgOk!=='parciais';
   const linhas=l.sections.map(s=>{const rs=refsOf(s).filter(x=>!fgOk||x.group===fgOk);return{s,rs,par:nExam(rs,'parciais'),som:nExam(rs,'somativas'),n:nExam(rs)}}).sort((a,b)=>b.n-a.n||b.rs.length-a.rs.length);
-  const tab='<div class="table"><table class="rx-tab"><thead><tr><th>Tema</th>'+(temPar?'<th>Parciais</th>':'')+(temSom?'<th>Somativas</th>':'<th>Parciais</th>')+'<th>'+VI('repetir')+'</th></tr></thead><tbody>'+linhas.map(o=>'<tr><td>'+lk(l.id,'',o.s.id).replace('></a>','>'+heat(o.s,o.rs)+'</a>')+'</td>'+(temPar?'<td>'+(o.par||'–')+'</td>':'')+'<td>'+((temSom?o.som:o.par)||'–')+'</td><td>'+(segRep(o.s)?''+VI('repetir')+'':'')+'</td></tr>').join('')+'</tbody></table></div>';
+  const repEm=(rs)=>rs.some(x=>CL[x.id]&&(!fgOk||CL[x.id].filter(y=>y.group===fgOk).length>1));
+  const tab='<div class="table"><table class="rx-tab"><thead><tr><th>Tema</th>'+(temPar?'<th>Parciais</th>':'')+(temSom?'<th>Somativas</th>':'<th>Parciais</th>')+'<th>'+VI('repetir')+'</th></tr></thead><tbody>'+linhas.map(o=>'<tr><td>'+lk(l.id,'',o.s.id).replace('></a>','>'+heat(o.s,o.rs)+'</a>')+'</td>'+(temPar?'<td>'+(o.par||'–')+'</td>':'')+'<td>'+((temSom?o.som:o.par)||'–')+'</td><td>'+(repEm(o.rs)?''+VI('repetir')+'':'')+'</td></tr>').join('')+'</tbody></table></div>';
   const top=linhas.filter(o=>o.n).slice(0,4);const base=top.length?top:linhas.slice(0,3);
   const grave='<div class="rx-grave"><b>Grave isto</b>'+base.map(o=>'<div><h4>'+E(o.s.title)+(o.n?' <span class="rx-chip'+(o.n>=3?' hot':'')+'">'+o.n+(o.n>1?' provas':' prova')+'</span>':'')+'</h4>'+((o.s.keys||[]).length?'<ul class="rx-keys">'+o.s.keys.slice(0,3).map(k=>'<li>'+E(k)+'</li>').join('')+'</ul>':'')+(o.s.trap?'<p class="rx-trap"><b>'+VI('aviso')+' Pegadinha</b> '+E(o.s.trap)+'</p>':'')+'</div>').join('')+'</div>';
   const vis=new Set(),qs=[];
@@ -304,5 +310,5 @@ details.rx-q>summary{cursor:pointer;font:600 14px var(--sans);color:var(--ink)}
 `;document.head.appendChild(css);
 
 const [pg,an]=(location.hash.slice(1)||'').split('/');
-if(pg==='revisao'||pg==='hora'||pg==='cair'||pg==='raiox'||pg==='repetem'||(an&&/-revisao$/.test(an)))render({scroll:!!an&&pg!=='revisao'});
+if(pg==='revisao'||pg==='hora'||pg==='cair'||pg==='raiox'||pg==='repetem'||(an&&/-revisao$/.test(an)))render({scroll:!!an});
 })();

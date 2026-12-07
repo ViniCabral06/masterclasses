@@ -50,7 +50,8 @@
     const linhas = ['# Minhas anotações · ' + titulo, 'Exportado em ' + new Date().toLocaleString('pt-BR'), ''];
     todas.forEach((n, idx) => {
       const c = corDe(n.c);
-      linhas.push(`## ${idx + 1}. [${c.nome}]${n.h ? ' (' + n.h + ')' : ''}`);
+      const onde = [n._orig && /^(aula|tgi|pratica)\d+/i.test(n._orig) ? n._orig : '', n.h || ''].filter(Boolean).join(' ');
+      linhas.push(`## ${idx + 1}. [${c.nome}]${onde ? ' (' + onde + ')' : ''}`);
       linhas.push('> ' + String(n.q || '').replace(/\s+/g, ' ').trim());
       if (n.t) linhas.push('', '**Nota:** ' + n.t.trim());
       linhas.push('');
@@ -64,15 +65,32 @@
   }
 
   const raiz = () => D.querySelector('main, #main, #view, .main') || D.body;
-  const FORA = 'input,textarea,button,select,script,style,nav,aside,.sidebar,#sidebar,#side,.sb,.top,#top,.mbar,.tip,#tip,#hlbtn,.hlbtn,.vg-n-ui,#vidro-fx,#vidro-pers,#vidro-home,#vidro-load,[contenteditable]';
+  const FORA = 'input,textarea,button,select,a,summary,script,style,nav,aside,.sidebar,#sidebar,#side,.sb,.top,#top,.mbar,.tip,#tip,#hlbtn,.hlbtn,.vg-n-ui,#vidro-fx,#vidro-pers,#vidro-home,#vidro-load,[contenteditable]';
 
   /* ---------- texto <-> posição ---------- */
   function textNodes(root) {
-    const w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT), a = []; let n;
+    const w = D.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: n => {
+        if (n.nodeType === 1) return n.matches('script,style,aside.vg-liga') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    }), a = []; let n;
     while ((n = w.nextNode())) a.push(n);
     return a;
   }
-  const offsetDe = (root, node, off) => { const r = D.createRange(); r.setStart(root, 0); r.setEnd(node, off); return r.toString().length; };
+  const textoDe = root => textNodes(root).map(n => n.nodeValue).join('');
+  const offsetDe = (root, node, off) => {
+    let s = 0;
+    for (const n of textNodes(root)) {
+      if (n === node) return s + off;
+      if (node.nodeType === 1 && node.contains(n)) {
+        const idx = [...node.childNodes].indexOf(n);
+        if (idx >= off) return s;
+      }
+      s += n.nodeValue.length;
+    }
+    try { const r = D.createRange(); r.setStart(root, 0); r.setEnd(node, off); return r.toString().length; } catch (_) { return 0; }
+  };
   function envolver(root, ini, fim, id, cor) {
     const out = []; let s = 0;
     const cls = 'vg-nota' + (cor && cor !== 'rosa' ? ' vg-c-' + cor : '');
@@ -101,21 +119,29 @@
 
   /* ---------- reaplicar as notas salvas ---------- */
   let aplicando = false;
+  function acharPos(txt, q, pre, pos) {
+    let melhor = -1, pontos = -1, i = txt.indexOf(q);
+    const pr = pre || '', ps = pos || '';
+    while (i >= 0) {
+      const antes = txt.slice(Math.max(0, i - pr.length), i), depois = txt.slice(i + q.length, i + q.length + ps.length);
+      let p = 0; for (let k = 1; k <= antes.length && antes[antes.length - k] === pr[pr.length - k]; k++) p++;
+      for (let k = 0; k < depois.length && depois[k] === ps[k]; k++) p++;
+      if (p > pontos) { pontos = p; melhor = i; }
+      i = txt.indexOf(q, i + 1);
+    }
+    if ((pr || ps) && pontos <= 0) return -1;
+    return melhor;
+  }
   function aplicar() {
     const faltam = notas.filter(n => !D.querySelector('mark.vg-nota[data-n="' + n.id + '"]'));
     if (!faltam.length) return;
     const root = raiz(); aplicando = true;
     try {
+      const txt = textoDe(root);
+      const curHash = location.hash;
       for (const n of faltam) {
-        const txt = root.textContent;
-        let melhor = -1, pontos = -1, i = txt.indexOf(n.q);
-        while (i >= 0) {
-          const antes = txt.slice(Math.max(0, i - n.pre.length), i), depois = txt.slice(i + n.q.length, i + n.q.length + n.pos.length);
-          let p = 0; for (let k = 1; k <= antes.length && antes[antes.length - k] === n.pre[n.pre.length - k]; k++) p++;
-          for (let k = 0; k < depois.length && depois[k] === n.pos[k]; k++) p++;
-          if (p > pontos) { pontos = p; melhor = i; }
-          i = txt.indexOf(n.q, i + 1);
-        }
+        if (n.h && curHash && n.h !== curHash) continue;
+        const melhor = acharPos(txt, n.q, n.pre, n.pos);
         if (melhor >= 0) envolver(root, melhor, melhor + n.q.length, n.id, n.c);
       }
     } finally { aplicando = false; }
@@ -174,19 +200,24 @@
     return { rg, root, q };
   }
   function aoSoltar(e) {
-    if (e.target.closest && e.target.closest('.vg-n-ui')) return;
+    if (e && e.target && e.target.closest && e.target.closest('.vg-n-ui')) return;
     setTimeout(() => {
       const s = selecaoValida(); if (!s) { esconder(barra); return; }
-      const ini = offsetDe(s.root, s.rg.startContainer, s.rg.startOffset), fim = ini + s.q.length, txt = s.root.textContent;
-      pendente = { q: s.q, pre: txt.slice(Math.max(0, ini - 40), ini), pos: txt.slice(fim, fim + 40), ini, fim };
+      const txt = textoDe(s.root), ini = offsetDe(s.root, s.rg.startContainer, s.rg.startOffset), fim = ini + s.q.length;
+      pendente = { q: s.q, pre: txt.slice(Math.max(0, ini - 40), ini), pos: txt.slice(fim, fim + 40), ini, fim, h: location.hash };
       const nativo = D.querySelector('#hlbtn,.hlbtn');
       const hp = D.getElementById('hl-pop'); if (hp && !hp.querySelector('.del[style*="flex"]')) hp.style.display = 'none';
       const nativoVisivel = nativo && getComputedStyle(nativo).display !== 'none' && nativo.getBoundingClientRect().width > 0;
       const matK = (html.dataset.vidro || '').toLowerCase();
       const temFlash = matK && matK !== 'th4' && matK !== 'dic' && window.VGFlash && typeof window.VGFlash.criarDeTexto === 'function';
       barra.innerHTML = '<span class="vg-ncores">' + htmlCores(corAtiva) + '</span>' + (nativoVisivel ? '' : '<a data-a="grifar">Grifar</a>') + '<a data-a="anotar">Anotar</a>' + (temFlash ? '<a data-a="flash">Card</a>' : '');
-      if (nativoVisivel) { const r = nativo.getBoundingClientRect(); barra.classList.add('on'); barra.style.left = Math.min(innerWidth - barra.offsetWidth - 10, r.right + 6) + 'px'; barra.style.top = r.top + 'px'; }
-      else {
+      if (nativoVisivel) {
+        const r = nativo.getBoundingClientRect(); barra.classList.add('on');
+        const bw = barra.offsetWidth;
+        const left = (r.right + 6 + bw <= innerWidth - 10) ? r.right + 6 : Math.max(10, Math.min(innerWidth - bw - 10, r.left));
+        const top = (r.right + 6 + bw <= innerWidth - 10) ? r.top : (r.bottom + 6);
+        barra.style.left = left + 'px'; barra.style.top = top + 'px';
+      } else {
         const mob = matchMedia('(pointer: coarse), (max-width: 860px)').matches;
         posicionar(barra, s.rg.getBoundingClientRect(), !mob);
       }
@@ -194,6 +225,12 @@
   }
   D.addEventListener('mouseup', aoSoltar);
   D.addEventListener('touchend', aoSoltar, { passive: true });
+  let tSel = 0;
+  D.addEventListener('selectionchange', () => {
+    if (!matchMedia('(pointer: coarse)').matches) return;
+    clearTimeout(tSel);
+    tSel = setTimeout(() => { if (!ed.classList.contains('on')) aoSoltar(); }, 180);
+  });
   barra.addEventListener('mousedown', e => e.preventDefault());
   D.addEventListener('click', e => { if (e.target.closest && e.target.closest('#hlbtn,.hlbtn')) esconder(barra); }, true);
   barra.addEventListener('click', e => {
@@ -208,9 +245,11 @@
   function criar(texto, cor) {
     const p = pendente; if (!p) return;
     const c = cor || corAtiva;
-    const n = { id: 'n' + Date.now().toString(36), q: p.q, pre: p.pre, pos: p.pos, t: texto, c, d: Date.now(), h: location.hash };
+    const n = { id: 'n' + Date.now().toString(36), q: p.q, pre: p.pre, pos: p.pos, t: texto, c, d: Date.now(), h: p.h != null ? p.h : location.hash };
     notas.push(n); save(notas);
-    aplicando = true; try { envolver(raiz(), p.ini, p.fim, n.id, c); } finally { aplicando = false; }
+    const root = raiz(), txt = textoDe(root), posReal = acharPos(txt, p.q, p.pre, p.pos);
+    const ini = posReal >= 0 ? posReal : p.ini;
+    aplicando = true; try { envolver(root, ini, ini + p.q.length, n.id, c); } finally { aplicando = false; }
     getSelection().removeAllRanges(); pendente = null; esconder(barra); esconder(ed);
   }
 
@@ -252,8 +291,9 @@
     const marks = D.querySelectorAll('mark.vg-nota[data-n="' + n.id + '"]');
     posicionar(tip, (marks[0] || m).getBoundingClientRect());
   }
-  D.addEventListener('mouseover', e => { const m = e.target.closest && e.target.closest('mark.vg-nota'); if (m) { clearTimeout(tTip); mostrarTip(m); } });
-  D.addEventListener('mouseout', e => { const m = e.target.closest && e.target.closest('mark.vg-nota'); if (m) tTip = setTimeout(() => { if (!segura) esconder(tip); }, 700); });
+  const semHover = () => matchMedia('(hover: none)').matches;
+  D.addEventListener('mouseover', e => { if (semHover()) return; const m = e.target.closest && e.target.closest('mark.vg-nota'); if (m) { clearTimeout(tTip); mostrarTip(m); } });
+  D.addEventListener('mouseout', e => { if (semHover()) return; const m = e.target.closest && e.target.closest('mark.vg-nota'); if (m) tTip = setTimeout(() => { if (!segura) esconder(tip); }, 700); });
   D.addEventListener('click', e => {
     const m = e.target.closest && e.target.closest('mark.vg-nota');
     if (m) { if (!getSelection().isCollapsed) return; e.stopPropagation(); e.preventDefault(); mostrarTip(m); segura = true; setTimeout(() => { segura = false; }, 400); return; }
@@ -280,8 +320,16 @@
     montar(); aplicar();
     const root = raiz();
     new MutationObserver(depois).observe(root, { childList: true, subtree: true });
-    addEventListener('hashchange', depois); D.addEventListener('pane', depois);
-    addEventListener('storage', e => { if (e.key === KEY) { const novas = load(); notas.filter(n => !novas.some(x => x.id === n.id)).forEach(n => desembrulhar(n.id)); notas = novas; aplicar(); avisar(); } });
+    addEventListener('hashchange', () => { pendente = null; esconder(barra); fecharEd(); depois(); }); D.addEventListener('pane', depois);
+    addEventListener('storage', e => {
+      if (e.key === KEY) {
+        const novas = load();
+        notas.filter(n => !novas.some(x => x.id === n.id)).forEach(n => desembrulhar(n.id));
+        notas = novas;
+        notas.forEach(n => pintarCor(n.id, n.c));
+        aplicar(); avisar();
+      }
+    });
     avisar();
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', iniciar); else iniciar();

@@ -73,7 +73,7 @@
           var certo = i === q.c; if (certo) acertos++;
           [].forEach.call(ops.children, function (x) { x.disabled = true; });
           bt.classList.add(certo ? 'ok' : 'erro');
-          if (!certo) ops.querySelector('[data-i="' + q.c + '"]').classList.add('ok');
+          if (!certo) { var okOp = ops.querySelector('[data-i="' + q.c + '"]'); if (okOp) okOp.classList.add('ok'); }
           var fb = el('div', 'wg-fb ' + (certo ? 'ok' : 'erro'), '<b>' + (certo ? 'Isso.' : 'Não.') + '</b> ' + q.exp);
           bloco.appendChild(fb);
           var nx = el('button', 'wg-btn', pi < c.perguntas.length - 1 ? 'Próxima pergunta' : (ci < w.casos.length - 1 ? 'Próximo paciente' : 'Fechar o plantão')); nx.type = 'button';
@@ -141,7 +141,7 @@
   /* ---------- classifique ---------- */
   function classifique(w, b, raiz) {
     var cards, k, acertos, seq = 0, rec = 0;
-    function iniciar() { cards = emb(w.cards); k = 0; acertos = 0; seq = 0; prox(); }
+    function iniciar() { cards = emb(w.cards); k = 0; acertos = 0; seq = 0; rec = 0; prox(); }
     function prox() {
       b.innerHTML = '';
       if (k >= cards.length) return fim();
@@ -182,16 +182,17 @@
     var lista = el('div', 'wg-esc'); b.appendChild(lista);
     var tot = el('div', 'wg-placar'); b.appendChild(tot);
     function calc() {
-      var s = 0;
-      [].forEach.call(lista.querySelectorAll('input'), function (x) { if (x.checked) s += +x.value; });
+      var s = 0, marcados = 0;
+      [].forEach.call(lista.querySelectorAll('input'), function (x) { if (x.checked) { s += +x.value; marcados++; } });
       var faixa = '';
       w.faixas.forEach(function (f) { if (s >= f[0]) faixa = f[1]; });
-      tot.innerHTML = '<b>' + s + ' ponto' + (s === 1 ? '' : 's') + '</b> · ' + faixa;
-      concluir(w, raiz);
+      tot.innerHTML = '<b>' + s + ' ponto' + (Math.abs(s) === 1 ? '' : 's') + '</b>' + (faixa ? ' · ' + faixa : '');
+      if (marcados > 0) concluir(w, raiz);
     }
     w.itens.forEach(function (it, i) {
       var l = el('label', 'wg-esc-i');
-      l.innerHTML = '<input type="checkbox" value="' + it[1] + '"><span>' + it[0] + '</span><em>+' + it[1] + '</em>';
+      var pts = +it[1] >= 0 ? ('+' + it[1]) : String(it[1]);
+      l.innerHTML = '<input type="checkbox" value="' + it[1] + '"><span>' + it[0] + '</span><em>' + pts + '</em>';
       l.querySelector('input').onchange = calc;
       lista.appendChild(l);
     });
@@ -238,17 +239,43 @@
   function associar(w, b, raiz) {
     function iniciar() {
       b.innerHTML = '';
+      var fimEl = raiz.querySelector('.wg-fim'); if (fimEl) { fimEl.innerHTML = ''; fimEl.hidden = true; }
       var esq = emb(w.pares.map(function (p, i) { return { i: i, t: p[0] }; }));
       var dir = emb(w.pares.map(function (p, i) { return { i: i, t: p[1] }; }));
-      var selE = null, certos = 0, tentativas = 0, feitosP = {};
-      b.appendChild(el('div', 'wg-dica', 'Toque num item à esquerda e depois no par correspondente à direita.'));
+      var selE = null, selD = null, certos = 0, tentativas = 0, feitosP = {};
+      b.appendChild(el('div', 'wg-dica', 'Toque num item de uma coluna e depois no par correspondente da outra.'));
       var grid = el('div', 'wg-assoc'), cE = el('div', 'wg-col'), cD = el('div', 'wg-col');
       var fb = el('div', 'wg-fb'); fb.hidden = true;
       grid.appendChild(cE); grid.appendChild(cD); b.appendChild(grid); b.appendChild(fb);
+      function tentarPar(iE, iD) {
+        tentativas++;
+        var be = cE.querySelector('[data-i="' + iE + '"]'), bd = cD.querySelector('[data-i="' + iD + '"]');
+        if (iE === iD) {
+          feitosP[iE] = 1; certos++;
+          if (be) { be.classList.remove('sel'); be.classList.add('ok'); be.disabled = true; }
+          if (bd) { bd.classList.remove('sel'); bd.classList.add('ok'); bd.disabled = true; }
+          selE = null; selD = null;
+          var ex = w.pares[iE][2];
+          fb.hidden = false; fb.className = 'wg-fb ok'; fb.innerHTML = '<b>Certo!</b> ' + (ex || (w.pares[iE][0] + ' → ' + w.pares[iE][1]));
+          if (certos === w.pares.length) {
+            var erros = tentativas - certos;
+            b.appendChild(el('div', 'wg-placar', '<b>' + certos + ' de ' + w.pares.length + '</b> pares ligados' + (erros ? ' · ' + erros + ' tentativa(s) errada(s)' : ' sem errar!')));
+            var r = el('button', 'wg-btn', 'Embaralhar e jogar de novo'); r.type = 'button'; r.onclick = iniciar;
+            b.appendChild(r);
+            concluir(w, raiz, w.exp || '', Math.max(0, w.pares.length - erros), w.pares.length);
+          }
+        } else {
+          if (bd) { bd.classList.remove('sel'); bd.classList.add('erro'); setTimeout(function () { bd.classList.remove('erro'); }, 500); }
+          if (be) { be.classList.remove('sel'); be.classList.add('erro'); setTimeout(function () { be.classList.remove('erro'); }, 500); }
+          selE = null; selD = null;
+          fb.hidden = false; fb.className = 'wg-fb erro'; fb.innerHTML = '<b>Não combina.</b> Tente outro par para <b>' + w.pares[iE][0] + '</b>.';
+        }
+      }
       esq.forEach(function (it) {
         var bt = el('button', 'wg-op', it.t); bt.type = 'button'; bt.dataset.i = it.i;
         bt.onclick = function () {
           if (feitosP[it.i]) return;
+          if (selD !== null) { tentarPar(it.i, selD); return; }
           [].forEach.call(cE.children, function (x) { x.classList.remove('sel'); });
           selE = it.i; bt.classList.add('sel');
         };
@@ -257,26 +284,10 @@
       dir.forEach(function (it) {
         var bt = el('button', 'wg-op', it.t); bt.type = 'button'; bt.dataset.i = it.i;
         bt.onclick = function () {
-          if (selE === null || feitosP[it.i]) return;
-          tentativas++;
-          var be = cE.querySelector('[data-i="' + selE + '"]');
-          if (selE === it.i) {
-            feitosP[it.i] = 1; certos++;
-            be.classList.remove('sel'); be.classList.add('ok'); be.disabled = true;
-            bt.classList.add('ok'); bt.disabled = true; selE = null;
-            var ex = w.pares[it.i][2];
-            fb.hidden = false; fb.className = 'wg-fb ok'; fb.innerHTML = '<b>Certo!</b> ' + (ex || (w.pares[it.i][0] + ' → ' + w.pares[it.i][1]));
-            if (certos === w.pares.length) {
-              var erros = tentativas - certos;
-              b.appendChild(el('div', 'wg-placar', '<b>' + certos + ' de ' + w.pares.length + '</b> pares ligados' + (erros ? ' · ' + erros + ' tentativa(s) errada(s)' : ' sem errar!')));
-              var r = el('button', 'wg-btn', 'Embaralhar e jogar de novo'); r.type = 'button'; r.onclick = iniciar;
-              b.appendChild(r);
-              concluir(w, raiz, w.exp || '', Math.max(0, w.pares.length - erros), w.pares.length);
-            }
-          } else {
-            bt.classList.add('erro'); setTimeout(function () { bt.classList.remove('erro'); }, 500);
-            fb.hidden = false; fb.className = 'wg-fb erro'; fb.innerHTML = '<b>Não combina.</b> Tente outro par para <b>' + w.pares[selE][0] + '</b>.';
-          }
+          if (feitosP[it.i]) return;
+          if (selE !== null) { tentarPar(selE, it.i); return; }
+          [].forEach.call(cD.children, function (x) { x.classList.remove('sel'); });
+          selD = it.i; bt.classList.add('sel');
         };
         cD.appendChild(bt);
       });
@@ -302,13 +313,19 @@
       var img = el('img', 'wg-hs-img'); img.src = w.img; img.alt = w.alt || 'Imagem clínica'; img.setAttribute('data-nozoom', '');
       wrap.appendChild(img); b.appendChild(wrap);
       wrap.onclick = function (e) {
-        if (wrap.dataset.r) return; wrap.dataset.r = 1;
+        if (wrap.dataset.r) return;
         var rect = img.getBoundingClientRect();
-        var px = (e.clientX - rect.left) / rect.width * 100, py = (e.clientY - rect.top) / rect.height * 100;
-        var dist = Math.hypot(px - ps.x, py - ps.y), ok = dist <= rad;
+        if (!rect.width || !rect.height) return;
+        wrap.dataset.r = 1;
+        var cx = e.clientX - rect.left, cy = e.clientY - rect.top;
+        var px = cx / rect.width * 100, py = cy / rect.height * 100;
+        var ax = ps.x / 100 * rect.width, ay = ps.y / 100 * rect.height;
+        var base = Math.min(rect.width, rect.height);
+        var radPx = (rad / 100) * base;
+        var distPx = Math.hypot(cx - ax, cy - ay), ok = distPx <= radPx;
         if (ok) acertos++;
         var mk = el('span', 'wg-hs-pt ' + (ok ? 'ok' : 'erro')); mk.style.left = px + '%'; mk.style.top = py + '%'; wrap.appendChild(mk);
-        var alvo = el('span', 'wg-hs-alvo'); alvo.style.left = ps.x + '%'; alvo.style.top = ps.y + '%'; alvo.style.width = (rad * 2) + '%'; alvo.style.height = (rad * 2) + '%'; wrap.appendChild(alvo);
+        var alvo = el('span', 'wg-hs-alvo'); alvo.style.left = ps.x + '%'; alvo.style.top = ps.y + '%'; alvo.style.width = (radPx * 2 / rect.width * 100) + '%'; alvo.style.height = (radPx * 2 / rect.height * 100) + '%'; wrap.appendChild(alvo);
         b.appendChild(el('div', 'wg-fb ' + (ok ? 'ok' : 'erro'), '<b>' + (ok ? 'Na mosca!' : 'Passou perto — veja o círculo verde.') + '</b>' + (ps.exp ? ' ' + ps.exp : '')));
         var nx = el('button', 'wg-btn', k < w.passos.length - 1 ? 'Próximo achado' : 'Ver resultado'); nx.type = 'button';
         nx.onclick = function () { k++; passo(); };
@@ -358,7 +375,7 @@
         while (n && !/^H[23]$/.test(n.tagName)) n = n.nextElementSibling;
         if (n) prose.insertBefore(no, n); else prose.appendChild(no);
       } else {
-        var fimQ = prose.querySelector(':scope > .pv-box, :scope > .pv-aut, :scope > .cel-fin');
+        var fimQ = prose.querySelector(':scope > .vgq-cta, :scope > .pv-box, :scope > .pv-aut, :scope > .cel-fin');
         if (fimQ) prose.insertBefore(no, fimQ); else prose.appendChild(no);
       }
     });

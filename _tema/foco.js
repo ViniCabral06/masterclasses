@@ -11,7 +11,7 @@
    que o publicar.py conta nas aulas e grava no master (bloco vidro:foco). TH IV (prova prática) fica de fora. */
 (function () {
   const D = document, html = D.documentElement, K = html.dataset.vidro || '';
-  if (window.__vgFoco) return; window.__vgFoco = true;
+  if (window.__vgFoco || window.__vgIndex) return; window.__vgFoco = true;
   const LS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const refsDe = h => { const out = []; String(h || '').replace(/\\"/g, '"').replace(/data-refs="([^"]*)"/g, (_, r) => { r.split(',').forEach(x => { x = x.trim(); if (x) out.push(x); }); }); return out; };
   const uniq = a => [...new Set(a)];
@@ -238,7 +238,7 @@ html:root .vgf-g5.vgf-g5.vgf-g5:is(.active,.on,[aria-current]){background-color:
       '<div><div class="lb">Grifos nas aulas</div><div class="vgf-seg">' + MODOS.map(([k, t]) => '<button type="button" data-modo="' + k + '" aria-pressed="' + (cfg.modo === k) + '"' + (sem(k) ? ' disabled title="Não há ' + t.toLowerCase() + ' no acervo deste master"' : '') + '>' + t + '</button>').join('') + '</div>' +
         (PROF[K] ? '<button type="button" class="vgf-prof" data-modo="prof" aria-pressed="' + (cfg.modo === 'prof') + '">Foco da professora</button>' : '') + '</div>' +
       (cfg.modo !== 'off' ? '<div class="vgf-leg">cai pouco <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i> cai sempre</div>' : '') +
-      (!totP ? '<div class="nota">Este master só tem somativas no acervo.</div>' : '') +
+      (!totP && totS ? '<div class="nota">Este master só tem somativas no acervo.</div>' : '') +
       (cfg.modo === 'prof' && PROF[K] ? '<div class="aviso">' + esc(PROF[K].aviso) + '</div>' : '') +
       (AVISO_PV[K] ? '<div class="aviso">' + esc(AVISO_PV[K]) + '</div>' : '') +
       '<details class="vgf-pv"' + (cfg.pvAberto ? ' open' : '') + '><summary>Em qual prova cai cada aula<span class="m">' + (nMarc ? nMarc + ' marcada' + (nMarc > 1 ? 's' : '') : 'nenhuma marcada') + '</span></summary>' +
@@ -247,7 +247,15 @@ html:root .vgf-g5.vgf-g5.vgf-g5:is(.active,.on,[aria-current]){background-color:
         PV.map(([t, nome, curto]) => '<button type="button" data-a="' + esc(a.key) + '" data-pv="' + t + '" aria-pressed="' + (cfg.prova[a.key] === t) + '" title="' + nome + '">' + curto + '</button>').join('') + '</div></div>').join('') + '</div>' +
       (nMarc ? '<button type="button" class="vgf-pvx" data-pvlimpa>Limpar marcações</button>' : '') + '</details>' +
       (SEM_FEITAS[K] ? '' : '<label><input type="checkbox" name="rec"' + (cfg.recolher ? ' checked' : '') + '> Recolher as aulas já estudadas</label>') + '</div>';
-    if (painel.dataset.k !== h) { const o = painel.open; painel.innerHTML = h; painel.open = o; painel.dataset.k = h; }
+    if (painel.dataset.k !== h) {
+      const o = painel.open;
+      const extras = [...painel.querySelectorAll('.vgr-foco-bt,.vgv-foco-bt,.vgfc-foco-bt,.vgfc-foco-aula,.vgq-foco-bt,.vgc-bt')];
+      painel.innerHTML = h;
+      painel.open = o;
+      painel.dataset.k = h;
+      const corpo = painel.querySelector('.vgf-b') || painel;
+      extras.forEach(el => corpo.appendChild(el));
+    }
   }
   const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
   const corteAtual = () => Math.max(1, Math.min(info.length || 1, cfg.corte || CORTE0[K] || Math.ceil((info.length || 2) / 2)));
@@ -269,8 +277,13 @@ html:root .vgf-g5.vgf-g5.vgf-g5:is(.active,.on,[aria-current]){background-color:
      Cada master pinta os grifos do texto com o nível pela quantidade de provas (exam1–5, f1–5, fq1–5).
      Aqui o grifo segue o filtro: só as refs das parciais, só as das somativas, todas, ou nenhum. */
   const cad = r => { const x = typeof examById !== 'undefined' && examById[r]; return x ? (x.group === 'parciais' ? 'p' : 's') : (/^p/i.test(r) ? 'p' : 's'); };
-  const TIPO = { huma: cad, prev: cad, img: cad, lab: cad, to: cad, micro: r => /^P/i.test(r) ? 'p' : 's', semio: r => /^(P|ED)/i.test(r) ? 'p' : 's', farmaco: r => /^P/i.test(r) ? 'p' : 's', pato: () => 'p' }; // Patologia: os grifos das aulas são das parciais (rótulo "Parcial N — Questão X")
-  const PROVA = r => { const x = typeof examById !== 'undefined' && examById[r]; return x && x.exam ? x.exam : String(r).split(/[-.:]/)[0]; };
+  const patoRef = (r, d) => {
+    const path = (d && d.location && d.location.pathname) || '';
+    if (/\/tgi\d+\.html$/i.test(path)) return /^P/i.test(r) ? 'p' : 's';
+    return /^S/i.test(r) ? 's' : 'p';
+  };
+  const TIPO = { huma: cad, prev: cad, img: cad, lab: cad, to: cad, micro: r => /^P/i.test(r) ? 'p' : 's', semio: r => /^(P|ED(?!S))/i.test(r) ? 'p' : 's', farmaco: r => /^P/i.test(r) ? 'p' : 's', pato: patoRef, port: () => 's' };
+  const refProva = r => { const x = typeof examById !== 'undefined' && examById[r]; return x && x.exam ? x.exam : String(r).split(/[-.:]/)[0]; };
   const NIV = /^(exam|fq|f)([1-5])$/;
   const CSS_SM = 'mark.vgf-sm{background:none!important;color:inherit!important;box-shadow:none!important;border:0!important;padding:0!important;text-decoration:none!important}mark.vgf-sm::before,mark.vgf-sm::after{display:none!important}' +
     // grifo apagado pelo filtro some por inteiro: sem sublinhado do botão interno, sem cursor de ajuda e sem a caixinha "Cobrado em…"
@@ -358,17 +371,24 @@ html:root .vgf-g5.vgf-g5.vgf-g5:is(.active,.on,[aria-current]){background-color:
         let cls;
         if (M() === 'todos') cls = orig;
         else {
-          const kept = M() === 'off' ? [] : refs.filter(r => tipo(r) === (M() === 'parciais' ? 'p' : 's'));
+          const kept = M() === 'off' ? [] : refs.filter(r => tipo(r, d) === (M() === 'parciais' ? 'p' : 's'));
           const base = toks.filter(t => t !== nt);
           if (!kept.length) cls = base.concat('vgf-sm').join(' ');
           else if (kept.length === refs.length) cls = orig;
           else { // o nível conta provas distintas (até 5) quando o master segue essa regra; senão, proporcional ao original
-            const nk = uniq(kept.map(PROVA)).length, na = uniq(refs.map(PROVA)).length;
+            const nk = uniq(kept.map(refProva)).length, na = uniq(refs.map(refProva)).length;
             const n = +lv === Math.min(5, na) ? Math.min(5, nk) : Math.max(1, Math.min(5, Math.round(+lv * nk / Math.max(1, na))));
             cls = base.concat(pre + n).join(' '); }
         }
         if (m.className !== cls) m.className = cls;
       });
+      if (K === 'port') {
+        const esconde = M() === 'off' || M() === 'parciais';
+        d.querySelectorAll('mark[data-j]').forEach(m => {
+          if (m.closest('.vgf-panel')) return;
+          if (m.classList.contains('vgf-sm') !== esconde) m.classList.toggle('vgf-sm', esconde);
+        });
+      }
     });
   }
   let obsT = null;

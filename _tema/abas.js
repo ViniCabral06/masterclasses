@@ -66,10 +66,10 @@
           return { id, titulo: t, tipo: id === 'mrev' ? 'notas' : id === 'arena' ? 'arena' : /simulad|somativas/i.test(grp) ? 'sim' : 'rev' };
         });
       }),
-      atual: () => { const a = $('.sb-nav .it.active'); return a ? a.dataset.id : (location.hash || '').slice(1); },
-      ir: id => window.MC && MC.go && MC.go(id),
-      feito: id => { const i = $('.sb-nav .it[data-id="' + id + '"] input'); return !!(i && i.checked); },
-      concluir: id => { const b = $('#pane-' + id + ' .ptop .done-t'); if (b) b.click(); },
+      atual: () => { const a = $('.sb-nav .it.active'); return a ? a.dataset.id : (location.hash || '').replace(/^#/, '').replace(/^pane-/, ''); },
+      ir: id => { const clean = String(id || '').replace(/^#/, '').replace(/^pane-/, ''); if (window.MC && MC.go) MC.go(clean); },
+      feito: id => { const clean = String(id || '').replace(/^#/, '').replace(/^pane-/, ''); const i = $('.sb-nav .it[data-id="' + clean + '"] input'); return !!(i && i.checked); },
+      concluir: id => { const clean = String(id || '').replace(/^#/, '').replace(/^pane-/, ''); const b = $('#pane-' + clean + ' .ptop .done-t'); if (b) b.click(); },
       pagina: () => { const p = $('.pane.active'); return p ? { doc: D, cont: p, topo: $('.ptop', p), fim: $('.navfoot', p) } : null; },
       esconde: '.navfoot,.pane .done-t,.pane .cel-fin,.pane .cel-finish,.cel-fin,.cel-finish{display:none!important}',
       css: '#sidebar,.mbar,.sb-scrim{display:none!important}',
@@ -86,7 +86,7 @@
         const id = it.dataset.go, t = txt($('.lb', it)).replace(/^[^\wÀ-ú]+/, '');
         return { id, titulo: t, tipo: id === 'my' ? 'notas' : /^(sim|xsim|som)$/.test(id) ? 'sim' : 'rev' };
       }),
-      atual: () => { const a = $('#nav .it.on[data-go]'); return a ? a.dataset.go : (location.hash || '').slice(1); },
+      atual: () => { const a = $('#nav .it.on[data-go]'); return a ? a.dataset.go : (location.hash || '').replace(/^#\/?/, ''); },
       ir: id => { location.hash = String(id || '').startsWith('#') ? id : '#' + id; },
       feito: id => { const i = $('#nav .it[data-go="' + id + '"]'); return !!(i && i.classList.contains('done')); },
       concluir: () => { const b = $('#view [data-act=done]'); if (b) b.click(); },
@@ -109,6 +109,7 @@
       }),
       atual: () => { const m = $('#nav .nv.on[data-v=mod]'); if (m) { const s = $('#nav .sub .sb.on'); return m.dataset.id + ':' + (s ? (s.dataset.mais ? 'mais' : s.dataset.sg) : '0'); } const v = $('#nav .nv.on[data-v]'); return v ? 'v:' + v.dataset.v : ''; },
       ir: id => {
+        id = String(id || '').replace(/^#/, '');
         if (id.startsWith('v:')) { const b = $('#nav .nv[data-v="' + id.slice(2) + '"]'); if (b) b.click(); return; }
         const [m, s] = id.split(':'), b = $('#nav .nv[data-v=mod][data-id="' + m + '"]');
         if (b && !b.classList.contains('on')) b.click();
@@ -145,8 +146,9 @@
       concluir: id => { const f = AD.pato.fr(), s = id.split('/')[1], b = f && f.contentDocument && $('.done-t[data-key="' + s + '"]', f.contentDocument); if (b) b.click(); },
       pagina: () => {
         const f = AD.pato.fr(), d = f && f.contentDocument; if (!d) return null;
-        const s = AD.pato.atual().split('/')[1], p = s && d.getElementById(s); if (!p || !$('.done-t', p)) return null;
-        const h = $('h1', p), x = h && h.nextElementSibling;
+        const s = AD.pato.atual().split('/')[1], p = (s && d.getElementById(s)) || d.getElementById('content');
+        if (!p || !$('.done-t', p)) return null;
+        const h = $('h1, h2.seg-title', p), x = h && h.nextElementSibling;
         return { doc: d, cont: p, topo: x && x.classList.contains('vg-segxy') ? x : h, fim: null };
       },
       esconde: '.done-t,.cel-fin,.cel-finish,.navfoot,.segnav,.pane-nav,.nav-btns{display:none!important}',
@@ -295,8 +297,8 @@ html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas button{border-radius:20px}
 html:is([data-vga-lado=l],[data-vga-lado=r]) #vg-abas button .vga-bd{right:10px;top:6px}
 html[data-vga-lado=l] #vg-abas{left:var(--vga-gap)}
 html[data-vga-lado=r] #vg-abas{right:var(--vga-gap)}
-html[data-vga-lado=t].vga-on :is(.main,#main,#view,main){padding-top:calc(var(--vga-h) + 24px)!important}
-@media (min-width:861px){html[data-vga-lado=l].vga-on :is(.main,#main,#view,main){padding-left:108px!important}
+@media (min-width:861px){html[data-vga-lado=t].vga-on :is(.main,#main,#view,main){padding-top:calc(var(--vga-h) + 24px)!important}
+html[data-vga-lado=l].vga-on :is(.main,#main,#view,main){padding-left:108px!important}
 html[data-vga-lado=r].vga-on :is(.main,#main,#view,main){padding-right:108px!important}}
 @media (hover:none){#vg-abas button:hover{background:none;color:var(--vga-ink2)}#vg-abas button.on:hover{color:var(--vga-on)}}
 
@@ -367,6 +369,7 @@ ${CSS_SEG}
 #vg-ajustes .vga-pos button:hover{color:var(--vga-ink)}
 #vg-ajustes .vga-pos button[aria-pressed="true"]{background:var(--vga-card);color:var(--vga-ink);box-shadow:0 1px 3px rgba(0,0,0,.16)}
 html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:4px 0 0}
+#vg-ajustes .vgf-panel :is(.vgr-foco-bt,.vgv-foco-bt,.vgc-bt){display:none!important}
 #vg-ajustes .vga-aj{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:12px;font-size:13.5px;font-weight:500;transition:background-color .14s}
 #vg-ajustes .vga-aj:hover,#vg-ajustes .vga-aj:focus-visible{background:color-mix(in srgb,var(--vga-ink) 9%,transparent)}
 #vg-ajustes .vga-aj small{display:block;font-size:11.5px;font-weight:400;color:var(--vga-ink2);opacity:.85}
@@ -459,7 +462,8 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
 
   function hubHref() {
     const sc = D.querySelector('script[src*="_tema/abas.js"]');
-    try { return new URL('../index.html#p4', sc ? sc.src : location.href).href; } catch (_) { return '../index.html#p4'; }
+    const rel = '../index.html#' + (K === 'to' ? 'p5' : 'p4');
+    try { return new URL(rel, sc ? sc.src : location.href).href; } catch (_) { return rel; }
   }
   function fragCount() {
     try {
@@ -707,7 +711,7 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
      (srcdoc, sem gravar nada no navegador): ela abre segmento por segmento e manda o texto para cá. */
   const norm = t => { let o = ''; for (const c of t) { const n = c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); o += n.length === 1 ? n : (c.toLowerCase()[0] || ' '); } return o; };
   function corpo() {
-    if (K === 'pato') { const f = AD.pato.fr(), sg = A.atual().split('/')[1], fd = f && f.contentDocument; return fd && sg ? fd.getElementById(sg) : null; }
+    if (K === 'pato') { const f = AD.pato.fr(), sg = A.atual().split('/')[1], fd = f && f.contentDocument; return fd ? ((sg && fd.getElementById(sg)) || fd.getElementById('content')) : null; }
     let p = null; try { p = A.pagina(); } catch (e) {}
     return (p && p.cont) || $('.pane.active') || $('#tb') || $('#view .page') || $('#main .section[id]') || $('#main') || $('main');
   }
@@ -741,7 +745,7 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
       const r = await fetch(base + 'busca/' + encodeURIComponent(K) + '.json', { cache: 'no-cache' });
       if (r.ok) {
         const arr = await r.json();
-        if (Array.isArray(arr) && arr.length) {
+        if (Array.isArray(arr) && arr.length && !(K === 'dic' && arr.length <= 1 && alvos().length > 2)) {
           arr.forEach(x => IDX.push({ id: x.id, titulo: x.titulo, aula: x.aula, texto: x.texto, n: norm(x.texto) }));
           idxN = -1; avisarBusca(); return;
         }
@@ -774,6 +778,7 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
     avisarBusca();
   });
   const stBusca = t => { const x = bx && bx.querySelector('.st'); if (x) x.textContent = t; };
+  const normId = s => String(s || '').replace(/^#\/?/, '').replace(/^pane-/, '');
   let tRoda = 0;
   function roda() { clearTimeout(tRoda); tRoda = setTimeout(rodaJa, 150); }
   function rodaJa() {
@@ -788,7 +793,7 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
       let n = 0, p = i; while (p >= 0 && n < 99) { n++; p = x.n.indexOf(nq, p + nq.length); }
       const a = Math.max(0, i - 70), b = Math.min(x.texto.length, i + nq.length + 90);
       const trecho = (a ? '…' : '') + esc(x.texto.slice(a, i)) + '<mark>' + esc(x.texto.slice(i, i + nq.length)) + '</mark>' + esc(x.texto.slice(i + nq.length, b)) + (b < x.texto.length ? '…' : '');
-      const j = res.find(r => r.id === x.id);
+      const j = res.find(r => normId(r.id) === normId(x.id));
       if (j) { j.trecho = trecho; j.n = n; } else res.push({ id: x.id, titulo: x.titulo, aula: x.aula, n, trecho });
     });
     stBusca((res.length ? res.length + (res.length === 1 ? ' segmento' : ' segmentos') : 'Nada encontrado') + lendo);
@@ -811,9 +816,9 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
     pintar();
   }
   function grifa(q, id) { // depois de abrir o resultado: marca a palavra no texto e rola até ela
-    const nq = norm(q); let n = 0;
+    const nq = norm(q), alvoN = normId(id); let n = 0;
     const tenta = () => {
-      if (A.atual() !== id) return false;
+      if (normId(A.atual()) !== alvoN) return false;
       const c = corpo(); if (!c) return false;
       const d = c.ownerDocument; d.querySelectorAll('mark.vga-mk').forEach(m => m.replaceWith(...m.childNodes));
       const w = d.createTreeWalker(c, NodeFilter.SHOW_TEXT); let t;
@@ -859,7 +864,11 @@ html.vidro-ready body > :is(#vg-canto,#vg-pop,#vg-abas,#vg-segs,#vg-ajustes,#vg-
     let p; try { p = A.pagina(); } catch (e) { p = null; } if (!p || !p.cont) return;
     $$('.vga-seg .dn', p.cont).forEach(b => {
       const on = A.feito(b.closest('.vga-seg').dataset.seg);
-      b.classList.toggle('on', on); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fl" cx="12" cy="12" r="8.5"/>' + (on ? '<path d="m8.4 12.2 2.4 2.4 4.8-5"/>' : '') + '</svg>' + (on ? 'Segmento concluído' : 'Concluir segmento');
+      const sig = on ? '1' : '0';
+      if (b.dataset.vgDone === sig) return;
+      b.dataset.vgDone = sig;
+      b.classList.toggle('on', on);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fl" cx="12" cy="12" r="8.5"/>' + (on ? '<path d="m8.4 12.2 2.4 2.4 4.8-5"/>' : '') + '</svg>' + (on ? 'Segmento concluído' : 'Concluir segmento');
     });
   }
 
@@ -1168,6 +1177,8 @@ html.vgfc-open #vgm-dock,body:has(.vgv-bg) #vgm-dock,body:has(.vgq-ov.on) #vgm-d
   background:var(--vb-bg-soft,#f5f5f7);color:var(--vb-ink,#1d1d1f);font:400 15px/1 var(--vb-fonte,sans-serif);outline:none}
 .vgm-in:focus{border-color:var(--vb-brand,#5f7c4c)}
 .vgm-rs mark{background:var(--vb-brand-soft,#e8f0e2);color:inherit;border-radius:3px;padding:0 2px}
+#vgm-sheet .vgf-panel{display:block!important;margin:0}
+#vgm-sheet .vgf-panel :is(.vgr-foco-bt,.vgv-foco-bt,.vgc-bt,.vgfc-foco-bt,.vgfc-foco-aula,.vgq-foco-bt){display:none!important}
 @media (prefers-reduced-motion:reduce){#vgm-dock,#vgm-bg,#vgm-sheet{transition:none!important}}
 @media print{#vgm-dock,#vgm-bg{display:none!important}}
 `;
@@ -1191,8 +1202,19 @@ html.vgfc-open #vgm-dock,body:has(.vgv-bg) #vgm-dock,body:has(.vgq-ov.on) #vgm-d
       });
     }
 
+    let focoVolta = null;
+    function restauraFocoMobile() {
+      if (!focoVolta) return;
+      const { el, pai, next } = focoVolta;
+      focoVolta = null;
+      if (el && pai && pai.isConnected) {
+        if (next && next.parentElement === pai) pai.insertBefore(el, next);
+        else pai.appendChild(el);
+      }
+    }
     function fecharSheet() {
       if (!bg) return;
+      restauraFocoMobile();
       abaAtiva = '';
       mobBuscaCb = null;
       bg.classList.remove('on');
@@ -1209,10 +1231,22 @@ html.vgfc-open #vgm-dock,body:has(.vgv-bg) #vgm-dock,body:has(.vgq-ov.on) #vgm-d
     }
 
     function renderSheet(k) {
+      restauraFocoMobile();
       mobBuscaCb = null;
       if (k === 'aulas') { shTit.textContent = 'Aulas'; shBody.innerHTML = htmlAulas(); return; }
       if (k === 'treinar') { shTit.textContent = 'Treinar'; shBody.innerHTML = htmlTreinar(); return; }
       if (k === 'revisar') { shTit.textContent = 'Revisar'; shBody.innerHTML = htmlRevisar(); return; }
+
+      if (k === 'foco') {
+        const p = D.querySelector('.vgf-panel');
+        if (!p) { renderSheet('mais'); return; }
+        shTit.textContent = 'Foco de estudo';
+        shBody.innerHTML = '<button type="button" class="vgm-row" data-m-act="voltar-mais"><span class="ic">' + VI('seta-esq') + '</span><span class="tx"><b>Voltar para Ajustes</b></span></button>';
+        focoVolta = { el: p, pai: p.parentElement, next: p.nextSibling };
+        p.open = true;
+        shBody.appendChild(p);
+        return;
+      }
 
       if (k === 'buscar') {
         shTit.textContent = 'Buscar na matéria';
@@ -1229,7 +1263,7 @@ html.vgfc-open #vgm-dock,body:has(.vgv-bg) #vgm-dock,body:has(.vgq-ov.on) #vgm-d
             let n = 0, p = i; while (p >= 0 && n < 99) { n++; p = x.n.indexOf(nq, p + nq.length); }
             const a = Math.max(0, i - 60), b = Math.min(x.texto.length, i + nq.length + 80);
             const trecho = (a ? '…' : '') + esc(x.texto.slice(a, i)) + '<mark>' + esc(x.texto.slice(i, i + nq.length)) + '</mark>' + esc(x.texto.slice(i + nq.length, b)) + (b < x.texto.length ? '…' : '');
-            const j = res.find(r => r.id === x.id);
+            const j = res.find(r => normId(r.id) === normId(x.id));
             if (j) { j.trecho = trecho; j.n = n; } else res.push({ id: x.id, titulo: x.titulo, aula: x.aula, n, trecho });
           });
           stEl.textContent = (res.length ? res.length + (res.length === 1 ? ' segmento' : ' segmentos') : 'Nada encontrado') + lendo;
@@ -1250,15 +1284,17 @@ html.vgfc-open #vgm-dock,body:has(.vgv-bg) #vgm-dock,body:has(.vgq-ov.on) #vgm-d
         const escuro = html.dataset.theme === 'dark';
         const fs = fonteAtual();
         const pomoOn = !!(window.VGPomo && window.VGPomo.ligado && window.VGPomo.ligado());
+        const temFoco = !!D.querySelector('.vgf-panel');
         let h = '<div class="vgm-quick">'
           + '<div class="vgm-qcard"><small>Tema</small><button type="button" class="vgm-qbtn" data-m-act="tema">' + VI(escuro ? 'lua' : 'sol') + (escuro ? 'Escuro' : 'Claro') + '</button></div>'
           + '<div class="vgm-qcard"><small>Texto</small><div class="vgm-fs"><button type="button" data-m-act="f-" aria-label="Diminuir fonte">A−</button><span data-m-fv>' + fs + '%</span><button type="button" data-m-act="f+" aria-label="Aumentar fonte">A+</button></div></div>'
           + '</div><div class="vgm-sec">Ferramentas</div>';
+        if (temFoco) h += '<button type="button" class="vgm-row" data-m-act="foco"><span class="ic">' + VI('alvo') + '</span><span class="tx"><b>Foco de estudo</b><small>Filtrar grifos por parcial/somativa e marcar aulas</small></span><span class="rt">' + VI('seta-dir') + '</span></button>';
         if (window.VGValores) h += '<button type="button" class="vgm-row" data-m-act="val"><span class="ic">' + VI('frasco') + '</span><span class="tx"><b>Valores de referência</b><small>Hemograma, eletrólitos, gasometria e função hepática</small></span><span class="rt">' + VI('seta-dir') + '</span></button>';
         if (window.VGRetaFinal) h += '<button type="button" class="vgm-row" data-m-act="reta"><span class="ic">' + VI('chama') + '</span><span class="tx"><b>Modo Reta Final</b><small>Cronograma automático até a prova</small></span><span class="rt">' + VI('seta-dir') + '</span></button>';
         if (window.VGPomo) h += '<button type="button" class="vgm-row" data-m-act="pomo"><span class="ic">' + VI('tomate') + '</span><span class="tx"><b>Pomodoro</b><small>' + (pomoOn ? 'Ligado · toque para abrir ou desligar' : 'Foco e pausa com alarme') + '</small></span><span class="rt">' + (pomoOn ? '<span class="bd">Ativo</span>' : '') + VI('seta-dir') + '</span></button>';
         if (window.VGConc) h += '<button type="button" class="vgm-row" data-m-act="conc"><span class="ic">' + VI('grafico') + '</span><span class="tx"><b>Meu rendimento</b><small>Tempo ativo e associações de estudo</small></span><span class="rt">' + VI('seta-dir') + '</span></button>';
-        h += '<button type="button" class="vgm-row" data-m-act="pers"><span class="ic">' + VI('pincel') + '</span><span class="tx"><b>Personalização</b><small>Fundo, cor de destaque e Foco de estudo</small></span><span class="rt">' + VI('seta-dir') + '</span></button>';
+        h += '<button type="button" class="vgm-row" data-m-act="pers"><span class="ic">' + VI('pincel') + '</span><span class="tx"><b>Personalização</b><small>Fundo, fonte e cor de destaque</small></span><span class="rt">' + VI('seta-dir') + '</span></button>';
         h += '<a class="vgm-row" href="' + esc(hubHref()) + '"><span class="ic">' + VI('casa') + '</span><span class="tx"><b>Todas as masterclasses</b><small>Voltar para a escolha de matérias</small></span><span class="rt">' + VI('seta-dir') + '</span></a>';
         shBody.innerHTML = h;
       }
@@ -1296,6 +1332,8 @@ html.vgfc-open #vgm-dock,body:has(.vgv-bg) #vgm-dock,body:has(.vgq-ov.on) #vgm-d
           fecharSheet(); A.ir(b.dataset.mBusca); if (q) grifa(q, b.dataset.mBusca); return;
         }
         const ac = b.dataset.mAct; if (!ac) return;
+        if (ac === 'foco') { renderSheet('foco'); return; }
+        if (ac === 'voltar-mais') { renderSheet('mais'); return; }
         if (ac === 'tema') { alternaTema(() => { if (abaAtiva === 'mais') renderSheet('mais'); }); return; }
         if (ac === 'f-') { mudaFonte(-5); return; }
         if (ac === 'f+') { mudaFonte(5); return; }

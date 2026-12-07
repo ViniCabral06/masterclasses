@@ -255,7 +255,7 @@
     'EAS':'exame de urina tipo 1 (elementos anormais e sedimento)',
     'CAD':[[/cetoac|cetona|diabet|glicemia|\bBHB\b|ânion/i,'cetoacidose diabética'],[/coronar|artéria/i,'doença arterial coronariana']],
     'EHH':'estado hiperglicêmico hiperosmolar','BHB':'beta-hidroxibutirato',
-    'AR':[[/reumat|articula|anti-CCP|fator reumat|sinovi/i,'artrite reumatoide'],[/autossôm|herança|heredit/i,'autossômica recessiva'],[/ACV|aparelho|ausculta/i,'aparelho respiratório']],
+    'AR':[[/reumat|articula|anti-CCP|fator reumat|sinovi/i,'artrite reumatoide'],[/autossôm|herança|heredit/i,'autossômica recessiva'],[/\bACV\b|aparelho|ausculta/i,'aparelho respiratório']],
     'ACR':'American College of Rheumatology (Colégio Americano de Reumatologia)','EULAR':'Liga Europeia contra o Reumatismo',
     'GPA':[[/gesta|parto|aborto|obstétr/i,'gestações, partos e abortos'],[/vasculite|ANCA|PR3|Wegener|granulomat/i,'granulomatose com poliangiite']],
     'PAN':[[/vasculite|ANCA|poliarter|HBV|aneurism/i,'poliarterite nodosa']],
@@ -433,7 +433,7 @@
              'PA':[[/mmHg|\bPA\s*(de\s*)?\d+\s*[x×\/]|pressão arterial|hipertens|hipotens/i,'pressão arterial'],'incidência posteroanterior (o raio entra pelas costas e sai pela frente)'],
              'AP':[[/diâmetro/i,'anteroposterior (da frente para trás)'],'incidência anteroposterior (o raio entra pela frente e sai pelas costas)'] },
     semio: { 'FA':[[X_FA,'fibrilação atrial'],[X_FIG,'fosfatase alcalina'],'fibrilação atrial'],
-             'AE':[[/átrio|VE|AD|mitral|dilata|sobrecarga|ECG|onda P/i,'átrio esquerdo'],'anamnese especial (revisão de sistemas)'],
+             'AE':[[/átrio|\bVE\b|\bAD\b|mitral|dilata|sobrecarga|ECG|onda P/i,'átrio esquerdo'],'anamnese especial (revisão de sistemas)'],
              'AR':[[/reumat|anti-CCP|fator reumat/i,'artrite reumatoide'],'aparelho respiratório'], 'AP':'antecedentes pessoais (história patológica pregressa)',
              'AF':'antecedentes familiares (história familiar)', 'EM':'estenose mitral', 'IM':[[X_VIA,'intramuscular'],'insuficiência mitral'],
              'FP':[[X_TEST,'falso-positivo'],'frequência de pulso'], 'IS':'interrogatório sintomatológico (revisão de sistemas)' },
@@ -463,14 +463,16 @@
   var LETRA = '0-9A-Za-zÀ-ÿ_';
   var RE = new RegExp('(^|[^' + LETRA + '-])(' + keys.map(esc).join('|') + '|IL-\\d{1,2})(?![' + LETRA + '])', 'g');
   var SUBS = '₀₁₂₃₄₅₆₇₈₉';
+  var RE_SUB = new RegExp('^[' + SUBS + ']+');
   /* questões (de capítulo, quiz, arena, banco, simulado, flashcard, revisão) ficam sem balão: enunciado, alternativas e
      justificativa. Cada master chama a caixa da questão de um jeito; master novo com outro nome entra aqui. */
-  var QUESTAO = '.q,.qs,.qh,.qblock,.qcard,.qbank,.qb,.qset,.bk,.wg,.qzone,.quiz,.quiz-item,.mcq,.stem,.q-stem,.qenun,.qcmd,.qcom,.qfb,.qfoot,.qimgs,' +
-             '.q-why,.q-verdict,.pv-box,.pv-item,.pv-just,.transcription,.gabrev,.opt,.opts,.alt,.alts,.option,.lx-opts,.rl-opts,.wopts,' +
+  var QUESTAO = '.q,.qs,.qh,.qblock,.qcard,.qbank,.qb,.qset,.qsec,.vblock,.bk,.wg,.qzone,.quiz,.quiz-item,.mcq,.stem,.q-stem,.qenun,.qcmd,.qcom,.qfb,.qfoot,.qimgs,' +
+             '.q-why,.q-verdict,.pv-box,.pv-aut,.pv-item,.pv-just,.transcription,.gabrev,.opt,.opts,.alt,.alts,.option,.lx-opts,.rl-opts,.wopts,' +
+             '.lx-case,.rl-card,.wcard,.vfi,.est-sim,.est-qa,.est-ex,' +
              '.dq,.model,.ai-out,.gabarito,article.d,.prose:has(.q-source),' +
              '.vgsim,.vgfc,.vgq-ov,.vgq-cta,.vgq-pmod,.rx-q,.rx-rep,.arena,[class*="arena"],[data-sim]';
   var PULA = 'script,style,svg,button,select,textarea,input,code,pre,abbr,a,kbd,.vg-sg,.q-source,.q-num,.opt-letter,nav,aside,header,' +
-             '.sidebar,.nav,.toc,.mc-chip,#mc-tooltip,.vg-sgtip,#vg-abas,#vg-lista,#vg-busca,#vg-ajustes,#vg-canto,.vg-n-ui,[contenteditable],[data-nosiglas],' + QUESTAO;
+             '.sidebar,.nav,.toc,.mc-chip,#mc-tooltip,.vg-sgtip,#vg-abas,#vg-lista,#vg-busca,#vg-ajustes,#vg-canto,#vg-pomo,#vge-tb,.vgc-card,.vgc-fundo,.vg-zoom,.vg-elo-tip,.vge-tip,.vg-n-ui,[contenteditable],[data-nosiglas],' + QUESTAO;
   var BLOCO = 'p,li,td,th,dd,dt,figcaption,blockquote,h1,h2,h3,h4,h5,.opt-text,.q-stem,div';
 
   function semAcento(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
@@ -486,13 +488,18 @@
     }
     return null;
   }
-  /* o parágrafo já explica? (o nome por extenso aparece nele, sem acento, sem maiúsculas e sem hífen) */
+  /* o parágrafo já explica? (o nome por extenso aparece nele, sem acento, sem maiúsculas e sem conectores curtos) */
+  var STOP_EXP = /^(de|da|do|das|dos|em|na|no|nas|nos|com|por|para|ao|aos|a|o|e|ou)$/;
+  function palavrasChave(txt){
+    return semAcento(txt).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(function(w){ return w && !STOP_EXP.test(w) && (w.length > 2 || /^\d+$/.test(w)); });
+  }
   function explicado(sig, blocoTxt){
-    var base = semAcento(sig.replace(/\s*[(:].*$/,'').replace(/[“”"]/g,''));
-    var palavras = base.split(/[\s,-]+/).filter(function(w){return w.length > 3});
+    var base = sig.replace(/\s*[(:].*$/,'').replace(/[“”"]/g,'');
+    var palavras = palavrasChave(base);
     if (!palavras.length) return false;
-    var alvo = palavras.slice(0, Math.min(2, palavras.length)).join('');
-    return semAcento(blocoTxt).replace(/[^a-z0-9]/g,'').indexOf(alvo) >= 0;
+    var alvo = palavras.slice(0, Math.min(3, palavras.length)).join('');
+    var bLimpo = palavrasChave(blocoTxt).join('');
+    return bLimpo.indexOf(alvo) >= 0;
   }
   /* texto todo em maiúsculas ("CORRETA EM PARTE, MAS INCORRETA"): as palavras não são siglas */
   function gritado(txt){
@@ -527,7 +534,7 @@
       var ini = m.index + m[1].length, k = m[2], fim = ini + k.length, sig;
       var depois = txt.slice(fim, fim + 3), antes = txt.slice(Math.max(0, ini - 1), ini);
       /* índice embaixo: "IP₃", "CO₂", ou <sub>3</sub> logo depois */
-      var sub = new RegExp('^[' + SUBS + ']+').exec(txt.slice(fim));
+      var sub = RE_SUB.exec(txt.slice(fim));
       var subEl = (!sub && fim === txt.length && no.nextSibling && /^SUB$/.test(no.nextSibling.nodeName)) ? (no.nextSibling.textContent || '').trim() : '';
       if (sub || /^\d+$/.test(subEl)){
         var kk = k + (sub ? NUM(sub[0]) : subEl);
@@ -559,10 +566,13 @@
   var ocioso = window.requestIdleCallback || function(f){ return setTimeout(function(){ var t0 = performance.now(); f({ timeRemaining: function(){ return 12 - (performance.now() - t0); } }); }, 30); };
   function processa(raiz){
     if (!raiz || !raiz.ownerDocument) return;
-    if (raiz.nodeType === 1 && raiz.closest(PULA)) return;
-    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: function(n){
-      var p = n.parentElement;
-      if (!p || vistos.has(n) || p.closest(PULA)) return NodeFilter.FILTER_REJECT;
+    if (raiz.nodeType === 1 && (raiz.closest(PULA) || raiz.closest('.pane:not(.active)'))) return;
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: function(n){
+      if (n.nodeType === 1){
+        if (n.matches(PULA) || n.matches('.pane:not(.active)')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_SKIP;
+      }
+      if (vistos.has(n)) return NodeFilter.FILTER_SKIP;
       RE.lastIndex = 0;
       return RE.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
     }});
@@ -590,20 +600,21 @@
   css.textContent =
     'abbr.vg-sg{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--vb-mat,var(--vg-acc,#5f7c4c)) 68%,transparent);cursor:help;border:0}' +
     'abbr.vg-sg:hover,abbr.vg-sg:focus-visible,abbr.vg-sg.on{text-decoration-style:solid;outline:none;background:color-mix(in srgb,var(--vb-mat,var(--vg-acc,#5f7c4c)) 13%,transparent);border-radius:4px}' +
-    '.vg-sgtip{position:fixed;z-index:2147483600;max-width:min(310px,calc(100vw - 24px));padding:10px 14px 11px;border-radius:18px;pointer-events:none;' +
+    '.vg-sgtip{position:fixed;z-index:2147482500;max-width:min(310px,calc(100vw - 24px));padding:10px 14px 11px;border-radius:18px;pointer-events:none;' +
       'font:500 13.5px/1.42 var(--vb-fonte,"Instrument Sans",system-ui,sans-serif);color:var(--vb-ink,#1d1d1f);' +
       'background:color-mix(in srgb,var(--vb-surface,#ffffff) 88%,transparent);' +
       '-webkit-backdrop-filter:var(--vg-blur,blur(22px) saturate(185%));backdrop-filter:var(--vg-blur,blur(22px) saturate(185%));' +
       'box-shadow:var(--vg-flut-sh,inset 0 1px 0 rgba(255,255,255,.92),0 0 0 1px rgba(15,20,25,.1),0 12px 30px -10px rgba(15,20,25,.18));' +
       'opacity:0;transform:translateY(4px) scale(.97);transform-origin:var(--o,50% 0);transition:opacity .16s ease,transform .22s cubic-bezier(.22,.61,.36,1)}' +
     '.vg-sgtip.on{opacity:1;transform:none}' +
+    'html.vg-n-aberta .vg-sgtip{display:none!important}' +
     '.vg-sgtip b{display:block;font:700 11px/1.2 var(--vb-fonte,"Instrument Sans",sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--vb-mat,var(--vb-brand,#5f7c4c));margin-bottom:3px}' +
     'html.vidro-leve .vg-sgtip{background:var(--vb-surface,#ffffff)!important}' +
     ':root[data-theme="dark"] .vg-sgtip{background:color-mix(in srgb,var(--vb-surface,#1c1f1d) 80%,transparent)}' +
     '@media (prefers-reduced-motion:reduce){.vg-sgtip{transition:none}}';
   (document.head || document.documentElement).appendChild(css);
 
-  var tip = null, atual = null;
+  var tip = null, atual = null, rafId = 0;
   function balao(){
     if (tip) return tip;
     tip = document.createElement('div'); tip.className = 'vg-sgtip'; tip.setAttribute('data-liquido', ''); tip.setAttribute('role','tooltip');
@@ -612,6 +623,7 @@
     return tip;
   }
   function mostra(ab){
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     var t = balao(); atual = ab;
     document.querySelectorAll('abbr.vg-sg.on').forEach(function(x){ if (x !== ab) x.classList.remove('on'); });
     ab.classList.add('on');
@@ -624,9 +636,9 @@
     if (y + th > window.innerHeight - 8){ y = r.top - th - 8; baixo = false; }
     t.style.left = x + 'px'; t.style.top = y + 'px';
     t.style.setProperty('--o', (r.left + r.width / 2 - x) + 'px ' + (baixo ? '0' : '100%'));
-    requestAnimationFrame(function(){ t.classList.add('on'); });
+    rafId = requestAnimationFrame(function(){ rafId = 0; if (atual === ab && tip) t.classList.add('on'); });
   }
-  function esconde(){ if (tip) tip.classList.remove('on'); if (atual) atual.classList.remove('on'); atual = null; }
+  function esconde(){ if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } if (tip) tip.classList.remove('on'); if (atual) atual.classList.remove('on'); atual = null; }
 
   var toque = window.matchMedia && matchMedia('(hover: none)').matches;
   document.addEventListener('mouseover', function(e){
@@ -650,8 +662,10 @@
   window.addEventListener('resize', esconde);
 
   /* ---------- aplica agora e no conteúdo que os masters montam depois (abas, segmentos, questões) ---------- */
+  var IGNORA_MUT = 'abbr.vg-sg,.vg-sgtip,#mc-tooltip,#vg-pomo,#vge-tb,.vgc-card,.vgc-fundo,.vg-zoom,.vg-elo-tip,.vge-tip,.vgq-ov,.vgq-pmod,.vgfc-ov,.vgv-bg,.vgr-bg';
   var fila = [], marcado = false;
   function agenda(n){
+    if (!n || fila.indexOf(n) >= 0) return;
     fila.push(n);
     if (marcado) return; marcado = true;
     setTimeout(function(){
@@ -659,13 +673,20 @@
       lote.forEach(function(no){ if (no.isConnected) processa(no); });
     }, 60);
   }
+  function varrePaneAtivo(){
+    var pa = document.querySelector('.pane.active');
+    if (pa) agenda(pa);
+  }
   function inicia(){
     processa(document.body);
+    document.addEventListener('pane', varrePaneAtivo);
+    window.addEventListener('hashchange', function(){ setTimeout(varrePaneAtivo, 40); });
     new MutationObserver(function(ms){
       ms.forEach(function(m){
+        if (m.target && m.target.closest && m.target.closest(IGNORA_MUT)) return;
         m.addedNodes.forEach(function(no){
-          if (no.nodeType === 1){ if (!no.closest('abbr.vg-sg,.vg-sgtip,#mc-tooltip')) agenda(no); }
-          else if (no.nodeType === 3 && no.parentElement && !no.parentElement.closest('abbr.vg-sg')) agenda(no.parentElement);
+          if (no.nodeType === 1){ if (!no.closest(IGNORA_MUT)) agenda(no); }
+          else if (no.nodeType === 3 && no.parentElement && !no.parentElement.closest(IGNORA_MUT)) agenda(no.parentElement);
         });
       });
     }).observe(document.body, { childList: true, subtree: true });

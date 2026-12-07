@@ -137,7 +137,7 @@ html.vg-liso #vidro-bg{background:none!important}
 :root[data-vidro][data-vgcor]{--vg-acc:var(--vgc)!important;--vg-acc-ink:color-mix(in srgb,var(--vgc) 62%,#fff)!important;--vg-on-acc:var(--vgc-on)!important}
 :root[data-vidro][data-vgcor][data-theme="light"]{--vg-acc-ink:color-mix(in srgb,var(--vgc) 58%,#000)!important}
 /* tamanho do texto de leitura (vidro-fonte: 85% a 135%, só entra quando diferente de 100%) */
-html[data-vidro][data-vgfonte] :is(main,#main,#view,.main,.pane,.section,.prose,.intro,.card,.paper,.sheet,.vgsim,.vgfc) :is(p,li,dd,dt,blockquote,.vgs-en,.vgs-alt,.vgs-com,.q-stem,.opt-text,.ot,.q-why,.slide-txt):not(.vg-crumb,.vg-segxy,.vgs-crumb,.vgs-cc,.vgs-kbd,.rx-fonte,.rx-onde){font-size:calc(16.5px * var(--vg-fs,1))!important}
+html[data-vidro][data-vgfonte] :is(main,#main,#view,.main,.pane,.section,.prose,.intro,.card,.paper,.sheet,.vgsim,.vgfc) :is(p,li,dd,dt,blockquote,.vgs-en,.vgs-alt,.vgs-com,.q-stem,.opt-text,.ot,.q-why,.slide-txt):not(.vg-crumb,.vg-segxy,.vgs-crumb,.vgs-cc,.vgs-kbd,.rx-fonte,.rx-onde,.sub,.eyebrow,.meta,.cap,.hint,.badge,.tag,.lead,.hero-sub,.kicker,figcaption,small){font-size:calc(16.5px * var(--vg-fs,1))!important}
 html[data-vidro][data-vgfonte] :is(main,#main,#view,.main,.pane,.section,.prose,.intro,.card,.paper,.sheet) :is(td,th){font-size:calc(14.5px * var(--vg-fs,1))!important}
 
 /* painel de personalização */
@@ -406,13 +406,13 @@ html.vidro-ready #vidro-heart{transform:none;opacity:1}
 :root[data-theme="dark"] :is(mark.fq5,mark.f5,mark.exam5,.exam5){background:#000!important;color:#ffe3a3!important;
   box-shadow:inset 0 0 0 1.5px rgba(255,214,107,.75),0 0 10px rgba(255,214,107,.22)!important}
 :root[data-theme="dark"] :is(mark.fq5,mark.f5,mark.exam5,.exam5) *{color:#ffe3a3!important}
-:root[data-vidro] :is(.tip,#tip,.hlbtn){
+:root[data-vidro]:not([data-vidro="port"]) .tip,:root[data-vidro] :is(#tip,.hlbtn){
   background:linear-gradient(160deg,rgba(28,34,42,.72),rgba(12,16,22,.6))!important;color:#eef4f6!important;border-radius:18px!important;
   -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 -14px 24px -16px color-mix(in srgb,var(--vg-acc) 55%,transparent),0 26px 50px -20px rgba(0,0,0,.6)!important}
-:root[data-vidro] .tip a{background:rgba(255,255,255,.1)!important;color:#eef4f6;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08)}
-:root[data-vidro] .tip a:hover{background:rgba(255,255,255,.18)!important}
-:root[data-vidro] .tip a.p82{background:color-mix(in srgb,#ffc53d 26%,transparent)!important;color:#ffe08a;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px color-mix(in srgb,#ffc53d 45%,transparent)}
+:root[data-vidro]:not([data-vidro="port"]) .tip a{background:rgba(255,255,255,.1)!important;color:#eef4f6;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08)}
+:root[data-vidro]:not([data-vidro="port"]) .tip a:hover{background:rgba(255,255,255,.18)!important}
+:root[data-vidro]:not([data-vidro="port"]) .tip a.p82{background:color-mix(in srgb,#ffc53d 26%,transparent)!important;color:#ffe08a;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px color-mix(in srgb,#ffc53d 45%,transparent)}
 
 /* ===================================================== lâmpada de cordinha */
 #vidro-lamp{position:fixed;top:-160px;left:0;width:300px;height:630px;z-index:2147482000;pointer-events:none;view-transition-name:vidro-lamp;
@@ -634,7 +634,7 @@ html.vidro-aula[data-vidro="pato"] :is(.note,.examcard),
     0 3px 8px -4px rgba(0,0,0,.25)!important}
 html.vidro-aula[data-vidro="pato"][data-theme="light"] :is(.note,.examcard),
 :root[data-vidro="huma"][data-theme="light"] .panel:is(.extra,.alert,.trap,.case),
-:root[data-vidro="port"][data-theme="light"] :is(.box.extra,.box.prof,.warn,.tip){color:var(--vg-ink)}
+:root[data-vidro="port"][data-theme="light"] :is(.box.extra,.box.prof,.warn,.tip){color:var(--vg-ink)!important}
 html.vidro-aula[data-vidro="pato"][data-theme="light"] .examcard h4{color:#7a5a00}
 /* tabelas das aulas: moldura de vidro */
 html.vidro-aula[data-vidro="pato"] .tbl{border-radius:18px;background:var(--vg-glass);box-shadow:inset 0 1px 0 var(--vg-cx-hi),inset 0 0 0 1px var(--vg-edge),var(--vg-shadow)}
@@ -1087,4 +1087,10 @@ html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.ok,#mai
   border-color:var(--vg-pill-ok-bd)!important;
   color:var(--vg-pill-ok-ink)!important;
   box-shadow:var(--vg-pill-ok-sh)!important;
+}
+@media print{
+  #vidro-bg,#vidro-fx,#vidro-home,#vidro-pers,#vidro-heart,#vidro-lamp,#vidro-flash,
+  #vg-pomo-chama,#vg-pomo,#vge-btn,#vge-tb,.vg-credito,.sidebar,#side,.sb,
+  #vg-abas,#vgm-dock,.vg-n-ui,.vg-sgtip,.vgc-card,.vgf-bar,.vgf-panel{display:none!important}
+  body{background:#fff!important;color:#111!important}
 }

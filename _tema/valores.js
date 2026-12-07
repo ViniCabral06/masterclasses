@@ -122,7 +122,7 @@ html.vidro-leve .vgv-gav{background:var(--vb-surface,var(--vg-ground,#121413))!i
 .vgv-tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;margin:0 18px 10px;border-radius:16px;background:color-mix(in srgb,var(--vb-ink,currentColor) 6%,transparent);border:1px solid var(--vb-line,rgba(127,127,127,.18));scrollbar-width:none}
 .vgv-tabs::-webkit-scrollbar{display:none}
 @media (hover:hover) and (pointer:fine){.vgv-tabs{flex-wrap:wrap;overflow-x:visible}}
-.vgv-tabs button{flex:none;border:0;background:transparent;color:var(--vb-ink-2,inherit);border-radius:999px;padding:6px 11px;font:500 12.5px/1.1 inherit;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,box-shadow .15s,transform .14s}
+.vgv-tabs button{flex:none;border:0;background:transparent;color:var(--vb-ink-2,inherit);border-radius:999px;padding:6px 11px;font-family:inherit;font-weight:500;font-size:12.5px;line-height:1.1;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,box-shadow .15s,transform .14s}
 .vgv-tabs button:hover{color:var(--vb-ink,inherit)}.vgv-tabs button:active{transform:scale(.97)}
 .vgv-tabs button[aria-pressed="true"]{background:var(--vb-surface,#fff);color:var(--vb-ink,#1d1d1f);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(15,20,25,.12),0 0 0 1px color-mix(in srgb,var(--vb-ink,currentColor) 7%,transparent)}
 :root[data-theme="dark"] .vgv-tabs button[aria-pressed="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 4px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)}
@@ -141,9 +141,16 @@ html.vidro-leve .vgv-gav{background:var(--vb-surface,var(--vg-ground,#121413))!i
     const s = D.createElement('style'); s.id = 'vgv-css'; s.textContent = CSS; D.head.appendChild(s);
   }
 
-  let catAtiva = 'todos', bg = null;
+  let catAtiva = 'todos', bg = null, fecharRef = null;
   function abrir(termo) {
-    if (bg) { const i = bg.querySelector('input'); if (i) i.focus(); return; }
+    if (bg) {
+      const i = bg.querySelector('input');
+      if (i) {
+        if (termo != null && termo !== '') { i.value = termo; i.dispatchEvent(new Event('input')); }
+        i.focus();
+      }
+      return;
+    }
     estilo();
     bg = D.createElement('div'); bg.className = 'vgv-bg';
     const gav = D.createElement('div'); gav.className = 'vgv-gav'; gav.setAttribute('data-liquido', ''); gav.setAttribute('role', 'dialog'); gav.setAttribute('aria-modal', 'true'); gav.setAttribute('aria-label', 'Valores de referência');
@@ -174,16 +181,17 @@ html.vidro-leve .vgv-gav{background:var(--vb-surface,var(--vg-ground,#121413))!i
     pintaTabs(); pintaLista();
     inp.addEventListener('input', pintaLista);
     tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; catAtiva = b.dataset.c; inp.value = ''; pintaTabs(); pintaLista(); });
-    const fechar = () => { if (!bg) return; bg.remove(); bg = null; D.removeEventListener('keydown', onK); };
-    const onK = e => { if (e.key === 'Escape') fechar(); };
-    D.addEventListener('keydown', onK);
+    const fechar = () => { if (!bg) return; bg.remove(); bg = null; fecharRef = null; D.removeEventListener('keydown', onK, true); };
+    const onK = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fechar(); } };
+    fecharRef = fechar;
+    D.addEventListener('keydown', onK, true);
     bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('.vgv-x')) fechar(); });
     setTimeout(() => inp.focus(), 20);
   }
 
   D.addEventListener('keydown', e => {
-    if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'v') {
-      e.preventDefault(); if (bg) { bg.remove(); bg = null; } else abrir();
+    if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.code === 'KeyV' || (e.key || '').toLowerCase() === 'v')) {
+      e.preventDefault(); if (fecharRef) fecharRef(); else abrir();
     }
   });
 

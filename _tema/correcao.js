@@ -17,15 +17,48 @@
       .trim();
   }
   function semTag(s) { return String(s || '').replace(/<[^>]+>/g, ''); }
+  function ehGab(q, j) {
+    if (!q || q.gab == null) return false;
+    return Array.isArray(q.gab) ? q.gab.indexOf(j) >= 0 : j === q.gab;
+  }
+  function dentroDeTag(s, pos) {
+    var lt = s.lastIndexOf('<', pos), gt = s.lastIndexOf('>', pos);
+    return lt > gt;
+  }
   function grifa(alt, tr) {
     if (!tr) return alt;
-    var i = alt.indexOf(tr);
-    if (i < 0) { // tenta ignorando tags/maiúsculas
-      var p = semTag(alt), k = p.toLowerCase().indexOf(semTag(tr).toLowerCase());
-      if (k < 0 || /<[^>]+>/.test(alt)) return alt;
-      return p.slice(0, k) + '<mark class="pv-x">' + p.slice(k, k + semTag(tr).length) + '</mark>' + p.slice(k + semTag(tr).length);
+    var s = String(alt || ''), needle = String(tr);
+    var i = s.indexOf(needle);
+    if (i >= 0 && !dentroDeTag(s, i) && !/<[^>]+>/.test(needle)) {
+      return s.slice(0, i) + '<mark class="pv-x">' + needle + '</mark>' + s.slice(i + needle.length);
     }
-    return alt.slice(0, i) + '<mark class="pv-x">' + tr + '</mark>' + alt.slice(i + tr.length);
+    var trTxt = semTag(needle).trim();
+    if (!trTxt) return s;
+    /* Quando há tags inline (ex.: <i>Pseudomonas</i>), destaca sobre os nós de texto preservando o HTML */
+    var box = document.createElement('div');
+    box.innerHTML = s;
+    var nodes = [], full = '';
+    (function walk(el) {
+      for (var c = el.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { nodes.push({ n: c, a: full.length, b: full.length + c.nodeValue.length }); full += c.nodeValue; }
+        else if (c.nodeType === 1) walk(c);
+      }
+    })(box);
+    var k = full.toLowerCase().indexOf(trTxt.toLowerCase());
+    if (k < 0) return s;
+    var end = k + trTxt.length;
+    for (var m = nodes.length - 1; m >= 0; m--) {
+      var it = nodes[m];
+      if (it.b <= k || it.a >= end) continue;
+      var s0 = Math.max(0, k - it.a), s1 = Math.min(it.n.nodeValue.length, end - it.a);
+      var txt = it.n.nodeValue, frag = document.createDocumentFragment();
+      if (s0 > 0) frag.appendChild(document.createTextNode(txt.slice(0, s0)));
+      var mk = document.createElement('mark'); mk.className = 'pv-x'; mk.textContent = txt.slice(s0, s1);
+      frag.appendChild(mk);
+      if (s1 < txt.length) frag.appendChild(document.createTextNode(txt.slice(s1)));
+      it.n.parentNode.replaceChild(frag, it.n);
+    }
+    return box.innerHTML;
   }
   /* dados gravados pelo importar_porques.py: window.VG_PORQUE = {chave: [[início da alternativa, porquê, trecho], ...]} */
   var dv = document.createElement('div');
@@ -34,26 +67,54 @@
   function achar(alts) {
     var D = window.VG_PORQUE; if (!D || !alts) return null;
     var n = alts.map(norm), e = D[fnv(n.slice().sort().join('|'))]; if (!e) return null;
-    var p = [], t = [];
-    n.forEach(function (x, j) { p[j] = ''; t[j] = ''; e.forEach(function (r) { if (x.slice(0, 24) === r[0]) { p[j] = r[1]; t[j] = r[2]; } }); });
+    var p = [], t = [], usados = {};
+    /* 1ª passada: casamentos únicos por prefixo; 2ª passada: desempate pelo trecho normalizado */
+    var pend = [];
+    n.forEach(function (x, j) {
+      p[j] = ''; t[j] = '';
+      var cands = [];
+      for (var ri = 0; ri < e.length; ri++) if (x.slice(0, 24) === e[ri][0]) cands.push(ri);
+      if (cands.length === 1 && !usados[cands[0]]) {
+        usados[cands[0]] = 1; p[j] = e[cands[0]][1]; t[j] = e[cands[0]][2];
+      } else if (cands.length) {
+        pend.push({ j: j, x: x, cands: cands });
+      }
+    });
+    pend.forEach(function (item) {
+      var livres = item.cands.filter(function (ri) { return !usados[ri]; });
+      if (!livres.length) return;
+      var esc = -1;
+      for (var k = 0; k < livres.length; k++) {
+        var tn = norm(e[livres[k]][2]);
+        if (tn && item.x.indexOf(tn) >= 0) { esc = livres[k]; break; }
+      }
+      if (esc < 0) esc = livres[0];
+      usados[esc] = 1; p[item.j] = e[esc][1]; t[item.j] = e[esc][2];
+    });
     return { p: p, t: t };
   }
-  function porques(q) {
-    if (Array.isArray(q.porque)) return q.porque;
+  function resolverDados(q) {
+    if (!q) return null;
+    if (Array.isArray(q.porque)) return { p: q.porque, t: q.trecho || [] };
     var a = q.alts && achar(q.alts), c = Array.isArray(q.com) ? q.com : null;
-    if (a) { if (!q.trecho) q.trecho = a.t; return a.p.map(function (x, j) { return j === q.gab ? '' : (x || (c && c[j]) || ''); }); }
-    if (c) return c.map(function (x, j) { return j === q.gab ? '' : x; });
+    if (a) {
+      return {
+        p: a.p.map(function (x, j) { return ehGab(q, j) ? '' : (x || (c && c[j]) || ''); }),
+        t: q.trecho || a.t || []
+      };
+    }
+    if (c) return { p: c.map(function (x, j) { return ehGab(q, j) ? '' : x; }), t: q.trecho || [] };
     return null;
   }
   function tem(q) {
-    var p = porques(q);
-    return !!(p && q.alts && p.some(function (c, j) { return j !== q.gab && limpa(c); }));
+    var d = resolverDados(q);
+    return !!(d && d.p && q.alts && d.p.some(function (c, j) { return !ehGab(q, j) && limpa(c); }));
   }
   function bloco(q, o) {
     o = o || {};
-    var p = porques(q); if (!p || !q.alts) return '';
-    var Ls = o.letras || L, tr = q.trecho || [], ordem = [];
-    q.alts.forEach(function (_, j) { if (j !== q.gab && limpa(p[j])) ordem.push(j); });
+    var d = resolverDados(q); if (!d || !d.p || !q.alts) return '';
+    var p = d.p, Ls = o.letras || L, tr = d.t || [], ordem = [];
+    q.alts.forEach(function (_, j) { if (!ehGab(q, j) && limpa(p[j])) ordem.push(j); });
     if (!ordem.length) return '';
     if (o.pick != null && ordem.indexOf(o.pick) > 0) { ordem.splice(ordem.indexOf(o.pick), 1); ordem.unshift(o.pick); }
     var h = '<div class="pv-alts vg-cor"><b>Por que as outras alternativas estão erradas</b><ul>';

@@ -1,14 +1,22 @@
 /* aulas abertas dentro do master (não carregam o vidro.js): seguem o fundo e a cor escolhidos em Personalização */
 (function () {
   var h = document.documentElement; if (!h.classList.contains('vidro-aula')) return;
+  var K = (h.dataset.vidro || '').toLowerCase();
   function ler(k) { try { var v = JSON.parse(localStorage.getItem(k)); return typeof v === 'string' ? v : null; } catch (_) { return null; } }
   function aplicar() {
-    var f = ler('vidro-fundo'); h.classList.toggle('vg-liso', f === 'liso' || f === 'creme'); h.classList.toggle('vg-creme', f === 'creme' || ler('vidro-liso-claro') === 'creme'); h.classList.toggle('vg-puro', ler('vidro-liso-escuro') === 'puro');
+    var f = ler('vidro-fundo'); h.classList.toggle('vg-liso', K !== 'th4' && f !== 'grad'); h.classList.toggle('vg-creme', f === 'creme' || ler('vidro-liso-claro') === 'creme'); h.classList.toggle('vg-puro', ler('vidro-liso-escuro') === 'puro');
     var c = ler('vidro-cor');
     if (c && /^#[0-9a-f]{6}$/i.test(c)) {
       var n = parseInt(c.slice(1), 16), lum = (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255;
-      h.style.setProperty('--vgc', c); h.style.setProperty('--vgc-on', lum > .6 ? '#10151b' : '#ffffff'); h.dataset.vgcor = c;
-    } else { h.style.removeProperty('--vgc'); h.style.removeProperty('--vgc-on'); delete h.dataset.vgcor; }
+      var on = lum > .6 ? '#10151b' : '#ffffff';
+      h.style.setProperty('--vgc', c); h.style.setProperty('--vgc-on', on);
+      h.style.setProperty('--vg-cor-escolhida', c); h.style.setProperty('--vb-on-brand', on);
+      h.dataset.vgcor = c;
+    } else {
+      h.style.removeProperty('--vgc'); h.style.removeProperty('--vgc-on');
+      h.style.removeProperty('--vg-cor-escolhida'); h.style.removeProperty('--vb-on-brand');
+      delete h.dataset.vgcor;
+    }
     var fs = 100; try { fs = Number(JSON.parse(localStorage.getItem('vidro-fonte'))); } catch (_) { fs = 100; }
     if (fs >= 85 && fs <= 135 && fs !== 100) { h.style.setProperty('--vg-fs', String(fs / 100)); h.dataset.vgfonte = String(fs); }
     else { h.style.removeProperty('--vg-fs'); delete h.dataset.vgfonte; }
@@ -19,11 +27,16 @@
       if (pt === 'light' || pt === 'dark') { if (h.getAttribute('data-theme') !== pt) h.setAttribute('data-theme', pt); return; }
     } catch (_) {}
     try {
-      var st = localStorage.getItem('patho-theme') || localStorage.getItem('vidro-tema');
+      var st = localStorage.getItem('vidro-tema') || localStorage.getItem('patho-theme');
       if (st === 'light' || st === 'dark') { if (h.getAttribute('data-theme') !== st) h.setAttribute('data-theme', st); }
     } catch (_) {}
   }
   sincronizarTema();
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.code === 'KeyV' || (e.key || '').toLowerCase() === 'v')) {
+      try { if (window.parent && window.parent !== window && window.parent.VGValores) { e.preventDefault(); window.parent.VGValores.abrir(); } } catch (_) {}
+    }
+  });
   addEventListener('message', function (e) {
     if (e.data && e.data.type === 'setTheme' && (e.data.theme === 'light' || e.data.theme === 'dark')) {
       h.setAttribute('data-theme', e.data.theme);
@@ -50,7 +63,7 @@
      cursor está), arrastar para mover até os cantos, pinça no celular, duplo clique / duplo toque (aproxima ou volta),
      mini-mapa com o pedaço visível (dá para arrastar nele) e teclado (+ − 0, setas, Esc).
      Nas aulas abertas em iframe, abre no master (tela inteira), se ele tiver o extras.js. */
-  const FORA = 'a,button,nav,aside,.sidebar,#sidebar,#side,.sb,[data-nozoom],.vg-zoom,' +
+  const FORA = 'a,button,nav,aside,.sidebar,#sidebar,#side,.sb,#vg-pomo,.vgp-sapo,[data-nozoom],.vg-zoom,' +
     '[class*="meme"],[class*="Meme"],.ms-wrap,.ms-thumb,.teaser,.lock,.mimg,.mc,dialog';
   const MAX = 10;
   const css = D.createElement('style');
@@ -164,6 +177,10 @@
       desenhar();
     }
     function pronto() { W = big.naturalWidth; H = big.naturalHeight; big.style.width = W + 'px'; big.style.height = H + 'px'; medir(false); }
+    big.addEventListener('error', () => {
+      const c = z.querySelector('.vz-cap');
+      if (c) { c.textContent = 'Não foi possível carregar esta imagem.'; c.hidden = false; }
+    }, { once: true });
     if (big.complete && big.naturalWidth) requestAnimationFrame(pronto); else big.addEventListener('load', pronto, { once: true });
 
     // controles
@@ -230,11 +247,20 @@
     mapa.addEventListener('pointerdown', e => { e.stopPropagation(); try { mapa.setPointerCapture(e.pointerId); } catch (_) { } mapa._on = true; irMapa(e); });
     mapa.addEventListener('pointermove', e => { if (mapa._on) irMapa(e); });
     mapa.addEventListener('pointerup', () => { mapa._on = false; });
+    mapa.addEventListener('pointercancel', () => { mapa._on = false; });
 
     z._tecla = e => {
       const k = e.key;
       if (k === 'Escape') { e.stopPropagation(); e.preventDefault(); fechar(); return; }
-      if (k === 'Tab') { if (!z.contains(D.activeElement)) { e.preventDefault(); z.querySelector('.vz-x').focus(); } return; }
+      if (k === 'Tab') {
+        const foc = [...z.querySelectorAll('button, input')].filter(el => !el.disabled && el.offsetParent !== null);
+        if (foc.length) {
+          const i = foc.indexOf(D.activeElement);
+          if (i < 0 || (!e.shiftKey && i === foc.length - 1)) { e.preventDefault(); foc[0].focus(); }
+          else if (e.shiftKey && i === 0) { e.preventDefault(); foc[foc.length - 1].focus(); }
+        }
+        return;
+      }
       if (D.activeElement === sl && /Arrow/.test(k)) return;
       const passo = 80;
       if (k === '+' || k === '=') zoomEm(s * 1.4);

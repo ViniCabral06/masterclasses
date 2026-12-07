@@ -10,8 +10,9 @@ async function createStage(canvas, { cheap = false, bloom = true, fps = 60, dust
   const scene = new THREE.Scene();
   if (!alpha) scene.background = new THREE.Color(background);
   if (fog) scene.fog = new THREE.FogExp2(background, fog);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+  const pmrem = new THREE.PMREMGenerator(renderer), roomEnv = new RoomEnvironment(renderer);
+  scene.environment = pmrem.fromScene(roomEnv, .04).texture;
+  pmrem.dispose(); roomEnv.dispose();
   const camera = new THREE.PerspectiveCamera(38, 1, .1, 100); camera.position.set(0, 0, 12);
   scene.add(new THREE.AmbientLight(0xffffff, .25));
   const l1 = new THREE.PointLight(COL.hub, 40, 30); l1.position.set(4, 3, 4); scene.add(l1);
@@ -46,7 +47,7 @@ async function createStage(canvas, { cheap = false, bloom = true, fps = 60, dust
   document.addEventListener('pointerleave', () => { I.has = false; });
   addEventListener('blur', () => { I.has = false; });
 
-  const W = { poke: () => { moved = true; idle = 0; }, scene, camera, renderer, world, I, composer, bloom: bloomPass, l1, dust: points, frame: [], running: start };
+  const W = { poke: () => { moved = true; idle = 0; }, scene, camera, renderer, world, I, composer, bloom: bloomPass, l1, dust: points, frame: [] };
   function resize() {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
     renderer.setSize(w, h, false); composer && composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -117,9 +118,27 @@ async function createStage(canvas, { cheap = false, bloom = true, fps = 60, dust
     W.onDegrade && W.onDegrade(level);
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let _running = !!start, rafId = 0;
+  function agendar() { if (!rafId && _running && !document.hidden) rafId = requestAnimationFrame(loop); }
+  Object.defineProperty(W, 'running', {
+    get() { return _running; },
+    set(v) {
+      v = !!v;
+      if (v === _running) return;
+      _running = v;
+      if (_running) { clock.getDelta(); agendar(); }
+      else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && _running) { clock.getDelta(); agendar(); }
+    else if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  });
   function loop() {
-    requestAnimationFrame(loop);
-    if (!W.running || document.hidden || (!W.semPausa && document.documentElement.classList.contains('vl-pausa'))) { clock.getDelta(); return; }
+    rafId = 0;
+    if (!_running || document.hidden) { clock.getDelta(); return; }
+    agendar();
+    if (!W.semPausa && document.documentElement.classList.contains('vl-pausa')) { clock.getDelta(); return; }
     acc += clock.getDelta(); if (acc < minDt * .98) return;
     const raw = acc, dt = Math.min(acc, .05); acc = 0; t += reduce ? dt * .15 : dt;
     if (t > 2.5 && level < 4 && raw < .5) {
@@ -141,7 +160,7 @@ async function createStage(canvas, { cheap = false, bloom = true, fps = 60, dust
     W.frame.forEach(f => f(t, dt));
     composer ? composer.render() : renderer.render(scene, camera);
   }
-  loop();
+  if (_running) agendar();
   return W;
 }
 

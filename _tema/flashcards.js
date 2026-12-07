@@ -339,6 +339,8 @@
     requestAnimationFrame(function () { el.classList.add('on'); });
     setTimeout(function () { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 220); }, 2100);
   }
+  var PORT_MOD_TO_A = { cons: 'a1', anam: 'a2', pront: 'a3', atest: 'a4', laudo: 'a5', presc: 'a6', sum: 'a7', obito: 'a8' };
+  var PORT_A_TO_MOD = { a1: 'cons', a2: 'anam', a3: 'pront', a4: 'atest', a5: 'laudo', a6: 'presc', a7: 'sum', a8: 'obito' };
   function irParaAula(baralho) {
     if (!baralho || baralho.id === '_custom') return false;
     var aids = (baralho.aulas && baralho.aulas.length) ? baralho.aulas : [baralho.id];
@@ -354,11 +356,14 @@
       var a = String(aids[i] || '').toLowerCase();
       if (!a) continue;
       if (K === 'pato') {
-        alvo = D.querySelector('.it[data-src*="aulas/' + a + '.html"]') || D.querySelector('.grp[data-key="' + a + '"] .it');
+        alvo = D.querySelector('.it[data-key="' + a + '"]') || D.querySelector('.grp[data-key="' + a + '"] .it') || D.querySelector('.it[data-src*="aulas/' + a + '.html"]');
       } else if (K === 'micro' || K === 'semio') {
         alvo = D.querySelector('.it[data-go^="' + a + '/"]') || D.querySelector('.it[data-go="' + a + '"]');
       } else if (K === 'farmaco') {
         alvo = D.querySelector('.it[data-id="' + a + '1"]') || D.querySelector('.it[data-id^="' + a + '"]');
+      } else if (K === 'port') {
+        var modId = PORT_A_TO_MOD[a] || a;
+        alvo = D.querySelector('#nav .nv[data-v="mod"][data-id="' + modId + '"]');
       } else {
         alvo = D.querySelector('#nav .it[href*="' + a + '"], #nav .it[data-id^="' + a + '"], #nav .it[data-go^="' + a + '"], .it[data-go^="' + a + '/"], .it[data-id^="' + a + '"]');
       }
@@ -402,14 +407,19 @@
         var mp = location.pathname.match(/\/(aula\d+|tgi\d+|pratica\d+)\.html$/i);
         return mp ? mp[1].toLowerCase() : '';
       }
-      var ifr = D.querySelector('iframe[src*="aulas/"]');
+      var pit = D.querySelector('.it.active[data-key],.it.on[data-key],.grp.on[data-key]');
+      if (pit) {
+        var pk = (pit.getAttribute('data-key') || '').match(/^(aula\d+|tgi\d+|pratica\d+)$/i);
+        if (pk) return pk[1].toLowerCase();
+      }
+      var ifr = D.querySelector('iframe.show[src*="aulas/"]') || Array.prototype.slice.call(D.querySelectorAll('iframe[src*="aulas/"]')).find(function (f) { return f.offsetParent !== null; }) || D.querySelector('iframe[src*="aulas/"]');
       if (ifr) {
         var mi = (ifr.getAttribute('src') || '').match(/aulas\/(aula\d+|tgi\d+|pratica\d+)\.html/i);
         if (mi) return mi[1].toLowerCase();
       }
-      var pit = D.querySelector('.it.active[data-src],.it.on[data-src]');
-      if (pit) {
-        var ms = (pit.getAttribute('data-src') || '').match(/(aula\d+|tgi\d+|pratica\d+)/i);
+      var pitS = D.querySelector('.it.active[data-src],.it.on[data-src]');
+      if (pitS) {
+        var ms = (pitS.getAttribute('data-src') || '').match(/(aula\d+|tgi\d+|pratica\d+)/i);
         if (ms) return ms[1].toLowerCase();
       }
       return '';
@@ -443,8 +453,15 @@
       var fp = D.querySelector('.pane.active,.pane.on,section.on,section.active');
       var fid = (fit && fit.getAttribute('data-id')) || (fp && fp.id) || location.hash.replace(/^#/, '');
       fid = String(fid || '').replace(/^pane-/, '');
-      var mf = fid.match(/^([kmnprsvdugl])(?:\d|quiz|-cob)/i);
-      return mf ? mf[1].toLowerCase() : '';
+      var mf = fid.match(/^(?:arena-)?([kmnprsvdugl])(?:\d|quiz|-cob|$)/i);
+      if (mf) return mf[1].toLowerCase();
+      if (fit) {
+        var fgrp = fit.closest('.grp');
+        var fprim = fgrp && fgrp.querySelector('.it[data-id]');
+        var mfp = fprim && String(fprim.getAttribute('data-id') || '').match(/^([kmnprsvdugl])\d/i);
+        if (mfp) return mfp[1].toLowerCase();
+      }
+      return '';
     }
     /* 5) DIC IV: caso01..caso10 */
     if (K === 'dic') {
@@ -462,8 +479,13 @@
       }
       return '';
     }
-    /* 6) Português: a1..a8 */
+    /* 6) Português: a1..a8 (MODS usa cons, anam, pront, atest, laudo, presc, sum, obito) */
     if (K === 'port') {
+      var pMod = D.querySelector('#nav .nv.on[data-v="mod"][data-id]');
+      if (pMod) {
+        var pid = String(pMod.getAttribute('data-id') || '').toLowerCase();
+        if (PORT_MOD_TO_A[pid]) return PORT_MOD_TO_A[pid];
+      }
       var p1 = D.querySelector('.sb.on,.it.active,.it.on');
       var src = (p1 && (p1.dataset.id || p1.dataset.go || p1.getAttribute('href') || p1.textContent)) || location.hash;
       var mp2 = String(src || '').match(/\b(?:a|aula\s*)(\d+)\b/i);
@@ -872,8 +894,9 @@
       }
       ordemMap = {};
       l.forEach(function (x, i) { ordemMap[x.id] = i; });
-      fila = l; pos = 0; hist = []; virado = false; sessao = { ok: 0, no: 0 };
+      fila = l; pos = 0; hist = []; undoStack = []; virado = false; sessao = { ok: 0, no: 0 };
       atual = S.so === 'hoje' ? escolherProxAnki() : (fila[0] || null);
+      avisaUndo();
     }
     function cartaAtual() {
       if (S.so === 'hoje') return atual;
@@ -947,9 +970,9 @@
           '<div><b>Todas as aulas liberadas</b> (' + dados.baralhos.length + ' baralhos · ' + todos.length + ' cartas)</div>' +
           '<div class="vgfc-modo-acts"><button type="button" class="vgfc-mbtn" data-acao="modo-prog">Usar lista por aula</button></div></div>';
       }
-      var vis = baralhosVisiveis();
+      var visAulas = dados.baralhos.filter(function (b) { return estaNaLista(S, b.id); });
       return '<div class="vgfc-modo">' +
-        '<div><b>Sua lista da disciplina:</b> ' + vis.length + ' de ' + dados.baralhos.length + ' aulas adicionadas</div>' +
+        '<div><b>Sua lista da disciplina:</b> ' + visAulas.length + ' de ' + dados.baralhos.length + ' aulas adicionadas</div>' +
         '<div class="vgfc-modo-acts"><button type="button" class="vgfc-mbtn pri" data-acao="liberar-tudo">' + ico('abre') + ' Liberar tudo (' + todos.length + ')</button></div></div>';
     }
 
@@ -1204,7 +1227,7 @@
       if (!S.histDias || typeof S.histDias !== 'object') S.histDias = {};
       var prevS = S.s[x.id] ? Object.assign({}, S.s[x.id]) : null;
       var prevFase = faseCard(S.s[x.id], S.m[x.id]);
-      undoStack.push({
+      var undoRec = {
         id: x.id,
         card: x,
         prevS: prevS,
@@ -1216,11 +1239,14 @@
         prevSessao: { ok: sessao.ok, no: sessao.no },
         prevPos: pos,
         prevHist: hist.slice(),
-        prevAtual: atual
-      });
+        prevAtual: atual,
+        reInserted: null
+      };
+      undoStack.push(undoRec);
       if (undoStack.length > 15) undoStack.shift();
 
-      var novo = proxSrs(S.s[x.id], nota, ag);
+      var curSrs = S.s[x.id] || (S.m[x.id] === 1 ? { fase: 'rev', step: 0, ivl: 1, ease: ANKI.easeIni, reps: 1, lapses: 0, erros: 0, due: 0 } : null);
+      var novo = proxSrs(curSrs, nota, ag);
       var prevErros = (prevS && prevS.erros) || 0;
       S.s[x.id] = {
         fase: novo.fase, step: novo.step, ivl: novo.ivl, ease: novo.ease,
@@ -1250,6 +1276,7 @@
         if (nota === 0 && !x._re) {
           var cp = Object.assign({}, x, { _re: 1 });
           fila.splice(Math.min(fila.length, pos + 4), 0, cp);
+          undoRec.reInserted = cp;
         }
         pos++;
       }
@@ -1260,6 +1287,10 @@
       if (!undoStack.length) return false;
       clearTimeout(viraTm);
       var u = undoStack.pop();
+      if (u.reInserted) {
+        var rIdx = fila.indexOf(u.reInserted);
+        if (rIdx >= 0) fila.splice(rIdx, 1);
+      }
       if (u.prevS) S.s[u.id] = u.prevS; else delete S.s[u.id];
       if (u.prevM !== undefined) S.m[u.id] = u.prevM; else delete S.m[u.id];
       if (S.dia && S.dia.d === u.prevDia) {
@@ -1791,7 +1822,7 @@
 
   function alvoFaixaAula() {
     if (K === 'pato' && html.classList.contains('vidro-aula')) {
-      return D.querySelector('section.pane.active,section.pane.on,section.pane:not([hidden])') || D.querySelector('main');
+      return D.querySelector('section.pane.active,section.pane.on,section.pane:not([hidden])') || D.querySelector('#content') || D.querySelector('main');
     }
     if (K === 'huma' || K === 'prev' || K === 'img' || K === 'lab' || K === 'to') {
       return D.querySelector('main section.section:not([hidden])');
@@ -1968,6 +1999,7 @@
 
   window.VGFlash = {
     montar: montarTudo,
+    montarTudo: montarTudo,
     abrir: abrirModal,
     criarDeTexto: criarDeTexto,
     disponivel: function () { return !!dispChave; },

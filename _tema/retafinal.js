@@ -29,9 +29,10 @@
         const nomeAula = txt(h).replace(/(\s*\d+\s*(\/|de)\s*\d+(\s*segmentos?)?)+\s*$/i, '').trim(); // tira os contadores "3/8" e "0 de 5 segmentos" (a Microbiologia tem os dois)
         const fqA = fqNum(h);
         const segs = $$(selIt, g).map(it => {
+          if (it.dataset && it.dataset.seg === 'capa') return null;
           const tEl = selTit ? $(selTit, it) : it;
           const t = txt(tEl).replace(/^⭐\s*/, '').trim();
-          if (/o que mais (é|foi)?\s*(cai|cobrado)|arena|quiz/i.test(t)) return null;
+          if (/^in[ií]cio da aula$|o que mais (é|foi)?\s*(cai|cobrado)|arena|quiz|ap[eê]ndice/i.test(t)) return null;
           return { aulaKey: ak, aula: nomeAula, titulo: t, feito: fnDone(it), fq: fqNum(it) || fqA, ir: () => fnIr(it) };
         }).filter(Boolean);
         if (segs.length) out.push({ key: ak, nome: nomeAula, fq: fqA, segs });
@@ -48,7 +49,7 @@
         it => { location.hash = '#' + it.dataset.go; });
     } else if (K === 'farmaco') {
       $$('.sb-nav > .grp, .sb-nav .sb-bloco-c > .grp').filter((g, i, a) => a.indexOf(g) === i && $('.it[data-id^="arena-"]', g)).forEach(g => {
-        const h = $('.grp-h', g), its = $$('.it[data-id]', g).filter(it => $('input', it));
+        const h = $('.grp-h', g), its = $$('.it[data-id]', g).filter(it => $('input', it) && !/^k0$|quiz|apend|-cob$/i.test(it.dataset.id || ''));
         if (!h || !its.length) return;
         const ak = its[0].dataset.id, nomeAula = txt($('.lbl', h) || h), fqA = fqNum(h);
         out.push({
@@ -58,8 +59,9 @@
       });
     } else if (K === 'pato') {
       $$('#tabbtns .grp[data-key]').filter(g => /^(aula|tgi|pratica)\d+$/.test(g.dataset.key) && g.dataset.cap !== 'extra').forEach(g => {
-        const h = $('.grp-h', g), ak = g.dataset.key, nomeAula = txt(h), fqA = fqNum(h);
-        const its = $$('.it[data-seg]', g).filter(it => $('input', it));
+        const h = $('.grp-h', g), ak = g.dataset.cap ? (g.dataset.key + ':' + g.dataset.cap) : g.dataset.key;
+        const nomeAula = txt($('.lbl', h) || h).replace(/(\s*\d+\s*\/\s*\d+)+\s*$/, '').trim(), fqA = fqNum(h);
+        const its = $$('.it[data-seg]', g).filter(it => $('input', it) && !/^(capa|quiz|arena)$/i.test(it.dataset.seg || ''));
         if (!its.length) return;
         out.push({
           key: ak, nome: nomeAula, fq: fqA,
@@ -69,15 +71,32 @@
     } else if (K === 'port') {
       const st = (() => { try { return JSON.parse(localStorage.getItem('lpii') || '{}'); } catch (_) { return {}; } })();
       const dn = st.done || {};
-      $$('#nav .nv[data-v="mod"]').forEach(b => {
-        const ak = b.dataset.id, sub = b.nextElementSibling, nomeAula = txt(b), fqA = fqNum(b);
-        const sbs = sub && sub.classList.contains('sub') ? $$('.sb[data-sg]', sub) : [];
-        if (!sbs.length) return;
-        out.push({
-          key: ak, nome: nomeAula, fq: fqA,
-          segs: sbs.map(s => ({ aulaKey: ak, aula: nomeAula, titulo: txt(s), feito: !!dn[ak + ':' + s.dataset.sg], fq: fqNum(s) || fqA, ir: () => { if (!b.classList.contains('on')) b.click(); setTimeout(() => s.click(), 30); } }))
+      const mods = (typeof MODS !== 'undefined' && Array.isArray(MODS)) ? MODS : (window.MODS || []);
+      if (mods.length) {
+        mods.forEach(m => {
+          const b = $('#nav .nv[data-v="mod"][data-id="' + m.id + '"]');
+          const ak = m.id, nomeAula = 'Aula ' + m.n + ' · ' + m.nome, fqA = fqNum(b);
+          const segs = (m.segs || []).map((s, idx) => ({
+            aulaKey: ak, aula: nomeAula, titulo: s.t, feito: !!dn[ak + ':' + idx], fq: fqA,
+            ir: () => {
+              const bt = $('#nav .nv[data-v="mod"][data-id="' + ak + '"]');
+              if (bt && !bt.classList.contains('on')) bt.click();
+              setTimeout(() => { const sb = $('#nav .sub .sb[data-sg="' + idx + '"]'); if (sb) sb.click(); }, 30);
+            }
+          }));
+          if (segs.length) out.push({ key: ak, nome: nomeAula, fq: fqA, segs });
         });
-      });
+      } else {
+        $$('#nav .nv[data-v="mod"]').forEach(b => {
+          const ak = b.dataset.id, sub = b.nextElementSibling, nomeAula = txt(b).replace(/\s*\d+\/\d+\s*$/, '').trim(), fqA = fqNum(b);
+          const sbs = sub && sub.classList.contains('sub') ? $$('.sb[data-sg]', sub) : [];
+          if (!sbs.length) return;
+          out.push({
+            key: ak, nome: nomeAula, fq: fqA,
+            segs: sbs.map(s => ({ aulaKey: ak, aula: nomeAula, titulo: txt(s), feito: !!dn[ak + ':' + s.dataset.sg], fq: fqNum(s) || fqA, ir: () => { if (!b.classList.contains('on')) b.click(); setTimeout(() => s.click(), 30); } }))
+          });
+        });
+      }
     } else {
       /* fallback automático para qualquer matéria nova (padrão Caderno ou Microbiologia) */
       if ($('#nav .grp[data-lesson]')) {
@@ -96,10 +115,11 @@
   function diasAte(dataStr) {
     if (!dataStr) return 0;
     const p = dataStr.split('-').map(Number);
-    if (p.length !== 3) return 0;
-    const alvo = new Date(p[0], p[1] - 1, p[2]), hoje = new Date();
-    hoje.setHours(0, 0, 0, 0);
-    return Math.ceil((alvo - hoje) / 86400e3);
+    if (p.length !== 3 || p.some(isNaN)) return 0;
+    const hoje = new Date();
+    const alvoUtc = Date.UTC(p[0], p[1] - 1, p[2]);
+    const hojeUtc = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    return Math.round((alvoUtc - hojeUtc) / 86400e3);
   }
   function fmtDia(offset) {
     const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offset);
@@ -164,9 +184,9 @@
     const bg = D.createElement('div'); bg.className = 'vgr-bg';
     const box = D.createElement('div'); box.className = 'vgr-box'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Modo Reta Final');
     bg.appendChild(box); D.body.appendChild(bg);
-    const fechar = () => { bg.remove(); D.removeEventListener('keydown', onK); };
-    const onK = e => { if (e.key === 'Escape') fechar(); };
-    D.addEventListener('keydown', onK);
+    const fechar = () => { bg.remove(); D.removeEventListener('keydown', onK, true); };
+    const onK = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fechar(); } };
+    D.addEventListener('keydown', onK, true);
     bg.addEventListener('click', e => { if (e.target === bg) fechar(); });
 
     let cfg = ler();
@@ -179,8 +199,8 @@
       const temP = aulas.some(a => pv[a.key] === 'p'), temS = aulas.some(a => pv[a.key] === 's'), temPS = aulas.some(a => pv[a.key] === 'ps');
       if ((cfg.escopo === 'p' && !temP) || (cfg.escopo === 's' && !temS) || (cfg.escopo === 'ps' && !temPS)) cfg.escopo = 'all';
       /* "Escolher aulas": lista própria da Reta Final (cfg.aulas); começa com todas marcadas */
-      if (!Array.isArray(cfg.aulas)) cfg.aulas = aulas.map(a => a.key);
-      const selAulas = new Set(cfg.aulas);
+      if (!Array.isArray(cfg.aulas) && aulas.length) cfg.aulas = aulas.map(a => a.key);
+      const selAulas = new Set(Array.isArray(cfg.aulas) ? cfg.aulas : aulas.map(a => a.key));
       const filtradas = aulas.filter(a => cfg.escopo === 'all' || (cfg.escopo === 'sel' ? selAulas.has(a.key) : pv[a.key] === cfg.escopo));
       const listaSel = cfg.escopo !== 'sel' ? '' :
         `<div class="vgr-sel"><div class="vgr-sel-h"><b>Aulas que caem na sua prova</b><span><button type="button" data-sel="all">Marcar todas</button><button type="button" data-sel="none">Limpar</button></span></div>` +
@@ -234,7 +254,7 @@
           ${listaSel}
         </div>
         <div class="vgr-kpis">
-          <div class="vgr-kpi"><b>${diasAte(cfg.data) <= 0 ? 'Hoje!' : dias + (dias === 1 ? ' dia' : ' dias')}</b><span>até a prova</span></div>
+          <div class="vgr-kpi"><b>${(() => { const r = diasAte(cfg.data); return r < 0 ? ('Passou (há ' + (-r) + 'd)') : r === 0 ? 'Hoje!' : (r + (r === 1 ? ' dia' : ' dias')); })()}</b><span>até a prova</span></div>
           <div class="vgr-kpi"><b>${ord.length}</b><span>segmentos pendentes</span></div>
           <div class="vgr-kpi"><b>${porDia}/dia</b><span>ritmo sugerido</span></div>
           <div class="vgr-kpi"><b>${quentes}</b><span>prioridade máxima</span></div>
@@ -266,7 +286,7 @@
 
   function atualizaBotaoFoco() {
     const cfg = ler(), d = cfg.data ? diasAte(cfg.data) : null;
-    const tag = d == null ? 'plano' : d <= 0 ? 'hoje!' : d === 1 ? '1 dia' : d + ' dias';
+    const tag = d == null ? 'plano' : d < 0 ? 'passou' : d === 0 ? 'hoje!' : d === 1 ? '1 dia' : d + ' dias';
     D.querySelectorAll('.vgf-panel').forEach(p => {
       let b = p.querySelector('.vgr-foco-bt');
       if (!b) {

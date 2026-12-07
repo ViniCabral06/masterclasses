@@ -11,7 +11,7 @@
 <script src="_tema/tema-inicial.js?v=d6aa2bf2"></script>
 <link rel="stylesheet" href="_tema/fontes/fontes.css">
 <link rel="stylesheet" href="_tema/base.css?v=13404925">
-<script src="_tema/icones.js?v=8ae17507"></script>
+<script src="_tema/icones.js?v=07b653da"></script>
 <style>
 /* Hub: página de produto, clara por padrão (base.css dá cores, fonte e botões).
    Claro ou escuro segue o aparelho até a pessoa escolher (vidro-tema). Cor de cada matéria só em detalhe. */
@@ -190,7 +190,7 @@ main{position:relative;z-index:10;height:100%}
 .p-busca-res.on{display:block}
 .p-busca-st{padding:6px 10px;font-size:12px;color:var(--ink-3)}
 .p-busca-it{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background-color .14s}
-.p-busca-it:hover,.p-busca-it:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.p-busca-it:hover,.p-busca-it:focus-visible,.p-busca-it.sel{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .p-busca-it small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:2px}
 .p-busca-it small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tint,var(--brand));margin-right:6px;vertical-align:1px}
 .p-busca-it b{display:block;font-size:14.5px;font-weight:600}
@@ -584,6 +584,11 @@ if (SUBJECTS.pato) { const P = SUBJECTS.pato, H = P.href;
       {k:"pato", nome:"Matéria", sub:"14 aulas, provas e simulados", href:H, label:P.name, icon:P.icon},
       {k:"pato", nome:"Prática 1", sub:"Cardio e pulmão · lâminas e peças · provas 79 a 82", href:H+"?parte=pratica1", label:"Patologia · Prática 1", icon:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'},
       {k:"pato", nome:"Prática 2", sub:"TGI e fígado · lâminas e peças · provas 79 e 81", href:H+"?parte=pratica2", label:"Patologia · Prática 2", icon:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><circle cx="12" cy="12" r="2.2"/><path d="M7 8v8M17 8v8"/>'}]}; }
+if (SUBJECTS.th4 && SUBJECTS.th4.game) { const T = SUBJECTS.th4;
+  GRUPO.th4 = {name:T.name, de:["th4"], icon:T.icon, readout:[T.name, "OSCE · masterclass e corredor 3D"], sub:"O que você quer abrir agora?", aria:"Escolher entre a masterclass de Habilidades IV e o jogo do Corredor da OSCE",
+    ops:[
+      {k:"th4", nome:"Masterclass OSCE", sub:"Estações, casos clínicos, sons cardíacos e quiz", href:T.href, label:T.name, icon:T.icon},
+      {k:"th4", nome:"Corredor da OSCE (3D)", sub:"Simulação em 3D pelas portas das estações da OSCE", href:T.game, label:"Corredor da OSCE · TH IV", icon:'<path d="M5 20V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15M9 12h.01M3 20h18"/>'}]}; }
 const opsDe = gk => GRUPO[gk].ops || GRUPO[gk].de.filter(k => SUBJECTS[k]).map(opDe);
 const LISTA = []; { const dono = {}; Object.entries(GRUPO).forEach(([gk,g]) => g.de.forEach(k => dono[k] = gk)); const posto = new Set();
   for (const [k,s] of Object.entries(SUBJECTS)) { const gk = dono[k]; if (!gk) LISTA.push([k,s]); else if (!posto.has(gk)) { LISTA.push([gk,GRUPO[gk]]); posto.add(gk); } } }
@@ -642,7 +647,7 @@ addEventListener('pageshow', ()=>{ propDlg.classList.remove('on'); propDlg.hidde
 const STAGES = {home:'s-home',periodos:'s-periodos'};
 for (let n = 1; n <= 8; n++) if (NPER(n)) STAGES['p' + n] = 's-p4';
 const ehPer = nm => /^p\d$/.test(nm || '');
-let current = null;
+let current = null, stageOutT = 0, stageInT = 0, stageHomeT = 0;
 window.HUB = {want:'frog', setScene(k){this.want=k}};
 function marcarTrilha(name){
   document.querySelectorAll('.trilha [data-nav]').forEach(b=>b.setAttribute('aria-current', String(b.dataset.nav===name)));
@@ -653,10 +658,13 @@ function show(name, push=true){
   if (name === current) return;
   if (ehPer(name)) montarPeriodo(+name.slice(1));
   if (ehPer(name) && ehPer(current)) { current = name; if (push) history.pushState({s:name},'','#'+name); marcarTrilha(name); return; }
+  clearTimeout(stageOutT); clearTimeout(stageInT); clearTimeout(stageHomeT);
   const prev = current && document.getElementById(STAGES[current]);
   const next = document.getElementById(STAGES[name]);
-  if (prev) { prev.classList.add('out'); setTimeout(()=>prev.classList.remove('on','out'), 360); }
-  setTimeout(()=>next.classList.add('on'), prev ? 200 : 30);
+  document.querySelectorAll('.stage').forEach(el => { if (el !== prev && el !== next) el.classList.remove('on','out'); });
+  if (prev && prev !== next) { prev.classList.add('out'); stageOutT = setTimeout(()=>prev.classList.remove('on','out'), 360); }
+  next.classList.remove('out');
+  stageInT = setTimeout(()=>next.classList.add('on'), prev && prev !== next ? 200 : 30);
   current = name;
   if (push) history.pushState({s:name},'',name==='home'?location.pathname:'#'+name);
   marcarTrilha(name);
@@ -665,7 +673,7 @@ function show(name, push=true){
   HUB.setScene(name==='periodos' ? 'ring' : 'frog');
   document.body.classList.remove('quiet');
   document.body.classList.toggle('fundo', ehPer(name));
-  if (name === 'home') setTimeout(()=>{ homeScroll(); if (matchMedia('(min-width:701px)').matches) document.getElementById('s-home').focus({preventScroll:true}); }, 260);
+  if (name === 'home') stageHomeT = setTimeout(()=>{ homeScroll(); if (matchMedia('(min-width:701px)').matches) document.getElementById('s-home').focus({preventScroll:true}); }, 260);
 }
 addEventListener('popstate', ()=>show(location.hash.slice(1)||'home', false));
 document.addEventListener('click', e=>{
@@ -709,20 +717,27 @@ try {
   if (!inp || !res) return;
   const norm = s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const esc = s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let idx = null, loading = false, pn = perAtual || 4;
-  document.addEventListener('hub-periodo', e=>{ if (e.detail !== pn) { pn = e.detail; idx = null; loading = false; inp.value = ''; res.classList.remove('on'); res.innerHTML = ''; } });
+  let idx = null, loading = false, pn = perAtual || 4, selIdx = -1;
+  document.addEventListener('hub-periodo', e=>{ if (e.detail !== pn) { pn = e.detail; idx = null; loading = false; selIdx = -1; inp.value = ''; res.classList.remove('on'); res.innerHTML = ''; } });
   const fallback = ()=>Object.entries(SUBJECTS).filter(([k])=>PER(k)===pn).map(([k,s])=>({k,mat:s.name,aula:s.name,titulo:s.name,href:s.href,texto:s.desc+' '+s.tags.join(' ')}));
   function carregar(){
     if (idx || loading) return; loading = true; const pc = pn;
     fetch('_tema/busca/p'+pc+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
-      if (pc !== pn) return;
+      if (pc !== pn) return; loading = false;
       const base = Array.isArray(j)&&j.length ? j.filter(x=>Object.prototype.hasOwnProperty.call(SUBJECTS,x.k)&&PER(x.k)===pc) : fallback();
       idx = base.map(x=>Object.assign({},x,{_n:norm(x.titulo+' '+x.aula+' '+x.mat+' '+x.texto)}));
       if (inp.value.trim().length >= 2) buscar();
-    }).catch(()=>{ idx = fallback().map(x=>Object.assign({},x,{_n:norm(x.titulo+' '+x.texto)})); if (inp.value.trim().length >= 2) buscar(); });
+    }).catch(()=>{ if (pc !== pn) return; loading = false; idx = fallback().map(x=>Object.assign({},x,{_n:norm(x.titulo+' '+x.texto)})); if (inp.value.trim().length >= 2) buscar(); });
+  }
+  function marcarSel(i){
+    const its = [...res.querySelectorAll('.p-busca-it')];
+    if (!its.length) { selIdx = -1; return; }
+    selIdx = ((i % its.length) + its.length) % its.length;
+    its.forEach((b, k)=>{ const on = k === selIdx; b.classList.toggle('sel', on); b.setAttribute('aria-selected', String(on)); });
+    its[selIdx].scrollIntoView({block:'nearest'});
   }
   function buscar(){
-    const q = inp.value.trim(), nq = norm(q);
+    const q = inp.value.trim(), nq = norm(q); selIdx = -1;
     if (nq.length < 2) { res.classList.remove('on'); res.innerHTML = ''; return; }
     carregar();
     if (!idx) { res.innerHTML = '<div class="p-busca-st">Carregando o índice do '+pn+'º período…</div>'; res.classList.add('on'); return; }
@@ -744,7 +759,12 @@ try {
   let tm = 0;
   inp.addEventListener('focus', carregar);
   inp.addEventListener('input', ()=>{ clearTimeout(tm); tm = setTimeout(buscar, 120); });
-  inp.addEventListener('keydown', e=>{ if (e.key === 'Escape') { inp.value = ''; res.classList.remove('on'); inp.blur(); } else if (e.key === 'Enter') { const f = res.querySelector('.p-busca-it'); if (f) f.click(); } });
+  inp.addEventListener('keydown', e=>{
+    if (e.key === 'Escape') { inp.value = ''; selIdx = -1; res.classList.remove('on'); inp.blur(); }
+    else if (e.key === 'ArrowDown') { if (res.classList.contains('on')) { e.preventDefault(); marcarSel(selIdx < 0 ? 0 : selIdx + 1); } }
+    else if (e.key === 'ArrowUp') { if (res.classList.contains('on')) { e.preventDefault(); marcarSel(selIdx < 0 ? -1 : selIdx - 1); } }
+    else if (e.key === 'Enter') { const its = res.querySelectorAll('.p-busca-it'); const f = (selIdx >= 0 && its[selIdx]) || its[0]; if (f) f.click(); }
+  });
   res.addEventListener('click', e=>{ const b = e.target.closest('.p-busca-it'); if (!b) return; res.classList.remove('on'); open(b.dataset.lbl, b.dataset.href, b.dataset.k); });
   document.addEventListener('pointerdown', e=>{ if (!e.target.closest('.p-busca')) res.classList.remove('on'); });
   addEventListener('keydown', e=>{ if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k' && ehPer(current)) { e.preventDefault(); inp.focus(); inp.select(); } });
@@ -815,22 +835,36 @@ show(location.hash.slice(1)||'home', false);
   "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 }}
 </script>
-<script defer src="_tema/modelos.js?v=97065084"></script>
-<script defer src="_tema/palco.js?v=713ea5fe"></script>
-<script defer src="_tema/liquido.js?v=6e1768ad"></script>
+<script defer src="_tema/modelos.js?v=f0d1a2f6"></script>
+<script defer src="_tema/palco.js?v=414950ab"></script>
+<script defer src="_tema/liquido.js?v=ffa4d301"></script>
 <script type="module">
-import * as THREE from 'three';
+try {
+const THREE = await import('three');
 const {makeFrog,makeRing,makePills,makeBugs,makeMicroscope,makeVaccine,makeDialogo,makeBook,makeRaiox,makeTubo,makeLeito,makeBisturi,makeHeart,COL} = window.VidroModelos(THREE);
 COL.hub = 0x5f7c4c;
 const {createStage} = window.VidroPalco(THREE, COL);
-/* estúdio claro: fundo transparente (a página dá a cor), sem neblina, sem poeira e sem brilho */
-const W = await createStage(document.getElementById('gl'), {alpha:true, bloom:false, fog:0, dust:0, exposure:1.05, dpr:(window.FRACO || window.LENTO) ? 1 : Math.min(devicePixelRatio, 1.75), fps:(window.FRACO || window.LENTO) ? 30 : 60, start:false});
+/* estúdio calibrado: fundo transparente (a página dá a cor), sem neblina nem superexposição */
+const W = await createStage(document.getElementById('gl'), {alpha:true, bloom:false, fog:0, dust:0, exposure:.88, dpr:(window.FRACO || window.LENTO) ? 1 : Math.min(devicePixelRatio, 1.75), fps:(window.FRACO || window.LENTO) ? 30 : 60, start:false});
 W.onDegrade = () => { document.documentElement.classList.remove('refract'); window.Liquido && Liquido.off(); };
-const hemi = new THREE.HemisphereLight(0xffffff, 0xdbe3d7, 1.35); W.scene.add(hemi);
-const key = new THREE.DirectionalLight(0xffffff, 1.45); key.position.set(4, 6, 8); W.scene.add(key);
-const rim = new THREE.DirectionalLight(0xeef5ea, .85); rim.position.set(-6, 2, -4); W.scene.add(rim);
-/* no escuro a luz baixa um pouco para o modelo não estourar */
-window.HUB.luz = () => { const esc = document.documentElement.dataset.theme === 'dark'; hemi.intensity = esc ? .9 : 1.35; key.intensity = esc ? 1.2 : 1.45; };
+/* atenua as luzes genéricas do palco.js para evitar soma com o estúdio */
+const palcoPts = [];
+W.scene.children.forEach(o => {
+  if (o.isAmbientLight) o.intensity = 0;
+  else if (o.isPointLight) { palcoPts.push(o); o.intensity = o === W.l1 ? 8 : 3; }
+});
+const hemi = new THREE.HemisphereLight(0xf2f8f2, 0x1e2c20, .55); W.scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfffdf8, 1.55); key.position.set(5, 7, 6); W.scene.add(key);
+const rim = new THREE.DirectionalLight(0xd2ebd0, .65); rim.position.set(-6, 4, -5); W.scene.add(rim);
+/* claro vs escuro: mesma luz equilibrada no PC e no celular (DirectionalLight independe da escala) */
+window.HUB.luz = () => {
+  const esc = document.documentElement.dataset.theme === 'dark';
+  W.renderer.toneMappingExposure = esc ? .92 : .98;
+  hemi.intensity = esc ? .42 : .58;
+  key.intensity = esc ? 1.45 : 1.55;
+  rim.intensity = esc ? .82 : .5;
+  palcoPts.forEach(p => { p.intensity = p === W.l1 ? (esc ? 12 : 8) : (esc ? 5 : 3); });
+};
 window.HUB.luz();
 /* lazy loading dos modelos 3D: cria só a cena pedida no boot (sapão) e instancia as outras sob demanda */
 const FACTORIES = {frog:makeFrog, ring:makeRing, farmaco:makePills, micro:makeBugs, th4:()=>makeHeart({rings:true, scale:1.05}), pato:makeMicroscope, prev:makeVaccine, huma:makeDialogo, port:makeBook, img:makeRaiox, lab:makeTubo, semio:()=>makeHeart({scale:.95}), dic:makeLeito, to:makeBisturi};
@@ -842,6 +876,18 @@ function ensureScene(k){
   if (!SCENES[k]) {
     const o = FACTORIES[k]();
     SCENES[k] = o;
+    /* remove os PointLights internos do sapão (tick() religava 58+30 todo frame e estourava 4x no scale do celular) */
+    if (k === 'frog') {
+      const fpts = [];
+      o.traverse(n => {
+        if (n.isPointLight) { fpts.push(n); return; }
+        if (!n.isMesh || !n.material) return;
+        [].concat(n.material).forEach(m => {
+          if (!m.transmission && typeof m.envMapIntensity === 'number') m.envMapIntensity = Math.min(m.envMapIntensity, .45);
+        });
+      });
+      fpts.forEach(p => p.parent && p.parent.remove(p));
+    }
     if (k === 'ring') { o.traverse(n => { if (n.isSprite && n.material) numeros.push(n.material); }); corNumeros(); }
     const h = new THREE.Group(); h.add(o); h.userData.p = 0; h.visible = false; h.scale.setScalar(.0001); W.world.add(h); holders[k] = h;
   }
@@ -893,6 +939,7 @@ W.frame.push((t, dt) => {
   W.world.rotation.y += ((I.mx * .22) - W.world.rotation.y) * .05;
   W.world.rotation.x += ((I.my * .14) - W.world.rotation.x) * .05;
 });
+} catch (e) { console.warn('[hub] 3D indisponível', e); }
 </script>
 </body>
 </html>

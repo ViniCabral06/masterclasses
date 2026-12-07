@@ -6,7 +6,7 @@
    O script lê o próprio DOM de cada master (cada um tem uma estrutura), então não precisa de nada no HTML do master. */
 (function () {
   const D = document, html = D.documentElement, K = html.dataset.vidro || '';
-  if (window.__vgSeg) return; window.__vgSeg = true;
+  if (window.__vgSeg || window.__vgIndex) return; window.__vgSeg = true;
   /* endereço deste script: o referencias.json mora ao lado (_tema/) */
   const SRC_SEG = (D.currentScript && D.currentScript.src) || '';
   const STAR = '⭐';
@@ -48,7 +48,7 @@ html[data-vidro="micro"] #nav .grp,html[data-vidro="semio"] #nav .grp{margin-bot
 .vg-sb-std{margin:14px 8px 10px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 13%,transparent);font-family:var(--vg-text,"Instrument Sans",system-ui,sans-serif)}
 .vg-sb-std-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.58;padding:10px 10px 5px;margin:0}
 .vg-sb-std-h:first-child{padding-top:2px}
-.vg-sb-std-btn{appearance:none;width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:500 13px/1.25 inherit;text-align:left;cursor:pointer;transition:background .14s,border-color .14s}
+.vg-sb-std-btn{appearance:none;width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font-family:inherit;font-weight:500;font-size:13px;line-height:1.25;text-align:left;cursor:pointer;transition:background .14s,border-color .14s}
 .vg-sb-std-btn:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
 .vg-sb-std-btn.on{background:color-mix(in srgb,var(--vb-mat,var(--vg-acc,#1b6e66)) 11%,transparent);border-color:transparent;box-shadow:inset 3px 0 0 var(--vb-mat,var(--vg-acc,#1b6e66));font-weight:600}
 .vg-sb-std-ic{flex:none;width:20px;text-align:center;font-size:14.5px;line-height:1;opacity:.62;display:inline-flex;justify-content:center}.vg-sb-std-ic .vg-i{width:16px;height:16px}
@@ -110,20 +110,36 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
   /* ---------- Patologia: dentro de cada aula (iframe) ---------- */
   function patoAula() {
     const navs = [...D.querySelectorAll('.nav-item[data-target]')];
-    const segs = navs.filter(n => /^seg\d+$/.test(n.dataset.target));
-    const y = segs.length;
-    navs.forEach(n => { const l = [...n.querySelectorAll('span')].pop(); if (l && reMais.test(txt(l))) starTitle(l); });
-    const capa = D.querySelector('#capa');
-    const kick = txt(capa && capa.querySelector('.kicker,.eyebrow,.pane-kicker,[class*="kick"]'));
-    const nome = txt(capa && capa.querySelector('h1'));
-    const aula = [kick, nome].filter(Boolean).join(' · ') || (D.title || '').replace(/^Masterclass\s*[—-]\s*/, '');
-    D.querySelectorAll('section.pane').forEach(p => {
-      const m = /^seg(\d+)$/.exec(p.id); if (!m) return;
-      const h1 = p.querySelector('h1.pane-title,h1'); if (!h1) return;
-      starTitle(h1);
-      setCrumb(h1, aula, tit(h1).replace(new RegExp('^' + STAR + '\\s*'), ''), +m[1]);
-      setXY(h1, +m[1], y);
-    });
+    if (navs.length) {
+      const segs = navs.filter(n => /^seg\d+$/.test(n.dataset.target));
+      const y = segs.length;
+      navs.forEach(n => { const l = [...n.querySelectorAll('span')].pop(); if (l && reMais.test(txt(l))) starTitle(l); });
+      const capa = D.querySelector('#capa');
+      const kick = txt(capa && capa.querySelector('.kicker,.eyebrow,.pane-kicker,[class*="kick"]'));
+      const nome = txt(capa && capa.querySelector('h1'));
+      const aula = [kick, nome].filter(Boolean).join(' · ') || (D.title || '').replace(/^Masterclass\s*[—-]\s*/, '');
+      D.querySelectorAll('section.pane').forEach(p => {
+        const m = /^seg(\d+)$/.exec(p.id); if (!m) return;
+        const h1 = p.querySelector('h1.pane-title,h1'); if (!h1) return;
+        starTitle(h1);
+        setCrumb(h1, aula, tit(h1).replace(new RegExp('^' + STAR + '\\s*'), ''), +m[1]);
+        setXY(h1, +m[1], y);
+      });
+      return;
+    }
+    /* aula2.html: renderização dinâmica em #content com .navbtn[data-view="s1".."s9"] */
+    const btns = [...D.querySelectorAll('.navbtn[data-view]')];
+    const segBtns = btns.filter(b => /^s\d+$/i.test(b.dataset.view || ''));
+    if (!segBtns.length) return;
+    const ativo = segBtns.find(b => b.classList.contains('active'));
+    const m2 = ativo && /^s(\d+)$/i.exec(ativo.dataset.view || '');
+    const h2 = D.querySelector('#content h2.seg-title');
+    if (m2 && h2) {
+      const aula = (D.title || '').replace(/^Masterclass\s*[—-]\s*/, '');
+      starTitle(h2);
+      setCrumb(h2, aula, tit(h2).replace(new RegExp('^' + STAR + '\\s*'), ''), +m2[1]);
+      setXY(h2, +m2[1], segBtns.length);
+    }
   }
 
   /* ---------- Farmacologia ---------- */
@@ -186,7 +202,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
   }
 
   /* ---------- Sidebar Padrão Oficial: Aulas → Treinar (4) → Revisar (4) ---------- */
-  const DISP_STD = /^(dic|th)\d*$/i.test(K) || html.classList.contains('vidro-aula');
+  const DISP_STD = /^(dic|th)\d*$/i.test(K) || html.classList.contains('vidro-aula') || /[?&]parte=pratica/i.test(location.search);
   const CADERNO_K = { huma: 1, prev: 1, img: 1, lab: 1, to: 1 };
 
   function acharNavSidebar() {
@@ -194,8 +210,11 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
   }
 
   function fecharSidebarMobile() {
-    const sb = D.querySelector('#sidebar, #side');
+    const sb = D.querySelector('#sidebar, #side, #sb');
     if (sb && sb.classList.contains('open')) sb.classList.remove('open');
+    D.body.classList.remove('sb-open', 'drawer');
+    const app = D.getElementById('app');
+    if (app && app.classList.contains('open')) app.classList.remove('open');
   }
 
   function irHash(h) {
@@ -243,7 +262,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
       D.querySelectorAll('.it[data-id^="arena-"]').forEach(it => {
         const grp = it.closest('.grp');
         const lbl = grp ? txt(grp.querySelector('.grp-h .lbl')) : it.getAttribute('data-id');
-        const m = /^(Aula[^:]+):\s*(.*)$/i.exec(lbl);
+        const m = /^(Aula[^:·]+)[:·]\s*(.*)$/i.exec(lbl);
         const aid = it.getAttribute('data-id');
         out.push({ tag: m ? m[1].trim() : 'Aula', titulo: m ? m[2].trim() : lbl, ir: () => { if (!clicarEl(it)) irHash('#' + aid); } });
       });
@@ -265,7 +284,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
     bg.innerHTML =
       '<div class="vg-ar-box">' +
         '<div class="vg-ar-top">' +
-          '<div><h2>🎮 Arena</h2><p>Escolha a aula em que você quer jogar e testar o raciocínio.</p></div>' +
+          '<div><h2>' + (window.VGIcone ? window.VGIcone('jogo') + ' ' : '') + 'Arena</h2><p>Escolha a aula em que você quer jogar e testar o raciocínio.</p></div>' +
           '<button type="button" class="vg-ar-x" aria-label="Fechar">×</button>' +
         '</div>' +
         '<div class="vg-ar-grid">' +
@@ -323,8 +342,19 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
     }
     if (K === 'farmaco') {
       const on = D.querySelector('.it.on[data-id], .it.active[data-id]');
-      m = /^([a-z])\d+$/.exec((on && on.getAttribute('data-id')) || h);
-      if (m && ids.has(m[1])) return m[1];
+      const raw = (on && on.getAttribute('data-id')) || h;
+      m = /^(?:arena-)?([a-z])(?:\d+|quiz|-cob)?$/i.exec(raw);
+      if (m && ids.has(m[1].toLowerCase())) return m[1].toLowerCase();
+      const grp = on && on.closest('.grp');
+      const prim = grp && grp.querySelector('.it[data-id]');
+      const mp = prim && /^([a-z])\d+$/i.exec(prim.getAttribute('data-id') || '');
+      if (mp && ids.has(mp[1].toLowerCase())) return mp[1].toLowerCase();
+    }
+    if (K === 'port') {
+      const PORT_A = { cons: 'a1', anam: 'a2', pront: 'a3', atest: 'a4', laudo: 'a5', presc: 'a6', sum: 'a7', obito: 'a8' };
+      const on = D.querySelector('#nav .nv.on[data-v="mod"][data-id]');
+      const mapped = on && PORT_A[on.getAttribute('data-id')];
+      if (mapped && ids.has(mapped)) return mapped;
     }
     /* reserva: o item ativo da barra lateral diz "Aula N" */
     const nav = acharNavSidebar();
@@ -340,7 +370,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
     bg.setAttribute('role', 'dialog');
     bg.setAttribute('aria-modal', 'true');
     bg.setAttribute('aria-label', 'Referências bibliográficas');
-    bg.innerHTML = '<div class="vg-ar-box vg-refs-box"><div class="vg-ar-top"><div><h2>📚 Referências</h2>' +
+    bg.innerHTML = '<div class="vg-ar-box vg-refs-box"><div class="vg-ar-top"><div><h2>' + (window.VGIcone ? window.VGIcone('livro') + ' ' : '') + 'Referências</h2>' +
       '<p>Fontes de cada aula, em ABNT (NBR 6023). Slides são guia de montagem do material, não fonte.</p></div>' +
       '<button type="button" class="vg-ar-x" aria-label="Fechar">×</button></div><div class="vg-refs-corpo"><p class="vg-refs-msg">Carregando…</p></div></div>';
     function fechar() { bg.remove(); D.removeEventListener('keydown', onKey, true); }
@@ -394,7 +424,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
 
     /* 1. Cadernos JSON (huma, prev, img, lab, to) */
     if (CADERNO_K[K]) {
-      const temCair = (K === 'huma' || K === 'prev');
+      const temCair = (K === 'huma' || K === 'prev' || K === 'to');
       const mapa = {
         provas: '#simulados',
         simulados: '#simulados',
@@ -453,7 +483,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
       const sels = {
         provas: ['button.grp-h[data-key="simgrade"]', '.it[data-key="simgrade"]'],
         simulados: ['button.grp-h[data-key="simgrade"]', '.it[data-key="simgrade"]'],
-        revisao: ['.it[data-key="revisao"][data-seg="capa"]', 'button.grp-h[data-key="revisao"]'],
+        revisao: ['.it[data-key="revisao"][data-seg="rev1h"]', '.it[data-key="revisao"][data-seg="capa"]', 'button.grp-h[data-key="revisao"]'],
         raiox: ['.it[data-key="revisao"][data-seg="cair"]', '.it[data-key="revisao"][data-seg="rank"]', 'button.grp-h[data-key="revisao"]'],
         minha: ['.it[data-key="revisao"][data-seg="minha"]', 'button.grp-h[data-key="revisao"]']
       }[id] || [];
@@ -467,7 +497,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
       const mapa = {
         provas: 'sim',
         simulados: 'sim',
-        arena: 'rev',
+        arena: 'arena',
         revisao: 'rfin',
         raiox: 'cair',
         minha: 'meu'
@@ -513,7 +543,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
       const on = D.querySelector('#nav .nv.on');
       const v = on && on.getAttribute('data-v');
       if (v === 'sim') return sm;
-      return { rev: 'arena', rfin: 'revisao', cair: 'raiox', meu: 'minha' }[v] || '';
+      return { arena: 'arena', rfin: 'revisao', cair: 'raiox', meu: 'minha' }[v] || '';
     }
     if (K === 'pato') {
       const on = D.querySelector('.it.active, .grp.on');
@@ -561,7 +591,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
     /* 3. Separadores .sb-sec ("Provas e revisão") e botões soltos depois dele (Cadernos / Português) */
     let escondendo = false;
     [...nav.children].forEach(ch => {
-      if (ch.classList.contains('vg-sb-std')) return;
+      if (ch.classList.contains('vg-sb-std') || ch.id === 'zerar') return;
       const t = txt(ch);
       if (ch.matches('.sb-sec, .grp') && reBlocoFinal.test(t) && !/provas pr[aá]ticas/i.test(t)) {
         escondendo = true;

@@ -38,34 +38,42 @@
     if (a && a.ativo >= MIN_SESS) d.sess.push(Object.assign({}, a, { fim: a.ult, pend: true }));
     d.atual = null;
   }
-  function tick() {
+  let ultimoTick = Date.now();
+  function tick(soChecar) {
     const d = ler(), agora = Date.now();
-    let a = d.atual;
-    if (a && agora - a.ult > PAUSA) { fecha(d, a); a = null; }
-    const ativo = !D.hidden && agora - ultMexida < INATIVO;
-    if (!a && ativo) a = d.atual = { id: agora.toString(36), ini: agora, ult: agora, ativo: 0, fora: 0, saidas: 0, segs: 0, ks: [K], porMat: {}, pomo: false, pomos: 0 };
-    if (a) {
-      if (ativo) {
-        a.ativo += TICK; a.ult = agora;
-        a.porMat = a.porMat || {}; a.porMat[K] = (a.porMat[K] || 0) + TICK;
+    let a = d.atual, mudou = false;
+    if (a && agora - a.ult > PAUSA) { fecha(d, a); a = null; mudou = true; }
+    const ativo = !soChecar && !D.hidden && agora - ultMexida < INATIVO;
+    if (!a && ativo) { a = d.atual = { id: agora.toString(36), ini: agora, ult: agora, ativo: 0, fora: 0, saidas: 0, segs: 0, ks: [K], porMat: {}, pomo: false, pomos: 0 }; mudou = true; }
+    if (a && ativo) {
+      /* evita somar em dobro com várias abas abertas do site */
+      if (a.ativo === 0 || agora - a.ult >= (TICK - 3) * 1000) {
+        const dt = Math.min(TICK + 5, Math.max(1, Math.round((agora - ultimoTick) / 1000)));
+        a.ativo += dt; a.ult = agora;
+        a.porMat = a.porMat || {}; a.porMat[K] = (a.porMat[K] || 0) + dt;
+        if (!a.ks.includes(K)) a.ks.push(K);
+        mudou = true;
       }
-      if (!a.ks.includes(K)) a.ks.push(K);
       /* integra com Pomodoro (_tema/pomodoro.js): se o foco está rodando, marca a sessão automaticamente */
       try {
         const pm = JSON.parse(localStorage.getItem('vg-pomo') || 'null');
         if (pm && pm.on && pm.e && pm.e.fase === 'foco' && pm.e.fim != null) {
-          a.pomo = true; a.fat = a.fat || [];
-          if (!a.fat.includes('pomo')) a.fat.push('pomo');
+          if (!a.pomo) { a.pomo = true; mudou = true; }
+          a.fat = a.fat || [];
+          if (!a.fat.includes('pomo')) { a.fat.push('pomo'); mudou = true; }
         }
       } catch (_) {}
     }
-    grava(d);
+    ultimoTick = agora;
+    if (mudou) grava(d);
     if (!aberto) checkin();
   }
-  /* conta focos concluídos do Pomodoro */
+  /* conta focos concluídos do Pomodoro (uma vez por alarme real) */
+  let ultimoAlarmeContado = 0;
   addEventListener('vgpomo', ev => {
     const det = ev.detail || {};
-    if (det.fase === 'curta' || det.fase === 'longa') {
+    if (det.concluiu && (det.fase === 'curta' || det.fase === 'longa') && det.alarmeEm && det.alarmeEm !== ultimoAlarmeContado) {
+      ultimoAlarmeContado = det.alarmeEm;
       const d = ler();
       if (d.atual) {
         d.atual.pomo = true; d.atual.pomos = (d.atual.pomos || 0) + 1;
@@ -82,7 +90,7 @@
       if (fora > 5 && fora < PAUSA / 1e3) { a.saidas++; a.fora += Math.round(fora); grava(d); } }
   });
   // concluir segmento (os mesmos botões que o foco.js observa)
-  D.addEventListener('click', e => { if (e.target.closest('[data-read],.done-t,.cel-finish,[data-sbread],.vga-concluir')) { const d = ler(); if (d.atual) { d.atual.segs++; grava(d); } } }, true);
+  D.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-read],.done-t,.cel-finish,[data-sbread],.vga-concluir,[data-act="done"],.cbtn[data-done],.vga-seg .dn')) { const d = ler(); if (d.atual) { d.atual.segs++; grava(d); } } }, true);
 
   /* ---------- estilo ---------- */
   const st = D.createElement('style');
@@ -122,7 +130,7 @@
 .vgc-lista{width:100%;border-collapse:collapse;font-size:12.5px}
 .vgc-lista td{padding:4px 6px;border-top:1px solid var(--vg-edge,rgba(127,127,127,.2))}
 .vgc-demo{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#e5534b;color:#fff;vertical-align:middle}
-.vgc-card{position:fixed;right:16px;bottom:16px;z-index:2147482000;width:min(380px,calc(100vw - 32px));border-radius:18px;border:1px solid var(--vg-edge,rgba(127,127,127,.3));background:var(--vg-ground,#121413);color:var(--vg-ink,inherit);font:400 14px/1.4 var(--vg-text,system-ui,sans-serif);padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.vgc-card{position:fixed;right:16px;bottom:76px;z-index:2147482000;width:min(380px,calc(100vw - 32px));border-radius:18px;border:1px solid var(--vg-edge,rgba(127,127,127,.3));background:var(--vg-ground,#121413);color:var(--vg-ink,inherit);font:400 14px/1.4 var(--vg-text,system-ui,sans-serif);padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .vgc-card b.t{display:block;font-size:15px;margin-bottom:2px}
 @media (max-width:600px){.vgc-kpis{grid-template-columns:repeat(2,1fr)}.vgc-row{grid-template-columns:84px 1fr 62px}.vgc-box{padding:14px}.vgc-card{right:8px;left:8px;bottom:8px;width:auto}}
 `;
@@ -220,13 +228,15 @@
   /* ---------- painel ---------- */
   let demo = false;
   function abrir() {
+    if (aberto) return;
     aberto = true; D.querySelector('.vgc-card')?.remove();
     const f = D.createElement('div'); f.className = 'vgc-fundo';
     const box = D.createElement('div'); box.className = 'vgc-box'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Meu rendimento'); box.setAttribute('data-liquido', '');
     f.appendChild(box); D.body.appendChild(f);
-    const fechar = () => { f.remove(); aberto = false; };
+    const onK = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fechar(); } };
+    const fechar = () => { f.remove(); aberto = false; D.removeEventListener('keydown', onK, true); };
     f.addEventListener('click', e => { if (e.target === f) fechar(); });
-    D.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { fechar(); D.removeEventListener('keydown', k); } });
+    D.addEventListener('keydown', onK, true);
     const pinta = () => {
       const d = ler(), corte = Date.now() - 30 * 864e5;
       const sess = (demo ? exemplo() : d.sess).filter(s => s.ini >= corte);
@@ -282,7 +292,7 @@ ${A.fat.map(x => x.ok
   window.VGConc = { abrir };
   D.dispatchEvent(new CustomEvent('vg-conc-pronto'));
   const inicia = () => {
-    ligaIframes(); poeBotao(); tick(); setInterval(tick, TICK * 1e3);
+    ligaIframes(); poeBotao(); tick(true); setInterval(() => tick(false), TICK * 1e3);
     if (D.body) new MutationObserver(agendarBotao).observe(D.body, { childList: true, subtree: true });
   };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', inicia); else inicia();

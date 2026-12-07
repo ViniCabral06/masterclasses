@@ -33,7 +33,7 @@ function comTrava(fn) {
 }
 function mudar(fn) {
   return comTrava(() => { const st = ler(); const r = fn(st) || {}; gravar(st); return { st, ...r }; })
-    .then(r => { pintar(r.st); avisarMudanca(r.st); return r; });
+    .then(r => { sincronizarRelogio(r.st); pintar(r.st); avisarMudanca(r.st); return r; });
 }
 
 /* ---------- som ---------- */
@@ -41,12 +41,11 @@ let ac = null;
 function audio() {
   try {
     if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); }
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state === 'suspended') ac.resume().catch(() => {});
   } catch (_) { return null; }
   return ac;
 }
-function tocar(nome, vol) {
-  const a = audio(); if (!a || !(vol > 0)) return;
+function tocarAgora(a, nome, vol) {
   try {
     const t0 = a.currentTime + .05, g = a.createGain(); g.gain.value = vol * .32; g.connect(a.destination);
     const nota = (f, t, d, tipo, pico) => {
@@ -59,7 +58,22 @@ function tocar(nome, vol) {
     else { for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) nota(i % 2 ? 660 : 880, t0 + r * .75 + i * .14, .11, 'square', .35); }
   } catch (_) { }
 }
-function destravarAudio() { if (ler().on) audio(); }
+function tocar(nome, vol) {
+  const a = audio(); if (!a || !(vol > 0)) return;
+  if (a.state === 'running') { tocarAgora(a, nome, vol); return; }
+  const ts = Date.now();
+  try {
+    a.resume().then(() => { if (a.state === 'running' && Date.now() - ts < 4000) tocarAgora(a, nome, vol); }).catch(() => {});
+  } catch (_) {}
+}
+function destravarAudio() {
+  if (!ler().on) return;
+  const a = audio();
+  if (a && a.state === 'running') {
+    removeEventListener('pointerdown', destravarAudio, true);
+    removeEventListener('keydown', destravarAudio, true);
+  }
+}
 addEventListener('pointerdown', destravarAudio, { capture: true, passive: true });
 addEventListener('keydown', destravarAudio, true);
 
@@ -154,7 +168,7 @@ function pintar(st) {
   card.dataset.fase = e.fase;
   $('.vgp-fase').textContent = NOME[e.fase];
   // foco: número do foco atual; pausa: quantos focos já foram nesta rodada
-  const n = e.fase === 'foco' ? e.ciclo % st.cfg.cada + 1 : e.fase === 'longa' ? st.cfg.cada : e.ciclo % st.cfg.cada;
+  const n = e.fase === 'foco' ? e.ciclo % st.cfg.cada + 1 : e.fase === 'longa' ? st.cfg.cada : ((e.ciclo % st.cfg.cada) || st.cfg.cada);
   $('.vgp-ciclo').textContent = e.fase === 'parado' ? '' : `Foco ${n}/${st.cfg.cada}`;
   $('.vgp-tempo').textContent = mmss(e.fase === 'parado' ? st.cfg.foco * M.MIN : M.restante(e, agora));
   const play = $('[data-a="play"]');
@@ -194,7 +208,7 @@ function tique() {
     const r = M.avancar(st.e, st.cfg, Date.now());
     if (r.alarmes) { const antes = st.e; st.e = r.estado; gravar(st); return { st, antes, fim: true }; }
     return { st };
-  }).then(({ st, antes, fim }) => { pintar(st); if (fim) fimDeFase(st, antes); });
+  }).then(({ st, antes, fim }) => { sincronizarRelogio(st); pintar(st); if (fim) fimDeFase(st, antes); });
 }
 function fimDeFase(st, antes) {
   const e = st.e, pausada = e.fim == null;
@@ -209,7 +223,7 @@ function fimDeFase(st, antes) {
   abrir('aviso'); msg(tit + ' ' + corpo);
   const pl = $('.vgp-plano');
   if (pl && !pl.hidden) { pl.classList.remove('vgp-pulo'); void pl.offsetWidth; pl.classList.add('vgp-pulo'); }
-  avisarMudanca(st);
+  avisarMudanca(st, true);
 }
 function ligarRelogio() {
   if (relogio) return;
@@ -220,6 +234,10 @@ function ligarRelogio() {
   } catch (_) { const id = setInterval(tique, 1000); relogio = { parar() { clearInterval(id); } }; }
 }
 function desligarRelogio() { if (relogio) relogio.parar(); relogio = null; }
+function sincronizarRelogio(st) {
+  if (st && st.on && st.e && st.e.fase !== 'parado' && st.e.fim != null) ligarRelogio();
+  else desligarRelogio();
+}
 /* ao esconder a aba, um timer avulso exatamente no fim da fase (reserva do Worker) */
 let reserva = 0;
 function agendarReserva() {
@@ -248,17 +266,23 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- ações ---------- */
-function avisarMudanca(st) {
+function avisarMudanca(st, concluiu) {
   if (st.e.fase === 'foco' && st.e.saidas === 0) ultimoFim = 0;
-  window.dispatchEvent(new CustomEvent('vgpomo', { detail: { ligado: st.on, fase: st.e.fase, restante: M.restante(st.e, Date.now()) } }));
+  window.dispatchEvent(new CustomEvent('vgpomo', { detail: { ligado: st.on, fase: st.e.fase, restante: M.restante(st.e, Date.now()), concluiu: !!concluiu, alarmeEm: st.e.alarmeEm || null } }));
 }
 function ligar() {
   if (!M) return;
   audio();
+  const st0 = ler();
+  let pedirNotif = false;
+  if (!st0.pediu && 'Notification' in window && Notification.permission === 'default') {
+    pedirNotif = true;
+    try { Notification.requestPermission(); } catch (_) { }
+  }
   mudar(st => {
     st.on = true; st.e = M.iniciar(st.cfg, Date.now());
-    if (!st.pediu && 'Notification' in window && Notification.permission === 'default') { st.pediu = true; try { Notification.requestPermission(); } catch (_) { } }
-  }).then(() => { ligarRelogio(); msg(''); abrir('fixo'); });
+    if (pedirNotif) st.pediu = true;
+  }).then(() => { msg(''); abrir('fixo'); });
 }
 function desligar() {
   if (!M) return;
@@ -309,7 +333,7 @@ document.addEventListener('pointerdown', ev => { if (!card.hidden && !card.conta
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !card.hidden) { fechar(); chama.focus(); } });
 addEventListener('storage', ev => {
   if (ev.key !== K || !M) return;
-  const st = ler(); if (st.on) ligarRelogio(); else desligarRelogio(); pintar(st);
+  const st = ler(); sincronizarRelogio(st); pintar(st); avisarMudanca(st);
 });
 
 window.VGPomo = { ligar, desligar, ligado: () => !!(M && ler().on), abrir: () => abrir('fixo') };
@@ -318,7 +342,8 @@ function iniciarTela() {
   M = motor(); if (!M) return;
   document.body.append(chama, card);
   const st = ler();
-  if (st.on) { ligarRelogio(); tique(); }
+  sincronizarRelogio(st);
+  if (st.on && st.e && st.e.fim != null) tique();
   pintar(st);
   window.dispatchEvent(new CustomEvent('vgpomo', { detail: { ligado: st.on, fase: st.e.fase } }));
 }

@@ -105,10 +105,8 @@ Interprete os marcadores de **Hepatite B**: HBsAg, anti-HBc IgM, HBeAg, anti-HBs
 
 # tgi7 | 🎗️ TGI 7 · Patologia Hepática III (pós-somativa)
 Cadeia da bilirrubina que o professor mandou **saber**? :: Heme → **bilirrubina indireta** (macrófago) → **UGT-1A1 no hepatócito** → **bilirrubina direta** → urobilinogênio → **estercobilina** (fezes).
-Bilirrubina **indireta × direta**: solubilidade, albumina e urina? :: **Indireta:** insolúvel, **presa à albumina**, não sai na urina; a livre é tóxica (**kernicterus**).
-**Direta:** hidrossolúvel, **sai na urina (colúria)**, atóxica. :: Caiu em 1 somativa
-As 5 falhas que causam icterícia: quais elevam a {{indireta}} e quais a direta? :: **Indireta:** produção excessiva, captação reduzida, conjugação prejudicada.
-**Direta:** excreção hepatocelular reduzida e **fluxo biliar prejudicado (colestase)**.
+Bilirrubina **indireta × direta**: solubilidade, albumina e urina? :: **Indireta:** insolúvel, **presa à albumina**, não sai na urina; a livre é tóxica (**kernicterus**).\n**Direta:** hidrossolúvel, **sai na urina (colúria)**, atóxica. :: Caiu em 1 somativa
+As 5 falhas que causam icterícia: quais elevam a {{indireta}} e quais a direta? :: **Indireta:** produção excessiva, captação reduzida, conjugação prejudicada.\n**Direta:** excreção hepatocelular reduzida e **fluxo biliar prejudicado (colestase)**.
 **Icterícia neonatal fisiológica:** bilirrubina, prazo e tratamento? :: **Indireta**, discreta e transitória, **até 2 semanas**; piora com a amamentação (β-glicuronidase). **Fototerapia** torna a indireta **hidrossolúvel**; **não suspender o leite**. :: Caiu em 2 somativas
 **Síndrome de Gilbert:** enzima, herança e gatilhos? :: **Deficiência parcial da UGT-1A1**, autossômica recessiva, até 5% da população; indireta discreta e intermitente com **jejum, estresse e exercício**; **sem consequências clínicas**.
 **Colestase:** por que prurido, xantomas, acolia e TP alargado? :: **Prurido:** sais biliares. **Xantomas:** colesterol. **Acolia:** sem estercobilina. **TP alargado:** falta de **vitamina K** (lipossolúvel). Sobem **FA e GGT**.

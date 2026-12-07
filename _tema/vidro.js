@@ -9,7 +9,7 @@ function lib() {
   if (!LIB) LIB = import('three').then(THREE => { const M = window.VidroModelos(THREE); const { createStage } = window.VidroPalco(THREE, M.COL); return [{ createStage }, M]; });
   return LIB;
 }
-const HUB = new URL('../index.html#p4', BASE).href;
+const HUB = new URL(K === 'to' ? '../index.html#p5' : '../index.html#p4', BASE).href;
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { } } };
 
 /* lembra onde a pessoa parou (o hash do master); o <head> restaura na próxima visita */
@@ -18,7 +18,6 @@ if (!html.classList.contains('vidro-aula')) {
   const savePos = () => { const h = location.hash; if (window.VIDRO_NOVO && h === h0) return; window.VIDRO_NOVO = false; if (h && h.length > 1) try { localStorage.setItem('vidro-pos:' + location.pathname, h); } catch (_) { } };
   addEventListener('hashchange', savePos); addEventListener('pagehide', savePos);
   document.addEventListener('visibilitychange', () => document.hidden && savePos());
-  setInterval(savePos, 5000);
 }
 
 /* ---------- estrutura ---------- */
@@ -37,10 +36,11 @@ function aplicarPrefs() {
   const c = lerTexto('vidro-cor'), ok = c && /^#[0-9a-f]{6}$/i.test(c);
   if (ok) {
     const n = parseInt(c.slice(1), 16), lum = (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255;
-    html.style.setProperty('--vgc', c); html.style.setProperty('--vgc-on', lum > .6 ? '#10151b' : '#ffffff'); html.dataset.vgcor = c;
+    const onC = lum > .6 ? '#10151b' : '#ffffff';
+    html.style.setProperty('--vgc', c); html.style.setProperty('--vgc-on', onC); html.dataset.vgcor = c;
     /* cor escolhida vale no lugar do verde do site */
-    html.style.setProperty('--vg-cor-escolhida', c); html.style.setProperty('--on-brand', lum > .6 ? '#10151b' : '#ffffff');
-  } else { ['--vgc', '--vgc-on', '--vg-cor-escolhida', '--on-brand'].forEach(v => html.style.removeProperty(v)); delete html.dataset.vgcor; }
+    html.style.setProperty('--vg-cor-escolhida', c); html.style.setProperty('--on-brand', onC); html.style.setProperty('--vb-on-brand', onC);
+  } else { ['--vgc', '--vgc-on', '--vg-cor-escolhida', '--on-brand', '--vb-on-brand'].forEach(v => html.style.removeProperty(v)); delete html.dataset.vgcor; }
   const fs = Number(store.get('vidro-fonte', 100));
   if (fs >= 85 && fs <= 135 && fs !== 100) { html.style.setProperty('--vg-fs', String(fs / 100)); html.dataset.vgfonte = String(fs); }
   else { html.style.removeProperty('--vg-fs'); delete html.dataset.vgfonte; }
@@ -206,7 +206,7 @@ addEventListener('storage', e => { if (!e.key || !e.key.startsWith('vidro-')) re
 painel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.classList.contains('vp-x')) { abrirPainel(false); fx.focus(); return; }
-  if (b.dataset.tema) { if ((b.dataset.tema === 'light') !== (html.dataset.theme === 'light')) { const t = temaBtnQualquer(); if (t) t.click(); } return; }
+  if (b.dataset.tema) { if ((b.dataset.tema === 'light') !== (html.dataset.theme === 'light')) { const t = temaBtnQualquer(); if (t) { lampMine = true; try { t.click(); } finally { lampMine = false; } } } return; }
   const caixaTons = painel.querySelector('.vp-tons');
   if (b.dataset.tom) { store.set('vidro-fundo', 'liso'); store.set(html.dataset.theme === 'light' ? 'vidro-liso-claro' : 'vidro-liso-escuro', b.dataset.tom); aplicarPrefs(); pintarPainel(); caixaTons.hidden = true; return; }
   if (b.dataset.fundo) {
@@ -231,6 +231,7 @@ function setCalmo(calm, semSalvar) {
   // ligou os efeitos na mão: volta o visual completo e o PC é medido de novo
   if (!calm) { store.set('vidro-lento', false); html.classList.remove('vidro-semgpu'); if (!fraco) html.classList.remove('vidro-leve'); setTimeout(medirPC, 3000); }
   if (stage) stage.running = !calm; else if (!calm) startBg();
+  if (!calm && !lampInited && !fraco && !reduce && !html.classList.contains('vga-on') && !matchMedia('(hover:none)').matches) lampInit().catch(() => {});
 }
 
 /* ---------- monitor cardíaco (TH IV) ---------- */
@@ -341,8 +342,9 @@ function alinharTema() {
 if (document.readyState === 'complete') setTimeout(alinharTema, 0); else addEventListener('load', () => setTimeout(alinharTema, 0), { once: true });
 /* quem nunca escolheu acompanha o tema do aparelho também ao vivo (evento do tema-inicial.js) */
 addEventListener('vg-tema-sistema', () => { if (document.readyState === 'complete') alinharTema(); });
-let lampMine = false;
+let lampMine = false, lampInited = false;
 async function lampInit() {
+  if (lampInited) return; lampInited = true;
   const wrap = document.createElement('div'); wrap.id = 'vidro-lamp'; wrap.setAttribute('aria-hidden', 'true'); wrap.innerHTML = '<canvas></canvas>';
   const flash = document.createElement('div'); flash.id = 'vidro-flash'; flash.setAttribute('aria-hidden', 'true');
   document.body.append(wrap, flash);
@@ -371,20 +373,31 @@ async function lampInit() {
   const setNdc = (x, y) => { const r = cv.getBoundingClientRect(); S.I.ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1); S.poke(); };
   const beadDist = (x, y) => { const [bx, by] = toScreen(ud.beadWorld(v3)); return Math.hypot(x - bx, y - by); };
 
-  addEventListener('pointermove', e => {
-    px = e.clientX; py = e.clientY;
+  let pmRaf = 0, bRect = null, bRectAt = 0;
+  const invBRect = () => { bRect = null; bRectAt = 0; };
+  addEventListener('resize', invBRect, { passive: true });
+  addEventListener('scroll', invBRect, { passive: true, capture: true });
+  const checarLamp = () => {
+    pmRaf = 0;
     const b = btn && btn.isConnected ? btn : themeBtn(); if (!b) return;
-    const r = b.getBoundingClientRect(), d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
-    const lr = wrap.getBoundingClientRect(), overLamp = shown && px > lr.left && px < lr.right && py > lr.top + 160 && py < lr.top + 500;
+    const now = performance.now();
+    if (!bRect || btn !== b || now - bRectAt > 400) { btn = b; bRect = b.getBoundingClientRect(); bRectAt = now; }
+    const r = bRect, d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
+    let overLamp = false;
+    if (shown) { const lr = wrap.getBoundingClientRect(); overLamp = px > lr.left && px < lr.right && py > lr.top + 160 && py < lr.top + 500; }
     // só aparece com o mouse em cima do botão (um instante parado), não ao passar perto
     if (overLamp || dragging) show();
-    else if (d < 30) { if (performance.now() < quietUntil) { } else if (!shown && !hoverT) hoverT = setTimeout(() => { hoverT = 0; show(); }, 160); else if (shown) clearTimeout(hideT); }
+    else if (d < 30) { if (now < quietUntil) { } else if (!shown && !hoverT) hoverT = setTimeout(() => { hoverT = 0; show(); }, 160); else if (shown) clearTimeout(hideT); }
     else { clearTimeout(hoverT); hoverT = 0; if (shown) hideSoon(); }
     if (shown) {
       setNdc(px, py); P.has = true; P.vx = (px - lastPx) * .6;
       html.classList.toggle('vl-grab', !dragging && beadDist(px, py) < 30);
     }
     lastPx = px;
+  };
+  addEventListener('pointermove', e => {
+    px = e.clientX; py = e.clientY;
+    if (!pmRaf) pmRaf = requestAnimationFrame(checarLamp);
   }, { passive: true });
   addEventListener('pointerdown', e => {
     if (!shown || busy) return;
@@ -502,7 +515,8 @@ function modoLeve() {
 /* O 3D (fundo e lâmpada) é preparado já durante a tela de carregamento, um depois do outro, para não
    disputarem a página. A tela de carregamento espera window.VIDRO_3D (com limite de tempo), então a
    pessoa só vê a página quando o pesado já passou. */
-window.VIDRO_3D = (async () => { try { await startBg(); } catch (_) { } try { await lampInit(); } catch (_) { } })();
+const semLamp = fraco || lento || reduce || html.classList.contains('vidro-calmo') || html.classList.contains('vga-on') || matchMedia('(hover:none)').matches;
+window.VIDRO_3D = (async () => { try { await startBg(); } catch (_) { } if (!semLamp) { try { await lampInit(); } catch (_) { } } })();
 const go = () => { startBg(); if (!lento) setTimeout(medirPC, 4000); if (K === 'th4') heartMonitor(); };
 if (html.classList.contains('vidro-ready')) go(); else {
   const mo = new MutationObserver(() => { if (html.classList.contains('vidro-ready')) { mo.disconnect(); go(); } });

@@ -17,7 +17,7 @@
   var svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('aria-hidden', 'true');
   svg.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
-  var cache = {}, seq = 0, feitos = new Set(), desligado = false;
+  var cache = {}, cacheOrdem = [], MAX_CACHE = 40, seq = 0, feitos = new Set(), desligado = false;
 
   /* mapa: R = desvio em x, G = desvio em y (128 = parado). Na borda o vidro curva o fundo para dentro;
      no miolo puxa de leve para o centro, o que dá o pequeno aumento. */
@@ -53,7 +53,17 @@
 
   function filtro(w, h, r) {
     var chave = w + 'x' + h + 'r' + r;
-    if (cache[chave]) return cache[chave];
+    if (cache[chave]) {
+      var idx = cacheOrdem.indexOf(chave);
+      if (idx >= 0) { cacheOrdem.splice(idx, 1); cacheOrdem.push(chave); }
+      return cache[chave];
+    }
+    while (cacheOrdem.length >= MAX_CACHE) {
+      var antiga = cacheOrdem.shift();
+      var oldId = cache[antiga];
+      delete cache[antiga];
+      if (oldId) { var oldEl = svg.querySelector('#' + oldId); if (oldEl) oldEl.remove(); }
+    }
     var m = mapa(w, h, r), id = 'lq' + (++seq);
     var f = el('filter', { id: id, x: '0', y: '0', width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' });
     var img = el('feImage', { x: '0', y: '0', width: '100%', height: '100%', preserveAspectRatio: 'none', result: 'm' });
@@ -72,6 +82,7 @@
       f.appendChild(el('feDisplacementMap', { in: 'SourceGraphic', in2: 'm', scale: m.escala.toFixed(1), xChannelSelector: 'R', yChannelSelector: 'G' }));
     }
     svg.appendChild(f);
+    cacheOrdem.push(chave);
     return (cache[chave] = id);
   }
 
@@ -107,6 +118,7 @@
   });
   API.scan = function (raiz) {
     if (desligado) return;
+    feitos.forEach(function (e) { if (!e.isConnected) { ro.unobserve(e); clearTimeout(e._lqT); feitos.delete(e); } });
     (raiz && raiz.querySelectorAll ? raiz : document).querySelectorAll(SEL).forEach(function (e) {
       if (feitos.has(e)) return; feitos.add(e); ro.observe(e);
     });

@@ -25,7 +25,7 @@
       cada: num(c.cada, 2, 12, p.cada),
       auto: c.auto === undefined ? p.auto : !!c.auto,
       som: SONS.includes(c.som) ? c.som : p.som,
-      vol: c.vol === undefined || c.vol === '' || !isFinite(vol) ? p.vol : Math.min(1, Math.max(0, vol)),
+      vol: c.vol === undefined || c.vol === null || c.vol === '' || !isFinite(vol) ? p.vol : Math.min(1, Math.max(0, vol)),
     };
   }
 
@@ -52,7 +52,7 @@
     let fase, ciclo = e.ciclo;
     if (e.fase === 'foco') {
       ciclo += 1;
-      fase = ciclo % c.cada === 0 ? 'longa' : 'curta';
+      fase = ciclo >= c.cada ? 'longa' : 'curta';
     } else {
       fase = 'foco';
       if (e.fase === 'longa') ciclo = 0;

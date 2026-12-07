@@ -14,6 +14,11 @@
   var L = 'ABCDEFGH', SEG = 180;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function valoresApi() {
+    if (window.VGValores) return window.VGValores;
+    try { if (window.parent && window.parent !== window && window.parent.VGValores) return window.parent.VGValores; } catch (_) {}
+    return null;
+  }
   function ler(ch) { try { return JSON.parse(localStorage.getItem('vg-sim:' + ch)) || {}; } catch (e) { return {}; } }
   function gravar(ch, o) { try { localStorage.setItem('vg-sim:' + ch, JSON.stringify(o)); } catch (e) { } }
   function mmss(t) { t = Math.abs(t); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
@@ -41,7 +46,7 @@
     '.vgsim .vgs-card .vgs-res{font-size:13px;font-weight:600;opacity:1;color:var(--s-acc)}' +
     '.vgsim .vgs-card .vgs-acts{margin-top:auto;padding-top:8px}' +
     '.vgsim .vgs-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}' +
-    '.vgsim .vgs-b{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;margin:0;width:auto;border-radius:999px;border:1px solid var(--s-ln);background:var(--s-bg);color:inherit;font:600 14px/1.1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:none}' +
+    '.vgsim .vgs-b{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;margin:0;width:auto;border-radius:999px;border:1px solid var(--s-ln);background:var(--s-bg);color:inherit;font-family:inherit;font-weight:600;font-size:14px;line-height:1.1;cursor:pointer;text-decoration:none;box-shadow:none}' +
     '.vgsim .vgs-b.pri{background:var(--vg-acc,var(--s-acc));border-color:transparent;color:var(--vg-on-acc,#fff)}' +
     '.vgsim .vgs-b.sm{min-height:34px;padding:0 13px;font-size:13px}' +
     '.vgsim .vgs-b[disabled]{opacity:.45;cursor:default}' +
@@ -52,7 +57,7 @@
     '.vgsim .vgs-tm.over{color:var(--s-bad)}' +
     '.vgsim .vgs-ct{font-size:13.5px;opacity:.8;flex:1 1 140px;font-variant-numeric:tabular-nums}' +
     '.vgsim .vgs-grid{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}' +
-    '.vgsim .vgs-grid button{appearance:none;width:34px;height:34px;min-height:0;padding:0;margin:0;border-radius:10px;border:1px solid var(--s-ln);background:transparent;color:inherit;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:none}' +
+    '.vgsim .vgs-grid button{appearance:none;width:34px;height:34px;min-height:0;padding:0;margin:0;border-radius:10px;border:1px solid var(--s-ln);background:transparent;color:inherit;font-family:inherit;font-weight:600;font-size:12.5px;line-height:1;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:none}' +
     '.vgsim .vgs-grid .ans{background:var(--s-bg2)}' +
     '.vgsim .vgs-grid .rt{background:color-mix(in srgb,var(--s-ok) 30%,transparent);border-color:var(--s-ok)}' +
     '.vgsim .vgs-grid .wr{background:color-mix(in srgb,var(--s-bad) 28%,transparent);border-color:var(--s-bad)}' +
@@ -73,14 +78,14 @@
     '.vgsim .vgs-alt .vgs-l{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--s-ln);font-weight:600;font-size:13px}' +
     '.vgsim .vgs-alt .vgs-t{flex:1;min-width:0;padding-top:2px}' +
     '.vgsim .vgs-alt.sel{border-color:var(--s-acc);background:color-mix(in srgb,var(--s-acc) 16%,transparent);box-shadow:inset 0 0 0 1px var(--s-acc)}' +
-    '.vgsim .vgs-alt.sel .vgs-l{background:var(--s-acc);border-color:var(--s-acc);color:#fff}' +
+    '.vgsim .vgs-alt.sel .vgs-l{background:var(--s-acc);border-color:var(--s-acc);color:var(--vg-on-acc,#fff)}' +
     '.vgsim .vgs-alt.ok{border-color:var(--s-ok);background:color-mix(in srgb,var(--s-ok) 17%,transparent)}' +
     '.vgsim .vgs-alt.ok .vgs-l{background:var(--s-ok);border-color:var(--s-ok);color:#fff}' +
     '.vgsim .vgs-alt.bad{border-color:var(--s-bad);background:color-mix(in srgb,var(--s-bad) 15%,transparent)}' +
     '.vgsim .vgs-alt.bad .vgs-l{background:var(--s-bad);border-color:var(--s-bad);color:#fff}' +
     '.vgsim .vgs-alt-row{display:flex;align-items:stretch;gap:6px;margin:0 0 8px}' +
     '.vgsim .vgs-alt-row .vgs-alt{margin:0;flex:1;min-width:0}' +
-    '.vgsim .vgs-elim{appearance:none;flex:none;width:36px;border-radius:12px;border:1px solid var(--s-ln);background:transparent;color:inherit;opacity:.5;font:600 13px/1 inherit;cursor:pointer;display:grid;place-items:center;padding:0;margin:0;box-shadow:none;transition:opacity .15s,background .15s,border-color .15s}' +
+    '.vgsim .vgs-elim{appearance:none;flex:none;width:36px;border-radius:12px;border:1px solid var(--s-ln);background:transparent;color:inherit;opacity:.5;font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;margin:0;box-shadow:none;transition:opacity .15s,background .15s,border-color .15s}' +
     '.vgsim .vgs-elim:hover{opacity:1;background:var(--s-bg2)}' +
     '.vgsim .vgs-elim[aria-pressed="true"]{opacity:1;border-color:var(--s-bad);color:var(--s-bad);background:color-mix(in srgb,var(--s-bad) 12%,transparent)}' +
     '.vgsim .vgs-alt.elim{opacity:.42}' +
@@ -91,7 +96,7 @@
     '.vgsim .vgs-com p{margin:0 0 10px;max-width:none}.vgsim .vgs-com p:last-child{margin:0}' +
     '.vgsim .vgs-dauto{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;font-size:13px}' +
     '.vgsim .vgs-dauto span{opacity:.75;margin-right:4px}' +
-    '.vgsim .vgs-dauto button{appearance:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--s-ln);background:transparent;color:inherit;font:600 12.5px/1 inherit;cursor:pointer;box-shadow:none}' +
+    '.vgsim .vgs-dauto button{appearance:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--s-ln);background:transparent;color:inherit;font-family:inherit;font-weight:600;font-size:12.5px;line-height:1;cursor:pointer;box-shadow:none}' +
     '.vgsim .vgs-dauto button.on-ok{border-color:var(--s-ok);background:color-mix(in srgb,var(--s-ok) 24%,transparent)}' +
     '.vgsim .vgs-dauto button.on-par{border-color:var(--s-warn);background:color-mix(in srgb,var(--s-warn) 24%,transparent)}' +
     '.vgsim .vgs-dauto button.on-no{border-color:var(--s-bad);background:color-mix(in srgb,var(--s-bad) 22%,transparent)}' +
@@ -103,7 +108,7 @@
     '.vgsim .vgs-hist{font-size:13px;opacity:.8;margin:-6px 0 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-variant-numeric:tabular-nums}' +
     '.vgsim .vgs-hist b{font-weight:600;opacity:1}' +
     '.vgsim .vgs-filt{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:999px;background:color-mix(in srgb,currentColor 6%,transparent);border:1px solid var(--s-ln);margin:0 0 14px;align-items:center}' +
-    '.vgsim .vgs-filt button{appearance:none;min-height:32px;padding:0 13px;border-radius:999px;border:0;background:transparent;color:var(--vb-ink-2,inherit);font:500 13px/1 inherit;cursor:pointer;box-shadow:none;transition:background-color .15s,color .15s,box-shadow .15s,transform .14s}' +
+    '.vgsim .vgs-filt button{appearance:none;min-height:32px;padding:0 13px;border-radius:999px;border:0;background:transparent;color:var(--vb-ink-2,inherit);font-family:inherit;font-weight:500;font-size:13px;line-height:1;cursor:pointer;box-shadow:none;transition:background-color .15s,color .15s,box-shadow .15s,transform .14s}' +
     '.vgsim .vgs-filt button:active{transform:scale(.97)}' +
     '.vgsim .vgs-filt button[aria-pressed="true"]{background:var(--vb-surface,#fff);color:var(--vb-ink,#1d1d1f);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(15,20,25,.12),0 0 0 1px color-mix(in srgb,currentColor 8%,transparent)}' +
     ':root[data-theme="dark"] .vgsim .vgs-filt button[aria-pressed="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 4px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)}' +
@@ -111,7 +116,7 @@
     ':root[data-theme="dark"] .vgsim .vgs-monte{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.3)}' +
     '.vgsim .vgs-monte b{display:block;font-size:17px;margin-bottom:2px}.vgsim .vgs-monte span{font-size:14px;opacity:.8}' +
     '.vgsim .vgs-mchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}' +
-    '.vgsim .vgs-mchips button{appearance:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--s-ln);background:transparent;color:inherit;font:500 13.5px/1.2 inherit;cursor:pointer;box-shadow:none}' +
+    '.vgsim .vgs-mchips button{appearance:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--s-ln);background:transparent;color:inherit;font-family:inherit;font-weight:500;font-size:13.5px;line-height:1.2;cursor:pointer;box-shadow:none}' +
     '.vgsim .vgs-mchips button[aria-pressed="true"]{background:var(--s-acc);border-color:var(--s-acc);color:var(--vg-on-acc,#fff);font-weight:600}' +
     '.vgsim .vgs-mres{font-size:14.5px;margin:12px 0 0;opacity:.9}' +
     '.vgsim .vgs-kbd{font-size:12px;opacity:.6;margin:10px 0 0}@media (hover:none){.vgsim .vgs-kbd{display:none}}' +
@@ -146,6 +151,7 @@
 
   function Sessao(host, cfg) {
     estilo();
+    if (host._vgSimCleanup) { try { host._vgSimCleanup(); } catch (_) {} }
     host.classList.add('vgsim');
     var S = this, db = ler(cfg.chave), itens = [], item = null, qs = [], run = null, tela = 'lista', tick = 0, livreOn = false;
     var filt = 'all', filtTema = '';
@@ -154,6 +160,30 @@
     (cfg.grupos || []).forEach(function (g) { (g.itens || []).forEach(function (it) { itens.push(it); }); });
     var unico = !!cfg.unico;
 
+    function serializarQs(list) {
+      return (list || []).map(function (q) {
+        if (q && typeof q.com === 'function') {
+          var copy = Object.assign({}, q);
+          try { copy.com = q.com(null) || ''; } catch (_) { copy.com = ''; }
+          return copy;
+        }
+        return q;
+      });
+    }
+    function reidratarQs(saved, it0) {
+      if (!Array.isArray(saved) || !saved.length) return [];
+      var porId = {};
+      try {
+        banco().forEach(function (q) { if (q && q.id) porId[q.id] = q; });
+        if (it0 && !it0.sorteio) resolver(it0).forEach(function (q) { if (q && q.id) porId[q.id] = q; });
+      } catch (_) {}
+      return saved.map(function (q) {
+        if (q && q.id && porId[q.id] && typeof porId[q.id].com === 'function') {
+          return Object.assign({}, q, { com: porId[q.id].com });
+        }
+        return q;
+      });
+    }
     function salvar() { db.pref = pref; db.run = run; gravar(cfg.chave, db); }
     function achar(id) { for (var k = 0; k < itens.length; k++) if (itens[k].id === id) return itens[k]; return null; }
     function resolver(it) { var q = typeof it.qs === 'function' ? it.qs() : it.qs; return (q || []).filter(Boolean); }
@@ -222,8 +252,9 @@
     function ajustarTituloPagina(modo) {
       if (unico || !host) return;
       var doc = host.ownerDocument || document;
-      var h1 = (host.closest('section, .page, .pane') || doc).querySelector('h1') || doc.querySelector('main h1, #main h1, #view h1, .wrap h1, header h1, h1');
-      if (!h1) return;
+      var escopo = host.closest('section, .page, .pane') || host.parentElement || doc;
+      var h1 = escopo.querySelector('h1') || doc.querySelector('main h1, #main h1, #view h1, .wrap h1, header h1, h1');
+      if (!h1 || h1.children.length) return;
       if (!h1.dataset.vgsH1) {
         if (!/simulado|prova/i.test(h1.textContent || '')) return;
         h1.dataset.vgsH1 = h1.textContent.trim();
@@ -263,6 +294,8 @@
       });
       if (modo === 'provas' && !exibidos) {
         h += '<p class="vgs-p">Ainda não há provas anteriores cadastradas nesta disciplina.</p>';
+      } else if (modo === 'simulados' && !exibidos && bk.length < 5) {
+        h += '<p class="vgs-p">Ainda não há simulados cadastrados nesta disciplina.</p>';
       }
       return h;
     }
@@ -335,13 +368,13 @@
       var r = Object.keys(run.ans).length, f = 0, d = 0, k;
       for (k in run.flag) if (run.flag[k]) f++;
       for (k in run.dn) if (run.dn[k]) d++;
-      for (k in (run.txt || {})) if (run.txt[k] && run.ans[k] == null) r++;
+      for (k in (run.txt || {})) if ((run.txt[k] || '').trim() && run.ans[k] == null) r++;
       return (run.modo === 'q' ? d + ' de ' + qs.length + ' entregues · ' : '') + r + ' de ' + qs.length + ' respondidas' + (f ? ' · ' + f + ' para revisar' : '');
     }
     function tRun() {
       var h = '<div class="vgs-crumb">' + esc(run.titulo || item.titulo) + ' · ' + (run.modo === 'q' ? 'entrega por questão' : 'simulando a prova') + '</div>' +
         '<div class="vgs-bar"><span class="vgs-tm">--:--</span><span class="vgs-ct">' + conta() + '</span>' +
-        (window.VGValores ? '<button class="vgs-b sm" type="button" data-vgs="val" title="Abrir tabela de valores de referência (Alt+V)">🧪 Valores</button>' : '') +
+        (valoresApi() ? '<button class="vgs-b sm" type="button" data-vgs="val" title="Abrir tabela de valores de referência (Alt+V)">🧪 Valores</button>' : '') +
         '<button class="vgs-b sm" type="button" data-vgs="sair">Abandonar</button><button class="vgs-b pri sm" type="button" data-vgs="fim">' + (run.modo === 'q' ? 'Encerrar e ver a nota' : 'Entregar prova') + '</button></div>' + tGrade();
       if (run.vista === 'u') {
         h += '<div class="vgs-qs">' + tQ(run.i) + '</div><div class="vgs-acts"><button class="vgs-b" type="button" data-vgs="ant"' + (run.i === 0 ? ' disabled' : '') + '>Anterior</button>' +
@@ -354,15 +387,19 @@
       return h;
     }
     function placar() {
-      var ok = 0, val = 0, br = 0, g = {}, err = [], cer = [];
+      var ok = 0, val = 0, br = 0, discTotal = 0, discBrancas = 0, g = {}, err = [], cer = [];
       qs.forEach(function (q, k) {
-        if (!gabs(q).length) return;
+        if (!gabs(q).length) {
+          discTotal++;
+          if (!((run.txt || {})[k] || '').trim()) discBrancas++;
+          return;
+        }
         val++; var a = run.ans[k], c = certa(q, a);
         if (c) { ok++; cer.push(q.id); } else err.push(q.id);
         if (a == null) br++;
         if (q.grupo) { (g[q.grupo] = g[q.grupo] || [0, 0])[1]++; if (c) g[q.grupo][0]++; }
       });
-      return { ok: ok, total: val, brancas: br, pct: val ? Math.round(ok / val * 100) : 0, grupos: g, erradas: err, certas: cer };
+      return { ok: ok, total: val, brancas: br, discTotal: discTotal, discBrancas: discBrancas, pct: val ? Math.round(ok / val * 100) : 0, grupos: g, erradas: err, certas: cer };
     }
     /* grade do resultado: a letra que a pessoa marcou em cada questão, verde se acertou, vermelho se errou;
        tocar leva à questão na correção comentada */
@@ -395,18 +432,35 @@
       Object.keys(hi).forEach(function (k) { tot += (hi[k] || []).length; });
       return tot >= 2;
     }
+    function tFiltros() {
+      var nFiltErr = 0, nFiltBr = 0, nFlag = Object.keys(run.flag || {}).filter(function (k) { return run.flag[k]; }).length;
+      qs.forEach(function (q, k) {
+        if (gabs(q).length) { if (!certa(q, run.ans[k])) nFiltErr++; if (run.ans[k] == null) nFiltBr++; }
+        else { if ((run.dAuto || {})[k] === 'no') nFiltErr++; if (!((run.txt || {})[k] || '').trim()) nFiltBr++; }
+      });
+      return '<div class="vgs-filt" role="group" aria-label="Filtrar questões da correção">' +
+        '<button type="button" data-vgs="filt" data-f="all" aria-pressed="' + (filt === 'all' && !filtTema) + '">Todas (' + qs.length + ')</button>' +
+        (nFiltErr ? '<button type="button" data-vgs="filt" data-f="err" aria-pressed="' + (filt === 'err') + '">Só erradas (' + nFiltErr + ')</button>' : '') +
+        (nFiltBr ? '<button type="button" data-vgs="filt" data-f="br" aria-pressed="' + (filt === 'br') + '">Em branco (' + nFiltBr + ')</button>' : '') +
+        (nFlag ? '<button type="button" data-vgs="filt" data-f="flag" aria-pressed="' + (filt === 'flag') + '">' + (window.VGIcone ? window.VGIcone('bandeira') + ' ' : '') + 'Marcadas (' + nFlag + ')</button>' : '') +
+        (filtTema ? '<button type="button" data-vgs="ftema" data-tema="" aria-pressed="true">Tema: ' + esc(filtTema) + ' ✕</button>' : '') +
+        '</div>';
+    }
     function tEnd() {
       var p = placar(), over = run.used > total(), gk = Object.keys(p.grupos), h;
       var hi = (!run.soErradas && db.hist && db.hist[item.id]) || [];
-      var nErr = errIdx().length, nFlag = Object.keys(run.flag || {}).filter(function (k) { return run.flag[k]; }).length;
+      var nErr = errIdx().length;
       h = '<div class="vgs-crumb">' + esc(run.titulo || item.titulo) + ' · resultado</div>' +
-        '<div class="vgs-nota"><b>' + p.pct + '%</b><span>' + p.ok + ' de ' + p.total + ' certas' + (p.brancas ? ' · ' + p.brancas + ' em branco' : '') +
-        '</span><span>Tempo: ' + mmss(run.used) + ' de ' + mmss(total()) + (over ? ' (estourou)' : '') + '</span></div>';
+        (p.total > 0
+          ? '<div class="vgs-nota"><b>' + p.pct + '%</b><span>' + p.ok + ' de ' + p.total + ' certas' + (p.brancas ? ' · ' + p.brancas + ' em branco' : '') +
+            '</span><span>Tempo: ' + mmss(run.used) + ' de ' + mmss(total()) + (over ? ' (estourou)' : '') + '</span></div>'
+          : '<div class="vgs-nota"><b>' + qs.length + '</b><span>' + (qs.length === 1 ? 'dissertativa' : 'dissertativas') + (p.discBrancas ? ' · ' + p.discBrancas + ' em branco' : '') + ' · confira e autoavalie abaixo</span>' +
+            '<span>Tempo: ' + mmss(run.used) + ' de ' + mmss(total()) + (over ? ' (estourou)' : '') + '</span></div>');
       if (hi.length > 1) {
         h += '<div class="vgs-hist"><span>Evolução (' + hi.length + ' tentativas):</span><b>' + hi.slice(-6).map(function (x) { return x.p + '%'; }).join(' → ') + '</b></div>';
       }
       h += tGradeFim();
-      if (qs.length > p.total) h += '<p class="vgs-p">' + (qs.length - p.total) + ' questão(ões) sem gabarito objetivo ficaram fora da nota: confira pelo comentário e faça sua autoavaliação abaixo.</p>';
+      if (p.total > 0 && qs.length > p.total) h += '<p class="vgs-p">' + (qs.length - p.total) + ' questão(ões) sem gabarito objetivo ficaram fora da nota: confira pelo comentário e faça sua autoavaliação abaixo.</p>';
       if (gk.length > 1 && gk.length <= p.total / 2) {
         h += '<div class="vgs-sec">Desempenho por tema <small style="font-weight:400;opacity:.7">(clique num tema para filtrar a correção)</small></div><table class="vgs-tab"><tr><td><b>Tema</b></td><td><b>Acertos</b></td><td><b>% de erro</b></td></tr>';
         gk.sort(function (x, y) { return p.grupos[x][0] / p.grupos[x][1] - p.grupos[y][0] / p.grupos[y][1]; }).forEach(function (k) {
@@ -420,13 +474,7 @@
         (gk.length ? '<button class="vgs-b" type="button" data-vgs="copiar">Copiar resultado</button>' : '') +
         (temHistAcumulado() ? '<button class="vgs-b" type="button" data-vgs="copiarhist">Copiar histórico acumulado</button>' : '') +
         (unico && !cfg.voltar ? '<button class="vgs-b" type="button" data-vgs="fechar">Voltar ao início</button>' : '<button class="vgs-b" type="button" data-vgs="fechar">Voltar aos simulados</button>') + '</div>' +
-        '<div class="vgs-sec">Correção comentada</div><div class="vgs-filt" role="group" aria-label="Filtrar questões da correção">' +
-        '<button type="button" data-vgs="filt" data-f="all" aria-pressed="' + (filt === 'all' && !filtTema) + '">Todas (' + qs.length + ')</button>' +
-        (nErr ? '<button type="button" data-vgs="filt" data-f="err" aria-pressed="' + (filt === 'err') + '">Só erradas (' + nErr + ')</button>' : '') +
-        (p.brancas ? '<button type="button" data-vgs="filt" data-f="br" aria-pressed="' + (filt === 'br') + '">Em branco (' + p.brancas + ')</button>' : '') +
-        (nFlag ? '<button type="button" data-vgs="filt" data-f="flag" aria-pressed="' + (filt === 'flag') + '">' + (window.VGIcone ? window.VGIcone('bandeira') + ' ' : '') + 'Marcadas (' + nFlag + ')</button>' : '') +
-        (filtTema ? '<button type="button" data-vgs="ftema" data-tema="" aria-pressed="true">Tema: ' + esc(filtTema) + ' ✕</button>' : '') +
-        '</div>';
+        '<div class="vgs-sec">Correção comentada</div>' + tFiltros();
       var mostradas = 0;
       qs.forEach(function (q, k) { if (passaFiltro(q, k)) { mostradas++; h += tQ(k, true); } });
       if (!mostradas) h += '<p class="vgs-p">Nenhuma questão nesse filtro. <button type="button" class="vgs-b sm" data-vgs="filt" data-f="all">Ver todas</button></p>';
@@ -525,6 +573,7 @@
       t = document.createElement('div'); t.innerHTML = tQ(i, tela === 'end'); el.parentNode.replaceChild(t.firstChild, el);
       var g = host.querySelector('.vgs-grid'); if (g) { t.innerHTML = tGrade(); g.parentNode.replaceChild(t.firstChild, g); }
       var gf = host.querySelector('.vgs-gf'); if (gf) { var d = document.createElement('div'); d.innerHTML = tGradeFim(); gf.parentNode.replaceChild(d.querySelector('.vgs-gf'), gf); }
+      var flt = host.querySelector('.vgs-filt'); if (flt && tela === 'end') { var d2 = document.createElement('div'); d2.innerHTML = tFiltros(); flt.parentNode.replaceChild(d2.firstChild, flt); }
       var c = host.querySelector('.vgs-ct'); if (c) c.textContent = conta();
       if (cfg.aoDesenhar) try { cfg.aoDesenhar(host, tela); } catch (e) { }
     }
@@ -538,12 +587,14 @@
       var custom = Array.isArray(subQs) && subQs.length;
       if (custom) qs = subQs;
       run = { id: item.id, titulo: subTitulo || item.titulo, modo: pref.modo, vista: pref.vista, ans: {}, flag: {}, dn: {}, elim: {}, dAuto: {}, i: 0, t0: Date.now() };
-      if (item.sorteio || custom) run.qs = qs;
+      if (item.sorteio || custom) run.qs = serializarQs(qs);
       if (custom) run.soErradas = true;
       filt = 'all'; filtTema = ''; tela = 'run'; salvar(); desenhar(true);
     }
     function entregar() {
-      var br = qs.length - Object.keys(run.ans).length;
+      var respN = 0;
+      qs.forEach(function (q, k) { if (run.ans[k] != null || ((run.txt || {})[k] || '').trim()) respN++; });
+      var br = qs.length - respN;
       if (!confirm((br ? br + ' em branco. ' : '') + (run.modo === 'q' ? 'Encerrar e ver a nota?' : 'Entregar a prova agora?'))) return;
       run.used = Math.floor((Date.now() - run.t0) / 1000); run.done = true; tela = 'end'; filt = 'all'; filtTema = '';
       var p = placar(), dataHoje = new Date().toLocaleDateString('pt-BR');
@@ -555,7 +606,7 @@
         if (certa(q, run.ans[k])) { st.ok++; st.ult = 1; } else { st.er++; st.ult = 0; }
         db.qst[q.id] = st;
       });
-      if (!run.soErradas && item.id !== '__custom') {
+      if (!run.soErradas && item.id !== '__custom' && p.total > 0) {
         db.res = db.res || {}; db.res[item.id] = { p: p.pct, ok: p.ok, t: p.total, d: dataHoje };
         db.hist = db.hist || {}; db.hist[item.id] = db.hist[item.id] || [];
         db.hist[item.id].push({ p: p.pct, ok: p.ok, t: p.total, d: dataHoje, used: run.used, g: p.grupos });
@@ -585,7 +636,7 @@
       if (a === 'abrir') {
         var it = achar(b.getAttribute('data-id')); if (!it) return;
         if (it.ir) return it.ir(); /* cartão que leva ao simulado em outra página do master */
-        if (run && run.id === it.id && !run.done) { item = it; qs = run.qs || resolver(it); tela = 'run'; desenhar(true); }
+        if (run && run.id === it.id && !run.done) { item = it; qs = run.qs ? reidratarQs(run.qs, it) : resolver(it); tela = 'run'; desenhar(true); }
         else abrir(it);
       }
       else if (a === 'pref') { pref[b.getAttribute('data-k')] = b.getAttribute('data-v'); salvar(); desenhar(); }
@@ -616,7 +667,7 @@
       else if (a === 'ant') irPara(run.i - 1);
       else if (a === 'prox') irPara(run.i + 1);
       else if (a === 'fim') entregar();
-      else if (a === 'val') { if (window.VGValores) VGValores.abrir(); }
+      else if (a === 'val') { var va = valoresApi(); if (va) va.abrir(); }
       else if (a === 'sair') { if (confirm('Abandonar este simulado? As respostas serão apagadas.')) largar(); }
       else if (a === 'refaz') { run = null; salvar(); abrir(item); }
       else if (a === 'refazerr') {
@@ -635,8 +686,9 @@
       }
       else if (a === 'grade') { var gt = host.querySelector('#vgs-gf-top'); if (gt) gt.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     });
-    document.addEventListener('keydown', function (e) {
-      if (tela !== 'run' || !run || run.vista !== 'u' || !host.isConnected || host.offsetParent === null) return;
+    function onKey(e) {
+      if (!host.isConnected) { cleanup(); return; }
+      if (tela !== 'run' || !run || run.vista !== 'u' || host.offsetParent === null) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var t = e.target;
       if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
@@ -645,7 +697,7 @@
       if (k === 'ArrowLeft') { if (run.i > 0) { e.preventDefault(); irPara(run.i - 1); } return; }
       if (k === 'ArrowRight') { if (run.i < qs.length - 1) { e.preventDefault(); irPara(run.i + 1); } return; }
       if (k === 'f' || k === 'F') { e.preventDefault(); run.flag[run.i] = !run.flag[run.i]; salvar(); upQ(run.i); return; }
-      if (k === 'Enter' && run.modo === 'q' && !run.dn[run.i] && (run.ans[run.i] != null || !(q.alts || []).length)) {
+      if (k === 'Enter' && !(t && t.closest && t.closest('button,a,summary')) && run.modo === 'q' && !run.dn[run.i] && (run.ans[run.i] != null || !(q.alts || []).length)) {
         e.preventDefault(); run.dn[run.i] = 1; salvar(); upQ(run.i); return;
       }
       if (!run.dn[run.i] && (q.alts || []).length) {
@@ -658,7 +710,18 @@
           salvar(); upQ(run.i);
         }
       }
-    });
+    }
+    function onModo() {
+      if (!host || !host.isConnected) { cleanup(); return; }
+      if (tela === 'lista') desenhar();
+    }
+    function cleanup() {
+      clearInterval(tick);
+      document.removeEventListener('keydown', onKey);
+      if (!unico) window.removeEventListener('vg-sim-modo', onModo);
+    }
+    host._vgSimCleanup = cleanup;
+    document.addEventListener('keydown', onKey);
     host.addEventListener('input', function (e) {
       var t = e.target; if (!t.classList || !t.classList.contains('vgs-ta') || !run) return;
       run.txt = run.txt || {}; run.txt[+t.getAttribute('data-i')] = t.value; salvar();
@@ -666,22 +729,17 @@
       c = host.querySelector('.vgs-ct'); if (c) c.textContent = conta();
     });
 
-    /* retoma o simulado em andamento (ou o resultado ainda aberto) */
+    /* retoma o simulado em andamento (em página única, também retoma o resultado ainda aberto) */
     if (unico) { item = itens[0]; qs = resolver(item); tela = 'pick'; }
-    if (db.run) {
+    if (db.run && (unico || !db.run.done)) {
       var it0 = db.run.id === '__custom' && db.run.qs ? { id: '__custom', titulo: db.run.titulo || 'Simulado personalizado', qs: db.run.qs, sorteio: true } : achar(db.run.id);
-      if (it0) { run = db.run; item = it0; qs = run.qs || resolver(it0); tela = run.done ? 'end' : 'run'; if (!qs.length) { run = null; tela = unico ? 'pick' : 'lista'; } }
+      if (it0) { run = db.run; item = it0; qs = run.qs ? reidratarQs(run.qs, it0) : resolver(it0); tela = run.done ? 'end' : 'run'; if (!qs.length) { run = null; tela = unico ? 'pick' : 'lista'; } }
       else if (unico) { /* andamento de outra página da mesma matéria: fica guardado */ }
     }
     S.desenhar = desenhar;
     S.livre = function () { if (cfg.livre && !livreOn && tela !== 'run') { livreOn = true; desenhar(); cfg.livre(true); } };
     S.abrir = function (id) { var it = achar(id); if (it && !(run && !run.done)) abrir(it); };
-    if (!unico) {
-      window.addEventListener('vg-sim-modo', function () {
-        if (!host || !host.isConnected) return;
-        if (tela === 'lista') desenhar();
-      });
-    }
+    if (!unico) window.addEventListener('vg-sim-modo', onModo);
     desenhar();
     if (livreOn === false && cfg.livre) cfg.livre(false);
   }

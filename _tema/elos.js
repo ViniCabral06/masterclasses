@@ -40,12 +40,21 @@
     port: { // Português: aula e segmento pela barra (sem hash)
       seg: () => { const m = $('#nav .nv.on[data-v=mod]'); if (!m) return ''; const s = $('#nav .sub .sb.on'); return m.dataset.id + ':' + (s ? (s.dataset.mais ? 'mais' : s.dataset.sg) : '0'); },
       raiz: () => { const tb = $('#tb'); return tb && visivel(tb) ? tb : null; },
-      ir: () => {},
+      ir: id => {
+        const [m, s] = String(id || '').split(':');
+        const b = $('#nav .nv[data-v=mod][data-id="' + m + '"]');
+        if (b && !b.classList.contains('on')) b.click();
+        setTimeout(() => {
+          const sb = $(s === 'mais' ? '#nav .sub .sb[data-mais]' : '#nav .sub .sb[data-sg="' + (s || '0') + '"]');
+          if (sb && !sb.classList.contains('on')) sb.click();
+        }, 30);
+      },
       vigia: fn => new MutationObserver(fn).observe($('main') || D.body, { childList: true, subtree: true }),
     },
     img: porHash('#main .section[id]'),
     lab: porHash('#main .section[id]'),
-    dic: porHash('section.content.section'),
+    to: porHash('#main .section[id]'),
+    dic: porHash('section.content, #main .section[id], #content'),
     farmaco: {
       seg: () => { const a = $('.sb-nav .it.active'); return a ? a.dataset.id : hashId(); },
       raiz: () => { const p = $('.pane.active'); return p ? ($('.body', p) || p) : null; },
@@ -62,10 +71,22 @@
       },
       ir: id => { const [k, s] = id.split('/'), el = $('#tabbtns .it[data-key="' + k + '"][data-seg="' + s + '"]'); if (el) el.click(); },
       vigia: fn => {
-        const t = $('#tabbtns'); if (t) new MutationObserver(fn).observe(t, { attributes: true, subtree: true, attributeFilter: ['class'] });
+        const obsMap = new WeakMap();
+        const ligarFr = fr => {
+          try {
+            const w = fr.contentWindow, d = fr.contentDocument;
+            if (!w || !d || !d.body) return;
+            const prev = obsMap.get(fr); if (prev) prev.disconnect();
+            const o = new MutationObserver(fn); o.observe(d.body, { childList: true, subtree: true });
+            obsMap.set(fr, o);
+            if (!w.__vgEloHash) { w.__vgEloHash = 1; w.addEventListener('hashchange', fn); }
+          } catch (x) {}
+        };
+        const t = $('#tabbtns'); if (t) new MutationObserver(fn).observe(t, { childList: true, attributes: true, subtree: true, attributeFilter: ['class'] });
+        $$('iframe').forEach(ligarFr);
         D.addEventListener('load', e => {
-          if (e.target.tagName !== 'IFRAME') return; fn();
-          try { const w = e.target.contentWindow; w.addEventListener('hashchange', fn); new MutationObserver(fn).observe(w.document.body, { childList: true, subtree: true }); } catch (x) {}
+          if (e.target.tagName !== 'IFRAME') return;
+          ligarFr(e.target); fn();
         }, true);
       },
     },
@@ -117,9 +138,9 @@
     if (!sg || !raiz || raiz.textContent.trim().length < 40) { if (sg && tentativas++ < 12) setTimeout(depois, 350); return; }
     caixa(sg, raiz);
     const lista = ((DADOS.l[K] || {})[sg]) || [];
-    const marca = sg + '|' + lista.length;
-    if (raiz.querySelector('.vg-elo') && raiz.dataset.vgElos === marca) return;
-    if (!lista.length) return;
+    const marca = sg + '|' + lista.length + '|' + raiz.textContent.length;
+    if (raiz.dataset.vgElos === marca) return;
+    if (!lista.length) { raiz.dataset.vgElos = marca; return; }
     ocupado = true;
     try {
       raiz.querySelectorAll('.vg-elo').forEach(e => e.remove());
@@ -245,7 +266,7 @@
     try {
       const rg = doc.createRange(); rg.setStart(a.n, a.o); if (f.n === a.n) rg.setEnd(f.n, f.o); else rg.setEnd(a.n, a.n.nodeValue.length);
       rg.surroundContents(mk);
-    } catch (e) { a.n.parentNode.insertBefore(mk, a.n); }
+    } catch (e) { if (a.n.parentElement) a.n.parentElement.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     // alguns masters voltam ao topo depois de montar o segmento: rola de novo, a não ser que a pessoa já tenha rolado
     let mexeu = false; const parou = () => { mexeu = true; };
     ['wheel', 'touchstart', 'keydown'].forEach(ev => doc.defaultView.addEventListener(ev, parou, { once: true, passive: true }));

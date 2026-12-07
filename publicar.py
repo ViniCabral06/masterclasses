@@ -30,6 +30,15 @@ def ver(nome):
 CACHE = ROOT / "_cache_otimizado"   # imagens já convertidas (não precisa versionar)
 DATA_RE = re.compile(r"data:(image/(?:jpeg|png|gif|webp));base64,([A-Za-z0-9+/=]{2000,})")
 IMG_SEM_LAZY = re.compile(r"<img(?![^>]*\bloading=)")
+BLOCO_NAO_HTML = re.compile(r"(<(?:script|style)\b[^>]*>.*?</(?:script|style)>)", re.I | re.S)
+
+
+def aplicar_lazy(texto):
+    """Aplica loading=lazy apenas em <img> fora de <script> e <style>, sem corromper regex ou JSON embutido."""
+    partes = BLOCO_NAO_HTML.split(texto)
+    for i in range(0, len(partes), 2):
+        partes[i] = IMG_SEM_LAZY.sub("<img loading=lazy decoding=async", partes[i])
+    return "".join(partes)
 
 
 def imagem_otimizada(mime, b64):
@@ -70,7 +79,7 @@ def otimizar_html(src, dst):
             shutil.copy2(f, alvo)
         return "_img/" + f.name
     texto = DATA_RE.sub(troca, texto)
-    texto = IMG_SEM_LAZY.sub("<img loading=lazy decoding=async", texto)
+    texto = aplicar_lazy(texto)
     with open(dst, "w", encoding="utf-8", newline="") as fh:
         fh.write(texto)
     imgs = sum(f.stat().st_size for f in pasta.iterdir())
@@ -135,8 +144,9 @@ def materias():
 
 
 def bloco_cabeca(m, rel):
+    fav = f'<link rel="icon" type="image/svg+xml" href="{rel}/logo.svg">'
     if m["modo"] != "tema":
-        return f"{H_INI}{FONTES}{H_FIM}"
+        return f"{H_INI}{fav}{FONTES}{H_FIM}"
     k = m["k"]
     # posição: volta para onde a pessoa parou (hash salvo por vidro.js); VIDRO_NOVO = primeira visita, sidebar toda fechada
     # ?vgindice: cópia escondida que a 🔍 Buscar (abas.js) usa para ler o texto da matéria; não grava nada no navegador
@@ -144,7 +154,7 @@ def bloco_cabeca(m, rel):
            "(function(){var h='';try{h=localStorage.getItem('vidro-pos:'+location.pathname)||''}catch(e){}"
            "window.VIDRO_NOVO=!location.hash&&!h;if(!location.hash&&h)history.replaceState(null,'',h)})();")
     forcar = "<script>document.documentElement.dataset.vidro=%s;%s</script>" % (json.dumps(k), pos)
-    return (f"{H_INI}\n{forcar}\n{fontes(rel)}\n{base_visual(rel)}\n<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\">\n{IMPORTMAP}\n"
+    return (f"{H_INI}\n{fav}\n{forcar}\n{fontes(rel)}\n{base_visual(rel)}\n<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\">\n{IMPORTMAP}\n"
             f"<script defer src=\"{rel}/modelos.js?v={ver('modelos.js')}\"></script><script defer src=\"{rel}/palco.js?v={ver('palco.js')}\"></script><script defer src=\"{rel}/vidro.js?v={ver('vidro.js')}\"></script><script defer src=\"{rel}/notas.js?v={ver('notas.js')}\"></script><script defer src=\"{rel}/editor.js?v={ver('editor.js')}\"></script><script defer src=\"{rel}/segmentos.js?v={ver('segmentos.js')}\"></script><script defer src=\"{rel}/extras.js?v={ver('extras.js')}\"></script><script defer src=\"{rel}/memes.js?v={ver('memes.js')}\"></script><script defer src=\"{rel}/liquido.js?v={ver('liquido.js')}\"></script><script src=\"{rel}/correcao.js?v={ver('correcao.js')}\"></script><script defer src=\"{rel}/simulado.js?v={ver('simulado.js')}\"></script><script defer src=\"{rel}/flashcards.js?v={ver('flashcards.js')}\"></script><script defer src=\"{rel}/verificar.js?v={ver('verificar.js')}\"></script><script defer src=\"{rel}/revisao.js?v={ver('revisao.js')}\"></script><script defer src=\"{rel}/foco.js?v={ver('foco.js')}\"></script><script defer src=\"{rel}/concentracao.js?v={ver('concentracao.js')}\"></script><script defer src=\"{rel}/valores.js?v={ver('valores.js')}\"></script><script defer src=\"{rel}/retafinal.js?v={ver('retafinal.js')}\"></script><script defer src=\"{rel}/elos.js?v={ver('elos.js')}\" data-v=\"{ver('elos.json')}\"></script><script defer src=\"{rel}/abas.js?v={ver('abas.js')}\"></script><script defer src=\"{rel}/siglas.js?v={ver('siglas.js')}\"></script><script defer src=\"{rel}/praticar.js?v={ver('praticar.js')}\"></script><script defer src=\"{rel}/pomodoro-motor.js?v={ver('pomodoro-motor.js')}\"></script><script defer src=\"{rel}/pomodoro.js?v={ver('pomodoro.js')}\"></script>\n{H_FIM}")
 
 
@@ -152,7 +162,7 @@ def bloco_corpo(m):
     cor, icone = CORES.get(m["k"], COR_PADRAO), ICONES.get(m["k"], ICONE_PADRAO)
     nome = m["nome"]
     css = """
-#vidro-load{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#04070b;color:#eef4f6;font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden;transition:opacity .8s cubic-bezier(.2,.8,.2,1),filter .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+#vidro-load{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#04070b;color:#eef4f6;font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden;transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
 #vidro-load::before{content:"";position:absolute;inset:0;background:var(--vl);clip-path:circle(150% at 50% 50%);animation:vl-shrink 1s cubic-bezier(.7,0,.2,1) .05s forwards}
 #vidro-load::after{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:var(--vl);filter:blur(120px);opacity:.18;animation:vl-float 7s ease-in-out infinite alternate}
 @keyframes vl-shrink{to{clip-path:circle(0% at 50% 42%)}}
@@ -169,7 +179,7 @@ def bloco_corpo(m):
 @keyframes vl-fill{to{translate:0 30px}}
 #vidro-load .vl-orb i{position:absolute;left:18%;top:10%;width:38%;height:22%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(6px);z-index:3;rotate:-25deg}
 #vidro-load .vl-orb svg{position:absolute;inset:0;margin:auto;width:58px;height:58px;z-index:2;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
-#vidro-load .vl-t{font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-weight:400;font-size:clamp(38px,6.4vw,80px);line-height:.98;letter-spacing:-.01em;text-align:center;max-width:14ch}
+#vidro-load .vl-t{font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700;font-size:clamp(34px,5.6vw,68px);line-height:1.02;letter-spacing:-.03em;text-align:center;max-width:16ch}
 #vidro-load .vl-ecg{width:min(320px,70vw);height:40px;overflow:visible}
 #vidro-load .vl-ecg path{fill:none;stroke:var(--vl);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;animation:vl-ecg 1.8s linear infinite}
 @keyframes vl-ecg{to{stroke-dashoffset:-520}}
@@ -177,18 +187,18 @@ def bloco_corpo(m):
 #vidro-load .vl-s b{font-weight:500;color:rgba(238,244,246,.9)}
 #vidro-load .vl-c{position:absolute;left:0;right:0;bottom:26px;z-index:2;text-align:center;font-size:12px;letter-spacing:.02em;color:rgba(238,244,246,.5);opacity:0;animation:vl-up .9s .9s cubic-bezier(.2,.8,.2,1) forwards}
 #vidro-load .vl-c b{font-weight:500;color:rgba(238,244,246,.82)}
-#vidro-load.out{opacity:0;filter:blur(16px);transform:scale(1.08);pointer-events:none}
+#vidro-load.out{opacity:0;transform:scale(1.03);pointer-events:none}
 @media (prefers-reduced-motion:reduce){#vidro-load *,#vidro-load::before,#vidro-load::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
 """
     dicas = json.dumps(["Separando os segmentos", "Embaralhando as questões", "Revelando as imagens", "Afinando o quiz final"], ensure_ascii=False)
     js = ("(function(){var L=document.getElementById('vidro-load'),s=L.querySelector('.vl-s b'),d=%s,i=0,t0=Date.now(),ok=0;"
           "var iv=setInterval(function(){i=(i+1)%%d.length;s.textContent=d[i]},1300);"
           "function abre(){clearInterval(iv);setTimeout(function(){document.documentElement.classList.add('vidro-ready');L.classList.add('out');"
-          "setTimeout(function(){L.remove()},950)},Math.max(0,1500-(Date.now()-t0)))}"
-          # espera o 3D (fundo e lâmpada) ficar pronto, com limite: a página só aparece depois do pesado
-          "function done(){if(ok)return;ok=1;var p=window.VIDRO_3D,f=0,g=function(){if(!f){f=1;abre()}};"
-          "if(p&&p.then){p.then(g,g);setTimeout(g,4500)}else g()}"
-          "if(document.readyState==='complete')done();else addEventListener('load',done);setTimeout(done,10000);"
+          "setTimeout(function(){L.remove()},380)},Math.max(0,200-(Date.now()-t0)))}"
+          # espera rápida pelo 3D apenas quando os efeitos estão ligados (limite curto para não travar a abertura)
+          "function done(){if(ok)return;ok=1;var p=window.VIDRO_3D,calmo=document.documentElement.classList.contains('vidro-calmo'),f=0,g=function(){if(!f){f=1;abre()}};"
+          "if(!calmo&&p&&p.then){p.then(g,g);setTimeout(g,800)}else g()}"
+          "if(document.readyState==='complete')done();else addEventListener('load',done);setTimeout(done,4000);"
           "addEventListener('pageshow',function(e){if(e.persisted)done()})})();") % dicas
     return (f"{B_INI}\n<style>{css}</style>\n"
             f"<div id=\"vidro-load\" style=\"--vl:{cor}\" role=\"status\" aria-label=\"Carregando {nome}\"><div class=\"vl-in\">"
@@ -258,7 +268,7 @@ def separar_aulas(m, texto):
     def troca(mm):
         k, doc = mm.group(1), base64.b64decode(mm.group(2)).decode("utf-8")
         doc = DATA_RE.sub(troca_img, doc)
-        doc = IMG_SEM_LAZY.sub("<img loading=lazy decoding=async", doc)
+        doc = aplicar_lazy(doc)
         doc = bloco_aula(m, rel_tema) + doc if "<head" not in doc else re.sub(r"(<head[^>]*>)", lambda h: h.group(1) + bloco_aula(m, rel_tema), doc, count=1)
         with open(pasta / f"{k}.html", "w", encoding="utf-8", newline="") as fh:
             fh.write(doc)
@@ -452,7 +462,7 @@ def otimizar_fonte(m):
             fh.write(texto)
     atualizar_aulas(m)
     tem_dados = DATA_RE.search(texto) is not None
-    if not tem_dados and not IMG_SEM_LAZY.search(texto):
+    if not tem_dados and aplicar_lazy(texto) == texto:
         return
     if tem_dados:
         dest = ORIGINAIS / m["arquivo"]

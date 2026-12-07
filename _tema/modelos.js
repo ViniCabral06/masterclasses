@@ -116,10 +116,11 @@ function makeHelix(o = {}) {
 function makeRing(o = {}) {
   const cheap = !!o.cheap, g = new THREE.Group(), cells = [];
   for (let i = 0; i < 8; i++) {
-    const live = i === 3, a = i / 8 * Math.PI * 2;
+    const live = i === 3 || i === 4, a = i / 8 * Math.PI * 2;
     const cell = new THREE.Mesh(new THREE.IcosahedronGeometry(live ? .62 : .42, 4), glassMat(live ? 0xbfffff : 0xffffff, cheap, { thickness: live ? 2 : 1 }));
     // número do período dentro da bolha (desenhado depois do vidro para não sumir na refração)
-    const nuc = new THREE.Sprite(new THREE.SpriteMaterial({ map: numTex(i + 1), color: live ? COL.th4 : 0xdde6ec, transparent: true, depthTest: false, depthWrite: false, opacity: .92 })); nuc.renderOrder = 5;
+    const esc = typeof document === 'undefined' || document.documentElement.dataset.theme === 'dark';
+    const nuc = new THREE.Sprite(new THREE.SpriteMaterial({ map: numTex(i + 1), color: live ? (esc ? COL.th4 : COL.hub) : (esc ? 0xdde6ec : 0x2c3e22), transparent: true, depthTest: false, depthWrite: false, opacity: .92 })); nuc.renderOrder = 5;
     const ns = live ? .9 : .62; nuc.scale.setScalar(ns);
     cell.add(nuc); cell.userData = { a, live, nuc, ns, home: new THREE.Vector3(Math.cos(a) * 2.4, Math.sin(a) * 2.4, 0), off: V(), vel: V(), sc: S(1) };
     cell.position.copy(cell.userData.home); g.add(cell); cells.push(cell);
@@ -141,7 +142,8 @@ function makeRing(o = {}) {
       c.position.copy(u.home).add(u.off);
       c.scale.setScalar(spring(u.sc, 1 + near * .45, 60, 7, dt));
       u.nuc.scale.setScalar(u.ns * (u.live ? 1 + Math.sin(t * 4) * .06 + near * .2 : 1 + near * .3));
-      u.nuc.material.color.set(u.live ? COL.th4 : (near > .3 ? COL.hub : 0xdde6ec));
+      const isDark = typeof document === 'undefined' || document.documentElement.dataset.theme === 'dark';
+      u.nuc.material.color.set(u.live ? (isDark ? COL.th4 : COL.hub) : (near > .3 ? COL.hub : (isDark ? 0xdde6ec : 0x2c3e22)));
       c.rotation.y = t + near * 3;
     });
   };
