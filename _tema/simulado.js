@@ -212,7 +212,7 @@
       _banco = out; return out;
     }
     function ehProva(q) {
-      var t = String(q.tag || '');
+      var t = String(q.tag || q.origem || '');
       return /prova|somativa|parcial|reconstru/i.test(t) && !/autoral|nova/i.test(t);
     }
     function temasBanco() {
