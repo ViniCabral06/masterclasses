@@ -75,13 +75,33 @@ def auditar_imagens(arq):
     return quebradas, sem_cap
 
 
+def eh_prova_original(texto, ini, bloco):
+    """Questão com o texto original da prova: não se mexe (a regra de equilíbrio vale só para as nossas).
+    Reconstruídas da justificativa têm texto nosso e continuam auditadas."""
+    if re.search(r'reconstru|"rec"\s*:\s*1', bloco, re.I):
+        return False
+    if re.search(r'"source"\s*:\s*"prova"|"pvReal"\s*:\s*true|📝 Das provas|"mod"\s*:\s*"prova"|"orig"\s*:\s*true|"prova"\s*:\s*"?[PS]?\d', bloco, re.I):
+        return True
+    # cadernos (Humanização, Preventiva, Laboratorial, Imagem, Técnicas): a questão fica em "question"
+    # dentro do item da prova, que traz "label":"Parcial 80 · ..." e, se reconstruída, "short":"... reconstruída ..."
+    pai = texto.rfind('{"id":"', max(0, ini - 20000), ini)
+    if pai >= 0:
+        cab = texto[pai:ini]
+        if '"question"' in cab[-40:] or cab.rstrip().endswith('"question":'):
+            if re.search(r'reconstru', cab, re.I):
+                return False
+            if re.search(r'"label"\s*:\s*"(?:Parcial|Somativa|Estudo|Prova)', cab):
+                return True
+    return False
+
+
 def auditar_questoes_json(texto):
     """Encontra blocos JSON/JS de questões com {alts:[...], gab:N} ou {options:[...], answer:N}."""
     deseq, total = [], 0
     # Padrão 1: objetos JSON {"options": [...], "answer": N} (cadernos: huma, prev, img, lab)
     for m in re.finditer(r'\{[^{}]*"(?:options|alts)"\s*:\s*\[([^\]]+)\][^{}]*\}', texto, re.S):
         bloco = m.group(0)
-        if re.search(r'"source"\s*:\s*"prova"|"pvReal"\s*:\s*true|📝 Das provas', bloco, re.I) and not re.search(r'reconstru', bloco, re.I):
+        if eh_prova_original(texto, m.start(), bloco):
             continue
         gab_m = re.search(r'"(?:answer|gab|correct|c)"\s*:\s*(\d+)', bloco)
         if not gab_m:
