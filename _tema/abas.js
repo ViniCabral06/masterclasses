@@ -219,8 +219,6 @@ mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;
 .vgm-row .rt .vg-i{width:16px;height:16px;vertical-align:0;opacity:.6}
 .vgm-row .bd{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--vb-brand,#5f7c4c) 16%,transparent);color:var(--vb-brand,#5f7c4c);font:700 11.5px/1.2 var(--vb-fonte,sans-serif);font-variant-numeric:tabular-nums}
 .vgm-row .rt.ok{color:#2f9e44}
-html .vgm-row.vgf-g5,html .vgm-row.vgf-g5 *{color:#fff!important}
-html .vgm-row.vgf-g5 .tx small,html .vgm-row.vgf-g5 .n,html .vgm-row.vgf-g5 .rt{opacity:.85}
 .vgm-segbox{background:var(--vb-bg-soft,#f5f5f7);border:1px solid var(--vb-line,#e3e3e6);border-radius:18px;padding:10px 10px 6px;margin:0 0 12px}
 .vgm-segbox .vgm-row{background:var(--vb-surface,#fff);min-height:42px;padding:8px 12px;border-radius:12px}
 .vgm-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 4px}

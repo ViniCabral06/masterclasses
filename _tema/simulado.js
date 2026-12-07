@@ -60,7 +60,7 @@
     '.vgs-conf-box{width:min(420px,100%);padding:20px 20px 16px;border-radius:22px;border:1px solid var(--s-ln,rgba(127,127,127,.3));background:var(--vb-surface,var(--vg-ground,#fff));color:var(--vb-ink,inherit);box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}' +
     '.vgs-conf-box p{margin:0 0 14px;font-size:16px;line-height:1.45;font-weight:600}' +
     '.vgs-conf-box .vgs-acts{justify-content:flex-end;margin:0}' +
-    '.vgs-conf-box .perigo{background:var(--s-bad);border-color:var(--s-bad)}' +
+    '.vgsim .vgs-conf-box .vgs-b.perigo{background:var(--s-bad);border-color:var(--s-bad);color:#fff}' +
     '.vgsim .vgs-ct{font-size:13.5px;opacity:.8;flex:1 1 140px;font-variant-numeric:tabular-nums}' +
     '.vgsim .vgs-grid{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}' +
     '.vgsim .vgs-grid button{appearance:none;width:34px;height:34px;min-height:0;padding:0;margin:0;border-radius:10px;border:1px solid var(--s-ln);background:transparent;color:inherit;font-family:inherit;font-weight:600;font-size:12.5px;line-height:1;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:none}' +
@@ -600,13 +600,14 @@
     /* confirmação no visual do site (antes era o confirm() do navegador) */
     var entregarOk = false;
     function perguntar(msg, sim, aoSim, perigo) {
-      var v = document.querySelector('.vgs-conf'); if (v) v.remove();
+      var v = document.querySelector('.vgs-conf'); if (v) { if (v._fecha) v._fecha(); else v.remove(); }
       var o = document.createElement('div'); o.className = 'vgs-conf'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
       o.innerHTML = '<div class="vgs-conf-box" data-liquido><p>' + esc(msg) + '</p><div class="vgs-acts"><button class="vgs-b" type="button" data-c="nao">Voltar</button><button class="vgs-b pri' + (perigo ? ' perigo' : '') + '" type="button" data-c="sim">' + esc(sim) + '</button></div></div>';
       var volta = document.activeElement;
       function fecha() { document.removeEventListener('keydown', tecla, true); o.remove(); try { volta && volta.focus(); } catch (e) { } }
+      o._fecha = fecha;
       function tecla(e) { if (e.key === 'Escape') { e.stopPropagation(); fecha(); } }
-      o.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (e.target === o || (b && b.dataset.c === 'nao')) fecha(); else if (b) { fecha(); aoSim(); } });
+      o.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-c]') : null; if (e.target === o || (b && b.dataset.c === 'nao')) fecha(); else if (b) { fecha(); aoSim(); } });
       document.addEventListener('keydown', tecla, true);
       (host.closest('.vgsim') || host).appendChild(o);
       o.querySelector('[data-c=sim]').focus();
@@ -711,6 +712,7 @@
     });
     function onKey(e) {
       if (!host.isConnected) { cleanup(); return; }
+      if (document.querySelector('.vgs-conf')) return;
       if (tela !== 'run' || !run || run.vista !== 'u' || host.offsetParent === null) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var t = e.target;
@@ -760,6 +762,7 @@
       else if (unico) { /* andamento de outra página da mesma matéria: fica guardado */ }
     }
     S.desenhar = desenhar;
+    S.setBanco = function (b) { cfg.banco = b; _banco = null; if (tela === 'lista' && !livreOn) desenhar(); };
     S.livre = function () { if (cfg.livre && !livreOn && tela !== 'run') { livreOn = true; desenhar(); cfg.livre(true); } };
     S.abrir = function (id) { var it = achar(id); if (it && !(run && !run.done)) abrir(it); };
     if (!unico) window.addEventListener('vg-sim-modo', onModo);

@@ -682,8 +682,7 @@ html[data-vidro]:not([data-vidro="th4"]) .vg-sb{font-size:13px;letter-spacing:0}
     const st = D.createElement('style'); st.id = 'vg-emo-css';
     st.textContent =
       'html[data-vidro]:not([data-vidro="th4"]) .vg-emo{filter:grayscale(1);opacity:.72}' +
-      'html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"] .vg-emo,' +
-      'html[data-vidro]:not([data-vidro="th4"]) .vgf-g5 .vg-emo{filter:grayscale(1) brightness(1.35);opacity:.82}';
+      'html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"] .vg-emo{filter:grayscale(1) brightness(1.35);opacity:.82}';
     D.head.appendChild(st);
   }
   function emojisCinza() {
