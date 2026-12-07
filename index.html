@@ -245,10 +245,23 @@ main{position:relative;z-index:10;height:100%}
   .shot{flex-basis:84vw;scroll-snap-align:center}
 }
 @media (max-width:680px){
-  .hero{align-items:flex-start;padding-top:104px;flex-direction:column;justify-content:space-between}
-  .hero-copy{max-width:none}
-  .hero .credito{position:static;margin-top:auto;padding-top:36vh}
+  .topbar{height:54px;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+  .progress{top:54px}
+  .stage{justify-content:flex-start;padding:74px var(--gutter) 44px}
+  .hero{min-height:100svh;min-height:100dvh;align-items:stretch;padding:66px var(--gutter) max(16px,env(safe-area-inset-bottom));flex-direction:column;justify-content:space-between}
+  .hero-in{flex:1;display:flex;flex-direction:column}
+  .hero-copy{flex:1;max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero h1{font-size:clamp(33px,9.2vw,42px);line-height:1.02}
+  .lede{margin-top:9px;font-size:17px;line-height:1.28;max-width:26ch;color:var(--ink-2)}
+  .what{margin-top:7px;font-size:13.5px;line-height:1.42;max-width:38ch;text-wrap:balance;color:var(--ink-3)}
+  .hero .cta{margin-top:auto;padding-top:clamp(192px,30svh,285px);width:100%;max-width:340px;flex-direction:column;gap:9px}
+  .hero .cta .vg-btn{width:100%;min-height:48px;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 6px 18px -8px rgba(15,20,25,.22)}
+  .hero .cta .vg-btn--sec{background:var(--surface);border-color:color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 10px -4px rgba(15,20,25,.12)}
+  :root[data-theme="dark"] .hero .cta .vg-btn--sec{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 14px -4px rgba(0,0,0,.45)}
+  .hero .credito{position:static;margin-top:14px;padding-top:0;text-align:center;font-size:12px;color:var(--ink-3)}
   .cue{display:none}
+  .mats{min-height:auto;padding:72px var(--gutter);background:var(--bg)}
+  body.fundo #gl{opacity:.2}
   .periods{grid-template-columns:repeat(2,1fr)}
   .cards{grid-template-columns:1fr}
   .prop-ops,.prop-ops.tres{grid-template-columns:1fr}
@@ -256,6 +269,7 @@ main{position:relative;z-index:10;height:100%}
   .card{min-height:0}
   .prop-box,.p-busca-res{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface);border:1px solid var(--line)}
 }
+@media (hover:none){.dica{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
   .stage .in,.hero h1 .w>span{transform:none}
@@ -853,7 +867,12 @@ setTimeout(function medir(){
 let active = 'frog';
 window.HUB.setScene = k => { active = ensureScene(k); W.l1.color.set(COL[active] || COL.hub); };
 window.HUB.setScene(window.HUB.want);
-W.onResize = w => { const wide = w > 1024; W.world.position.x = wide ? 2.65 : 0; W.world.position.y = wide ? -.1 : (w < 680 ? -1.3 : 0); W.world.userData.base = wide ? 1.02 : (w < 680 ? .66 : .84); };
+W.onResize = (w, h) => {
+  const wide = w > 1024, mob = w < 680;
+  W.world.position.x = wide ? 2.65 : 0;
+  W.world.position.y = wide ? -.1 : (mob ? (h && h < 740 ? -.56 : -.42) : 0);
+  W.world.userData.base = wide ? 1.02 : (mob ? (h && h < 740 ? .43 : .49) : .84);
+};
 W.resize();
 await W.aquecer(); W.running = true;
 const I = W.I;
