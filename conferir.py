@@ -100,6 +100,18 @@ def slide_nao_e_fonte(s, pasta, aulas):
     return not RE_SLIDE_FONTE.search(s + aulas)
 
 
+
+def verificacao_completa(s, d, a):
+    """Além do script, a matéria precisa das questões e das habilidades em _tema/questoes|habilidades/<chave>.json."""
+    if not re.search(r'_tema/verificar\.js', s):
+        return False
+    m = re.search(r'dataset\.vidro\s*=\s*"(\w+)"', s)
+    if not m:
+        return False
+    k = m.group(1)
+    return (ROOT / '_tema' / 'questoes' / f'{k}.json').exists() and (ROOT / '_tema' / 'habilidades' / f'{k}.json').exists()
+
+
 ITENS = [
     ('Tema de vidro aplicado', tem(r'<!--vidro:cabeca-->|<!--vidro:'),
      'rode python publicar.py --local (o script põe o bloco do tema)'),
@@ -131,7 +143,7 @@ ITENS = [
      'e rode python publicar.py --local (_tema/flashcards.js); veja a seção L.3 da skill masterclass-medica'),
     ('Modo Reta Final e Valores de Referência', tem_ferramentas_estudo,
      'rode python publicar.py --local (inclui _tema/retafinal.js e _tema/valores.js); veja a seção L.3 da skill'),
-    ('Verificação de aprendizado (_tema/verificar.js)', tem(r'_tema/verificar\.js'),
+    ('Verificação de aprendizado (_tema/verificar.js)', verificacao_completa,
      'rode python publicar.py --local (inclui _tema/verificar.js) e gere _tema/questoes/<chave>.json e _tema/habilidades/<chave>.json (seção L.3/L.5 da skill)'),
     ('Sidebar padrão (_tema/segmentos.js)', tem(r'_tema/segmentos\.js'),
      'rode python publicar.py --local (inclui _tema/segmentos.js, que padroniza Aulas → Treinar [4] → Revisar [4])'),

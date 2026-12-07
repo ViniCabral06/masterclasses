@@ -136,8 +136,22 @@
     html.classList.add('liquido'); API.on = true;
     API.scan();
     /* peças que entram depois (cartões do hub, botões do tema) */
-    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(API.scan, 250); })
-      .observe(document.body, { childList: true, subtree: true });
+    /* olha só o que entrou (antes varria o documento inteiro a cada mudança: ~1 s nos masters grandes) */
+    var t, novos = new Set();
+    function scanNovos() {
+      var lista = Array.from(novos); novos.clear();
+      feitos.forEach(function (e) { if (!e.isConnected) { ro.unobserve(e); clearTimeout(e._lqT); feitos.delete(e); } });
+      lista.forEach(function (n) {
+        if (!n.isConnected || desligado) return;
+        if (n.matches(SEL) && !feitos.has(n)) { feitos.add(n); ro.observe(n); }
+        if (n.firstElementChild) API.scan(n);
+      });
+    }
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) { var a = ms[i].addedNodes; for (var j = 0; j < a.length; j++) if (a[j].nodeType === 1) novos.add(a[j]); }
+      if (!novos.size) return;
+      clearTimeout(t); t = setTimeout(scanNovos, 250);
+    }).observe(document.body, { childList: true, subtree: true });
     /* se o tema concluir que o aparelho não aguenta, sai de cena */
     new MutationObserver(function () { if (leve()) API.off(); })
       .observe(html, { attributes: true, attributeFilter: ['class'] });

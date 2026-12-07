@@ -302,6 +302,7 @@ iframe.show{display:block}
 
 
 
+
 <!--vidro:cabeca-->
 <link rel="icon" type="image/svg+xml" href="../_tema/logo.svg">
 <script>document.documentElement.dataset.vidro="pato";if(/[?&]vgindice=/.test(location.search)){window.__vgIndex=1;try{Storage.prototype.setItem=Storage.prototype.removeItem=Storage.prototype.clear=function(){}}catch(e){}}(function(){var h='';try{h=localStorage.getItem('vidro-pos:'+location.pathname)||''}catch(e){}window.VIDRO_NOVO=!location.hash&&!h;if(!location.hash&&h)history.replaceState(null,'',h)})();</script>
@@ -309,7 +310,7 @@ iframe.show{display:block}
 <script src="../_tema/tema-inicial.js?v=d6aa2bf2"></script><script src="../_tema/icones.js?v=07b653da"></script><link rel="stylesheet" href="../_tema/base.css?v=13404925">
 <link rel="stylesheet" href="../_tema/vidro.css?v=b5dbf72e">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script defer src="../_tema/modelos.js?v=f0d1a2f6"></script><script defer src="../_tema/palco.js?v=414950ab"></script><script defer src="../_tema/vidro.js?v=d82ab5de"></script><script defer src="../_tema/notas.js?v=0e2d9e03"></script><script defer src="../_tema/editor.js?v=d4036fb4"></script><script defer src="../_tema/segmentos.js?v=c8113413"></script><script defer src="../_tema/extras.js?v=f96dbc0f"></script><script defer src="../_tema/memes.js?v=35ffaae6"></script><script defer src="../_tema/liquido.js?v=ffa4d301"></script><script src="../_tema/correcao.js?v=1c1fe387"></script><script defer src="../_tema/simulado.js?v=f00975ad"></script><script defer src="../_tema/flashcards.js?v=cb7dd862"></script><script defer src="../_tema/verificar.js?v=b1213d56"></script><script defer src="../_tema/revisao.js?v=bee6d39f"></script><script defer src="../_tema/foco.js?v=5538e181"></script><script defer src="../_tema/concentracao.js?v=6a6cd58e"></script><script defer src="../_tema/valores.js?v=782076a5"></script><script defer src="../_tema/retafinal.js?v=5351230d"></script><script defer src="../_tema/elos.js?v=7bdfb0cf" data-v="127870c8"></script><script defer src="../_tema/abas.js?v=da09a955"></script><script defer src="../_tema/siglas.js?v=1f304184"></script><script defer src="../_tema/praticar.js?v=13f792e1"></script><script defer src="../_tema/pomodoro-motor.js?v=e71df261"></script><script defer src="../_tema/pomodoro.js?v=8f86ceb1"></script>
+<script defer src="../_tema/modelos.js?v=f0d1a2f6"></script><script defer src="../_tema/palco.js?v=414950ab"></script><script defer src="../_tema/vidro.js?v=d82ab5de"></script><script defer src="../_tema/notas.js?v=0e2d9e03"></script><script defer src="../_tema/editor.js?v=d4036fb4"></script><script defer src="../_tema/segmentos.js?v=c8113413"></script><script defer src="../_tema/extras.js?v=f96dbc0f"></script><script defer src="../_tema/memes.js?v=35ffaae6"></script><script defer src="../_tema/liquido.js?v=83db6cce"></script><script src="../_tema/correcao.js?v=1c1fe387"></script><script defer src="../_tema/simulado.js?v=f00975ad"></script><script defer src="../_tema/flashcards.js?v=cb7dd862"></script><script defer src="../_tema/verificar.js?v=f350f2c1"></script><script defer src="../_tema/revisao.js?v=bee6d39f"></script><script defer src="../_tema/foco.js?v=5538e181"></script><script defer src="../_tema/concentracao.js?v=6a6cd58e"></script><script defer src="../_tema/valores.js?v=782076a5"></script><script defer src="../_tema/retafinal.js?v=5351230d"></script><script defer src="../_tema/elos.js?v=7bdfb0cf" data-v="127870c8"></script><script defer src="../_tema/abas.js?v=da09a955"></script><script defer src="../_tema/siglas.js?v=1f304184"></script><script defer src="../_tema/praticar.js?v=13f792e1"></script><script defer src="../_tema/pomodoro-motor.js?v=e71df261"></script><script defer src="../_tema/pomodoro.js?v=8f86ceb1"></script>
 <!--/vidro:cabeca-->
 </head>
 <body>
@@ -346,6 +347,7 @@ iframe.show{display:block}
 <div id="vidro-load" style="--vl:#ff6fb5" role="status" aria-label="Carregando Patologia Médica I"><div class="vl-in"><div class="vl-orb"><i></i><svg viewBox="0 0 24 24"><path d="M6 21h12M9 21v-3h6v3M10 18l-2-6 5-7 3 2-4 7M13 5l1.5-2 2 1.4-1.4 2"/><circle cx="14" cy="14" r="2"/></svg></div><div class="vl-t">Patologia Médica I</div><svg class="vl-ecg" viewBox="0 0 320 40" preserveAspectRatio="none"><path d="M0 22 H80 l8 -5 l7 5 H130 l6 10 l9 -30 l9 34 l6 -10 H210 l11 -7 l11 7 H320"/></svg><div class="vl-s"><b>Separando os segmentos</b></div></div><div class="vl-c">Design by <b>Vinícius Cabral</b> · Masterclass by <b>Matheus Tavares e Vinícius Cabral</b></div></div>
 <script>(function(){var L=document.getElementById('vidro-load'),s=L.querySelector('.vl-s b'),d=["Separando os segmentos", "Embaralhando as questões", "Revelando as imagens", "Afinando o quiz final"],i=0,t0=Date.now(),ok=0;var iv=setInterval(function(){i=(i+1)%d.length;s.textContent=d[i]},1300);function abre(){clearInterval(iv);setTimeout(function(){document.documentElement.classList.add('vidro-ready');L.classList.add('out');setTimeout(function(){L.remove()},380)},Math.max(0,200-(Date.now()-t0)))}function done(){if(ok)return;ok=1;var p=window.VIDRO_3D,calmo=document.documentElement.classList.contains('vidro-calmo'),f=0,g=function(){if(!f){f=1;abre()}};if(!calmo&&p&&p.then){p.then(g,g);setTimeout(g,800)}else g()}if(document.readyState==='complete')done();else addEventListener('load',done);setTimeout(done,4000);addEventListener('pageshow',function(e){if(e.persisted)done()})})();</script>
 <!--/vidro:corpo-->
+
 
 
 
@@ -497,34 +499,34 @@ const SECTIONS = [
   {t:'Provas práticas', keys:['pratica1','pratica2']}
 ];
 const DOCS = {};
-DOCS["aula1"]="@aulas/aula1.html?v=670ac1e4";
-DOCS["aula2"]="@aulas/aula2.html?v=1817f8bd";
-DOCS["aula3"]="@aulas/aula3.html?v=a2ad912a";
-DOCS["aula4"]="@aulas/aula4.html?v=dec105e5";
-DOCS["aula5"]="@aulas/aula5.html?v=1237449d";
-DOCS["aula6"]="@aulas/aula6.html?v=5f648f52";
-DOCS["aula7"]="@aulas/aula7.html?v=ceb6f814";
-DOCS["aula8"]="@aulas/aula8.html?v=6cde2046";
-DOCS["simgrade"]="@aulas/simgrade.html?v=23ed6257";
-DOCS["simulados"]="@aulas/simulados.html?v=51970003";
-DOCS["simulado1"]="@aulas/simulado1.html?v=dd42f925";
-DOCS["simulado2"]="@aulas/simulado2.html?v=fd9e9104";
-DOCS["simulado3"]="@aulas/simulado3.html?v=ac3634d6";
-DOCS["simulado4"]="@aulas/simulado4.html?v=c0ff561c";
-DOCS["simulado5"]="@aulas/simulado5.html?v=6e2dc6df";
-DOCS["simulado6"]="@aulas/simulado6.html?v=b6f86ac8";
-DOCS["tgi1"]="@aulas/tgi1.html?v=37eb47c5";
-DOCS["tgi2"]="@aulas/tgi2.html?v=d1c497dd";
-DOCS["tgi3"]="@aulas/tgi3.html?v=ed0cebf6";
-DOCS["tgi4"]="@aulas/tgi4.html?v=787e9304";
-DOCS["banco"]="@aulas/banco.html?v=9ca60509";
-DOCS["tgi5"]="@aulas/tgi5.html?v=54226b97";
-DOCS["tgi6"]="@aulas/tgi6.html?v=2ed896cf";
-DOCS["tgi7"]="@aulas/tgi7.html?v=ce6243ee";
-DOCS["revisao"]="@aulas/revisao.html?v=9b983c4f";
-DOCS["flash"]="@aulas/flashcards.html?v=27763683";
-DOCS["pratica1"]="@aulas/pratica1.html?v=35a81ae7";
-DOCS["pratica2"]="@aulas/pratica2.html?v=5de6f598";
+DOCS["aula1"]="@aulas/aula1.html?v=819a1fa6";
+DOCS["aula2"]="@aulas/aula2.html?v=d8f38837";
+DOCS["aula3"]="@aulas/aula3.html?v=479b8977";
+DOCS["aula4"]="@aulas/aula4.html?v=5a20925f";
+DOCS["aula5"]="@aulas/aula5.html?v=082bee14";
+DOCS["aula6"]="@aulas/aula6.html?v=53745eb4";
+DOCS["aula7"]="@aulas/aula7.html?v=b1b20b2c";
+DOCS["aula8"]="@aulas/aula8.html?v=622e8952";
+DOCS["simgrade"]="@aulas/simgrade.html?v=ceff4920";
+DOCS["simulados"]="@aulas/simulados.html?v=08c8cbdf";
+DOCS["simulado1"]="@aulas/simulado1.html?v=84aeb864";
+DOCS["simulado2"]="@aulas/simulado2.html?v=b23e7b2e";
+DOCS["simulado3"]="@aulas/simulado3.html?v=34ffebd7";
+DOCS["simulado4"]="@aulas/simulado4.html?v=dadfa5be";
+DOCS["simulado5"]="@aulas/simulado5.html?v=00ae3de9";
+DOCS["simulado6"]="@aulas/simulado6.html?v=efae2a7f";
+DOCS["tgi1"]="@aulas/tgi1.html?v=10dbb4d9";
+DOCS["tgi2"]="@aulas/tgi2.html?v=e30b3ed3";
+DOCS["tgi3"]="@aulas/tgi3.html?v=3791351e";
+DOCS["tgi4"]="@aulas/tgi4.html?v=92c3dae1";
+DOCS["banco"]="@aulas/banco.html?v=df63c7e5";
+DOCS["tgi5"]="@aulas/tgi5.html?v=7622d4cf";
+DOCS["tgi6"]="@aulas/tgi6.html?v=0a839559";
+DOCS["tgi7"]="@aulas/tgi7.html?v=2816b69c";
+DOCS["revisao"]="@aulas/revisao.html?v=296031cd";
+DOCS["flash"]="@aulas/flashcards.html?v=3047a76d";
+DOCS["pratica1"]="@aulas/pratica1.html?v=70771658";
+DOCS["pratica2"]="@aulas/pratica2.html?v=873855da";
 
 const contentEl = document.getElementById('content');
 const navEl = document.getElementById('tabbtns');
@@ -1138,13 +1140,24 @@ updateProgress();
 // primeira visita: tudo recolhido; depois, volta para onde parou
 (function(){
   const POS = PARTE ? 'pato-pos-' + PARTE : 'pato-pos';
-  let pos = null; try{ pos = JSON.parse(localStorage.getItem(POS) || 'null'); }catch(e){} try{ const sp = new URLSearchParams(location.search), qAula = sp.get('aula'), qSeg = sp.get('seg'); if (qAula && TABMAP[qAula] && naParte(qAula)) pos = {key: qAula, seg: qSeg || null}; }catch(e){}
+  let pos = null; try{ pos = JSON.parse(localStorage.getItem(POS) || 'null'); }catch(e){} try{ const sp = new URLSearchParams(location.search), qAula = sp.get('aula'), qSeg = sp.get('seg'); if (qAula && TABMAP[qAula] && naParte(qAula)) pos = {key: qAula, seg: qSeg || null}; else { const h = doHash(); if (h) pos = h; } }catch(e){}
   if (pos && !naParte(pos.key)) pos = null;
   if (!pos && PARTE) pos = {key: PARTE, seg: null};
-  if (pos && TABMAP[pos.key]) { if (pos.seg && !SKIP(pos.seg)) openSegment(pos.key, pos.seg); else { openGrp[pos.key] = true; switchTab(pos.key); } }
-  else switchTab('home');
-  const save = () => { try{ localStorage.setItem(POS, JSON.stringify({key: currentKey, seg: activeSeg[currentKey] || null})); }catch(e){} };
-  addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); }); setInterval(save, 5000);
+  const abrir = p => { if (p && TABMAP[p.key]) { if (p.seg && !SKIP(p.seg)) openSegment(p.key, p.seg); else { openGrp[p.key] = true; switchTab(p.key); } } else switchTab('home'); };
+  abrir(pos);
+  /* o endereço (#aula/segmento) acompanha a posição: link, busca e "voltar para onde parou" do tema apontam para o mesmo lugar */
+  let ultHash = location.hash;
+  const sincHash = () => {
+    if (!currentKey || currentKey === 'home') return;
+    const s = activeSeg[currentKey], h = '#' + currentKey + (s && !SKIP(s) ? '/' + s : '');
+    if (h === ultHash) return;
+    ultHash = h;
+    try{ history.replaceState(history.state, '', location.pathname + location.search + h); localStorage.setItem('vidro-pos:' + location.pathname, h); }catch(e){}
+  };
+  addEventListener('hashchange', () => { if (location.hash === ultHash) return; ultHash = location.hash; const h = doHash(); if (h && naParte(h.key)) abrir(h); });
+  const save = () => { try{ localStorage.setItem(POS, JSON.stringify({key: currentKey, seg: activeSeg[currentKey] || null})); }catch(e){} sincHash(); };
+  addEventListener('pagehide', save); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); }); setInterval(save, 1500);
+  function doHash(){ const m = /^#([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash || ''); return m && TABMAP[m[1]] ? {key: m[1], seg: m[2] || null} : null; }
 })();
 // a busca lê as aulas só quando alguém busca (economiza dados no celular)
 </script>

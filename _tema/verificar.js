@@ -2253,7 +2253,14 @@
   var tm = 0;
   function varrer() {
     try {
-      descobrirSegmentos().forEach(montarCta);
+      /* só os segmentos na tela: os escondidos (outras aulas) são montados quando forem abertos
+         (hashchange/mutação chamam varrer de novo). Montar todos a cada vez custava segundos no celular. */
+      descobrirSegmentos().forEach(function (ctx) {
+        /* o próprio bloco de questões fica escondido depois de montado; quem diz se o segmento está na tela é o pai */
+        var r = ctx.insertBefore ? ctx.insertBefore.parentElement : (ctx.root && ctx.root.parentElement);
+        if (r && r.isConnected && !r.getClientRects().length) return;
+        montarCta(ctx);
+      });
       atualizaBotaoFoco();
     } catch (e) { /* nunca quebra o master */ }
   }
