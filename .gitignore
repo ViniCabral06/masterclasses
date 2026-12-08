@@ -28,3 +28,11 @@ _cache_otimizado/
 _originais/
 _backup_antes_do_vidro/
 __pycache__/
+
+# Servidor (Cloudflare Worker)
+!nuvem.py
+!servidor/
+!servidor/**
+servidor/node_modules/
+servidor/.wrangler/
+_site_cf/

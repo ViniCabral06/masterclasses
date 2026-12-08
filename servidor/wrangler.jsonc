@@ -1,0 +1,11 @@
+{
+  "name": "masterclasses",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "../_site_cf", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "masterclasses", "database_id": "PREENCHER_NA_TAREFA_10", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [ { "binding": "MIDIA", "bucket_name": "masterclasses-midia" } ]
+}
