@@ -25,6 +25,11 @@ describe('normalizar', () => {
     expect(normalizar('/a/../publicar.py')).toBeNull();
     expect(normalizar('/%E0')).toBeNull();
     expect(normalizar('/%2e%2e/x')).toBeNull();
+    expect(normalizar('/_tema/./editor-chave.json')).toBeNull();
+    expect(normalizar('/_tema//editor-chave.json')).toBeNull();
+    expect(normalizar('/a//b')).toBeNull();
+    expect(normalizar('//a')).toBeNull();
+    expect(normalizar('/Técnicas operatórias/./x')).toBeNull();
     expect(normalizar('/a%5Cb')).toBeNull();
     expect(normalizar('/a' + String.fromCharCode(92) + 'b')).toBeNull();
   });
@@ -43,6 +48,12 @@ test('periodoDe', () => {
   expect(periodoDe('_tema/vidro.js', mapa)).toBe('tema');
   expect(periodoDe(PAT, mapa)).toBe(4);
   expect(periodoDe('publicar.py', mapa)).toBeNull();
+});
+
+test('pasta irmã com prefixo parecido não casa', () => {
+  expect(periodoDe('Patologia médica2/x', mapa)).toBeNull();
+  const u = aluno({ periodo: 4, ate: '2027-07-10' });
+  expect(decidir('Patologia médica2/x', mapa, u, new Date('2027-01-01T00:00:00Z')).motivo).toBe('proibido');
 });
 
 test('prefixo mais longo vence', () => {

@@ -4,13 +4,15 @@
 export function normalizar(pathname) {
   let p;
   try {
-    p = decodeURIComponent(String(pathname).replace(/^\/+/, ''));
+    p = decodeURIComponent(String(pathname).replace(/^\//, ''));
   } catch {
     return null;
   }
   p = p.normalize('NFC');
   if (p.includes(String.fromCharCode(92)) || p.includes(String.fromCharCode(0))) return null;
-  if (p.split('/').includes('..')) return null;
+  // Rejeita '.', '..' e segmentos vazios (menos o último, que vira index.html).
+  const segs = p.split('/');
+  if (segs.some((s, i) => s === '.' || s === '..' || (s === '' && i < segs.length - 1))) return null;
   if (p === '' || p.endsWith('/')) p += 'index.html';
   return p;
 }
