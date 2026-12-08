@@ -57,3 +57,14 @@ export function decidir(caminho, mapa, usuario, agora) {
     ? { ok: true, motivo: 'liberado' }
     : { ok: false, motivo: 'periodo' };
 }
+
+// Mapa de acesso (acesso.json dos assets), lido uma vez por isolate.
+let mapaCache = null;
+export async function lerMapa(env) {
+  if (!mapaCache) {
+    const r = await env.ASSETS.fetch('https://x/acesso.json');
+    if (!r.ok) throw new Error('acesso.json indisponível');
+    mapaCache = await r.json();
+  }
+  return mapaCache;
+}
