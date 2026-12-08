@@ -14,5 +14,5 @@ test('email é único sem diferenciar maiúsculas', async () => {
     "INSERT INTO usuarios (email, nome, senha_hash, senha_sal, criado) VALUES (?, 'N', 'h', 's', '2026-12-08')"
   ).bind(email).run();
   await ins('A@x.com');
-  await expect(ins('a@x.com')).rejects.toThrow();
+  await expect(ins('a@x.com')).rejects.toThrow(/UNIQUE/);
 });
