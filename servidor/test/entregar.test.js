@@ -4,7 +4,7 @@ import worker from '../src/index.js';
 
 const MAPA = {
   periodos: [4, 5],
-  publico: ['index.html', 'entrar.html', 'faltando.html', 'vai'],
+  publico: ['index.html', 'entrar.html', 'faltando.html', 'vai', 'mal'],
   pastas: { 'Patologia médica/': 4 },
   tema: ['_tema/'],
 };
@@ -17,6 +17,7 @@ const ENV = {
       const u = new URL(url);
       pedidas.push(u.pathname + u.search);
       if (u.pathname === '/acesso.json') return new Response(JSON.stringify(MAPA));
+      if (u.pathname === '/mal') return new Response(null, { status: 307, headers: { location: 'https://x//evil.com/' } });
       if (u.pathname === '/vai') return new Response(null, { status: 307, headers: { location: 'https://x/foo/' } });
       if (u.pathname.endsWith('faltando.html')) return new Response('x', { status: 404 });
       return new Response('conteudo', { headers: { 'content-type': 'text/html' } });
@@ -182,5 +183,20 @@ describe('entregar', () => {
     expect(r.status).toBe(206);
     expect(r.headers.get('content-range')).toBe('bytes 7-9/10');
     expect(await r.text()).toBe('789');
+  });
+
+  it('Location com barras extras não vira protocol-relative', async () => {
+    const r = await chamar('/mal');
+    expect(r.headers.get('location')).toBe('/evil.com/');
+  });
+
+  it('Range de sufixo maior que o objeto devolve o objeto inteiro', async () => {
+    const c = await alunoDo4();
+    await env.MIDIA.put('Patologia médica/c.mp3', '0123456789');
+    const r = await chamar('/Patologia%20m%C3%A9dica/c.mp3', { cookie: c, range: 'bytes=-100' });
+    expect(r.status).toBe(206);
+    expect(r.headers.get('content-range')).toBe('bytes 0-9/10');
+    expect(r.headers.get('content-length')).toBe('10');
+    expect(await r.text()).toBe('0123456789');
   });
 });

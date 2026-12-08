@@ -81,8 +81,9 @@ async function daMidia(req, env, caminho, cc) {
   if (['mp3', 'mp4', 'm4a'].includes(ext)) base['accept-ranges'] = 'bytes';
   if (querRange && obj.range) {
     // R2 pode informar offset/length ou só o sufixo (bytes=-N).
-    const ini = obj.range.offset ?? (obj.range.suffix ? Math.max(0, obj.size - obj.range.suffix) : 0);
-    const len = obj.range.length ?? obj.range.suffix ?? obj.size - ini;
+    const suf = obj.range.suffix === undefined ? undefined : Math.min(obj.range.suffix, obj.size);
+    const ini = obj.range.offset ?? (suf !== undefined ? obj.size - suf : 0);
+    const len = obj.range.length ?? suf ?? obj.size - ini;
     return new Response(obj.body, {
       status: 206,
       headers: { ...base, 'content-range': `bytes ${ini}-${ini + len - 1}/${obj.size}`, 'content-length': String(len) },
@@ -115,7 +116,7 @@ export async function entregar(req, env, ctx) {
   // Redirecionamento dos assets aponta para o host de mentira: reescreve para caminho relativo.
   const loc = h.get('location');
   if (loc) {
-    try { const u = new URL(loc, 'https://x/'); if (u.host === 'x') h.set('location', u.pathname + u.search + u.hash); } catch {}
+    try { const u = new URL(loc, 'https://x/'); if (u.host === 'x') h.set('location', (u.pathname.replace(/^\/+/, '/') + u.search + u.hash)); } catch {}
   }
   h.set('x-content-type-options', 'nosniff');
   return new Response(r.body, { status: r.status, headers: h });
