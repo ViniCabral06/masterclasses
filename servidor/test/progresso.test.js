@@ -43,11 +43,21 @@ describe('progresso', () => {
   });
   it('null apaga e aparece como [null, ts]; desde filtra', async () => {
     await enviar({ k: ['x', 10], j: ['y', 3] });
+    const c = (await ler(0)).agora;
     await enviar({ k: [null, 20] });
     const r = await ler(0);
     expect(r.itens.k).toEqual([null, 20]);
     expect(typeof r.agora).toBe('number');
-    expect(Object.keys((await ler(10)).itens)).toEqual(['k']);
+    expect(Object.keys((await ler(c)).itens)).toEqual(['k']);
+  });
+  it('escrita com ts antigo depois de um pull aparece no próximo pull (cursor do servidor)', async () => {
+    await enviar({ a: ['x', 100] });
+    const r1 = await ler(0);
+    await enviar({ b: ['y', 5] });
+    const r2 = await ler(r1.agora);
+    expect(r2.itens).toEqual({ b: ['y', 5] });
+    expect(r2.agora).toBeGreaterThan(r1.agora);
+    expect((await ler(r2.agora)).itens).toEqual({});
   });
   it('corpo grande → 413; inválido → 400', async () => {
     const grande = JSON.stringify({ itens: { k: ['x'.repeat(1_900_000), 1] } });

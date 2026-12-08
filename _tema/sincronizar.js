@@ -18,7 +18,8 @@
 
   function criar(o) {
     var ls = o.localStorage, ss = o.sessionStorage, agora = o.agora || Date.now;
-    var parado = false;
+    // Dentro de iframe (aulas da Patologia) quem sincroniza é o master: duas cópias brigariam pelo vg-sinc.
+    var parado = !!o.emFrame;
 
     function lerMeta() {
       try {
@@ -76,6 +77,9 @@
               if (deFora(k)) continue;
               var v = itens[k][0], ts = itens[k][1];
               if (!(ts > (m.ts[k] || 0))) continue;
+              // Mudado aqui e ainda não enviado (inclui progresso de antes da 1ª sincronização): fica o local.
+              var atual = ls.getItem(k);
+              if (atual === null ? (k in m.hash) : hash(atual) !== m.hash[k]) continue;
               try {
                 if (v === null) { ls.removeItem(k); delete m.hash[k]; }
                 else { ls.setItem(k, v); m.hash[k] = hash(v); }
@@ -98,9 +102,9 @@
       if (beacon) {
         for (var i = 0; i < ls_.length; i++) {
           var b = new Blob([JSON.stringify({ itens: ls_[i] })], { type: 'application/json' });
-          if (o.sendBeacon(URL_API, b)) marcar(m, ls_[i]);
+          o.sendBeacon(URL_API, b);
         }
-        gravarMeta(m);
+        // Entrega incerta: nada é marcado; o empurrar da próxima carga reenvia (o servidor ignora ts repetido).
         return Promise.resolve();
       }
       var cadeia = Promise.resolve();
@@ -141,13 +145,14 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = { criar: criar, hash: hash }; return; }
-  if (window.VGSinc) return;
+  if (window.VGSinc || window.top !== window) return;
   var s = criar({
     localStorage: window.localStorage, sessionStorage: window.sessionStorage,
     fetch: window.fetch.bind(window),
     sendBeacon: function (u, b) { return navigator.sendBeacon ? navigator.sendBeacon(u, b) : false; },
     reload: function () { location.reload(); },
     busca: location.search,
+    emFrame: window.top !== window,
   });
   window.VGSinc = { puxar: s.puxar, empurrar: function () { return s.empurrar(); } };
   s.iniciar();

@@ -1,4 +1,5 @@
 // Progresso na conta: cópia do localStorage de cada pessoa, chave por chave, vence o ts maior.
+// O batch do D1 é uma transação: o seq (max+1) cresce sem repetir mesmo com lotes simultâneos.
 import { json, usuarioDaSessao } from './contas.js';
 
 const MAX_CORPO = 1_800_000;
@@ -17,10 +18,12 @@ export async function lerProgresso(req, env) {
   if (falha) return falha;
   const desde = Number(new URL(req.url).searchParams.get('desde')) || 0;
   const { results } = await env.DB.prepare(
-    'SELECT chave, valor, ts FROM progresso WHERE usuario_id = ? AND ts > ?').bind(u.id, desde).all();
+    'SELECT chave, valor, ts, seq FROM progresso WHERE usuario_id = ? AND seq > ? ORDER BY seq').bind(u.id, desde).all();
+  // agora = cursor (seq do servidor), não o relógio: escrita com ts antigo também chega.
   const itens = {};
-  for (const r of results) itens[r.chave] = [r.valor, r.ts];
-  return json({ agora: Date.now(), itens });
+  let agora = desde;
+  for (const r of results) { itens[r.chave] = [r.valor, r.ts]; if (r.seq > agora) agora = r.seq; }
+  return json({ agora, itens });
 }
 
 function itensValidos(itens) {
@@ -47,8 +50,9 @@ export async function gravarProgresso(req, env) {
   if (!lista) return erro('Itens inválidos.', 400);
   if (lista.length) {
     const sql = env.DB.prepare(
-      `INSERT INTO progresso (usuario_id, chave, valor, ts) VALUES (?, ?, ?, ?)
-       ON CONFLICT(usuario_id, chave) DO UPDATE SET valor = excluded.valor, ts = excluded.ts
+      `INSERT INTO progresso (usuario_id, chave, valor, ts, seq)
+       VALUES (?, ?, ?, ?, (SELECT coalesce(max(seq), 0) + 1 FROM progresso))
+       ON CONFLICT(usuario_id, chave) DO UPDATE SET valor = excluded.valor, ts = excluded.ts, seq = excluded.seq
        WHERE excluded.ts > progresso.ts`);
     await env.DB.batch(lista.map(([k, [v, ts]]) => sql.bind(u.id, k, v, ts)));
   }

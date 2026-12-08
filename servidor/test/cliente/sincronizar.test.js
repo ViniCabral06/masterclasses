@@ -41,21 +41,59 @@ test('falha de rede também desliga', async () => {
 
 test('item remoto mais novo é gravado e recarrega uma vez só', async () => {
   const remoto = { agora: 5000, itens: { 'vg-sim:x': ['novo', 4000], 'apagar': [null, 4000] } };
-  const a = ambiente({ local: { 'vg-sim:x': 'velho', apagar: 'z' }, respostas: [[200, remoto], [200, remoto]] });
+  const a = ambiente({ local: { 'vg-sim:x': 'velho', apagar: 'z' }, respostas: [[200, { ok: true }], [200, remoto], [200, remoto]] });
   const s = criar(a.env);
+  await s.empurrar(); // local já sincronizado
   await s.iniciar();
   assert.equal(a.env.localStorage.getItem('vg-sim:x'), 'novo');
   assert.equal(a.env.localStorage.getItem('apagar'), null);
   assert.equal(a.recargas(), 1);
-  assert.ok(a.pedidos[0].url.includes('desde=0'));
+  assert.ok(a.pedidos[1].url.includes('desde=0'));
   // segunda carga (mesmo sessionStorage): não recarrega de novo
-  const s2 = criar({ ...a.env, localStorage: a.env.localStorage });
-  a.env.localStorage.setItem('vg-sim:x', 'mexi');
   const meta = JSON.parse(a.env.localStorage.getItem('vg-sinc'));
-  meta.ts['vg-sim:x'] = 1; meta.desde = 0;
+  meta.ts['vg-sim:x'] = 1; meta.desde = 0; meta.hash['vg-sim:x'] = 'outro';
   a.env.localStorage.setItem('vg-sinc', JSON.stringify(meta));
+  a.env.localStorage.setItem('vg-sim:x', 'mexi');
+  const s2 = criar(a.env);
   await s2.iniciar();
   assert.equal(a.recargas(), 1);
+});
+
+test('mudança local ainda não enviada não é sobrescrita pelo remoto', async () => {
+  const remoto = { agora: 5000, itens: { k: ['remoto', 999999] } };
+  const a = ambiente({ local: { k: 'v1' }, respostas: [[200, { ok: true }], [200, remoto]] });
+  const s = criar(a.env);
+  await s.empurrar();
+  a.env.localStorage.setItem('k', 'v2');
+  assert.equal(await s.puxar(), 0);
+  assert.equal(a.env.localStorage.getItem('k'), 'v2');
+});
+
+test('primeira sincronização: progresso local existente não é sobrescrito', async () => {
+  const remoto = { agora: 5000, itens: { k: ['remoto', 4000], novo: ['n', 4000] } };
+  const a = ambiente({ local: { k: 'meu' }, respostas: [[200, remoto]] });
+  const s = criar(a.env);
+  assert.equal(await s.puxar(), 1);
+  assert.equal(a.env.localStorage.getItem('k'), 'meu');
+  assert.equal(a.env.localStorage.getItem('novo'), 'n');
+});
+
+test('sendBeacon não marca como enviado: o próximo empurrar reenvia', async () => {
+  const a = ambiente({ local: { k: 'v' } });
+  const s = criar(a.env);
+  await s.empurrar(true);
+  await s.empurrar();
+  assert.equal(a.pedidos.length, 1);
+  assert.equal(a.pedidos[0].corpo.itens.k[0], 'v');
+});
+
+test('dentro de iframe não faz nada', async () => {
+  const a = ambiente({ local: { k: 'v' } });
+  const s = criar({ ...a.env, emFrame: true });
+  await s.iniciar();
+  await s.empurrar();
+  await s.empurrar(true);
+  assert.equal(a.pedidos.length + a.beacons.length, 0);
 });
 
 test('remoto mais velho que o local não sobrescreve; desde avança', async () => {
