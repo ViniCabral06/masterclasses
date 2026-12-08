@@ -152,10 +152,16 @@ export async function entrar(req, env) {
     .bind(email).first();
   const ok = u && typeof c.senha === 'string' && (await conferirSenha(c.senha, u.senha_hash, u.senha_sal));
   if (!ok) {
-    // Bloqueio vencido recomeça a contagem.
-    const n = (t && !(t.ate && new Date(t.ate).getTime() <= agora) ? t.n : 0) + 1;
-    const ate = n >= MAX_FALHAS ? new Date(agora + BLOQUEIO_MS).toISOString() : null;
-    await env.DB.prepare('INSERT OR REPLACE INTO tentativas (email, n, ate) VALUES (?, ?, ?)').bind(email, n, ate).run();
+    // Incremento atômico (pedidos paralelos não leem o mesmo n). Bloqueio vencido recomeça a contagem.
+    const agoraISO = new Date(agora).toISOString();
+    const limite = new Date(agora + BLOQUEIO_MS).toISOString();
+    await env.DB.prepare(
+      `INSERT INTO tentativas (email, n, ate) VALUES (?1, 1, NULL)
+       ON CONFLICT(email) DO UPDATE SET
+         n = CASE WHEN ate IS NOT NULL AND ate <= ?2 THEN 1 ELSE n + 1 END,
+         ate = CASE WHEN ate IS NOT NULL AND ate <= ?2 THEN NULL
+                    WHEN n + 1 >= ?4 THEN coalesce(ate, ?3) ELSE ate END`)
+      .bind(email, agoraISO, limite, MAX_FALHAS).run();
     return erro('E-mail ou senha incorretos.', 401);
   }
   await env.DB.prepare('DELETE FROM tentativas WHERE email = ?').bind(email).run();

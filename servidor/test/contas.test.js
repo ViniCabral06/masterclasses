@@ -89,6 +89,14 @@ describe('contas', () => {
     expect((await r.json()).erro).toBe('Muitas tentativas. Tente de novo em 15 minutos.');
   });
 
+  it('rajada paralela de senhas erradas também bloqueia', async () => {
+    await chamar('/api/cadastro', { metodo: 'POST', corpo: NOVO });
+    await Promise.all(Array.from({ length: 15 }, () =>
+      chamar('/api/entrar', { metodo: 'POST', corpo: { email: 'ana@teste.com', senha: 'errada000' } })));
+    const r = await chamar('/api/entrar', { metodo: 'POST', corpo: { email: 'ana@teste.com', senha: NOVO.senha } });
+    expect(r.status).toBe(429);
+  });
+
   it('POST sem Origin igual dá 403', async () => {
     expect((await chamar('/api/cadastro', { metodo: 'POST', corpo: NOVO, origem: null })).status).toBe(403);
     expect((await chamar('/api/cadastro', { metodo: 'POST', corpo: NOVO, origem: 'https://mau.test' })).status).toBe(403);
