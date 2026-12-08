@@ -1,0 +1,115 @@
+// Entrega dos arquivos do site: confere o acesso e só então serve (assets estáticos ou R2).
+import { decidir, normalizar, lerMapa, periodoDe } from './acesso.js';
+import { usuarioDaSessao } from './contas.js';
+
+const EXT_R2 = new Set(['webp', 'jpg', 'jpeg', 'png', 'gif', 'mp3', 'm4a', 'mp4']);
+const EXT_FONTE = new Set(['woff2', 'woff', 'ttf', 'otf']);
+const TIPOS = {
+  webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif',
+  mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'video/mp4',
+};
+
+function extensao(caminho) {
+  const nome = caminho.slice(caminho.lastIndexOf('/') + 1);
+  const i = nome.lastIndexOf('.');
+  return i < 0 ? '' : nome.slice(i + 1).toLowerCase();
+}
+
+function cacheControl(caminho, temVersao) {
+  if (temVersao) return 'private, max-age=2592000, immutable';
+  const ext = extensao(caminho);
+  if ((EXT_R2.has(ext) && !caminho.startsWith('_tema/')) || EXT_FONTE.has(ext)) {
+    return 'private, max-age=604800';
+  }
+  return 'private, no-cache';
+}
+
+// Dia em Brasília (UTC−3 fixo), AAAA-MM-DD.
+function diaDeBrasilia() {
+  return new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function contarUso(env, ctx) {
+  if (Math.random() >= 1 / 50) return;
+  // Cada amostra vale 50 chamadas.
+  ctx.waitUntil(
+    env.DB.prepare(
+      'INSERT INTO uso (dia, chamadas) VALUES (?, 50) ON CONFLICT(dia) DO UPDATE SET chamadas = chamadas + 50')
+      .bind(diaDeBrasilia()).run().catch(() => {}));
+}
+
+function ehHtml(req, caminho) {
+  return (req.headers.get('accept') || '').includes('text/html') || caminho.endsWith('.html');
+}
+
+function redirecionar(para) {
+  return new Response(null, { status: 302, headers: { location: para, 'cache-control': 'no-store' } });
+}
+
+async function recusar(req, url, caminho, motivo, mapa) {
+  const html = ehHtml(req, caminho);
+  if (motivo === 'login') {
+    if (html) return redirecionar('/entrar.html?volta=' + encodeURIComponent(url.pathname + url.search));
+    return new Response('Entre na sua conta.', { status: 401 });
+  }
+  if (motivo === 'bloqueado') return redirecionar('/entrar.html?bloqueado=1');
+  if (motivo === 'periodo') {
+    if (html) {
+      
+      const per = periodoDe(caminho, mapa);
+      return redirecionar('/conta.html?periodo=' + (typeof per === 'number' ? per : ''));
+    }
+    return new Response('Sem acesso a este período.', { status: 403 });
+  }
+  return new Response('Não encontrado', { status: 404 });
+}
+
+async function daMidia(req, env, caminho, cc) {
+  const ext = extensao(caminho);
+  const tipo = TIPOS[ext];
+  const base = {
+    'content-type': tipo, 'cache-control': cc, 'x-content-type-options': 'nosniff',
+  };
+  const querRange = (ext === 'mp3' || ext === 'mp4' || ext === 'm4a') && req.headers.has('range');
+  let obj;
+  try {
+    obj = await env.MIDIA.get(caminho, querRange ? { range: req.headers } : undefined);
+  } catch {
+    return new Response('Intervalo inválido', { status: 416 });
+  }
+  if (!obj) return new Response('Não encontrado', { status: 404 });
+  if (['mp3', 'mp4', 'm4a'].includes(ext)) base['accept-ranges'] = 'bytes';
+  if (querRange && obj.range && obj.range.offset !== undefined) {
+    const ini = obj.range.offset;
+    const len = obj.range.length ?? obj.size - ini;
+    return new Response(obj.body, {
+      status: 206,
+      headers: { ...base, 'content-range': `bytes ${ini}-${ini + len - 1}/${obj.size}`, 'content-length': String(len) },
+    });
+  }
+  return new Response(obj.body, { status: 200, headers: { ...base, 'content-length': String(obj.size) } });
+}
+
+export async function entregar(req, env, ctx) {
+  const url = new URL(req.url);
+  const caminho = normalizar(url.pathname);
+  const mapa = await lerMapa(env);
+  const usuario = caminho === null ? null : await usuarioDaSessao(req, env);
+  const dec = decidir(caminho, mapa, usuario, new Date());
+  if (!dec.ok) return recusar(req, url, caminho, dec.motivo, mapa);
+
+  contarUso(env, ctx);
+  const cc = cacheControl(caminho, url.searchParams.has('v'));
+
+  if (EXT_R2.has(extensao(caminho)) && !caminho.startsWith('_tema/')) {
+    return daMidia(req, env, caminho, cc);
+  }
+
+  // Monta a URL dos assets a partir do caminho já normalizado, sem a consulta.
+  const alvo = 'https://x/' + caminho.split('/').map(encodeURIComponent).join('/');
+  const r = await env.ASSETS.fetch(alvo);
+  const h = new Headers(r.headers);
+  h.set('cache-control', cc);
+  h.set('x-content-type-options', 'nosniff');
+  return new Response(r.body, { status: r.status, headers: h });
+}
