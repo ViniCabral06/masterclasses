@@ -79,9 +79,10 @@ async function daMidia(req, env, caminho, cc) {
   }
   if (!obj) return new Response('Não encontrado', { status: 404 });
   if (['mp3', 'mp4', 'm4a'].includes(ext)) base['accept-ranges'] = 'bytes';
-  if (querRange && obj.range && obj.range.offset !== undefined) {
-    const ini = obj.range.offset;
-    const len = obj.range.length ?? obj.size - ini;
+  if (querRange && obj.range) {
+    // R2 pode informar offset/length ou só o sufixo (bytes=-N).
+    const ini = obj.range.offset ?? (obj.range.suffix ? Math.max(0, obj.size - obj.range.suffix) : 0);
+    const len = obj.range.length ?? obj.range.suffix ?? obj.size - ini;
     return new Response(obj.body, {
       status: 206,
       headers: { ...base, 'content-range': `bytes ${ini}-${ini + len - 1}/${obj.size}`, 'content-length': String(len) },
@@ -109,7 +110,13 @@ export async function entregar(req, env, ctx) {
   const alvo = 'https://x/' + caminho.split('/').map(encodeURIComponent).join('/');
   const r = await env.ASSETS.fetch(alvo);
   const h = new Headers(r.headers);
-  h.set('cache-control', cc);
+  // Só respostas boas ganham o cache pedido; erro nunca fica guardado.
+  h.set('cache-control', r.ok ? cc : 'no-store');
+  // Redirecionamento dos assets aponta para o host de mentira: reescreve para caminho relativo.
+  const loc = h.get('location');
+  if (loc) {
+    try { const u = new URL(loc, 'https://x/'); if (u.host === 'x') h.set('location', u.pathname + u.search + u.hash); } catch {}
+  }
   h.set('x-content-type-options', 'nosniff');
   return new Response(r.body, { status: r.status, headers: h });
 }

@@ -4,7 +4,7 @@ import worker from '../src/index.js';
 
 const MAPA = {
   periodos: [4, 5],
-  publico: ['index.html', 'entrar.html', 'faltando.html'],
+  publico: ['index.html', 'entrar.html', 'faltando.html', 'vai'],
   pastas: { 'Patologia médica/': 4 },
   tema: ['_tema/'],
 };
@@ -17,6 +17,7 @@ const ENV = {
       const u = new URL(url);
       pedidas.push(u.pathname + u.search);
       if (u.pathname === '/acesso.json') return new Response(JSON.stringify(MAPA));
+      if (u.pathname === '/vai') return new Response(null, { status: 307, headers: { location: 'https://x/foo/' } });
       if (u.pathname.endsWith('faltando.html')) return new Response('x', { status: 404 });
       return new Response('conteudo', { headers: { 'content-type': 'text/html' } });
     },
@@ -24,7 +25,7 @@ const ENV = {
 };
 const ORIGEM = 'https://site.test';
 
-async function chamar(caminho, { cookie, accept, range, ctx = {} } = {}) {
+async function chamar(caminho, { cookie, accept, range, ctx = { waitUntil() {} } } = {}) {
   const h = {};
   if (cookie) h.cookie = cookie;
   if (accept) h.accept = accept;
@@ -160,5 +161,26 @@ describe('entregar', () => {
     const l = await env.DB.prepare('SELECT dia, chamadas FROM uso').first();
     expect(l.chamadas).toBe(50);
     expect(l.dia).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it('?v= em 404 dos assets não vira immutable', async () => {
+    const r = await chamar('/faltando.html?v=abc');
+    expect(r.status).toBe(404);
+    expect(r.headers.get('cache-control')).toBe('no-store');
+  });
+
+  it('redirecionamento dos assets sai com Location relativo', async () => {
+    const r = await chamar('/vai');
+    expect(r.status).toBe(307);
+    expect(r.headers.get('location')).toBe('/foo/');
+  });
+
+  it('Range de sufixo (bytes=-3) devolve 206 com os últimos bytes', async () => {
+    const c = await alunoDo4();
+    await env.MIDIA.put('Patologia médica/b.mp3', '0123456789');
+    const r = await chamar('/Patologia%20m%C3%A9dica/b.mp3', { cookie: c, range: 'bytes=-3' });
+    expect(r.status).toBe(206);
+    expect(r.headers.get('content-range')).toBe('bytes 7-9/10');
+    expect(await r.text()).toBe('789');
   });
 });
