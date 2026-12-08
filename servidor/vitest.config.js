@@ -19,5 +19,5 @@ export default defineConfig({
       },
     }),
   ],
-  test: { setupFiles: ['./test/aplicar-migrations.js'] },
+  test: { setupFiles: ['./test/aplicar-migrations.js'], include: ['test/*.test.js'] },
 });

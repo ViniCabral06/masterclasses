@@ -3,6 +3,7 @@ import { entregar } from './entregar.js';
 import { cadastro, entrar, sair, eu, pedidos, exigirOrigem } from './contas.js';
 
 import { admin } from './admin.js';
+import { lerProgresso, gravarProgresso } from './progresso.js';
 
 const ROTAS = {
   'POST /api/cadastro': cadastro,
@@ -10,6 +11,8 @@ const ROTAS = {
   'POST /api/sair': sair,
   'GET /api/eu': eu,
   'POST /api/pedidos': pedidos,
+  'GET /api/progresso': lerProgresso,
+  'POST /api/progresso': gravarProgresso,
 };
 
 export default {
