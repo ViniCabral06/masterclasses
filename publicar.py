@@ -472,7 +472,7 @@ def otimizar_fonte(m):
 
 
 def arquivos_do_site(ms):
-    fixos = [".gitignore", ".nojekyll", "index.html", "gerar_busca.py", "publicar.py", "conferir.py", "auditar.py", "auditar_verificacao.py", "gerar_lotes_verificacao.py", "mesclar_edicoes.py", "elos.py", "referencias.py", "LEIAME.md", "CLAUDE.md", "AGENTS.md", "GEMINI.md", ".claude/skills", "_tema", "Resumos"]
+    fixos = [".gitignore", ".nojekyll", "index.html", "gerar_busca.py", "publicar.py", "conferir.py", "auditar.py", "auditar_verificacao.py", "gerar_lotes_verificacao.py", "mesclar_edicoes.py", "elos.py", "referencias.py", "LEIAME.md", "README.md", "CLAUDE.md", "AGENTS.md", "GEMINI.md", ".claude/skills", "_tema", "Resumos"]
     # servidor/: lista explícita, nunca a pasta inteira (node_modules e .wrangler ficam de fora)
     fixos += ["nuvem.py", "servidor/src", "servidor/test", "servidor/migrations", "servidor/paginas", "servidor/scripts",
               "servidor/package.json", "servidor/package-lock.json", "servidor/wrangler.jsonc",
