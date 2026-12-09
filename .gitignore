@@ -21,6 +21,7 @@
 # Resumões e colas em PDF de cada matéria (exceção à regra dos PDFs)
 !Resumos/**
 !AGENTS.md
+!GEMINI.md
 !.claude/
 !.claude/skills/**
 _site/

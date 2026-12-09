@@ -30,12 +30,37 @@ Responda sempre em português (Brasil).
 ## Rodando na nuvem (tarefa no GitHub)
 - Nunca faça push direto no `main`. Use o ramo `codex/<descricao-curta>` e abra um Pull Request.
 - Não faça merge do PR. Antes de abrir, `git fetch origin && git rebase origin/main`; conflito = descreva no PR.
+- Na nuvem não há Cloudflare: o PR só chega ao site depois do merge **e** de um `publicar.py` num PC configurado.
+  Diga isso no PR.
 
 ## Rodando no PC
-- Publique só com `python publicar.py "mensagem"` e só quando pedirem.
+- Publique só com `python publicar.py "mensagem"` e só quando pedirem. No Windows, se `python` não existir, use `py`
+  (`py publicar.py "mensagem"`).
 - Ver sem enviar: `python publicar.py --local` e `python -m http.server 8765`.
-- Depois de publicar: `gh api repos/ViniCabral06/masterclasses/pages/builds/latest`.
-- Cloudflare (site privado): o `publicar.py` também faz o deploy quando o PC está configurado; `--sem-nuvem` pula. Nunca ponha segredo em arquivo. Detalhes na seção "Site privado (Cloudflare)" do `CLAUDE.md`.
+
+### Publicar direto no site (Cloudflare)
+O site de verdade é https://masterclasses.masterclasses-med.workers.dev/ (Worker da Cloudflare). O `publicar.py` envia
+ao GitHub **e** faz o deploy na Cloudflare, na mesma chamada, quando o PC está configurado. Faça sempre assim:
+1. Antes de publicar, confira se este PC publica na Cloudflare:
+   `py -c "import nuvem; print(nuvem.pronto())"` (ou `python -c ...`).
+   - `True`: siga. A publicação vai para o GitHub e para o site.
+   - `False`: avise o usuário em uma linha ("este PC só publica no GitHub; a Cloudflare só recebe no próximo
+     publicar de um PC configurado") e pergunte se publica mesmo assim. Para configurar o PC:
+     `cd servidor && npm ci && npx wrangler login` (o login é a pessoa que faz, no navegador).
+2. Publique com `py publicar.py "mensagem"`, **sem** `--sem-nuvem` (só use se o usuário pedir).
+   Nunca publique com `git push` direto: o push sozinho não chega à Cloudflare.
+3. Leia o fim da saída:
+   - "Publicado!": deu certo nos dois.
+   - Falha antes de "Enviando para o GitHub" (montar `_site_cf/` ou R2): nada foi enviado; diga o erro.
+   - Falha em "Publicando o Worker na Cloudflare": o GitHub já está atualizado; rode `py publicar.py` de novo
+     (sem mensagem nova) para repetir o deploy.
+   - Comando demorado: rode em segundo plano e espere terminar; não rode dois `publicar.py` ao mesmo tempo.
+4. Confira no ar: `curl -s -o NUL -w "%{http_code}" https://masterclasses.masterclasses-med.workers.dev/` deve
+   dar `200`. Enquanto o GitHub Pages existir, confira também
+   `gh api repos/ViniCabral06/masterclasses/pages/builds/latest`.
+- Nunca ponha segredo em arquivo (token, senha, chave, ID de conta). Detalhes na seção "Site privado (Cloudflare)"
+  do `CLAUDE.md`.
+- A caneta (editor ao vivo) salva direto no site, no D1 da Cloudflare; não existe mais token da caneta.
 
 ## Proibido
 - `git push --force`, `--force-with-lease`, `git reset --hard` sobre trabalho enviado, amend/rebase do que já foi enviado.
