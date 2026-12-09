@@ -89,8 +89,8 @@ def publico():
             textos.append(f.read_text(encoding="utf-8"))
     for t in textos:
         for r in _refs_tema(t):
-            if r.startswith("_tema/busca/"):
-                continue  # índices de busca são por período
+            if r.rstrip("/") in ("_tema/busca", "_tema/flash", "_tema/calendario-provas.json") or r.startswith(("_tema/busca/", "_tema/flash/")):
+                continue
             f = ROOT / r
             if f.is_file():
                 pub.add(r)
@@ -103,7 +103,7 @@ def publico():
     hub = ROOT / "_tema" / "hub"
     if any(r.startswith("_tema/hub/") for r in pub) and hub.is_dir():
         pub.update(chave(x) for x in hub.rglob("*") if x.is_file())
-    return sorted(pub)
+    return sorted(r for r in pub if not r.startswith(("_tema/busca/", "_tema/flash/")) and r != "_tema/calendario-provas.json")
 
 
 def conferir_prefixos(mapa):
@@ -128,9 +128,14 @@ def mapa_acesso(ms):
     periodos = sorted(set(pastas.values()) | set(arquivos.values()))
     for n in periodos:
         arquivos[f"_tema/busca/p{n}.json"] = n
+        arquivos[f"_tema/flash/p{n}.json"] = n
+    if (ROOT / "flashcards.html").is_file():
+        arquivos["flashcards.html"] = "tema"
     # _tema/<pasta>/<chave>.*: período da matéria em SUBJECTS (inclusive as que não têm master, ex.: jogo).
     # Chave sem matéria conhecida nunca cai no prefixo 'tema' (liberaria para qualquer período): fica só admin.
     admin = ["admin.html"]
+    if (ROOT / "_tema/calendario-provas.json").is_file():
+        admin.append("_tema/calendario-provas.json")
     for m in ms:
         for f in (f"_tema/questoes/{m['k']}.json", f"_tema/habilidades/{m['k']}.json",
                   f"_tema/flash/{m['k']}.txt", f"_tema/busca/{m['k']}.json"):
@@ -180,6 +185,8 @@ def montar(ms):
     dest.mkdir()
     no_r2 = set(midia(ms)) if USAR_R2 else set()
     fontes = [ROOT / "index.html"]
+    if (ROOT / "flashcards.html").is_file():
+        fontes.append(ROOT / "flashcards.html")
     if (ROOT / "_tema").is_dir():
         fontes += [f for f in (ROOT / "_tema").rglob("*") if f.is_file()]
     # Resumos/: só o que está no Git (a pasta local pode ter rascunhos e arquivos pessoais).

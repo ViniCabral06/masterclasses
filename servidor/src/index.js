@@ -5,6 +5,7 @@ import { cadastro, entrar, sair, eu, pedidos, exigirOrigem } from './contas.js';
 import { admin } from './admin.js';
 import { lerProgresso, gravarProgresso } from './progresso.js';
 import { lerEdicoes, lerImagem } from './edicoes.js';
+import { lerRevlog, gravarRevlog } from './revlog.js';
 
 const ROTAS = {
   'POST /api/cadastro': cadastro,
@@ -15,6 +16,8 @@ const ROTAS = {
   'GET /api/progresso': lerProgresso,
   'POST /api/progresso': gravarProgresso,
   'GET /api/edicoes': lerEdicoes,
+  'GET /api/revlog': lerRevlog,
+  'POST /api/revlog': gravarRevlog,
 };
 
 export default {

@@ -69,3 +69,9 @@ test('iframe de indexação não abre storage, IndexedDB ou rede', async () => {
   assert.equal((await D.registrarRevlog(evento)).gravadoIdb,false);
   assert.equal((await D.buscarCatalogoPeriodo(4)).ok,false);
 });
+test('cursor local do IndexedDB não trafega no progresso da conta', async () => {
+  const {ambiente} = await import('../servidor/test/cliente/falsos.js');
+  const a = ambiente({local:{'vg-flash:micro':'{}','vg-revlog-sinc':'{}'}});
+  await require('../_tema/sincronizar').criar(a.env).empurrar();
+  assert.deepEqual(Object.keys(a.pedidos[0].corpo.itens),['vg-flash:micro']);
+});
