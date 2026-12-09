@@ -20,7 +20,7 @@
   let pg = decodeURIComponent(location.pathname).replace(/^\/masterclasses\//, '/').replace(/^\/+/, '');
   if (!pg || pg.endsWith('/')) pg += 'index.html';
   const PG = pg;
-  const ADMIN = (location.hostname === 'vinicabral06.github.io' || LOCAL);
+  const ADMIN = (location.hostname === 'vinicabral06.github.io' || LOCAL || /(^|;\s*)vg_admin=1(;|$)/.test(document.cookie));
   const K_TOK = 'vg-ed-tok', K_ON = 'vg-ed-on';
 
   const raiz = () => D.querySelector('main, #main, #view, .main') || D.body;

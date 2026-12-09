@@ -175,6 +175,13 @@ main{position:relative;z-index:10;height:100%}
 .period.soon{cursor:not-allowed;background:var(--bg-soft)}
 .period.soon .num{color:var(--ink-3);opacity:.55}
 .period.shake{animation:shake .4s}
+.period.trancado{border-color:var(--line);background:var(--bg-soft)}
+.period.trancado .num{opacity:.7}
+.period.trancado .st{color:var(--ink-2);font-weight:600}
+.period.trancado .st .vg-i{width:16px;height:16px}
+.period.trancado:hover{transform:translateY(-4px);border-color:var(--brand)}
+.acoes .vg-btn{min-height:36px;padding:0 14px;white-space:nowrap}
+@media (max-width:520px){.acoes .vg-btn{padding:0 10px;font-size:13px}}
 @keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 
 /* ===== matérias ===== */
@@ -319,8 +326,10 @@ main{position:relative;z-index:10;height:100%}
     <button type="button" data-nav="p4" data-c="p">4º período</button>
   </nav>
   <div class="acoes">
-    <button class="vg-btn vg-btn--sec" type="button" data-conta="entrar" hidden>Entrar</button>
-    <button class="vg-btn vg-btn--pri" type="button" data-conta="cadastrar" hidden>Cadastrar</button>
+    <a class="vg-btn vg-btn--sec" href="entrar.html" data-conta="entrar" hidden>Entrar</a>
+    <a class="vg-btn vg-btn--pri" href="entrar.html#criar" data-conta="cadastrar" hidden>Criar conta</a>
+    <a class="vg-btn vg-btn--sec" href="conta.html" data-conta="minha" hidden>Minha conta</a>
+    <a class="vg-btn vg-btn--sec" href="admin.html" data-conta="admin" hidden>Admin</a>
     <button class="tema-btn" type="button" id="tema-btn" aria-label="Trocar tema claro ou escuro"><span class="sol"></span><span class="lua"></span></button>
   </div>
 </header>
@@ -349,6 +358,7 @@ main{position:relative;z-index:10;height:100%}
           <p class="what in" style="--i:5">As aulas de Medicina viraram masterclasses: segmentos curtos, questões de prova com o porquê de cada alternativa e simulados. De aluno pra aluno.</p>
           <div class="cta in" style="--i:6">
             <button class="vg-btn vg-btn--pri" type="button" data-nav="periodos">Escolher período</button>
+            <a class="vg-btn vg-btn--sec" href="entrar.html#criar" data-conta="cadastrar" hidden>Criar conta</a>
             <a class="vg-btn vg-btn--sec resume" hidden href="#">Continuar</a>
           </div>
         </div>
@@ -851,6 +861,7 @@ show(location.hash.slice(1)||'home', false);
 <script defer src="_tema/palco.js?v=414950ab"></script>
 <script defer src="_tema/liquido.js?v=83db6cce"></script>
 <script defer src="_tema/sincronizar.js?v=9bf7a413"></script>
+<script defer src="_tema/hub-conta.js"></script>
 <script type="module">
 try {
 const THREE = await import('three');
