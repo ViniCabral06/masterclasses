@@ -272,11 +272,12 @@ html.vga-on[data-theme=light]{--vga-bg:#f5f5f7;--vga-card:#fff;--vga-card2:#ecec
 /* ---- barra de abas (cápsula de liquid glass, 5 abas unificadas com o celular) ---- */
 #vg-abas{position:fixed;left:50%;bottom:calc(var(--vga-gap) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:610;
   width:min(460px,calc(100vw - 24px));height:var(--vga-h);padding:5px;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
-  border-radius:999px;background:var(--vga-bar);-webkit-backdrop-filter:saturate(190%) blur(22px);backdrop-filter:saturate(190%) blur(22px);
-  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);font-family:var(--vga-font);touch-action:none;user-select:none;-webkit-user-select:none}
+  border-radius:999px;background:var(--vga-bar);background-image:radial-gradient(150px circle at var(--lq-x,50%) var(--lq-y,50%),rgba(255,255,255,.24),transparent 72%);-webkit-backdrop-filter:saturate(195%) blur(22px);backdrop-filter:saturate(195%) blur(22px);
+  border:0;box-shadow:var(--vga-sh);font-family:var(--vga-font);touch-action:none;user-select:none;-webkit-user-select:none}
+html.vga-on:not([data-theme=light]) #vg-abas{background-image:radial-gradient(150px circle at var(--lq-x,50%) var(--lq-y,50%),rgba(255,255,255,.14),transparent 72%)}
 #vg-abas button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
   border-radius:999px;color:var(--vga-ink2);font:500 11px/1 var(--vga-font);letter-spacing:.005em;-webkit-tap-highlight-color:transparent;
-  transition:color .2s ease,background-color .2s ease,box-shadow .2s ease,transform .15s ease}
+  transition:color .2s ease,background-color .2s ease,box-shadow .22s ease,transform .24s var(--vb-mola,cubic-bezier(.34,1.56,.64,1))}
 #vg-abas button .vg-i{width:21px;height:21px;flex:none;stroke-width:1.75;vertical-align:0}
 #vg-abas button .t{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vg-abas button:hover{color:var(--vga-ink);background:color-mix(in srgb,var(--vga-ink) 6%,transparent)}
@@ -292,9 +293,22 @@ html.vidro-leve #vg-abas,html.vidro-leve :is(#vg-pop,#vg-ajustes,#vg-busca,#vg-s
 html.vga-on:not(.vidro-leve) :is(#vg-abas,#vg-pop)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
   background:var(--vga-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+/* Scroll Edge Effect (soft) na base da tela atrás da barra flutuante de abas */
+html.vga-on:not([data-vga-lado=t]):not([data-vga-lado=l]):not([data-vga-lado=r]):not(.vidro-leve) body::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;height:82px;pointer-events:none;z-index:605;
+  background:linear-gradient(0deg,color-mix(in srgb,var(--vga-bg) 82%,transparent) 0%,transparent 100%)}
+/* Popovers brotando da barra conforme o lado encaixado */
+#vg-pop,#vg-ajustes{transform-origin:bottom center}
+html[data-vga-lado=t] :is(#vg-pop,#vg-ajustes){transform-origin:top center}
+html[data-vga-lado=l] :is(#vg-pop,#vg-ajustes){transform-origin:left center}
+html[data-vga-lado=r] :is(#vg-pop,#vg-ajustes){transform-origin:right center}
+/* Concentricidade + zero glass-on-glass dentro dos popovers */
+#vg-pop :is(.vgm-row,.vgm-segbox,.vgm-partes,.vgm-qcard){border-radius:14px}
+#vg-ajustes :is(.vgm-row,.vgm-segbox,.vgm-partes,.vgm-qcard){border-radius:12px}
+:is(#vg-abas,#vg-pop,#vg-ajustes) button{-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (prefers-reduced-transparency:reduce){
   #vg-abas,#vg-pop,#vg-ajustes,#vg-busca,#vg-segs,#vg-ctx,#vg-canto>*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--vga-solid)!important}
-  html.vga-on :is(#vg-abas,#vg-pop)::after{display:none!important}}
+  html.vga-on :is(#vg-abas,#vg-pop)::after,html.vga-on body::after{display:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#vg-abas,#vg-pop,#vg-ajustes,#vg-busca,#vg-segs,#vg-ctx,#vg-canto>*{background:var(--vga-solid)!important}}
 /* barra encaixada: embaixo (padrão), em cima ou nas laterais (vertical) */
 html[data-vga-lado=t] #vg-abas{bottom:auto;top:var(--vga-gap)}
@@ -331,8 +345,8 @@ ${CSS_SEG}
 #vg-pop{position:fixed;z-index:611;width:min(420px,calc(100vw - 24px));max-height:min(580px,calc(100dvh - var(--vga-h) - 64px));
   display:flex;flex-direction:column;box-sizing:border-box;border-radius:24px;overflow:hidden;
   background:var(--vga-pop);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);
-  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
-  opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity .16s ease,transform .18s cubic-bezier(.22,.61,.36,1),visibility 0s linear .18s}
+  border:0;box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
+  opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transition:opacity .18s ease,transform .28s var(--vb-mola,cubic-bezier(.34,1.56,.64,1)),visibility 0s linear .24s}
 #vg-pop.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #vg-pop[data-aba="aulas"]{width:min(456px,calc(100vw - 24px))}
 #vg-pop[data-aba="treinar"],#vg-pop[data-aba="revisar"]{width:min(392px,calc(100vw - 24px))}
@@ -361,8 +375,8 @@ ${CSS_SEG}
 /* ---- Mais (#vg-ajustes, estilo Control Center + VGFocoHost) ---- */
 #vg-ajustes{position:fixed;z-index:611;width:min(356px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - var(--vga-h) - 64px));overflow-y:auto;padding:12px;box-sizing:border-box;border-radius:24px;
   background:var(--vga-pop);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);
-  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
-  opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity .16s ease,transform .18s cubic-bezier(.22,.61,.36,1),visibility 0s linear .18s}
+  border:0;box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
+  opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transition:opacity .18s ease,transform .28s var(--vb-mola,cubic-bezier(.34,1.56,.64,1)),visibility 0s linear .24s}
 #vg-ajustes.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #vg-ajustes .vgp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 10px;margin-bottom:10px;border-bottom:1px solid var(--vga-line)}
 #vg-ajustes .vgp-hd h3{margin:0;font:650 16.5px/1.15 var(--vga-font);letter-spacing:-.02em}
@@ -390,8 +404,8 @@ html.vga-on #vg-ajustes .vgf-panel{display:block!important;margin:4px 0 0}
 /* ---- Buscar (#vg-busca, estilo Spotlight) ---- */
 #vg-busca{position:fixed;z-index:611;width:min(540px,calc(100vw - 24px));max-height:min(600px,calc(100dvh - var(--vga-h) - 64px));display:flex;flex-direction:column;box-sizing:border-box;padding:12px;border-radius:24px;
   background:var(--vga-pop);-webkit-backdrop-filter:saturate(190%) blur(24px);backdrop-filter:saturate(190%) blur(24px);
-  border:1px solid var(--vga-line);box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
-  opacity:0;visibility:hidden;transform:translateY(8px) scale(.985);transition:opacity .16s ease,transform .18s cubic-bezier(.22,.61,.36,1),visibility 0s linear .18s}
+  border:0;box-shadow:var(--vga-sh);color:var(--vga-ink);font-family:var(--vga-font);
+  opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transition:opacity .18s ease,transform .28s var(--vb-mola,cubic-bezier(.34,1.56,.64,1)),visibility 0s linear .24s}
 #vg-busca.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #vg-busca .vgb-top{display:flex;align-items:center;gap:8px;padding:0 12px;height:44px;border-radius:999px;
   background:color-mix(in srgb,var(--vga-ink) 7%,transparent);box-shadow:inset 0 0 0 1px var(--vga-line)}

@@ -9,6 +9,35 @@
   var chromium = navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return /Chrom/.test(b.brand); });
   var semTransp = matchMedia('(prefers-reduced-transparency: reduce)');
   var semMov = matchMedia('(prefers-reduced-motion: reduce)');
+  function ehLeve() { return html.classList.contains('vidro-leve') || html.classList.contains('modo-leve'); }
+
+  /* Brilho tátil universal (todos os navegadores): ilumina o vidro de dentro para fora no ponto do cursor/toque,
+     sem alterar classes nem gerar mutações quando parado. */
+  if (!semMov.matches) {
+    var TATO = '#vidro-fx,#vidro-home,#vg-pomo-chama,#vg-abas,.vg-n-barra,.vg-seg-trilho,.topbar,.trilha,.tema-btn,.vg-btn,.prop-op,.card,.period';
+    var rafTato = 0, pendEl = null, pendX = 50, pendY = 50;
+    function pintarTato() {
+      rafTato = 0;
+      if (!pendEl || !pendEl.isConnected) return;
+      pendEl.style.setProperty('--lq-x', pendX.toFixed(1) + '%');
+      pendEl.style.setProperty('--lq-y', pendY.toFixed(1) + '%');
+      pendEl = null;
+    }
+    function moverTato(ev) {
+      if (semMov.matches || ehLeve() || !ev.target || !ev.target.closest) return;
+      var alvo = ev.target.closest(TATO);
+      if (!alvo) return;
+      var rc = alvo.getBoundingClientRect();
+      if (rc.width < 16 || rc.height < 16) return;
+      pendEl = alvo;
+      pendX = Math.max(0, Math.min(100, ((ev.clientX - rc.left) / rc.width) * 100));
+      pendY = Math.max(0, Math.min(100, ((ev.clientY - rc.top) / rc.height) * 100));
+      if (!rafTato) rafTato = requestAnimationFrame(pintarTato);
+    }
+    document.addEventListener('pointermove', moverTato, { passive: true });
+    document.addEventListener('pointerdown', moverTato, { passive: true });
+  }
+
   var fraco = window.FRACO || window.LENTO || matchMedia('(pointer:coarse)').matches ||
     semTransp.matches || semMov.matches ||
     (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;

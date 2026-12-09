@@ -24,7 +24,10 @@
   --vgf5:#111111;
   --vgf5-borda:#d4a20a;
   --vb-raio:14px;
+  --vb-raio-ext:24px;
+  --vb-raio-int:14px;
   --vb-raio-pill:999px;
+  --vb-mola:cubic-bezier(.34,1.56,.64,1);
   --vb-sombra:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.12);
   --vb-fonte:"Instrument Sans",system-ui,"Segoe UI",Roboto,sans-serif;
 
@@ -80,16 +83,22 @@
 :root[data-theme="dark"][data-vidro="to"]{--vb-mat:#6f86ff}
 :root[data-theme="dark"][data-vidro="th4"]{--vb-mat:#38f5a3}
 
-/* botões e chips: pílula, sem brilho */
-.vg-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:var(--vb-raio-pill);border:1px solid transparent;font:600 14px/1 var(--vb-fonte);cursor:pointer;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s;touch-action:manipulation}
-.vg-btn--pri{background:var(--vb-brand);color:var(--vb-on-brand)}
-.vg-btn--pri:hover{filter:brightness(.93)}
+/* botões e chips: pílula tátil (elasticidade suave + reflexo especular) */
+.vg-btn{appearance:none;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:var(--vb-raio-pill);border:1px solid transparent;font:600 14px/1 var(--vb-fonte);cursor:pointer;text-decoration:none;transition:transform .26s var(--vb-mola),box-shadow .22s ease,background-color .16s ease,border-color .16s ease,color .16s ease,filter .16s ease;touch-action:manipulation}
+.vg-btn--pri{background:var(--vb-brand);color:var(--vb-on-brand);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.16),0 4px 14px -6px color-mix(in srgb,var(--vb-brand) 55%,transparent)}
+.vg-btn--pri:hover{filter:brightness(.95);transform:translateY(-1px) scale(1.015);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,0,0,.18),0 10px 22px -10px color-mix(in srgb,var(--vb-brand) 65%,transparent)}
 :root[data-theme="dark"] .vg-btn--pri:hover{filter:brightness(1.08)}
-.vg-btn--sec{background:var(--vb-bg-soft);color:var(--vb-ink);border-color:var(--vb-line)}
-.vg-btn--sec:hover{border-color:var(--vb-ink-3)}
+.vg-btn--sec{background:color-mix(in srgb,var(--vb-surface) 78%,var(--vb-bg-soft));color:var(--vb-ink);border-color:var(--vb-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 8px -4px rgba(15,20,25,.12)}
+:root[data-theme="dark"] .vg-btn--sec{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 14px -6px rgba(0,0,0,.45)}
+.vg-btn--sec:hover{border-color:color-mix(in srgb,var(--vb-ink) 26%,transparent);transform:translateY(-1px) scale(1.015)}
+.vg-btn:active{transform:scale(.965)}
+.vg-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .22s ease;background:radial-gradient(120px circle at var(--lq-x,50%) var(--lq-y,50%),rgba(255,255,255,.32),transparent 70%)}
+.vg-btn:hover::before,.vg-btn:active::before{opacity:1}
 .vg-btn:focus-visible,.vg-chip:focus-visible{outline:2px solid var(--vb-brand);outline-offset:2px}
-.vg-chip{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 13px;border-radius:var(--vb-raio-pill);border:1px solid var(--vb-line);background:transparent;color:var(--vb-ink-2);font:500 13px/1 var(--vb-fonte);cursor:pointer}
+.vg-chip{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 13px;border-radius:var(--vb-raio-pill);border:1px solid var(--vb-line);background:transparent;color:var(--vb-ink-2);font:500 13px/1 var(--vb-fonte);cursor:pointer;transition:transform .22s var(--vb-mola),background-color .16s ease,border-color .16s ease,color .16s ease}
+.vg-chip:active{transform:scale(.96)}
 .vg-chip[aria-pressed="true"],.vg-chip.on{background:var(--vb-ink);color:var(--vb-bg);border-color:var(--vb-ink)}
+@media (prefers-reduced-motion:reduce){.vg-btn,.vg-chip{transition:none!important}.vg-btn:hover,.vg-btn:active,.vg-chip:active{transform:none!important}.vg-btn::before{display:none!important}}
 @media (pointer:coarse){.vg-btn{min-height:44px}.vg-chip{min-height:38px}}
 
 /* ícones de traço (_tema/icones.js) */
