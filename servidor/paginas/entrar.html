@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Masterclasses de Medicina</title>
+<meta name="robots" content="noindex">
+<script src="_tema/tema-inicial.js"></script>
+<link rel="stylesheet" href="_tema/fontes/fontes.css">
+<link rel="stylesheet" href="_tema/base.css">
+<link rel="stylesheet" href="_tema/vidro.css">
+<script src="_tema/icones.js"></script>
+<style>
+  html,body{margin:0;min-height:100%}
+  body{font-family:var(--vb-fonte);background:var(--vb-bg-soft);color:var(--vb-ink);display:flex;flex-direction:column;min-height:100vh}
+  .barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--vb-bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--vb-line)}
+  .barra a{color:var(--vb-ink);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+  main{flex:1;display:flex;justify-content:center;padding:28px 16px 48px}
+  .cartao{width:100%;max-width:440px;background:var(--vb-surface);border:1px solid var(--vb-line);border-radius:var(--vb-raio);box-shadow:var(--vb-sombra);padding:22px}
+  h1{font-size:1.5rem;margin:0 0 4px;font-weight:700}
+  .sub{margin:0 0 18px;color:var(--vb-ink-2)}
+  .abas{display:flex;gap:6px;margin-bottom:18px}
+  .abas .vg-chip{flex:1;justify-content:center}
+  label{display:block;font-size:.88rem;font-weight:600;margin:12px 0 6px}
+  input[type=text],input[type=email],input[type=password],input[type=tel]{width:100%;box-sizing:border-box;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--vb-line);background:var(--vb-bg);color:var(--vb-ink);font:inherit;font-size:16px}
+  input:focus-visible{outline:2px solid var(--vb-brand);outline-offset:1px}
+  fieldset{border:1px solid var(--vb-line);border-radius:12px;margin:14px 0 0;padding:8px 12px 12px}
+  legend{font-size:.88rem;font-weight:600;padding:0 6px}
+  .per{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:500;margin:0}
+  .per input{width:20px;height:20px;accent-color:var(--vb-brand)}
+  .vg-btn{width:100%;margin-top:18px}
+  .link{background:none;border:0;color:var(--vb-brand);font:inherit;cursor:pointer;padding:10px 0 0;text-decoration:underline}
+  .aviso{margin:0 0 14px;padding:10px 14px;border-radius:12px;font-size:.92rem;border:1px solid var(--vb-line);background:var(--vb-bg-soft)}
+  .aviso.erro{border-color:#e03131;color:#e03131}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra" data-liquido><a href="/" id="logo-voltar"><span id="ic-casa"></span>Masterclasses</a></header>
+<main>
+  <section class="cartao">
+    <h1>Sua conta</h1>
+    <p class="sub">Entre para estudar ou crie a sua conta.</p>
+    <p id="bloqueado" class="aviso erro" hidden>Sua conta está bloqueada. Fale com a gente no WhatsApp.</p>
+    <div class="abas" role="tablist">
+      <button type="button" class="vg-chip on" role="tab" id="aba-entrar" aria-selected="true" aria-pressed="true">Entrar</button>
+      <button type="button" class="vg-chip" role="tab" id="aba-criar" aria-selected="false" aria-pressed="false">Criar conta</button>
+    </div>
+    <div id="msg" class="aviso erro" role="alert" hidden></div>
+
+    <form id="f-entrar" autocomplete="on">
+      <label for="e-email">E-mail</label>
+      <input type="email" id="e-email" name="email" autocomplete="email" required>
+      <label for="e-senha">Senha</label>
+      <input type="password" id="e-senha" name="senha" autocomplete="current-password" required>
+      <button class="vg-btn vg-btn--pri" type="submit" id="b-entrar">Entrar</button>
+      <button type="button" class="link" id="b-esqueci">Esqueci a senha</button>
+      <p id="esqueci" class="aviso" hidden>Chame a gente no WhatsApp que geramos uma senha nova.</p>
+    </form>
+
+    <form id="f-criar" autocomplete="on" hidden>
+      <label for="c-nome">Nome</label>
+      <input type="text" id="c-nome" name="nome" autocomplete="name" required>
+      <label for="c-email">E-mail</label>
+      <input type="email" id="c-email" name="email" autocomplete="email" required>
+      <label for="c-zap">WhatsApp</label>
+      <input type="tel" id="c-zap" name="whatsapp" autocomplete="tel" placeholder="(31) 90000-0000" required>
+      <label for="c-senha">Senha (mínimo 8 caracteres)</label>
+      <input type="password" id="c-senha" name="senha" autocomplete="new-password" minlength="8" required>
+      <fieldset>
+        <legend>Períodos que você quer</legend>
+        <div id="periodos"></div>
+      </fieldset>
+      <button class="vg-btn vg-btn--pri" type="submit" id="b-criar">Criar conta</button>
+    </form>
+  </section>
+</main>
+
+<!-- Aceita só caminho relativo do próprio site; qualquer outra coisa vira "/". -->
+<script id="vg-volta">
+function voltaSegura(v) {
+  if (typeof v !== 'string' || v.charAt(0) !== '/') return '/';
+  if (v.charAt(1) === '/' || v.charAt(1) === '\\') return '/';
+  if (/[\\\u0000-\u001f\u007f]/.test(v)) return '/';
+  return v;
+}
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var volta = voltaSegura(params.get('volta'));
+  $('ic-casa').innerHTML = VGIcone('casa');
+  if (params.get('bloqueado') === '1') $('bloqueado').hidden = false;
+
+  function mostrar(texto) {
+    var m = $('msg');
+    m.textContent = texto || '';
+    m.hidden = !texto;
+  }
+  function aba(criar) {
+    $('f-entrar').hidden = criar;
+    $('f-criar').hidden = !criar;
+    [['aba-entrar', !criar], ['aba-criar', criar]].forEach(function (p) {
+      var b = $(p[0]);
+      b.classList.toggle('on', p[1]);
+      b.setAttribute('aria-selected', String(p[1]));
+      b.setAttribute('aria-pressed', String(p[1]));
+    });
+    mostrar('');
+  }
+  $('aba-entrar').onclick = function () { aba(false); };
+  $('aba-criar').onclick = function () { aba(true); };
+  $('b-esqueci').onclick = function () { $('esqueci').hidden = false; };
+  if (location.hash === '#criar') aba(true);
+
+  // Chama a API; devolve {ok, dados}. A mensagem de erro vem do campo "erro" do servidor.
+  function api(caminho, corpo) {
+    return fetch(caminho, {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo),
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, dados: d }; });
+    });
+  }
+  function falha(r) { return (r.dados && r.dados.erro) || 'Algo deu errado. Tente de novo.'; }
+
+  function concluir(destino) {
+    var p = (window.VGSinc && window.VGSinc.puxar) ? Promise.resolve().then(function () { return window.VGSinc.puxar(); }) : Promise.resolve();
+    p.catch(function () {}).then(function () { location.href = destino; });
+  }
+
+  function enviar(botao, caminho, corpo, destino) {
+    mostrar('');
+    botao.disabled = true;
+    api(caminho, corpo).then(function (r) {
+      if (r.ok) return concluir(destino);
+      mostrar(falha(r));
+      botao.disabled = false;
+    }).catch(function () {
+      mostrar('Sem conexão. Tente de novo.');
+      botao.disabled = false;
+    });
+  }
+
+  $('f-entrar').onsubmit = function (ev) {
+    ev.preventDefault();
+    enviar($('b-entrar'), '/api/entrar', { email: $('e-email').value, senha: $('e-senha').value }, volta);
+  };
+
+  $('f-criar').onsubmit = function (ev) {
+    ev.preventDefault();
+    var marcados = Array.prototype.slice.call(document.querySelectorAll('#periodos input:checked'))
+      .map(function (i) { return Number(i.value); });
+    if (!marcados.length) return mostrar('Marque pelo menos um período.');
+    // Depois de criar a conta o pedido já existe: a tela da conta mostra o Pix.
+    enviar($('b-criar'), '/api/cadastro', {
+      nome: $('c-nome').value, email: $('c-email').value, whatsapp: $('c-zap').value,
+      senha: $('c-senha').value, periodos: marcados,
+    }, '/conta.html');
+  };
+
+  fetch('acesso-publico.json', { credentials: 'same-origin' })
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      var alvo = $('periodos');
+      (d.periodos || []).forEach(function (n) {
+        var l = document.createElement('label');
+        l.className = 'per';
+        var i = document.createElement('input');
+        i.type = 'checkbox'; i.value = String(n);
+        l.appendChild(i);
+        l.appendChild(document.createTextNode(n + 'º período'));
+        alvo.appendChild(l);
+      });
+      if (!alvo.children.length) throw new Error();
+    })
+    .catch(function () {
+      var p = document.createElement('p');
+      p.className = 'aviso erro';
+      p.textContent = 'Não consegui carregar os períodos.';
+      $('periodos').appendChild(p);
+    });
+})();
+</script>
+<script defer src="_tema/sincronizar.js"></script>
+<script defer src="_tema/liquido.js"></script>
+</body>
+</html>

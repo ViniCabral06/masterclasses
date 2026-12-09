@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha conta · Masterclasses de Medicina</title>
+<meta name="robots" content="noindex">
+<script src="_tema/tema-inicial.js"></script>
+<link rel="stylesheet" href="_tema/fontes/fontes.css">
+<link rel="stylesheet" href="_tema/base.css">
+<link rel="stylesheet" href="_tema/vidro.css">
+<script src="_tema/icones.js"></script>
+<style>
+  html,body{margin:0;min-height:100%}
+  body{font-family:var(--vb-fonte);background:var(--vb-bg-soft);color:var(--vb-ink);min-height:100vh}
+  .barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--vb-bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--vb-line)}
+  .barra a{color:var(--vb-ink);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+  .barra .espaco{flex:1}
+  .barra .vg-btn{min-height:36px;padding:0 14px}
+  main{max-width:640px;margin:0 auto;padding:24px 16px 56px}
+  h1{font-size:1.5rem;margin:0 0 2px}
+  h2{font-size:1.05rem;margin:28px 0 10px}
+  .quem{margin:0 0 6px;color:var(--vb-ink-2);overflow-wrap:anywhere}
+  .caixa{background:var(--vb-surface);border:1px solid var(--vb-line);border-radius:var(--vb-raio);box-shadow:var(--vb-sombra);padding:16px;margin-bottom:12px}
+  .caixa.destaque{border-color:var(--vb-brand);box-shadow:0 0 0 2px var(--vb-brand)}
+  .linha{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .per{font-weight:700}
+  .estado{margin:4px 0 0;color:var(--vb-ink-2);font-size:.95rem}
+  .estado.ok{color:var(--vb-brand)}
+  .estado.venc{color:#e03131}
+  .amarelo{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#fff4cc;color:#6b4e00;border:1px solid #d4a20a;font-size:.9rem}
+  :root[data-theme="dark"] .amarelo{background:#3a3010;color:#f2d680;border-color:#8a6d12}
+  .vg-btn{min-height:40px}
+  .pix{display:flex;gap:8px;align-items:stretch;margin:10px 0}
+  .pix code{flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-all;padding:10px 12px;border-radius:12px;background:var(--vb-bg-soft);border:1px solid var(--vb-line);font-size:.9rem}
+  .valor{font-size:1.3rem;font-weight:700;margin:6px 0}
+  .compra label{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:500}
+  .compra input{width:20px;height:20px;accent-color:var(--vb-brand)}
+  .aviso{margin:0 0 14px;padding:10px 14px;border-radius:12px;font-size:.92rem;border:1px solid var(--vb-line);background:var(--vb-surface)}
+  .aviso.erro{border-color:#e03131;color:#e03131}
+  .aviso.ok{border-color:var(--vb-brand)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra" data-liquido>
+  <a href="/" id="logo-voltar"><span id="ic-casa"></span>Masterclasses</a>
+  <span class="espaco"></span>
+  <a href="admin.html" id="l-admin" class="vg-btn vg-btn--sec" hidden>Admin</a>
+  <button type="button" class="vg-btn vg-btn--sec" id="b-sair">Sair</button>
+</header>
+<main>
+  <h1 id="titulo">Minha conta</h1>
+  <p class="quem" id="quem"></p>
+  <div id="msg" class="aviso" role="status" hidden></div>
+  <div id="conteudo" hidden>
+    <h2>Meus períodos</h2>
+    <div id="periodos"></div>
+    <div id="pagamentos"></div>
+    <div id="compra-bloco">
+      <h2>Comprar outro período</h2>
+      <div class="caixa compra" id="compra"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  var destacar = Number(new URLSearchParams(location.search).get('periodo')) || null;
+  var eu = null;
+  $('ic-casa').innerHTML = VGIcone('casa');
+
+  // Cria elemento com texto seguro (textContent): nada vindo da API entra como HTML.
+  function h(tag, classe, texto) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  }
+  function botao(texto, classe, aoClicar) {
+    var b = h('button', 'vg-btn ' + classe, texto);
+    b.type = 'button';
+    b.onclick = function () { aoClicar(b); };
+    return b;
+  }
+  function mostrar(texto, tipo) {
+    var m = $('msg');
+    m.textContent = texto || '';
+    m.className = 'aviso' + (tipo ? ' ' + tipo : '');
+    m.hidden = !texto;
+  }
+  // 'AAAA-MM-DD' vira 'dd/mm/aaaa' sem passar por fuso horário.
+  function dataBR(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : String(s);
+  }
+  function diasAte(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+    if (!m) return Infinity;
+    var hoje = new Date();
+    var a = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var b = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    return Math.round((a - b) / 86400000);
+  }
+  function rotulo(n) { return n + 'º período'; }
+  function lista(ns) { return ns.map(rotulo).join(', '); }
+
+  function api(metodo, caminho, corpo) {
+    var o = { method: metodo, credentials: 'same-origin' };
+    if (corpo) { o.headers = { 'content-type': 'application/json' }; o.body = JSON.stringify(corpo); }
+    return fetch(caminho, o).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, dados: d }; });
+    });
+  }
+  function irEntrar() {
+    location.href = 'entrar.html?volta=' + encodeURIComponent(location.pathname + location.search);
+  }
+
+  function copiar(texto, b) {
+    var ok = function () { var t = b.textContent; b.textContent = 'Copiado'; setTimeout(function () { b.textContent = t; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, function () {});
+  }
+
+  function pedirPeriodos(periodos, tipo, b) {
+    b.disabled = true;
+    mostrar('');
+    api('POST', '/api/pedidos', { periodos: periodos, tipo: tipo }).then(function (r) {
+      if (r.ok) return carregar();
+      mostrar((r.dados && r.dados.erro) || 'Algo deu errado. Tente de novo.', 'erro');
+      b.disabled = false;
+    }).catch(function () { mostrar('Sem conexão. Tente de novo.', 'erro'); b.disabled = false; });
+  }
+
+  function desenhar() {
+    $('titulo').textContent = 'Olá, ' + eu.nome;
+    $('quem').textContent = eu.email;
+    $('l-admin').hidden = !eu.admin;
+
+    var ativos = {};
+    eu.periodos.forEach(function (p) { ativos[p.periodo] = p.ate; });
+    var pendentes = eu.pedidos.filter(function (p) { return p.estado === 'pendente'; });
+    var emPedido = {};
+    pendentes.forEach(function (p) { p.periodos.forEach(function (n) { emPedido[n] = true; }); });
+    var jaTeve = {};
+    eu.pedidos.filter(function (p) { return p.estado === 'liberado'; })
+      .forEach(function (p) { p.periodos.forEach(function (n) { jaTeve[n] = true; }); });
+
+    // Quais períodos aparecem nos cartões: ativos, vencidos e aguardando.
+    var mostrados = {};
+    Object.keys(ativos).forEach(function (n) { mostrados[n] = true; });
+    Object.keys(emPedido).forEach(function (n) { mostrados[n] = true; });
+    Object.keys(jaTeve).forEach(function (n) { mostrados[n] = true; });
+    var nums = Object.keys(mostrados).map(Number).sort(function (a, b) { return a - b; });
+
+    var alvo = $('periodos');
+    alvo.textContent = '';
+    if (!nums.length) alvo.appendChild(h('p', 'estado', 'Você ainda não tem período liberado.'));
+    nums.forEach(function (n) {
+      var c = h('div', 'caixa' + (n === destacar ? ' destaque' : ''));
+      c.id = 'periodo-' + n;
+      var l = h('div', 'linha');
+      l.appendChild(h('span', 'per', rotulo(n)));
+      var est;
+      if (ativos[n]) {
+        est = h('p', 'estado ok', 'Liberado até ' + dataBR(ativos[n]));
+        c.appendChild(l); c.appendChild(est);
+        var d = diasAte(ativos[n]);
+        if (d <= 15) {
+          c.appendChild(h('p', 'amarelo', d <= 0 ? 'Seu acesso termina hoje.' : 'Seu acesso termina em ' + d + (d === 1 ? ' dia.' : ' dias.')));
+        }
+      } else if (emPedido[n]) {
+        c.appendChild(l);
+        c.appendChild(h('p', 'estado', 'Aguardando liberação (até 24h)'));
+      } else {
+        l.appendChild(botao('Renovar para o próximo semestre', 'vg-btn--pri', function (b) { pedirPeriodos([n], 'renovacao', b); }));
+        c.appendChild(l);
+        c.appendChild(h('p', 'estado venc', 'Vencido · Renovar para o próximo semestre'));
+      }
+      alvo.appendChild(c);
+    });
+
+    // Pagamento: um bloco por pedido pendente.
+    var pag = $('pagamentos');
+    pag.textContent = '';
+    pendentes.forEach(function (p) {
+      var total = p.periodos.reduce(function (s, n) { return s + (Number(eu.config.precos[n]) || 0); }, 0);
+      var c = h('div', 'caixa');
+      c.appendChild(h('div', 'per', 'Pagamento: ' + lista(p.periodos)));
+      c.appendChild(h('div', 'valor', moeda.format(total)));
+      if (eu.config.pix) {
+        c.appendChild(h('p', 'estado', 'Chave Pix'));
+        var pix = h('div', 'pix');
+        pix.appendChild(h('code', '', eu.config.pix));
+        pix.appendChild(botao('Copiar', 'vg-btn--sec', function (b) { copiar(eu.config.pix, b); }));
+        c.appendChild(pix);
+      } else {
+        c.appendChild(h('p', 'estado', 'A chave Pix ainda não foi cadastrada. Fale com a gente no WhatsApp.'));
+      }
+      var fone = String(eu.config.whatsapp || '').replace(/\D/g, '');
+      if (fone) {
+        var texto = 'Olá! Sou ' + eu.nome + ' (' + eu.email + '). Paguei o acesso ao ' + lista(p.periodos) + '. Segue o comprovante.';
+        var a = h('a', 'vg-btn vg-btn--pri', 'Enviar comprovante no WhatsApp');
+        a.href = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(texto);
+        a.target = '_blank'; a.rel = 'noopener';
+        c.appendChild(a);
+      }
+      pag.appendChild(c);
+    });
+
+    // Comprar outro período: os que não têm acesso, pedido nem histórico.
+    var livres = (eu.periodosDisponiveis || []).filter(function (n) { return !mostrados[n]; });
+    $('compra-bloco').hidden = !livres.length;
+    var cp = $('compra');
+    cp.textContent = '';
+    var marcas = livres.map(function (n) {
+      var lab = h('label');
+      var i = document.createElement('input');
+      i.type = 'checkbox'; i.value = String(n);
+      lab.appendChild(i);
+      var preco = eu.config.precos[n] != null ? ' · ' + moeda.format(Number(eu.config.precos[n])) : '';
+      lab.appendChild(document.createTextNode(rotulo(n) + preco));
+      cp.appendChild(lab);
+      return i;
+    });
+    if (livres.length) {
+      cp.appendChild(botao('Fazer pedido', 'vg-btn--pri', function (b) {
+        var esc = marcas.filter(function (i) { return i.checked; }).map(function (i) { return Number(i.value); });
+        if (!esc.length) return mostrar('Marque pelo menos um período.', 'erro');
+        pedirPeriodos(esc, 'compra', b);
+      }));
+    }
+    $('conteudo').hidden = false;
+    var d = destacar && $('periodo-' + destacar);
+    if (d) d.scrollIntoView({ block: 'center' });
+  }
+
+  function carregar() {
+    return api('GET', '/api/eu').then(function (r) {
+      if (r.status === 401) return irEntrar();
+      if (!r.ok) return mostrar((r.dados && r.dados.erro) || 'Não consegui carregar a conta.', 'erro');
+      eu = r.dados;
+      desenhar();
+    }).catch(function () { mostrar('Sem conexão. Tente de novo.', 'erro'); });
+  }
+
+  $('b-sair').onclick = function () {
+    api('POST', '/api/sair').catch(function () {}).then(function () { location.href = 'entrar.html'; });
+  };
+  carregar();
+})();
+</script>
+<script defer src="_tema/liquido.js"></script>
+</body>
+</html>

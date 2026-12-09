@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Masterclasses de Medicina</title>
+<meta name="robots" content="noindex">
+<script src="_tema/tema-inicial.js"></script>
+<link rel="stylesheet" href="_tema/fontes/fontes.css">
+<link rel="stylesheet" href="_tema/base.css">
+<link rel="stylesheet" href="_tema/vidro.css">
+<script src="_tema/icones.js"></script>
+<style>
+  html,body{margin:0;min-height:100%}
+  body{font-family:var(--vb-fonte);background:var(--vb-bg-soft);color:var(--vb-ink);min-height:100vh}
+  .barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--vb-bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--vb-line)}
+  .barra a{color:var(--vb-ink);text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 56px}
+  h1{font-size:1.5rem;margin:0 0 14px}
+  h2{font-size:1.05rem;margin:0 0 10px}
+  .abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .caixa{background:var(--vb-surface);border:1px solid var(--vb-line);border-radius:var(--vb-raio);box-shadow:var(--vb-sombra);padding:14px 16px;margin-bottom:12px}
+  .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .vg-btn{min-height:36px;padding:0 14px;font-size:.9rem}
+  .nome{font-weight:700;overflow-wrap:anywhere}
+  .peq{color:var(--vb-ink-2);font-size:.9rem;overflow-wrap:anywhere}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--vb-bg-soft);border:1px solid var(--vb-line)}
+  .tag.pend{border-color:#d4a20a;color:#a87c00}
+  .tag.bloq{border-color:#e03131;color:#e03131}
+  input,select{box-sizing:border-box;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--vb-line);background:var(--vb-bg);color:var(--vb-ink);font:inherit;font-size:16px;max-width:100%}
+  input:focus-visible,select:focus-visible{outline:2px solid var(--vb-brand);outline-offset:1px}
+  .campo{display:block;margin:10px 0 4px;font-size:.85rem;font-weight:600}
+  .campo + input{width:100%}
+  .acesso{border-top:1px solid var(--vb-line);padding:10px 0}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--vb-line);vertical-align:middle}
+  .rolar{overflow-x:auto}
+  .barra-uso{height:14px;border-radius:999px;background:var(--vb-bg-soft);border:1px solid var(--vb-line);overflow:hidden;margin:8px 0}
+  .barra-uso i{display:block;height:100%;background:var(--vb-brand)}
+  .barra-uso.alto i{background:#d4a20a}
+  .aviso{margin:0 0 14px;padding:10px 14px;border-radius:12px;font-size:.92rem;border:1px solid var(--vb-line);background:var(--vb-surface)}
+  .aviso.erro{border-color:#e03131;color:#e03131}
+  .aviso.ok{border-color:var(--vb-brand)}
+  .aviso.amarelo{border-color:#d4a20a;background:#fff4cc;color:#6b4e00}
+  :root[data-theme="dark"] .aviso.amarelo{background:#3a3010;color:#f2d680}
+  .senha{font-family:ui-monospace,Consolas,monospace;font-size:1.1rem;padding:8px 12px;border-radius:10px;background:var(--vb-bg-soft);border:1px solid var(--vb-line);word-break:break-all}
+  [hidden]{display:none!important}
+  @media (max-width:520px){.vg-btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header class="barra" data-liquido><a href="/"><span id="ic-casa"></span>Masterclasses</a><a href="conta.html" class="peq">Minha conta</a></header>
+<main>
+  <h1>Admin</h1>
+  <div id="msg" class="aviso" role="status" hidden></div>
+  <div id="app" hidden>
+    <div class="abas" role="tablist" id="abas"></div>
+    <section id="painel"></section>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  $('ic-casa').innerHTML = VGIcone('casa');
+  var estado = { aba: 'pedidos', pendentes: 0, periodos: [], semestres: [] };
+
+  // Todo texto que veio da API entra por textContent: nada é interpretado como HTML.
+  function h(tag, classe, texto) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto !== undefined && texto !== null) e.textContent = texto;
+    return e;
+  }
+  function botao(texto, classe, aoClicar) {
+    var b = h('button', 'vg-btn ' + classe, texto);
+    b.type = 'button';
+    b.onclick = function () { aoClicar(b); };
+    return b;
+  }
+  function campo(rotulo, tipo, valor, extra) {
+    var f = document.createDocumentFragment();
+    var l = h('label', 'campo', rotulo);
+    var i = document.createElement('input');
+    i.type = tipo; i.value = valor == null ? '' : valor;
+    if (extra) Object.keys(extra).forEach(function (k) { i.setAttribute(k, extra[k]); });
+    i.setAttribute('aria-label', rotulo);
+    f.appendChild(l); f.appendChild(i);
+    return { frag: f, input: i };
+  }
+  function mostrar(texto, tipo) {
+    var m = $('msg');
+    m.textContent = texto || '';
+    m.className = 'aviso' + (tipo ? ' ' + tipo : '');
+    m.hidden = !texto;
+  }
+  function dataBR(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : String(s || '');
+  }
+  function rotulo(n) { return n + 'º período'; }
+
+  function api(metodo, caminho, corpo) {
+    var o = { method: metodo, credentials: 'same-origin' };
+    if (corpo) { o.headers = { 'content-type': 'application/json' }; o.body = JSON.stringify(corpo); }
+    return fetch(caminho, o).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, dados: d }; });
+    });
+  }
+  function msgErro(r) { return (r.dados && r.dados.erro) || 'Algo deu errado. Tente de novo.'; }
+  // Executa uma ação de escrita; mostra o erro do servidor ou recarrega a aba.
+  function acao(metodo, caminho, corpo, ok) {
+    mostrar('');
+    return api(metodo, caminho, corpo).then(function (r) {
+      if (!r.ok) { mostrar(msgErro(r), 'erro'); return r; }
+      if (ok) ok(r.dados);
+      return r;
+    }).catch(function () { mostrar('Sem conexão. Tente de novo.', 'erro'); });
+  }
+
+  var ABAS = [['pedidos', 'Pedidos'], ['alunos', 'Alunos'], ['calendario', 'Calendário'], ['config', 'Configuração'], ['uso', 'Uso de hoje']];
+  function desenharAbas() {
+    var barra = $('abas');
+    barra.textContent = '';
+    ABAS.forEach(function (a) {
+      var t = a[1] + (a[0] === 'pedidos' && estado.pendentes ? ' (' + estado.pendentes + ')' : '');
+      var b = h('button', 'vg-chip' + (estado.aba === a[0] ? ' on' : ''), t);
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(estado.aba === a[0]));
+      b.onclick = function () { estado.aba = a[0]; mostrar(''); abrirAba(); };
+      barra.appendChild(b);
+    });
+    document.title = (estado.pendentes ? '(' + estado.pendentes + ') ' : '') + 'Admin · Masterclasses de Medicina';
+  }
+  function abrirAba() {
+    desenharAbas();
+    var p = $('painel');
+    p.textContent = '';
+    ({ pedidos: abaPedidos, alunos: abaAlunos, calendario: abaCalendario, config: abaConfig, uso: abaUso })[estado.aba](p);
+  }
+  function atualizarResumo() {
+    return api('GET', '/api/admin/resumo').then(function (r) {
+      if (r.ok) { estado.pendentes = r.dados.pendentes; estado.uso = r.dados; }
+      return r;
+    });
+  }
+
+  /* ---- Pedidos ---- */
+  function abaPedidos(p) {
+    api('GET', '/api/admin/pedidos').then(function (r) {
+      if (!r.ok) return mostrar(msgErro(r), 'erro');
+      var todos = r.dados.slice().sort(function (a, b) {
+        var pa = a.estado === 'pendente' ? 0 : 1, pb = b.estado === 'pendente' ? 0 : 1;
+        return pa - pb || b.id - a.id;
+      });
+      var decididos = 0;
+      todos = todos.filter(function (x) { return x.estado === 'pendente' || ++decididos <= 20; });
+      if (!todos.length) p.appendChild(h('p', 'peq', 'Nenhum pedido ainda.'));
+      todos.forEach(function (x) {
+        var c = h('div', 'caixa');
+        var l = h('div', 'linha');
+        l.appendChild(h('span', 'nome', x.nome));
+        l.appendChild(h('span', 'tag' + (x.estado === 'pendente' ? ' pend' : ''), x.estado + ' · ' + x.tipo));
+        c.appendChild(l);
+        c.appendChild(h('div', 'peq', x.email + (x.whatsapp ? ' · ' + x.whatsapp : '')));
+        c.appendChild(h('div', 'peq', x.periodos.map(rotulo).join(', ') + ' · pedido em ' + dataBR(x.criado)));
+        if (x.estado === 'pendente') {
+          var ac = h('div', 'acoes');
+          ac.appendChild(botao('Liberar', 'vg-btn--pri', function () {
+            acao('POST', '/api/admin/pedidos/' + x.id + '/liberar', null, function (d) {
+              mostrar('Liberado no semestre ' + d.semestre + '.', 'ok');
+              atualizarResumo().then(abrirAba);
+            });
+          }));
+          ac.appendChild(botao('Recusar', 'vg-btn--sec', function () {
+            if (!confirm('Recusar este pedido?')) return;
+            acao('POST', '/api/admin/pedidos/' + x.id + '/recusar', null, function () {
+              atualizarResumo().then(abrirAba);
+            });
+          }));
+          c.appendChild(ac);
+        }
+        p.appendChild(c);
+      });
+    });
+  }
+
+  /* ---- Alunos ---- */
+  function abaAlunos(p) {
+    var busca = campo('Buscar por nome ou e-mail', 'search', '');
+    p.appendChild(busca.frag);
+    var lista = h('div');
+    lista.style.marginTop = '14px';
+    p.appendChild(lista);
+    var t;
+    busca.input.oninput = function () { clearTimeout(t); t = setTimeout(carregar, 250); };
+    function carregar() {
+      api('GET', '/api/admin/alunos?busca=' + encodeURIComponent(busca.input.value.trim())).then(function (r) {
+        if (!r.ok) return mostrar(msgErro(r), 'erro');
+        lista.textContent = '';
+        if (!r.dados.length) lista.appendChild(h('p', 'peq', 'Nenhum aluno encontrado.'));
+        r.dados.forEach(function (a) { lista.appendChild(cartaoAluno(a, carregar)); });
+      });
+    }
+    carregar();
+  }
+
+  function cartaoAluno(a, recarregar) {
+    var c = h('div', 'caixa');
+    var l = h('div', 'linha');
+    l.appendChild(h('span', 'nome', a.nome));
+    if (a.bloqueado) l.appendChild(h('span', 'tag bloq', 'bloqueado'));
+    c.appendChild(l);
+    c.appendChild(h('div', 'peq', a.email + (a.whatsapp ? ' · ' + a.whatsapp : '')));
+
+    a.periodos.forEach(function (ac) {
+      var box = h('div', 'acesso');
+      var topo = h('div', 'linha');
+      topo.appendChild(h('span', 'nome', rotulo(ac.periodo)));
+      topo.appendChild(h('span', 'peq', 'até ' + dataBR(ac.ate) + ' · ' + ac.semestre + (ac.cortesia ? ' · cortesia' : '')));
+      box.appendChild(topo);
+      var f = h('div', 'acoes');
+      var d = document.createElement('input');
+      d.type = 'date'; d.value = String(ac.ate).slice(0, 10);
+      d.setAttribute('aria-label', 'Novo prazo do ' + rotulo(ac.periodo));
+      f.appendChild(d);
+      f.appendChild(botao('Mudar prazo', 'vg-btn--sec', function () {
+        if (!d.value) return mostrar('Escolha a data.', 'erro');
+        acao('PUT', '/api/admin/alunos/' + a.id + '/acessos',
+          { periodo: ac.periodo, semestre_id: ac.semestre_id, ate_override: d.value }, function () { mostrar('Prazo atualizado.', 'ok'); recarregar(); });
+      }));
+      f.appendChild(botao('Tirar', 'vg-btn--sec', function () {
+        if (!confirm('Tirar o ' + rotulo(ac.periodo) + ' deste aluno?')) return;
+        acao('DELETE', '/api/admin/alunos/' + a.id + '/acessos',
+          { periodo: ac.periodo, semestre_id: ac.semestre_id }, recarregar);
+      }));
+      box.appendChild(f);
+      c.appendChild(box);
+    });
+
+    // Pôr período / cortesia
+    var add = h('div', 'acoes');
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', 'Período a pôr');
+    estado.periodos.forEach(function (n) { var o = h('option', '', rotulo(n)); o.value = String(n); sel.appendChild(o); });
+    var cort = document.createElement('input');
+    cort.type = 'checkbox'; cort.id = 'cort-' + a.id;
+    var cl = h('label', 'peq', 'Cortesia');
+    cl.htmlFor = cort.id;
+    var ate = document.createElement('input');
+    ate.type = 'date';
+    ate.setAttribute('aria-label', 'Prazo (opcional)');
+    add.appendChild(sel); add.appendChild(cort); add.appendChild(cl); add.appendChild(ate);
+    add.appendChild(botao('Pôr período', 'vg-btn--pri', function () {
+      var corpo = { periodo: Number(sel.value), cortesia: cort.checked };
+      if (ate.value) corpo.ate_override = ate.value;
+      acao('POST', '/api/admin/alunos/' + a.id + '/acessos', corpo, function () { mostrar('Período liberado.', 'ok'); recarregar(); });
+    }));
+    c.appendChild(add);
+
+    var ac2 = h('div', 'acoes');
+    ac2.appendChild(botao(a.bloqueado ? 'Desbloquear' : 'Bloquear', 'vg-btn--sec', function () {
+      if (!a.bloqueado && !confirm('Bloquear ' + a.nome + '? A pessoa sai de todos os aparelhos.')) return;
+      acao('POST', '/api/admin/alunos/' + a.id + '/bloquear', { bloqueado: !a.bloqueado }, recarregar);
+    }));
+    var saida = h('div');
+    ac2.appendChild(botao('Gerar senha nova', 'vg-btn--sec', function () {
+      if (!confirm('Gerar uma senha nova para ' + a.nome + '? A senha antiga deixa de valer.')) return;
+      acao('POST', '/api/admin/alunos/' + a.id + '/senha', null, function (d) {
+        saida.textContent = '';
+        saida.appendChild(h('p', 'peq', 'Senha nova (aparece só agora):'));
+        var linha = h('div', 'acoes');
+        linha.appendChild(h('span', 'senha', d.senha));
+        linha.appendChild(botao('Copiar', 'vg-btn--sec', function (b) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(d.senha).then(function () { b.textContent = 'Copiado'; });
+          }
+        }));
+        saida.appendChild(linha);
+      });
+    }));
+    c.appendChild(ac2);
+    c.appendChild(saida);
+    return c;
+  }
+
+  /* ---- Calendário ---- */
+  function abaCalendario(p) {
+    var form = h('div', 'caixa');
+    form.appendChild(h('h2', '', 'Novo semestre'));
+    var n = campo('Nome (ex.: 2027.1)', 'text', '');
+    var i = campo('Início', 'date', '');
+    var f = campo('Fim', 'date', '');
+    [n, i, f].forEach(function (x) { form.appendChild(x.frag); });
+    var ac = h('div', 'acoes');
+    ac.appendChild(botao('Novo semestre', 'vg-btn--pri', function () {
+      acao('POST', '/api/admin/semestres', { nome: n.input.value, inicio: i.input.value, fim: f.input.value }, function () {
+        mostrar('Semestre criado.', 'ok'); abrirAba();
+      });
+    }));
+    form.appendChild(ac);
+    p.appendChild(form);
+
+    api('GET', '/api/admin/semestres').then(function (r) {
+      if (!r.ok) return mostrar(msgErro(r), 'erro');
+      estado.semestres = r.dados;
+      var cx = h('div', 'caixa rolar');
+      var tb = h('table');
+      var cab = h('tr');
+      ['Nome', 'Início', 'Fim', ''].forEach(function (t) { cab.appendChild(h('th', '', t)); });
+      tb.appendChild(cab);
+      r.dados.forEach(function (s) {
+        var tr = h('tr');
+        var ni = document.createElement('input'); ni.value = s.nome; ni.setAttribute('aria-label', 'Nome');
+        var ii = document.createElement('input'); ii.type = 'date'; ii.value = s.inicio; ii.setAttribute('aria-label', 'Início');
+        var fi = document.createElement('input'); fi.type = 'date'; fi.value = s.fim; fi.setAttribute('aria-label', 'Fim');
+        [ni, ii, fi].forEach(function (el) { var td = h('td'); td.appendChild(el); tr.appendChild(td); });
+        var tdb = h('td');
+        tdb.appendChild(botao('Editar', 'vg-btn--sec', function () {
+          acao('PUT', '/api/admin/semestres/' + s.id, { nome: ni.value, inicio: ii.value, fim: fi.value },
+            function () { mostrar('Semestre atualizado.', 'ok'); });
+        }));
+        tr.appendChild(tdb);
+        tb.appendChild(tr);
+      });
+      cx.appendChild(tb);
+      if (!r.dados.length) cx.appendChild(h('p', 'peq', 'Nenhum semestre cadastrado.'));
+      p.appendChild(cx);
+    });
+  }
+
+  /* ---- Configuração ---- */
+  function abaConfig(p) {
+    api('GET', '/api/admin/config').then(function (r) {
+      if (!r.ok) return mostrar(msgErro(r), 'erro');
+      var cfg = r.dados;
+      var c = h('div', 'caixa');
+      var pix = campo('Chave Pix', 'text', cfg.pix);
+      var zap = campo('WhatsApp (só números, com DDI e DDD)', 'text', cfg.whatsapp, { inputmode: 'tel' });
+      c.appendChild(pix.frag); c.appendChild(zap.frag);
+      var precos = {};
+      var nums = estado.periodos.slice();
+      Object.keys(cfg.precos || {}).forEach(function (k) { if (nums.indexOf(Number(k)) < 0) nums.push(Number(k)); });
+      nums.sort(function (a, b) { return a - b; }).forEach(function (n) {
+        var v = cfg.precos && cfg.precos[n] != null ? String(cfg.precos[n]).replace('.', ',') : '';
+        var campoPreco = campo('Preço do ' + rotulo(n) + ' (R$)', 'text', v, { inputmode: 'decimal' });
+        precos[n] = campoPreco.input;
+        c.appendChild(campoPreco.frag);
+      });
+      var ac = h('div', 'acoes');
+      ac.appendChild(botao('Salvar', 'vg-btn--pri', function () {
+        var corpo = { pix: pix.input.value.trim(), whatsapp: zap.input.value.trim(), precos: {} };
+        for (var n in precos) {
+          var t = precos[n].value.trim().replace(',', '.');
+          if (t === '') continue;
+          var num = Number(t);
+          if (!isFinite(num) || num < 0) return mostrar('Preço inválido no ' + rotulo(n) + '.', 'erro');
+          corpo.precos[n] = num;
+        }
+        acao('PUT', '/api/admin/config', corpo, function () { mostrar('Configuração salva.', 'ok'); });
+      }));
+      c.appendChild(ac);
+      p.appendChild(c);
+    });
+  }
+
+  /* ---- Uso de hoje ---- */
+  function abaUso(p) {
+    atualizarResumo().then(function (r) {
+      if (!r.ok) return mostrar(msgErro(r), 'erro');
+      var u = r.dados;
+      var pct = Math.min(100, Math.round(u.usoHoje / 100000 * 100));
+      var c = h('div', 'caixa');
+      c.appendChild(h('h2', '', 'Uso de hoje'));
+      c.appendChild(h('div', 'peq', u.usoHoje.toLocaleString('pt-BR') + ' de 100.000 chamadas (' + pct + '%)'));
+      var barra = h('div', 'barra-uso' + (pct >= 80 ? ' alto' : ''));
+      barra.setAttribute('role', 'progressbar');
+      barra.setAttribute('aria-valuenow', String(pct));
+      barra.setAttribute('aria-valuemin', '0');
+      barra.setAttribute('aria-valuemax', '100');
+      var i = document.createElement('i');
+      i.style.width = pct + '%';
+      barra.appendChild(i);
+      c.appendChild(barra);
+      if (pct >= 80) c.appendChild(h('div', 'aviso amarelo', 'Perto do limite grátis: considere o plano de US$ 5'));
+      p.appendChild(c);
+      desenharAbas();
+    });
+  }
+
+  // Início: confere o login e o papel de admin antes de mostrar qualquer coisa.
+  atualizarResumo().then(function (r) {
+    if (r.status === 401) { location.href = 'entrar.html?volta=' + encodeURIComponent('/admin.html'); return; }
+    if (r.status === 403) return mostrar('Só para admins.', 'erro');
+    if (!r.ok) return mostrar(msgErro(r), 'erro');
+    return api('GET', '/api/eu').then(function (e) {
+      estado.periodos = (e.ok && e.dados.periodosDisponiveis) || [];
+      $('app').hidden = false;
+      abrirAba();
+    });
+  }).catch(function () { mostrar('Sem conexão. Tente de novo.', 'erro'); });
+})();
+</script>
+<script defer src="_tema/liquido.js"></script>
+</body>
+</html>
