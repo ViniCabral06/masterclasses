@@ -1,6 +1,6 @@
 /* Flashcards padrão do site v3 — com desbloqueio progressivo por aula (Vinícius e Matheus).
    - Repetição espaçada leve (SRS): Errei (volta na sessão), Difícil (1d), Bom (3d→7d→15d→30d), Fácil (5d→14d→30d).
-   - Suporte a Cloze ({{lacuna}}), imagens (![legenda](caminho)), negrito/itálico/código e grifos de frequência nas 5 cores reais de prova.
+   - Suporte a Cloze ({{lacuna}} e {{c1::termo::dica}} com cartas irmãs), imagens (![legenda](caminho)), negrito/itálico/código e grifos de frequência nas 5 cores reais de prova.
    - Desbloqueio progressivo por aula:
      · Dentro de cada aula: faixa automática com "🃏 Praticar esta aula" + "+ Adicionar flashcards à lista da disciplina".
      · Na lista da disciplina: estuda só as aulas adicionadas (sem spoiler), com opção visível logo na frente para "🔓 Liberar todos os flashcards da disciplina agora".
@@ -74,17 +74,38 @@
       .replace(/`([^`\n]+?)`/g, '<code style="font-size:.9em;padding:1px 5px;border-radius:5px;background:var(--fc-bg)">$1</code>')
       .replace(/\\n|\n/g, '<br>');
   }
+  /* lacuna: {{termo}} (sem número: some em todas as cartas), {{c1::termo}} ou {{c1::termo::dica}}.
+     Lacunas com o mesmo número somem juntas (cadeia/mecanismo); números diferentes viram cartas irmãs (c.n). */
+  function lacuna(inner) {
+    var m = inner.match(/^c(\d+)::([\s\S]*)$/i), n = 0, resto = inner;
+    if (m) { n = +m[1]; resto = m[2]; }
+    var p = resto.split('::');
+    return { n: n, t: p[0], d: p.slice(1).join('::') };
+  }
+  function nsLacunas(f) {
+    var ns = [];
+    String(f).replace(/\{\{([^}]+)\}\}/g, function (_, i) { var n = lacuna(i).n; if (n && ns.indexOf(n) < 0) ns.push(n); return _; });
+    return ns.sort(function (a, b) { return a - b; });
+  }
+  function some(l, c) { return !l.n || !c.n || l.n === c.n; }
   function fmtFrente(c) {
-    if (c.cloze) return fmtBase(c.f).replace(/\{\{([^}]+)\}\}/g, '<span class="vgfc-cloze">[ … ]</span>');
+    if (c.cloze) return fmtBase(c.f).replace(/\{\{([^}]+)\}\}/g, function (_, i) {
+      var l = lacuna(i);
+      return some(l, c) ? '<span class="vgfc-cloze">[ ' + (l.d || '…') + ' ]</span>' : l.t;
+    });
     return fmtBase(c.f);
   }
   function fmtVerso(c) {
     if (c.cloze) {
-      var rev = fmtBase(c.f).replace(/\{\{([^}]+)\}\}/g, '<mark class="vgfc-cloze-ok">$1</mark>');
+      var rev = fmtBase(c.f).replace(/\{\{([^}]+)\}\}/g, function (_, i) {
+        var l = lacuna(i);
+        return some(l, c) ? '<mark class="vgfc-cloze-ok">' + l.t + '</mark>' : l.t;
+      });
       return rev + (c.v ? '<div class="vgfc-extra">' + fmtBase(c.v) + '</div>' : '');
     }
     return fmtBase(c.v);
   }
+  function idCarta(b, c) { return b.id + ':' + hash(c.f) + (c.n ? '~' + c.n : ''); }
 
   /* ---------- Motor SRS estilo Anki (SM-2 v3: aprendizagem em minutos + revisão em dias) ---------- */
   function inicioDia(agora, addDias) {
@@ -740,7 +761,7 @@
       todos = [];
       dados.baralhos.forEach(function (b) {
         b.cards.forEach(function (c) {
-          todos.push({ id: b.id + ':' + hash(c.f), b: b, f: c.f, v: c.v, c: c.c, cloze: !!c.cloze, nv: nivelProva(c.c) });
+          todos.push({ id: idCarta(b, c), b: b, f: c.f, v: c.v, c: c.c, cloze: !!c.cloze, n: c.n || 0, nv: nivelProva(c.c) });
         });
       });
       if (S.custom && S.custom.length) {
@@ -1095,7 +1116,7 @@
       if (!vis.length) return '';
       return '<details class="vgfc-lista"><summary>Ver cartas liberadas em lista (' + cartasLiberadas().length + ')</summary>' + vis.map(function (b) {
         return '<h4>' + esc(b.t) + '</h4><dl>' + b.cards.map(function (c) {
-          var id = b.id === '_custom' ? '_custom:' + c.id : b.id + ':' + hash(c.f), m = S.m[id], nv = nivelProva(c.c);
+          var id = b.id === '_custom' ? '_custom:' + c.id : idCarta(b, c), m = S.m[id], nv = nivelProva(c.c);
           return '<dt><span class="vgfc-st' + (m === 1 ? ' s1' : m === 0 ? ' s0' : '') + '"></span>' + fmtFrente(c) + (c.c ? ' <span class="vgfc-caiu' + (nv ? ' fq' + nv : '') + '">' + esc(c.c) + '</span>' : '') + '</dt><dd>' + fmtVerso(c) + '</dd>';
         }).join('') + '</dl>';
       }).join('') + '</details>';
@@ -1550,7 +1571,8 @@
   /* _tema/flash/<chave>.txt:
      @titulo … / @sub … / # id | Nome do baralho [| aula1,aula2,…]
      Formato clássico: frente :: verso [:: caiu em…]
-     Formato Cloze:    Frase com {{lacuna}} [:: nota extra] [:: caiu em…] */
+     Formato Cloze:    Frase com {{lacuna}} ou {{c1::termo::dica}} [:: nota extra] [:: caiu em…]
+                       (mesmo cN = somem juntas, até 3; cN diferentes = cartas irmãs) */
   function lerTexto(t) {
     var d = { titulo: '', sub: '', baralhos: [] }, b = null;
     t.split(/\r?\n/).forEach(function (l) {
@@ -1577,7 +1599,9 @@
           if (/^(caiu|parcial|somativa|prova|recorrente)/i.test(c[1])) caiu = c[1];
           else extra = n(c[1]);
         }
-        b.cards.push({ f: n(c[0]), v: extra, c: caiu, cloze: true });
+        var ns = nsLacunas(c[0]);
+        if (!ns.length) b.cards.push({ f: n(c[0]), v: extra, c: caiu, cloze: true });
+        else ns.forEach(function (k) { b.cards.push({ f: n(c[0]), v: extra, c: caiu, cloze: true, n: k }); });
       } else if (c.length >= 2) {
         b.cards.push({ f: n(c[0]), v: n(c[1]), c: c[2] || '', cloze: false });
       }
@@ -1796,7 +1820,7 @@
       if (!S.tudo && !estaNaLista(S, b.id)) return;
       lib++;
       b.cards.forEach(function (c) {
-        var id = b.id + ':' + hash(c.f);
+        var id = idCarta(b, c);
         if (!ehCardPendenteHoje(S.s[id], S.m[id], ag)) return;
         if (faseCard(S.s[id], S.m[id]) === 'new') novTot++;
         else revApr++;

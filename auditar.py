@@ -117,6 +117,62 @@ def auditar_questoes_json(texto):
     return total, deseq
 
 
+FLASH_FRENTE_PROIBIDA = re.compile(r"^\s*(compare|descreva|fale sobre|quais s[aã]o (os|as) \d+)", re.I)
+FLASH_LACUNA = re.compile(r"\{\{([^}]+)\}\}")
+
+
+def texto_flash(s):
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
+    s = re.sub(r"\*\*|`|\\n", " ", s).replace("*", "")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def auditar_flash(k):
+    """Regra de criação dos flashcards (skill, seção L.3.1): uma ideia por carta.
+    Só avisa: os baralhos antigos são refeitos aos poucos, então não trava o master."""
+    arq = ROOT / "_tema" / "flash" / f"{k}.txt"
+    if not arq.exists():
+        return 0, []
+    total, probs = 0, []
+    for i, linha in enumerate(arq.read_text(encoding="utf-8").splitlines(), 1):
+        l = linha.strip()
+        if not l or l.startswith(("//", "@", "#")):
+            continue
+        c = re.split(r"\s+::\s+", l)
+        frente = c[0]
+        lac = FLASH_LACUNA.findall(frente)
+        if not lac and len(c) < 2:
+            continue
+        total += 1
+        p = []
+        if lac:
+            nums = {}
+            for x in lac:
+                m = re.match(r"c(\d+)::", x, re.I)
+                if re.match(r"c\d+\s*::\s|c\d+\s+::", x, re.I):
+                    p.append("espaço em volta do :: da lacuna")
+                nums[m.group(1) if m else "0"] = nums.get(m.group(1) if m else "0", 0) + 1
+            if len(lac) > 3:
+                p.append(f"{len(lac)} lacunas (máx. 3)")
+            elif max(nums.values()) > 3:
+                p.append("mais de 3 lacunas somem juntas")
+            termo = lambda m: re.sub(r"^c\d+::", "", m.group(1), flags=re.I).split("::")[0]
+            if len(texto_flash(FLASH_LACUNA.sub(termo, frente))) > 220:
+                p.append("frase da lacuna longa (> 220)")
+        else:
+            if FLASH_FRENTE_PROIBIDA.search(texto_flash(frente)):
+                p.append("frente proibida (Compare/Descreva/Fale sobre/Quais são os N)")
+            if len(texto_flash(frente)) > 160:
+                p.append(f"frente longa ({len(texto_flash(frente))} > 160)")
+            verso = re.split(r"\\n\*?Por qu[eê]:", c[1])[0]
+            tv = len(texto_flash(verso))
+            if tv > 200:
+                p.append(f"verso longo ({tv} > 200)")
+        if p:
+            probs.append((i, "; ".join(p), texto_flash(frente)[:60]))
+    return total, probs
+
+
 def auditar_edicoes():
     """Confere se as âncoras em _tema/edicoes.json ainda batem nos HTMLs atuais."""
     arq = ROOT / "_tema" / "edicoes.json"
@@ -171,14 +227,20 @@ def main(args):
             q_tot += t0
             q_des.extend([(a.name, x[0], x[1]) for x in d0])
         tem_flash = (ROOT / "_tema" / "flash" / f"{k}.txt").exists()
+        f_tot, f_prob = auditar_flash(k)
         status = "OK   " if not (queb or q_des) else "AVISO"
         tot_prob += len(queb) + len(q_des)
-        print(f"{status} {nome:30s} | imgs quebradas: {len(queb):2d} | fig s/ legenda: {len(semc):2d} | alt. deseq.: {len(q_des):2d}/{q_tot:<3d} | porques: {'sim' if tem_porque else 'não'} | flash: {'sim' if tem_flash else 'não'}")
+        flash = f"{len(f_prob)}/{f_tot} fora do padrão" if tem_flash else "não"
+        print(f"{status} {nome:30s} | imgs quebradas: {len(queb):2d} | fig s/ legenda: {len(semc):2d} | alt. deseq.: {len(q_des):2d}/{q_tot:<3d} | porques: {'sim' if tem_porque else 'não'} | flash: {flash}")
         if detalhes:
             for a, s in queb[:10]:
                 print(f"      [img quebrada] {a}: {s}")
             for a, en, inf in q_des[:10]:
                 print(f"      [alt. longa]   {a}: certa={inf[0]}c vs média={inf[1]}c / maior errada={inf[2]}c — {en}")
+            for ln, msg, fr in f_prob[:10]:
+                print(f"      [flashcard]    {k}.txt:{ln}: {msg} — {fr}")
+            if len(f_prob) > 10:
+                print(f"      … mais {len(f_prob) - 10} flashcards fora do padrão (skill, seção L.3.1)")
 
     n_ed, orfas = auditar_edicoes()
     print(f"\n=== Editor ao vivo (_tema/edicoes.json): {n_ed} edições, {len(orfas)} órfã(s) ===")

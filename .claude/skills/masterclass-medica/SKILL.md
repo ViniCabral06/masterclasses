@@ -444,7 +444,7 @@ Todo master novo (de qualquer período, seja do Vinícius ou do Matheus) nasce i
 - **🃏 Flashcards por aula (`_tema/flash/<chave>.txt`)**: obrigatório em toda matéria teórica/clínica nova (exceções práticas entram em `DISPENSA` no `conferir.py`). Formato do arquivo:
   - cabeçalho `@titulo ...` e `@sub ...`;
   - blocos por aula `# <id-da-aula> | <título da aula>` (usando o mesmo id da aula no master, ex.: `a1`, `a2`, `aula1`);
-  - cartas `Frente :: Verso :: Frequência` (ex.: `Caiu em 3 somativas`), com suporte a **Cloze** (`{{lacuna}}`), negrito/itálico/código e imagens `![legenda](caminho)`.
+  - cartas `Frente :: Verso :: Frequência` (ex.: `Caiu em 3 somativas`), com suporte a **Cloze** (`{{c1::termo}}`, `{{c1::termo::dica}}`; o antigo `{{lacuna}}` continua valendo), negrito/itálico/código e imagens `![legenda](caminho)`. **Como escrever cada carta: seção L.3.1.**
   - O `_tema/flashcards.js` v3 liga automaticamente: repetição espaçada (SRS), faixa contextual dentro de cada aula ("🃏 Flashcards desta aula" + "+ Adicionar à lista da disciplina", desbloqueio progressivo sem spoiler + opção "Liberar todos"), botão no Foco de estudo, item "🃏 Flashcards" em Reta final / Revisão final da sidebar e atalho nos Ajustes do Modo Foco.
 - **🎮 Pratique o raciocínio (`_tema/praticar.js` v2)**: 3 a 6 widgets por aula em `window.VG_PRATICAR` (`plantao`, `ordem`, `classifique`, `escore`, `preveja`, `associar`, `hotspot`).
 - **⏱️ Simulados (`_tema/simulado.js`)**: usar `VGSim.lista` com "Provas anteriores" + "Simulados"; o motor já adiciona **🎲 Monte seu simulado**, **riscar alternativas**, botão **🧪 Valores**, **filtros na correção**, **Refazer só as erradas**, autoavaliação dissertativa e **Copiar histórico acumulado**.
@@ -455,6 +455,40 @@ Todo master novo (de qualquer período, seja do Vinícius ou do Matheus) nasce i
 - **🥷 Modo Foco (`_tema/abas.js`)**: obrigatório em toda matéria teórica/clínica nova desde a criação (registrar a chave em `AD` no `_tema/abas.js`, usando `caderno` para masters em JSON). Já traz abas limpas (Aulas, Arena, Mais cai, Simulados, Notas, Buscar `Ctrl+K`) e o painel de Ajustes com Foco de estudo, 🔥 Reta Final, 🎯 Meus pontos frágeis, 🃏 Flashcards, 🧪 Valores, **📊 Meu rendimento** e 🍅 Pomodoro.
 - **📊 Meu rendimento (`_tema/concentracao.js`)** + **🍅 Pomodoro (`_tema/pomodoro.js`)** + **Editor ao vivo (`_tema/editor.js` + `mesclar_edicoes.py`)**: incluídos automaticamente pelo `publicar.py` (com Meu rendimento disponível também nos Ajustes do 🥷 Modo Foco).
 - **Seções finais e recompensas**: cada aula fecha com quiz, **"⭐ O que mais é cobrado"** (seguindo o modo do Foco de estudo) e Arena; o master fecha com **Revisão final** (revisão em 1 hora com esquemas, tabelas e fluxogramas), **O que vai cair / Raio-X**, **Simulados**, **Flashcards** e **Minha revisão**; memes em `<pasta>/_img/memes.json` (~60).
+
+## L.3.1 Flashcards: regra de criação (informação mínima, padrão Wozniak)
+
+Vale para o Claude e para outro modelo (prompt pronto em `flashcards-PROMPT.md`, nesta pasta). Baralho antigo fora do padrão é refeito aos poucos, uma matéria por vez; o `auditar.py` aponta as cartas que precisam.
+
+**Fonte.** O master (texto da aula, inclusive os aprofundamentos) e as questões de prova da matéria. Nada de fora: se não está no master nem na prova, não vira carta. A prioridade sai do que mais cai: comece pelos segmentos com grifo de frequência mais alto e dê mais cartas a eles.
+
+**Uma ideia por carta.** Cada carta testa um conceito, uma relação causa→efeito, um critério, um número ou uma exceção. A frente tem contexto para fazer sentido sozinha (sem "e no caso anterior?"). Corte enchimento.
+
+**Pergunta e resposta** para definição, mecanismo ("por que X causa Y?"), função, exceção e conduta. Verso com 1–2 frases curtas ou até 3 itens.
+- **Proibido na frente:** "Compare…", "Descreva…", "Fale sobre…", "Quais são os N…" (lista longa), pergunta respondida com Sim/Não.
+- **Lista:** uma carta por item, ou uma frase Cloze com cartas irmãs. Lista fechada só entra inteira se ela mesma cai na prova, com no máximo 5 itens e um mnemônico.
+- **Quantidade entre parênteses:** quando a carta pede critérios, sintomas, sinais, achados, componentes ou qualquer conjunto, a frente diz quantos são entre parênteses, para quem estuda saber quando a resposta está completa: "Critérios maiores de Jones para a febre reumática (5)", "Tríade de Beck (3)", "Componentes da tetralogia de Fallot (4)". Escreva como título, sem "Quais são os…". Conjunto com mais de 5 itens vira subgrupos, cada um com o seu número.
+- **Pares que se confundem** (Lambert-Eaton × miastenia, estenose × insuficiência): carta que pergunta só o traço que separa os dois ("O que acontece com a força no esforço repetido na Lambert-Eaton, e por quê?"). Tabela de comparação vai para a Revisão em 1 hora, não para o baralho.
+- **Mini-caso:** quando o tema cai como caso, a frente traz uma linha clínica ("Fumante, sibilo fixo e localizado → em que pensar?"), no jeito da prova.
+
+**Cloze** para número, prazo, dose, critério, classificação e termo técnico dentro de uma regra.
+- Sintaxe `{{c1::termo}}` ou `{{c1::termo::dica}}` (sem espaço em volta do `::` de dentro). A dica aparece no lugar da lacuna: use quando a lacuna for ambígua (`{{c1::0,01 mg/kg::dose}}`, `{{c1::zona 3::região do lóbulo}}`).
+- **Até 3 lacunas por frase.** Lacunas independentes recebem números diferentes (`c1`, `c2`, `c3`): cada uma vira uma carta irmã, com as outras à mostra como contexto. Lacunas que formam uma cadeia (passos de um mecanismo, sequência) podem ter o **mesmo número** e somem juntas, no máximo 3.
+- Não esconda o que a gramática entrega nem palavra óbvia. Frase curta: Cloze em parágrafo vira memória da forma da frase.
+- O 2º campo do Cloze é a nota de apoio (o porquê, um exemplo do master); o 3º, a frequência.
+
+**Ida e volta** (agente↔doença, droga↔efeito) só quando os dois sentidos caem na prova. **Imagem** do master (`![legenda](caminho)`) quando o reconhecimento visual é cobrado.
+
+**Formato no arquivo** (nunca tabela Markdown):
+```
+Por que a VPP23 funciona mal em < 2 anos? :: Polissacarídeo puro gera resposta **T-independente**: só IgM, sem memória. :: Caiu em 2 somativas
+Critérios maiores de Jones para a febre reumática (5) :: **Cardite**, **poliartrite**, **coreia de Sydenham**, **eritema marginado** e **nódulos subcutâneos**.\n*Mnemônico: J♥NES (J = articulações, ♥ = cardite, N = nódulos, E = eritema, S = Sydenham).* :: Caiu em 2 somativas
+Na anafilaxia pós-vacina, a dose de adrenalina IM é {{c1::0,01 mg/kg::dose}}, aplicada no {{c2::vasto lateral da coxa::músculo}}. :: Máximo de 0,3 mg na criança. :: Caiu em 1 parcial
+Na febre reumática, a {{c1::proteína M}} do {{c1::S. pyogenes}} gera anticorpos que reagem com a {{c1::miosina cardíaca}} (mimetismo molecular). :: Só após faringite, nunca impetigo.
+```
+O porquê curto de uma carta de pergunta vai no fim do verso: `\n*Por quê: …*`.
+
+**Tamanho:** frente até ~160 caracteres; verso até ~200. Por aula, de 12 a 25 cartas, mais onde mais cai. A frequência (`Caiu em N somativas/parciais`) entra sempre que o tema da carta caiu.
 
 ## L.4 Validação antes de dar por pronto
 1. `python publicar.py --local` — aplica tema, otimiza imagens, gera índices de busca.
