@@ -130,7 +130,7 @@ def mapa_acesso(ms):
         arquivos[f"_tema/busca/p{n}.json"] = n
     # _tema/<pasta>/<chave>.*: período da matéria em SUBJECTS (inclusive as que não têm master, ex.: jogo).
     # Chave sem matéria conhecida nunca cai no prefixo 'tema' (liberaria para qualquer período): fica só admin.
-    admin = ["_tema/editor-chave.json", "admin.html"]
+    admin = ["admin.html"]
     for m in ms:
         for f in (f"_tema/questoes/{m['k']}.json", f"_tema/habilidades/{m['k']}.json",
                   f"_tema/flash/{m['k']}.txt", f"_tema/busca/{m['k']}.json"):
@@ -285,6 +285,54 @@ def publicar_worker():
         executar(["npm", "ci"], cwd=srv, shell=sh)
     executar(["npx", "wrangler", "d1", "migrations", "apply", "masterclasses", "--remote"], cwd=srv, shell=sh)
     executar(["npx", "wrangler", "deploy"], cwd=srv, shell=sh)
+
+
+def _d1(args):
+    """Roda `wrangler d1 execute masterclasses --remote --json ...` e devolve a lista de linhas."""
+    r = subprocess.run(["npx", "wrangler", "d1", "execute", "masterclasses", "--remote", "--json", *args],
+                       cwd=ROOT / "servidor", capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       check=True, shell=(sys.platform == "win32"))
+    saida = r.stdout[r.stdout.find("["):]
+    return [linha for bloco in json.loads(saida) for linha in (bloco.get("results") or [])]
+
+
+def ler_edicoes():
+    """Edições da caneta guardadas no D1: {pagina: (dados, atualizado)}."""
+    out = {}
+    for r in _d1(["--command", "SELECT pagina, dados, atualizado FROM edicoes"]):
+        try:
+            out[r["pagina"]] = (json.loads(r["dados"]), r["atualizado"])
+        except (ValueError, KeyError):
+            pass
+    return out
+
+
+def gravar_edicoes(paginas):
+    """Grava no D1 {pagina: (dados, atualizado_lido ou None)}. Só troca a linha se ninguém mexeu nela
+    depois da leitura (mesmo 'atualizado'); página sem linha entra só se continuar sem linha.
+    Devolve as páginas que não foram gravadas porque alguém editou no meio."""
+    if not paginas:
+        return []
+    from datetime import datetime, timezone
+    agora = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    q = lambda s: "'" + str(s).replace("'", "''") + "'"
+    sql = []
+    for pg, (dados, lido) in paginas.items():
+        d = q(json.dumps(dados, ensure_ascii=False, separators=(",", ":")))
+        if lido:
+            sql.append(f"UPDATE edicoes SET dados = {d}, atualizado = {q(agora)}, por = NULL "
+                       f"WHERE pagina = {q(pg)} AND atualizado = {q(lido)};")
+        else:
+            sql.append(f"INSERT INTO edicoes (pagina, dados, atualizado, por) VALUES ({q(pg)}, {d}, {q(agora)}, NULL) "
+                       f"ON CONFLICT(pagina) DO NOTHING;")
+    arq = ROOT / "servidor" / ".edicoes-tmp.sql"
+    arq.write_text("\n".join(sql) + "\n", encoding="utf-8")
+    try:
+        _d1(["--file", arq.name, "--yes"])
+    finally:
+        arq.unlink(missing_ok=True)
+    depois = ler_edicoes()
+    return [pg for pg in paginas if pg not in depois or depois[pg][1] != agora]
 
 
 def _whoami():

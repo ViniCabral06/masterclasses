@@ -78,7 +78,7 @@ class TesteNuvem(unittest.TestCase):
         self.assertEqual(m["arquivos"]["_tema/busca/p4.json"], 4)
         self.assertEqual(m["arquivos"]["_tema/flash/to.txt"], 5)
         self.assertEqual(m["periodos"], [4, 5])
-        self.assertEqual(m["admin"], ["_tema/editor-chave.json", "admin.html"])
+        self.assertEqual(m["admin"], ["admin.html"])
         self.assertEqual(m["logado"], ["conta.html"])
         self.assertEqual(m["tema"], ["_tema/"])
         for p in ("index.html", "entrar.html", "acesso-publico.json", "_tema/base.css", "_tema/vidro.css",

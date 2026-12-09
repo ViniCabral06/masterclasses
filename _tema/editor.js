@@ -1,27 +1,27 @@
 /* ✏️ Editor do site (Vinícius e Matheus) — o publicar.py inclui nos masters e nas aulas.
 
-   - Caneta pequena no canto superior direito, só no PC (some no celular e no tablet), só no site principal (vinicabral06.github.io; localhost para teste).
-     Abre com a senha dos administradores.
+   - Caneta pequena no canto superior direito, só no PC (some no celular e no tablet), só para conta admin
+     (o login põe o cookie vg_admin=1). Sem senha nem token: quem é admin já está liberado.
    - Modo edição: clique num texto do conteúdo para reescrever (Enter termina, Shift+Enter quebra linha, Esc desfaz).
      Selecione um trecho para pôr um 💬 balão (texto que aparece ao passar o mouse).
-   - Salva sozinho: cada mudança vira um commit em _tema/edicoes.json pela API do GitHub; todo visitante
-     aplica esse arquivo ao abrir a página.
-   - A senha não fica no código: ela decifra o token do GitHub guardado cifrado em _tema/editor-chave.json
-     (PBKDF2 + AES-GCM). No primeiro uso, a senha e um token criam esse arquivo.
+   - Salva sozinho no site (Worker da Cloudflare): POST /api/admin/edicoes, e o servidor confere na sessão se a
+     conta é admin (o cookie vg_admin só decide se a caneta aparece). Imagens vão para o R2 (/api/admin/edicoes/img).
+     Todo visitante lê as edições da página em GET /api/edicoes?p=<página>; página sem edição na nuvem usa o
+     _tema/edicoes.json antigo. O mesclar_edicoes.py traz as edições da nuvem para os HTMLs.
+   - No localhost a caneta só testa: nada é salvo.
    - Âncora pelo texto (igual ao notas.js): cada edição guarda o texto original do elemento + o contexto. */
 (function () {
   if (window.__vgEditor) return; window.__vgEditor = true;
   const D = document, html = D.documentElement;
-  const REPO = 'ViniCabral06/masterclasses', ARQ = '_tema/edicoes.json', ARQ_CHAVE = '_tema/editor-chave.json';
-  const API = 'https://api.github.com/repos/' + REPO + '/contents/';
+  const API = '/api/edicoes', API_ADMIN = '/api/admin/edicoes';
   const BASE = (D.currentScript && D.currentScript.src) ? new URL('.', D.currentScript.src).href : null;
   const TOPO = window.top === window;
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   let pg = decodeURIComponent(location.pathname).replace(/^\/masterclasses\//, '/').replace(/^\/+/, '');
   if (!pg || pg.endsWith('/')) pg += 'index.html';
   const PG = pg;
-  const ADMIN = (location.hostname === 'vinicabral06.github.io' || LOCAL || /(^|;\s*)vg_admin=1(;|$)/.test(document.cookie));
-  const K_TOK = 'vg-ed-tok', K_ON = 'vg-ed-on';
+  const ADMIN = LOCAL || /(^|;\s*)vg_admin=1(;|$)/.test(document.cookie);
+  const K_ON = 'vg-ed-on';
 
   const raiz = () => D.querySelector('main, #main, #view, .main') || D.body;
   const FORA = 'input,textarea,button,select,script,style,nav,.sidebar,#sidebar,#side,.sb,.top,#top,.mbar,#hlbtn,.hlbtn,.vg-n-ui,.vge-ui,#vidro-fx,#vidro-pers,#vidro-home,#vidro-load,#vg-abas,#vg-ajustes';
@@ -117,13 +117,16 @@
   let tAp = 0; const depois = () => { if (aplicando || (!dados.t.length && !dados.b.length && !dados.i.length)) return; clearTimeout(tAp); tAp = setTimeout(aplicar, 300); };
 
   async function carregar() {
-    if (!BASE) return;
-    try {
-      const r = await fetch(BASE + 'edicoes.json?t=' + Date.now(), { cache: 'no-store' }); // sem a cópia de 10 min do GitHub Pages
-      if (!r.ok) return;
-      const j = await r.json(), p = j[PG] || {};
-      dados = { t: p.t || [], b: p.b || [], i: p.i || [] }; aplicar();
-    } catch (_) { }
+    let p = null;
+    if (!LOCAL) {
+      try { const r = await fetch(API + '?p=' + encodeURIComponent(PG), { cache: 'no-store' }); if (r.ok) p = (await r.json()).dados || {}; } catch (_) { }
+    }
+    // localhost (ou nuvem fora do ar): o _tema/edicoes.json estático
+    if (!p && BASE) {
+      try { const r = await fetch(BASE + 'edicoes.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) p = (await r.json())[PG] || {}; } catch (_) { }
+    }
+    if (!p) return;
+    dados = { t: p.t || [], b: p.b || [], i: p.i || [] }; aplicar();
   }
 
   /* ---------- estilo ---------- */
@@ -199,69 +202,34 @@
   tip.addEventListener('mouseleave', () => { segura = false; esconder(tip); });
   addEventListener('scroll', () => { if (!segura) esconder(tip); }, { passive: true, capture: true });
 
-  /* ---------- salvar no GitHub ---------- */
-  const TESTE = () => { try { return LOCAL && sessionStorage.getItem('vg-ed-teste') === '1'; } catch (_) { return false; } };
-  const tok = () => { if (TESTE()) return 'teste'; try { return localStorage.getItem(K_TOK) || ''; } catch (_) { return ''; } };
-  const b64 = s => { const u = new TextEncoder().encode(s); let x = ''; for (let i = 0; i < u.length; i += 0x8000) x += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(x); };
-  const deb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
-  async function gh(caminho, op) {
-    if (TESTE()) { console.info('[editor · teste] ' + ((op && op.method) || 'GET') + ' ' + caminho + ' (não enviado)'); return new Response('{}', { status: op && op.method === 'PUT' ? 201 : 404 }); }
-    const h = { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json' };
-    return fetch(API + caminho, Object.assign({ headers: h, cache: 'no-store' }, op || {}, op && op.body ? { headers: Object.assign(h, { 'Content-Type': 'application/json' }) } : {}));
+  /* ---------- salvar no site (Worker: D1 e R2) ---------- */
+  const TESTE = () => LOCAL; // no localhost nada é salvo
+  async function api(url, op) {
+    if (TESTE()) { console.info('[editor · teste] ' + ((op && op.method) || 'GET') + ' ' + url + ' (não enviado)'); return new Response('{"ok":true}', { status: 200 }); }
+    return fetch(url, Object.assign({ cache: 'no-store', credentials: 'same-origin' }, op || {}));
   }
   let fila = [], tSalvar = 0, enviando = false;
-  function marcar(c) { const b = D.getElementById('vge-btn') || (window.top !== window && (() => { try { return window.top.document.getElementById('vge-btn'); } catch (_) { return null; } })()); if (!b) return; b.classList.remove('salvando', 'publicando', 'salvo', 'erro'); if (c) b.classList.add(c); b.title = { salvando: 'Salvando no GitHub…', publicando: 'Salvo. O site está atualizando (cerca de 1 min): espere o verde para dar F5', salvo: 'No ar: pode dar F5', erro: 'Não salvou' }[c] || 'Editor do site'; }
-  function agendar(op) { fila.push(op); clearTimeout(tNoAr); marcar('salvando'); clearTimeout(tSalvar); tSalvar = setTimeout(enviar, 1200); }
-  function aplicarOps(obj, ops) {
-    const p = obj[PG] || (obj[PG] = { t: [], b: [] }); p.t = p.t || []; p.b = p.b || []; p.i = p.i || [];
-    for (const o of ops) {
-      const l = p[o.k], i = l.findIndex(x => x.id === o.item.id);
-      if (o.del) { if (i >= 0) l.splice(i, 1); } else if (i >= 0) l[i] = o.item; else l.push(o.item);
-    }
-    if (!p.i.length) delete p.i;
-    if (!p.t.length && !p.b.length && !p.i) delete obj[PG];
-  }
-  // depois de salvar no GitHub, o site leva ~1 min para montar: amarelo até a mudança aparecer no ar, aí verde
-  let esperado = null, tNoAr = 0;
-  function esperarNoAr() {
-    clearTimeout(tNoAr);
-    if (LOCAL) { marcar('salvo'); if (!TESTE()) aviso('Salvo no GitHub. No localhost o site não muda: confira no site real em ~1 min.'); return; }
-    marcar('publicando'); const ini = Date.now();
-    const olha = async () => {
-      if (fila.length || enviando) return;                      // outra mudança na fila: ela recomeça a espera
-      try {
-        const r = await fetch(BASE + 'edicoes.json?t=' + Date.now(), { cache: 'no-store' });
-        const j = r.ok ? await r.json() : {};
-        if (JSON.stringify(j[PG] || null) === esperado) { marcar('salvo'); aviso('✅ No ar: pode dar F5.'); return; }
-      } catch (_) { }
-      if (Date.now() - ini > 6 * 60000) { marcar('salvo'); aviso('Salvo no GitHub; o site está demorando para atualizar. Tente o F5 daqui a pouco.'); return; }
-      tNoAr = setTimeout(olha, 8000);
-    };
-    tNoAr = setTimeout(olha, 15000);
-  }
+  function marcar(c) { const b = D.getElementById('vge-btn') || (window.top !== window && (() => { try { return window.top.document.getElementById('vge-btn'); } catch (_) { return null; } })()); if (!b) return; b.classList.remove('salvando', 'publicando', 'salvo', 'erro'); if (c) b.classList.add(c); b.title = { salvando: 'Salvando…', salvo: TESTE() ? 'Teste: nada foi salvo' : 'Salvo: já está no ar', erro: 'Não salvou' }[c] || 'Editor do site'; }
+  function agendar(op) { fila.push(op); marcar('salvando'); clearTimeout(tSalvar); tSalvar = setTimeout(enviar, 1200); }
+  // 401/403: a sessão caiu ou a conta não é admin; não adianta tentar de novo
+  function semPermissao(status) { fila = []; try { localStorage.setItem(K_ON, '0'); } catch (_) { } setTimeout(() => definir(false), 0); return new Error(status === 401 ? 'a sessão expirou: entre de novo na conta' : 'só conta admin pode editar'); }
   async function enviar() {
     if (enviando) { tSalvar = setTimeout(enviar, 800); return; }
     if (!fila.length) return;
     enviando = true; const ops = fila; fila = [];
+    let fatal = false;
     try {
-      for (let tent = 0; tent < 4; tent++) {
-        const r = await gh(ARQ + '?ref=main');
-        let obj = {}, sha;
-        if (r.ok) { const j = await r.json(); sha = j.sha; obj = j.content ? JSON.parse(deb64(j.content) || '{}') : {}; }
-        else if (r.status !== 404) throw new Error('leitura ' + r.status);
-        aplicarOps(obj, ops);
-        const corpo = { message: 'Editor do site: ' + PG, content: b64(JSON.stringify(obj, null, 1) + '\n'), branch: 'main' };
-        if (sha) corpo.sha = sha;
-        const w = await gh(ARQ, { method: 'PUT', body: JSON.stringify(corpo) });
-        if (w.ok) { esperado = JSON.stringify(obj[PG] || null); if (!fila.length) esperarNoAr(); return; }
-        if (w.status === 401 || w.status === 403 || w.status === 404) { sairToken(); throw new Error(w.status === 404 ? 'o token não tem permissão de escrita: crie outro marcando public_repo e entre de novo pela caneta' : 'o token não vale mais: entre de novo pela caneta'); }
-        if (w.status !== 409 && w.status !== 422) throw new Error('escrita ' + w.status);
-      }
-      throw new Error('conflito');
-    } catch (e) { marcar('erro'); if (!tok()) { aviso('Não salvou: ' + e.message + '.'); return; } fila = ops.concat(fila); aviso('Não salvou (' + e.message + '). Tento de novo em 10 s.'); tSalvar = setTimeout(enviar, 10000); }
+      const w = await api(API_ADMIN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p: PG, ops }) });
+      if (w.status === 401 || w.status === 403) { fatal = true; throw semPermissao(w.status); }
+      if (!w.ok) { let m = ''; try { m = (await w.json()).erro || ''; } catch (_) { } if (w.status === 400 || w.status === 413) fatal = true; throw new Error(m || 'erro ' + w.status); }
+      if (!fila.length) marcar('salvo');
+    } catch (e) {
+      marcar('erro');
+      if (fatal) { aviso('Não salvou: ' + e.message + '.'); return; }
+      fila = ops.concat(fila); aviso('Não salvou (' + e.message + '). Tento de novo em 10 s.'); tSalvar = setTimeout(enviar, 10000);
+    }
     finally { enviando = false; }
   }
-  function sairToken() { try { localStorage.removeItem(K_TOK); localStorage.setItem(K_ON, '0'); } catch (_) { } fila = []; setTimeout(() => definir(false), 0); }
   function aviso(t) { const a = D.getElementById('vge-aviso') || (window.top !== window && (() => { try { return window.top.document.getElementById('vge-aviso'); } catch (_) { return null; } })()); if (a) { a.textContent = t; a.classList.add('msg'); clearTimeout(a._t); a._t = setTimeout(() => { a.textContent = AVISO; a.classList.remove('msg'); }, /^Não salvou|não subiu/.test(t) ? 15000 : 4000); } }
   const AVISO = '✏️ Modo edição: clique num texto para mudar · selecione um trecho para pôr um 💬 balão';
 
@@ -641,19 +609,19 @@
       im.onerror = () => { URL.revokeObjectURL(u); erro(new Error('imagem inválida')); }; im.src = u;
     });
   }
-  // sobe a imagem para _tema/edicoes-img/ e devolve {url (para mostrar já), rel}
+  // sobe a imagem para o R2 (pelo Worker) e devolve {url}: /api/edicoes/img/<id>.webp (no teste, a própria imagem)
   async function subir(file) {
-    const dataUrl = await reduzir(file), id = 'i' + Date.now().toString(36), rel = 'edicoes-img/' + id + '.webp';
+    const dataUrl = await reduzir(file);
+    if (TESTE()) return { url: dataUrl };
     marcar('salvando');
-    while (enviando) await new Promise(r => setTimeout(r, 300));
-    enviando = true;
     try {
-      const w = await gh('_tema/' + rel, { method: 'PUT', body: JSON.stringify({ message: 'Editor do site: imagem em ' + PG, content: dataUrl.split(',')[1], branch: 'main' }) });
+      const blob = await (await fetch(dataUrl)).blob();
+      const w = await api(API_ADMIN + '/img', { method: 'POST', headers: { 'Content-Type': 'image/webp' }, body: blob });
+      if (w.status === 401 || w.status === 403) throw semPermissao(w.status);
       if (!w.ok) throw new Error('imagem ' + w.status);
-      marcar('salvando');
+      const j = await w.json(); marcar('salvo');
+      return { url: j.url };
     } catch (e) { marcar('erro'); aviso('A imagem não subiu (' + e.message + ').'); throw e; }
-    finally { enviando = false; }
-    return { url: dataUrl, rel };
   }
   function escolherImagem(fn) {
     inArq.value = ''; inArq.onchange = async () => { const f = inArq.files[0]; if (!f) return; aviso('Enviando a imagem…'); try { fn(await subir(f)); } catch (_) { } }; inArq.click();
@@ -806,61 +774,12 @@
 
   /* ---------- liga/desliga (o topo manda; as aulas em iframe seguem pelo storage) ---------- */
   function definir(on) {
-    ligado = !!on && !!tok(); html.classList.toggle('vge-on', ligado);
+    ligado = !!on && ADMIN; html.classList.toggle('vge-on', ligado);
     if (!ligado) { terminar(); soltarImg(); esconder(barra); esconder(caixa); }
   }
-  addEventListener('storage', e => { if (e.key === K_ON || e.key === K_TOK) definir(localStorage.getItem(K_ON) === '1'); });
+  addEventListener('storage', e => { if (e.key === K_ON) definir(localStorage.getItem(K_ON) === '1'); });
 
-  /* ---------- senha → token (cifrado em editor-chave.json) ---------- */
-  const enc = new TextEncoder();
-  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  const tob64 = u => btoa(String.fromCharCode.apply(null, new Uint8Array(u)));
-  async function chaveDe(senha, sal) {
-    const k = await crypto.subtle.importKey('raw', enc.encode(senha), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sal, iterations: 310000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-  }
-  async function decifrar(c, senha) { const k = await chaveDe(senha, bytes(c.sal)); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(c.iv) }, k, bytes(c.ct))); }
-  async function cifrar(tk, senha) { const sal = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), k = await chaveDe(senha, sal); return { v: 1, sal: tob64(sal), iv: tob64(iv), ct: tob64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, enc.encode(tk))) }; }
-
-  const login = D.createElement('div'); login.className = 'vg-n-ui vg-n-ed vge-ui';
-  function abrirLogin(primeiro) {
-    login.innerHTML = '<div class="h">✏️ Editor do site</div>'
-      + '<input type="password" data-c="s" placeholder="Senha" autocomplete="current-password">'
-      + (primeiro ? '<div class="mini">Primeiro uso: cole um token do GitHub com permissão de escrita (Contents) neste repositório. Ele fica guardado cifrado pela senha.</div><input type="password" data-c="t" placeholder="Token do GitHub (github_pat_…)">' : '')
-      + '<div class="erro"></div><div class="acoes"><span class="dica">Enter entra</span><a data-a="cancelar">Cancelar</a><a data-a="ok" class="pri">Entrar</a></div>'
-      + (LOCAL ? '<div class="mini" style="margin:10px 0 0">No PC (localhost) dá para testar tudo sem token: nada é salvo no GitHub.</div><div class="acoes"><a data-a="teste">🧪 Testar sem salvar</a></div>' : '');
-    const b = D.getElementById('vge-btn').getBoundingClientRect(); posicionar(login, b, false);
-    login.querySelector('input').focus();
-  }
-  async function entrar() {
-    const s = login.querySelector('[data-c="s"]').value, tIn = login.querySelector('[data-c="t"]'), er = login.querySelector('.erro');
-    if (!s) return; er.textContent = 'Conferindo…';
-    try {
-      if (!tIn) {
-        const r = await fetch(BASE + 'editor-chave.json', { cache: 'no-cache' });
-        if (!r.ok) { abrirLogin(true); login.querySelector('[data-c="s"]').value = s; return; }
-        let tk; try { tk = await decifrar(await r.json(), s); } catch (_) { er.textContent = 'Senha errada.'; return; }
-        localStorage.setItem(K_TOK, tk);
-      } else {
-        const tk = tIn.value.trim(); if (!tk) { er.textContent = 'Cole o token.'; return; }
-        const rr = await fetch('https://api.github.com/repos/' + REPO, { headers: { Authorization: 'Bearer ' + tk, Accept: 'application/vnd.github+json' } });
-        const j = rr.ok ? await rr.json() : null;
-        if (!j || !(j.permissions && j.permissions.push)) { er.textContent = 'Essa conta não pode escrever no repositório.'; return; }
-        // token clássico (ghp_): o GitHub informa os escopos; sem public_repo/repo a gravação volta 404
-        const esc = rr.headers.get('x-oauth-scopes');
-        if (esc !== null && !/(^|,\s*)(public_repo|repo)(\s*,|$)/.test(esc)) { er.textContent = 'Esse token não tem permissão de escrita. Crie outro marcando public_repo.'; return; }
-        localStorage.setItem(K_TOK, tk);
-        const corpo = { message: 'Editor do site: chave cifrada', content: b64(JSON.stringify(await cifrar(tk, s)) + '\n'), branch: 'main' };
-        const ex = await gh(ARQ_CHAVE + '?ref=main'); if (ex.ok) corpo.sha = (await ex.json()).sha;
-        const w = await gh(ARQ_CHAVE, { method: 'PUT', body: JSON.stringify(corpo) });
-        if (!w.ok) { localStorage.removeItem(K_TOK); er.textContent = w.status === 404 ? 'O GitHub recusou a gravação (404): o token não tem permissão de escrita. Crie outro marcando public_repo (clássico) ou Contents: Read and write (fine-grained).' : 'Não consegui gravar a chave (' + w.status + ').'; return; }
-      }
-      esconder(login); localStorage.setItem(K_ON, '1'); definir(true);
-    } catch (e) { er.textContent = 'Erro: ' + e.message; }
-  }
-  login.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.a === 'cancelar') esconder(login); else if (a.dataset.a === 'teste') { try { sessionStorage.setItem('vg-ed-teste', '1'); } catch (_) { } esconder(login); localStorage.setItem(K_ON, '1'); definir(true); aviso('🧪 Modo de teste: as mudanças ficam só nesta aba e não vão para o site.'); } else entrar(); });
-  login.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); entrar(); } if (e.key === 'Escape') esconder(login); });
-
+  // conta admin: um clique liga e desliga, sem senha
   function montarBotao() {
     const b = D.createElement('button'); b.id = 'vge-btn'; b.type = 'button'; b.setAttribute('data-liquido', ''); b.title = 'Editor do site'; b.setAttribute('aria-label', 'Editor do site');
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><i></i>';
@@ -868,11 +787,10 @@
     b.addEventListener('click', e => {
       e.stopPropagation();
       if (ligado) { terminar(); localStorage.setItem(K_ON, '0'); definir(false); return; }
-      if (tok()) { localStorage.setItem(K_ON, '1'); definir(true); return; }
-      if (login.classList.contains('on')) esconder(login); else abrirLogin(false);
+      localStorage.setItem(K_ON, '1'); definir(true);
+      if (TESTE()) aviso('🧪 No localhost a caneta só testa: nada é salvo.');
     });
-    b.addEventListener('dblclick', e => { if (!ligado) return; e.preventDefault(); if (confirm('Sair do editor neste navegador? (vai pedir a senha de novo)')) { localStorage.removeItem(K_TOK); localStorage.setItem(K_ON, '0'); definir(false); } });
-    D.body.append(b, av, login);
+    D.body.append(b, av);
   }
 
   function iniciar() {

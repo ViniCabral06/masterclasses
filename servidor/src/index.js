@@ -4,6 +4,7 @@ import { cadastro, entrar, sair, eu, pedidos, exigirOrigem } from './contas.js';
 
 import { admin } from './admin.js';
 import { lerProgresso, gravarProgresso } from './progresso.js';
+import { lerEdicoes, lerImagem } from './edicoes.js';
 
 const ROTAS = {
   'POST /api/cadastro': cadastro,
@@ -13,6 +14,7 @@ const ROTAS = {
   'POST /api/pedidos': pedidos,
   'GET /api/progresso': lerProgresso,
   'POST /api/progresso': gravarProgresso,
+  'GET /api/edicoes': lerEdicoes,
 };
 
 export default {
@@ -21,6 +23,7 @@ export default {
     if (proibido) return proibido;
     const { pathname } = new URL(req.url);
     if (pathname.startsWith('/api/admin/')) return admin(req, env);
+    if (req.method === 'GET' && pathname.startsWith('/api/edicoes/img/')) return lerImagem(req, env);
     const rota = ROTAS[`${req.method} ${pathname}`];
     if (rota) return rota(req, env, ctx);
     if (pathname.startsWith('/api/')) return new Response('Não encontrado', { status: 404 });

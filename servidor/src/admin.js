@@ -1,6 +1,7 @@
 // Admin: pedidos, alunos, acessos, calendário de semestres e configuração.
 import { json, usuarioDaSessao, hashSenha } from './contas.js';
 import { lerMapa } from './acesso.js';
+import { gravarEdicoes, subirImagem } from './edicoes.js';
 
 const LIMITE_DIA = 100000;
 const ALFABETO = 'abcdefghjkmnpqrstuvwxyz23456789';
@@ -277,6 +278,10 @@ export async function admin(req, env) {
   if (r === 'semestres') {
     if (partes.length === 1 && ['GET', 'POST'].includes(m)) return semestres(req, env, null);
     if (partes.length === 2 && m === 'PUT' && id !== null) return semestres(req, env, id);
+  }
+  if (r === 'edicoes' && m === 'POST') {
+    if (partes.length === 1) return gravarEdicoes(req, env, u);
+    if (partes.length === 2 && a === 'img') return subirImagem(req, env);
   }
   if (r === 'config' && partes.length === 1 && ['GET', 'PUT'].includes(m)) return config(req, env);
   return new Response('Não encontrado', { status: 404 });
