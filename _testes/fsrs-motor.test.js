@@ -78,3 +78,56 @@ test('migrarCardSm2 preserva due/lapses/erros, sai do ease hell e trata legado S
   const leg0 = M.migrarCardSm2(null, 0, T0);
   assert.equal(leg0.fase, 'relearn'); assert.equal(leg0.lapses, 1); assert.equal(leg0.due, 0);
 });
+test('[Review Focus] diasAteData usa Date.UTC sem deslocamento em UTC-3 e pós-prova relaxa', () => {
+  const agora = new Date(2026, 8, 22, 0, 30, 0).getTime(); // 2026-09-22 00:30 local
+  assert.equal(M.diasAteData('2026-09-22', agora), 0);
+  assert.equal(M.diasAteData('2026-09-23', agora), 1);
+  assert.equal(M.diasAteData('2026-09-21', agora), -1);
+
+  const blocos = [
+    { id: 'b1', ciclo: 'parcial', rotulo: 'Parcial · Bloco 1', data: '2026-09-21', materias: ['farmaco', 'micro', 'lab'] },
+    { id: 'b2', ciclo: 'parcial', rotulo: 'Parcial · Bloco 2', data: '2026-09-25', materias: ['pato', 'img'] },
+    { id: 'b3', ciclo: 'somativa', rotulo: 'Somativa · Bloco 1', data: '2026-11-10', materias: ['farmaco', 'micro'] }
+  ];
+  const perfil = { retencaoBase: 0.90, maxIvl: 365, pilotoAuto: true, datasCustom: {} };
+  const rFarm = M.resolverProvaMateria('farmaco', 'k', { agora, perfil, blocos });
+  assert.equal(rFarm.urgencia, 0); // Bloco 1 passou ontem -> relaxa para 90% (próxima é Somativa >21d)
+  assert.equal(rFarm.retencao, 0.90);
+
+  const rPato = M.resolverProvaMateria('pato', 'aula1', { agora, perfil, blocos });
+  assert.equal(rPato.urgencia, 2); // 3 dias -> semana da prova
+  assert.equal(rPato.retencao, 0.95);
+  assert.equal(rPato.maxIvl, 2);   // diasAte - 1 = 2
+});
+
+test('normalizarFocoProva casa farmaco (k0/p1 -> k/p), port (cons -> a1) e baralhos especiais', () => {
+  const agora = new Date(2026, 8, 16, 10, 0, 0).getTime(); // 5 dias antes de 2026-09-21
+  const blocos = [{ id: 'b1', ciclo: 'parcial', rotulo: 'Bloco 1', data: '2026-09-21', materias: ['farmaco', 'port', 'pato'] }];
+  const perfil = { retencaoBase: 0.90, maxIvl: 365, pilotoAuto: true, datasCustom: {} };
+
+  const focoFarm = { prova: { k0: 'p', p1: 's' } };
+  assert.equal(M.resolverProvaMateria('farmaco', 'k', { agora, perfil, blocos, focoObj: focoFarm }).urgencia, 2);
+  assert.equal(M.resolverProvaMateria('farmaco', 'p', { agora, perfil, blocos, focoObj: focoFarm }).urgencia, 0);
+  assert.equal(M.resolverProvaMateria('farmaco', '_custom', { agora, perfil, blocos, focoObj: focoFarm }).urgencia, 2);
+
+  const focoPort = { prova: { cons: 'p', obito: 's' } };
+  assert.equal(M.resolverProvaMateria('port', 'a1', { agora, perfil, blocos, focoObj: focoPort }).urgencia, 2);
+  assert.equal(M.resolverProvaMateria('port', 'a8', { agora, perfil, blocos, focoObj: focoPort }).urgencia, 0);
+  assert.equal(M.resolverProvaMateria('port', 'doc', { agora, perfil, blocos, focoObj: focoPort }).urgencia, 2);
+});
+
+test('escolherProximaCarta prioriza bloco urgente e aplica anti-monotonia no modo misturado', () => {
+  const agora = T0;
+  const stRev = { algo: 'fsrs6', fase: 'rev', s: 5, d: 5, ivl: 5, last: agora - 6 * DIA, due: agora - DIA };
+  const itens = [
+    { id: 'f1', mat: 'farmaco', bid: 'k', st: stRev, m: 1, nv: 2, ordem: 0, urgencia: 2 },
+    { id: 'm1', mat: 'micro',   bid: 'a1', st: stRev, m: 1, nv: 2, ordem: 1, urgencia: 2 },
+    { id: 'h1', mat: 'huma',    bid: 'a02', st: stRev, m: 1, nv: 5, ordem: 2, urgencia: 0 }
+  ];
+  // Após 2 cartas seguidas de farmaco, deve escolher micro (mesma urgência 2), não huma (urgência 0)
+  const prox = M.escolherProximaCarta(itens, { agora, misturar: true, ultimasMats: ['farmaco', 'farmaco'] });
+  assert.equal(prox.id, 'm1');
+  // Com misturar: false, continua em farmaco (bloco contínuo por matéria)
+  const proxSeq = M.escolherProximaCarta(itens, { agora, misturar: false, ultimasMats: ['farmaco', 'farmaco'] });
+  assert.equal(proxSeq.id, 'f1');
+});

@@ -108,8 +108,116 @@
   }
   function rotProx(res) { return res.mins ? (res.mins === 1 ? '<1 min' : res.mins + ' min') : rotIvl(res.ivl); }
 
+  function diasAteData(iso, agora) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const [y, m, d] = iso.split('-').map(Number), alvo = new Date(Date.UTC(y, m - 1, d));
+    if (alvo.getUTCDate() !== d || alvo.getUTCMonth() !== m - 1) return null;
+    const hj = new Date(agora);
+    return (alvo.getTime() - Date.UTC(hj.getFullYear(), hj.getMonth(), hj.getDate())) / DIA;
+  }
+  const modPort = { cons:'a1', anam:'a2', pront:'a3', atest:'a4', laudo:'a5', presc:'a6', sum:'a7', obito:'a8' };
+  function idFoco(k, id) {
+    id = String(id).toLowerCase();
+    if (k === 'farmaco' && /^[a-z]\d+$/.test(id)) return id[0];
+    return k === 'port' && modPort[id] || id;
+  }
+  function normalizarFocoProva(k, obj) {
+    const mapa = {};
+    for (const [id, marca] of Object.entries(obj?.prova || {})) {
+      if (['p','s','ps'].includes(marca)) mapa[idFoco(k, id)] = marca;
+    }
+    const profIds = k === 'lab' && obj?.modo === 'prof' && !Object.keys(mapa).length ?
+      ['a08','a09','a10','a11','a12','a13','a14'] : [];
+    return { mapa, profIds };
+  }
+  function faixa(dias, perfil) {
+    const base = perfil.retencaoBase ?? 0.9, teto = perfil.maxIvl ?? 365;
+    const urgencia = dias === null || dias > 21 ? 0 : dias === 0 ? 3 : dias <= 7 ? 2 : 1;
+    return { urgencia, retencao: urgencia === 3 ? 0.95 : Math.max(base, [0,0.92,0.95][urgencia]),
+      maxIvl: urgencia ? Math.max(1, Math.min(teto, dias - 1)) : teto };
+  }
+  function proximasProvas(k, blocos, custom, agora) {
+    const futuros = lista => lista.map(b => ({ ...b, diasAte: diasAteData(b.data, agora) }))
+      .filter(b => b.diasAte !== null && b.diasAte >= 0).sort((a,b) => a.diasAte - b.diasAte);
+    if (custom[k]) {
+      const manual = futuros([{ rotulo:'Prova', ...custom[k] }]);
+      if (manual.length) return manual;
+    }
+    return futuros(blocos.filter(b => b.materias.includes(k)).map(b => ({ ...b, ...custom[b.id] })));
+  }
+  function resolverProvaMateria(k, bid, ctx) {
+    const {agora, perfil = {}, blocos = [], retaObj} = ctx;
+    const base = { ...faixa(null, perfil), diasAte:null, ciclo:null, rotulo:null, ativo:false };
+    if (perfil.pilotoAuto === false) return base;
+    const provas = proximasProvas(k, blocos, perfil.datasCustom || {}, agora);
+    const {mapa, profIds} = normalizarFocoProva(k, ctx.focoObj);
+    const marcas = Object.values(mapa), ids = [bid, ...(ctx.aulas || [])].map(id => idFoco(k,id));
+    const especial = ['pega','doc','vir','_custom'].includes(bid);
+    if (!provas.length && retaObj?.data) {
+      const diasAte = diasAteData(retaObj.data, agora);
+      if (diasAte !== null && diasAte >= 0) provas.push({ ...retaObj, diasAte, rotulo:'Reta final' });
+    }
+    for (const prova of provas) {
+      if (!especial) {
+        if (prova.escopo === 'sel' && !prova.aulas?.some(a => ids.includes(idFoco(k,a)))) continue;
+        if (['p','s','ps'].includes(prova.escopo) && !ids.some(id => mapa[id] === prova.escopo)) continue;
+        if (profIds.length && !ids.some(id => profIds.includes(id))) continue;
+        if (prova.ciclo === 'parcial' && marcas.includes('p') && !ids.some(id => mapa[id] === 'p')) continue;
+        if (prova.ciclo === 'somativa' && marcas.includes('s') && !ids.some(id => mapa[id] === 's')) continue;
+        if (prova.ciclo === 'somativa' && !marcas.includes('s') && marcas.includes('p') &&
+            ids.every(id => mapa[id] === 'p') && !ctx.todasParciais) continue;
+      }
+      const f = faixa(prova.diasAte, perfil);
+      return { ...f, diasAte:prova.diasAte, ciclo:prova.ciclo || null, rotulo:prova.rotulo || 'Prova', ativo:f.urgencia > 0 };
+    }
+    return base;
+  }
+  function resumirBlocosProximos(blocos = [], custom = {}, agora, auto = true) {
+    if (!auto) return [];
+    const blocosIds = new Set(blocos.map(b => b.id));
+    const mats = new Set([...blocos.flatMap(b => b.materias), ...Object.keys(custom).filter(k => !blocosIds.has(k))]);
+    const porData = new Map();
+    for (const k of mats) for (const b of proximasProvas(k, blocos, custom, agora)) {
+      if (!porData.has(b.data)) porData.set(b.data, { ...b, rotulo:b.rotulo || 'Prova', materias:[], ...faixa(b.diasAte,{}) });
+      const lista = porData.get(b.data).materias;
+      if (!lista.includes(k)) lista.push(k);
+    }
+    return [...porData.values()].sort((a,b) => a.diasAte - b.diasAte);
+  }
+  function escolherProximaCarta(itens, opts) {
+    const { agora, misturar = true, ultimasMats = [], restNov = Infinity } = opts;
+    const fila = [];
+    for (const x of itens) {
+      const c = normalizaCard(x.st, x.m, agora);
+      const curta = c.fase === 'learn' || c.fase === 'relearn';
+      if ((c.fase === 'rev' && c.due > agora) || (c.fase === 'new' && restNov <= 0)) continue;
+      const camada = curta ? (c.due <= agora ? 0 : 3) : c.fase === 'rev' ? 1 : 2;
+      const r = camada === 1 ? retrievability((inicioDia(agora) - inicioDia(c.last)) / DIA, c.s, opts.pesos) : 0;
+      fila.push({ x, camada, r, due: c.due });
+    }
+    if (!fila.length) return null;
+    const camada = fila.reduce((v,a) => Math.min(v,a.camada), 3);
+    let candidatos = fila.filter(a => a.camada === camada);
+    const outros = candidatos.filter(a => a.x.id !== opts.evitarId);
+    if (outros.length) candidatos = outros;
+    const urg = Math.max(...candidatos.map(a => a.x.urgencia || 0));
+    candidatos = candidatos.filter(a => (a.x.urgencia || 0) === urg);
+    const ultima = ultimasMats[ultimasMats.length - 1];
+    if (!misturar) {
+      const cont = new Map();
+      for (const {x} of candidatos) cont.set(x.mat,(cont.get(x.mat) || 0) + 1);
+      const mat = cont.has(ultima) ? ultima : [...cont.keys()].sort((a,b) => cont.get(b)-cont.get(a))[0];
+      candidatos = candidatos.filter(a => a.x.mat === mat);
+    } else if (ultima && ultimasMats[ultimasMats.length - 2] === ultima) {
+      const alternativas = candidatos.filter(a => a.x.mat !== ultima);
+      if (alternativas.length) candidatos = alternativas;
+    }
+    return candidatos.sort((a,b) => (camada === 0 || camada === 3 ? a.due-b.due : a.r-b.r)
+      || b.x.nv-a.x.nv || a.x.ordem-b.x.ordem)[0].x;
+  }
   const api = { W_PADRAO, MIN, DIA, PASSOS_APR, PASSOS_REAPR, inicioDia, normalizaPesos, retrievability,
     intervalo, migrarCardSm2, normalizaCard, proxSrs, faseCard, ehCardPendenteHoje, ehLeech, rotIvl, rotProx };
+  Object.assign(api, { diasAteData, normalizarFocoProva, resolverProvaMateria, resumirBlocosProximos, escolherProximaCarta });
   if (typeof module === 'object' && module.exports) module.exports = api;
   else raiz.VGFsrsMotor = api;
 })(typeof window === 'undefined' ? globalThis : window);
