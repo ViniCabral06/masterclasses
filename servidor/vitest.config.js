@@ -11,7 +11,9 @@ fs.mkdirSync(path.join(import.meta.dirname, '..', '_site_cf'), { recursive: true
 const CFG_ASSETS = '.wrangler-teste-assets.jsonc';
 fs.writeFileSync(path.join(import.meta.dirname, CFG_ASSETS),
   fs.readFileSync(path.join(import.meta.dirname, 'wrangler.jsonc'), 'utf8')
-    .replace('"../_site_cf"', '"test/fixture-site"'));
+    .replace('"../_site_cf"', '"test/fixture-site"')
+    // Este projeto testa o modo sem R2 (mídia nos assets).
+    .replace(/^\s*"r2_buckets".*$/m, ''));
 
 const migrations = await readD1Migrations(path.join(import.meta.dirname, 'migrations'));
 

@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parent
 MIDIA = ("_img", "aulas", "audios", "imagens", "img", "midia")  # igual ao publicar.py
 EXT_R2 = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".mp3", ".m4a", ".mp4"}
 BUCKET = "masterclasses-midia"
-# R2 exige cartão na Cloudflare. Desligado: a mídia vai junto com os assets (limite 20 mil arquivos).
-# Para ligar: True aqui e descomente "r2_buckets" no servidor/wrangler.jsonc.
-USAR_R2 = False
+# Mídia (imagens/áudio) no R2. False: vai junto com os assets (limite 20 mil arquivos), sem cartão.
+# Para desligar: False aqui e comente "r2_buckets" no servidor/wrangler.jsonc.
+USAR_R2 = True
 LIMITE_ARQUIVOS = 20000  # limite de arquivos dos assets no plano grátis
 LIMITE_ASSET = 25 * 1024 * 1024  # limite de arquivo dos assets do Worker
 NUNCA_EXT = {".py", ".md"}
