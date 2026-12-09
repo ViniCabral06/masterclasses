@@ -253,14 +253,16 @@ mark.vga-mk{background:color-mix(in srgb,#f5c542 60%,transparent);color:inherit;
 html.vga-on{--vga-font:var(--vb-fonte,var(--vg-text,"Instrument Sans"),system-ui,sans-serif);
   --vga-bg:#121413;--vga-card:#1c1f1d;--vga-card2:#262a28;--vga-line:rgba(255,255,255,.14);--vga-ink:#eceeec;--vga-ink2:#b5bbb6;
   --vga-bar:rgba(24,27,26,.64);--vga-pop:rgba(24,27,26,.82);--vga-solid:#1c1f1d;
-  --vga-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.36),0 14px 36px -10px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.32);
+  --vga-rim:linear-gradient(135deg,rgba(255,255,255,.44) 0%,rgba(255,255,255,.14) 26%,rgba(255,255,255,.03) 54%,rgba(255,255,255,.22) 100%);
+  --vga-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.38),0 14px 36px -10px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.32);
   --vga-pill-bg:color-mix(in srgb,var(--vb-brand,var(--vg-acc,#8fb877)) 20%,rgba(255,255,255,.07));
   --vga-pill-sh:inset 0 1px 0 rgba(255,255,255,.18),0 1px 3px rgba(0,0,0,.28);
   --vga-btn-sh:inset 0 1px 0 rgba(255,255,255,.1),0 2px 8px rgba(0,0,0,.24);
   --vga-on:var(--vb-brand,var(--vg-acc,#8fb877))}
 html.vga-on[data-theme=light]{--vga-bg:#f5f5f7;--vga-card:#fff;--vga-card2:#ececf0;--vga-line:rgba(15,20,25,.11);--vga-ink:#1d1d1f;--vga-ink2:#515154;
   --vga-bar:rgba(255,255,255,.68);--vga-pop:rgba(255,255,255,.84);--vga-solid:#fff;
-  --vga-sh:inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(15,20,25,.06),0 12px 34px -10px rgba(15,20,25,.18),0 2px 6px rgba(15,20,25,.06);
+  --vga-rim:linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.46) 28%,rgba(15,20,25,.08) 54%,rgba(255,255,255,.52) 100%);
+  --vga-sh:inset 0 1px 0 rgba(255,255,255,.94),inset 1px 0 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(15,20,25,.06),0 12px 34px -10px rgba(15,20,25,.18),0 2px 6px rgba(15,20,25,.06);
   --vga-pill-bg:color-mix(in srgb,var(--vb-brand,var(--vg-acc,#5f7c4c)) 13%,rgba(255,255,255,.52));
   --vga-pill-sh:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(15,20,25,.08);
   --vga-btn-sh:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,20,25,.05),0 6px 16px -8px rgba(15,20,25,.14);
@@ -287,6 +289,12 @@ html.vga-on[data-theme=light]{--vga-bg:#f5f5f7;--vga-card:#fff;--vga-card2:#ecec
 #vg-abas.arrasta{cursor:grabbing;opacity:.92;box-shadow:0 22px 60px rgba(0,0,0,.45),0 0 0 2px color-mix(in srgb,var(--vb-brand,var(--vg-acc,#5f7c4c)) 55%,transparent)}
 #vg-abas.arrasta button{pointer-events:none}
 html.vidro-leve #vg-abas,html.vidro-leve :is(#vg-pop,#vg-ajustes,#vg-busca,#vg-segs,#vg-ctx),html.vidro-leve #vg-canto>*{background:var(--vga-solid)!important}
+html.vga-on:not(.vidro-leve) :is(#vg-abas,#vg-pop)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:var(--vga-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+@media (prefers-reduced-transparency:reduce){
+  #vg-abas,#vg-pop,#vg-ajustes,#vg-busca,#vg-segs,#vg-ctx,#vg-canto>*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--vga-solid)!important}
+  html.vga-on :is(#vg-abas,#vg-pop)::after{display:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#vg-abas,#vg-pop,#vg-ajustes,#vg-busca,#vg-segs,#vg-ctx,#vg-canto>*{background:var(--vga-solid)!important}}
 /* barra encaixada: embaixo (padrão), em cima ou nas laterais (vertical) */
 html[data-vga-lado=t] #vg-abas{bottom:auto;top:var(--vga-gap)}

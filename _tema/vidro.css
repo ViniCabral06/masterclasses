@@ -559,6 +559,16 @@ mark.vg-elo-alvo{background:#ffe08a;color:#1b1d1a!important;border-radius:3px;bo
 mark.vg-elo-alvo *{color:inherit!important}
 @keyframes vg-elo-pisca{50%{box-shadow:0 0 0 9px rgba(255,214,102,0);background:#fff1c2}}
 @media (prefers-reduced-motion:reduce){mark.vg-elo-alvo{animation:none}.vg-elo{transition:none}}
+/* Acessibilidade Liquid Glass: transparência reduzida e alto contraste */
+@media (prefers-reduced-transparency:reduce){
+  html[data-vidro]:not([data-vidro="th4"]) :is(#vidro-fx,#vidro-home,#vg-pomo-chama,#vidro-pers,#vg-pomo,.vg-n-barra,.vg-n-tip,.vg-n-ed,.vg-elo-tip,.sidebar,#side,.mbar,#top){
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--vb-surface)!important}
+  html[data-vidro]:not([data-vidro="th4"]) :is(#vidro-fx,#vidro-home,#vg-pomo-chama,.vg-n-barra,.vg-n-tip,.vg-n-ed,.vg-elo-tip,.sidebar,#side)::after{display:none!important}
+}
+@media (prefers-contrast:more){
+  html[data-vidro]:not([data-vidro="th4"]){
+    --vg-flut-sh:0 0 0 1.5px var(--vb-ink),0 8px 20px -10px rgba(0,0,0,.35)}
+}
 @media print{.vg-elo{display:none}}
 /* caixa "🔗 LIGA COM O SEGMENTO / A AULA" (_tema/elos.js), no visual das que a Patologia já tinha */
 aside.vg-liga{display:block;margin:16px 0;padding:12px 16px;border-radius:14px;background:#edf3f8;color:#1d2a36;border:1px solid rgba(45,95,143,.18);line-height:1.6}
@@ -887,9 +897,20 @@ html[data-vidro]:not([data-vidro="th4"])[data-theme]{
   --vg-side:color-mix(in srgb,var(--vb-bg-soft) 74%,transparent); --vg-bar:color-mix(in srgb,var(--vb-bg) 68%,transparent);
   --vg-hov:color-mix(in srgb,var(--vb-ink) 6%,transparent); --vg-btn:color-mix(in srgb,var(--vb-surface) 66%,transparent); --vg-btnh:color-mix(in srgb,var(--vb-surface) 84%,transparent);
   --vg-faint:var(--vb-ink-3); --vg-control:color-mix(in srgb,var(--vb-ink) 24%,transparent); --vg-sidesh:inset -1px 0 0 var(--vb-line); --vg-bench:var(--vb-bg-soft);
-  --vg-blur:blur(22px) saturate(185%); --vg-flut-sh:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(15,20,25,.05),0 0 0 1px color-mix(in srgb,var(--vb-ink) 10%,transparent),0 10px 28px -10px rgba(15,20,25,.16),0 2px 6px rgba(15,20,25,.06);
+  --vg-blur:blur(22px) saturate(185%);
+  --vg-rim:linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.46) 28%,rgba(15,20,25,.08) 54%,rgba(255,255,255,.52) 100%);
+  --vg-flut-sh:inset 0 1px 0 rgba(255,255,255,.92),inset 1px 0 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(15,20,25,.06),0 0 0 1px color-mix(in srgb,var(--vb-ink) 9%,transparent),0 12px 32px -12px rgba(15,20,25,.16),0 2px 6px rgba(15,20,25,.06);
 }
-html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"]{--vg-side:color-mix(in srgb,var(--vb-bg-soft) 70%,transparent);--vg-bar:color-mix(in srgb,var(--vb-bg) 64%,transparent);--vg-btn:color-mix(in srgb,var(--vb-surface) 58%,transparent);--vg-btnh:color-mix(in srgb,var(--vb-surface) 78%,transparent);--vg-flut-sh:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.36),0 0 0 1px rgba(255,255,255,.12),0 14px 34px -10px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.3)}
+html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"]{--vg-side:color-mix(in srgb,var(--vb-bg-soft) 70%,transparent);--vg-bar:color-mix(in srgb,var(--vb-bg) 64%,transparent);--vg-btn:color-mix(in srgb,var(--vb-surface) 58%,transparent);--vg-btnh:color-mix(in srgb,var(--vb-surface) 78%,transparent);--vg-rim:linear-gradient(135deg,rgba(255,255,255,.44) 0%,rgba(255,255,255,.14) 26%,rgba(255,255,255,.03) 54%,rgba(255,255,255,.22) 100%);--vg-flut-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.11),0 16px 38px -12px rgba(0,0,0,.64),0 2px 8px rgba(0,0,0,.32)}
+/* Aro especular perimetral nos 4 cantos (universal: Chrome, Edge, Safari, Firefox e mobile) */
+html[data-vidro]:not([data-vidro="th4"]):not(.vidro-leve) :is(#vidro-fx,#vidro-home,#vg-pomo-chama,.vg-n-barra,.vg-n-tip,.vg-n-ed,.vg-elo-tip)::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:var(--vg-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
 html[data-vidro]:not([data-vidro="th4"]) :is(#vidro-fx,#vidro-home,#vg-pomo-chama){box-shadow:var(--vg-flut-sh)}
 html[data-vidro]:not([data-vidro="th4"]) :is(#vidro-pers,#vg-pomo){background:color-mix(in srgb,var(--vb-surface) 76%,transparent);box-shadow:var(--vg-flut-sh)}
 html[data-vidro]:not([data-vidro="th4"]).vidro-leve :is(#vidro-fx,#vidro-home,#vg-pomo-chama,#vidro-pers,#vg-pomo){background:var(--vb-surface)!important}
@@ -993,6 +1014,15 @@ html[data-vidro]:not([data-vidro="th4"])[data-theme="dark"] .vg-seg-trilho>butto
   html[data-vidro]:not([data-vidro="th4"]):not(.vga-on) :is(.sidebar,#side){
     border-radius:24px!important;box-shadow:var(--vg-flut-sh)!important;border:0!important;overflow-x:hidden}
   html[data-vidro]:not([data-vidro="th4"]):not([data-vidro="port"]):not(.vga-on) :is(.sidebar,#side){overflow:hidden}
+  html:is([data-vidro="pato"],[data-vidro="micro"],[data-vidro="semio"]):not(.vga-on) :is(.sidebar,#side){position:relative}
+  html[data-vidro]:not([data-vidro="th4"]):not([data-vidro="port"]):not(.vga-on):not(.vidro-leve) :is(.sidebar,#side)::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:4;
+    background:var(--vg-rim);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
   html[data-vidro="port"]:not(.vga-on) #side{overflow-y:auto}
   html[data-vidro]:not([data-vidro="th4"]):not(.vga-on)[data-theme="dark"] :is(.sidebar,#side){
     background:color-mix(in srgb,var(--vb-surface) 74%,transparent)!important}
@@ -1087,6 +1117,16 @@ html[data-vidro]:not([data-vidro="th4"]) :is(#view .page>.actions button.ok,#mai
   border-color:var(--vg-pill-ok-bd)!important;
   color:var(--vg-pill-ok-ink)!important;
   box-shadow:var(--vg-pill-ok-sh)!important;
+}
+/* Acessibilidade Liquid Glass: transparência reduzida e alto contraste */
+@media (prefers-reduced-transparency:reduce){
+  html[data-vidro]:not([data-vidro="th4"]) :is(#vidro-fx,#vidro-home,#vg-pomo-chama,#vidro-pers,#vg-pomo,.vg-n-barra,.vg-n-tip,.vg-n-ed,.vg-elo-tip,.sidebar,#side,.mbar,#top){
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--vb-surface)!important}
+  html[data-vidro]:not([data-vidro="th4"]) :is(#vidro-fx,#vidro-home,#vg-pomo-chama,.vg-n-barra,.vg-n-tip,.vg-n-ed,.vg-elo-tip,.sidebar,#side)::after{display:none!important}
+}
+@media (prefers-contrast:more){
+  html[data-vidro]:not([data-vidro="th4"]){
+    --vg-flut-sh:0 0 0 1.5px var(--vb-ink),0 8px 20px -10px rgba(0,0,0,.35)}
 }
 @media print{
   #vidro-bg,#vidro-fx,#vidro-home,#vidro-pers,#vidro-heart,#vidro-lamp,#vidro-flash,

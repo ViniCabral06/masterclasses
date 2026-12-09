@@ -21,14 +21,14 @@
   --bar:rgba(255,255,255,.64);
   --vidro:rgba(255,255,255,.82);
   --flut:rgba(255,255,255,.72);
-  --flut-sh:inset 0 1px 0 rgba(255,255,255,.94),inset 0 -1px 0 rgba(15,20,25,.06),0 0 0 1px rgba(15,20,25,.1),0 24px 64px -18px rgba(15,20,25,.22),0 4px 12px rgba(15,20,25,.08);
+  --flut-sh:inset 0 1px 0 rgba(255,255,255,.94),inset 1px 0 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(15,20,25,.06),0 0 0 1px rgba(15,20,25,.1),0 24px 64px -18px rgba(15,20,25,.22),0 4px 12px rgba(15,20,25,.08);
   --accent:var(--brand);
 }
 :root[data-theme="dark"]{
   --bar:rgba(18,20,19,.62);
   --vidro:rgba(28,31,29,.86);
   --flut:rgba(22,25,24,.66);
-  --flut-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.13),0 28px 72px -18px rgba(0,0,0,.72),0 4px 14px rgba(0,0,0,.35);
+  --flut-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.13),0 28px 72px -18px rgba(0,0,0,.72),0 4px 14px rgba(0,0,0,.35);
 }
 /* cor de cada matéria (claro / escuro) */
 [data-k="farmaco"]{--tint:#d9385a}[data-k="micro"]{--tint:#7642d6}[data-k="pato"]{--tint:#cc3980}[data-k="prev"]{--tint:#c97b14}
@@ -245,6 +245,11 @@ main{position:relative;z-index:10;height:100%}
 .modo-leve :is(.topbar,.prop-box,.p-busca-res,.p-busca input){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .modo-leve .topbar{background:var(--bg)!important}
 .modo-leve :is(.prop-box,.p-busca-res,.p-busca input){background:var(--surface)!important}
+@media (prefers-reduced-transparency:reduce){
+  .topbar,.prop-box,.p-busca-res,.p-busca input{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .topbar{background:var(--bg)!important}
+  .prop-box,.p-busca-res,.p-busca input{background:var(--surface)!important}
+}
 
 @media (max-width:1100px){.periods{max-width:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
@@ -861,7 +866,7 @@ show(location.hash.slice(1)||'home', false);
 </script>
 <script defer src="_tema/modelos.js?v=f0d1a2f6"></script>
 <script defer src="_tema/palco.js?v=414950ab"></script>
-<script defer src="_tema/liquido.js?v=83db6cce"></script>
+<script defer src="_tema/liquido.js?v=a2ae82a6"></script>
 <script defer src="_tema/sincronizar.js?v=08113fb7"></script>
 <script defer src="_tema/hub-conta.js?v=f6df5f3d"></script>
 <script type="module">
