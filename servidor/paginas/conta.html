@@ -40,6 +40,7 @@
   .aviso.erro{border-color:#e03131;color:#e03131}
   .aviso.ok{border-color:var(--vb-brand)}
   [hidden]{display:none!important}
+.zaps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -105,6 +106,16 @@
     return Math.round((a - b) / 86400000);
   }
   function rotulo(n) { return n + 'º período'; }
+  // Contatos do WhatsApp da Configuração: um por linha (ou separados por ;), "Nome número".
+  // Número sem DDI ganha o 55 do Brasil.
+  function contatos(txt) {
+    return String(txt || '').split(/[;\n]/).map(function (l) {
+      var fone = l.replace(/\D/g, '');
+      var nome = l.replace(/[\d()+\-.\s]+/g, ' ').trim();
+      if (fone.length === 10 || fone.length === 11) fone = '55' + fone;
+      return { nome: nome, fone: fone };
+    }).filter(function (z) { return z.fone.length >= 12; });
+  }
   function lista(ns) { return ns.map(rotulo).join(', '); }
 
   function api(metodo, caminho, corpo) {
@@ -196,15 +207,21 @@
         pix.appendChild(botao('Copiar', 'vg-btn--sec', function (b) { copiar(eu.config.pix, b); }));
         c.appendChild(pix);
       } else {
-        c.appendChild(h('p', 'estado', 'A chave Pix ainda não foi cadastrada. Fale com a gente no WhatsApp.'));
+        c.appendChild(h('p', 'estado', 'A chave Pix ainda não foi cadastrada. Fale com a gente no WhatsApp:'));
       }
-      var fone = String(eu.config.whatsapp || '').replace(/\D/g, '');
-      if (fone) {
-        var texto = 'Olá! Sou ' + eu.nome + ' (' + eu.email + '). Paguei o acesso ao ' + lista(p.periodos) + '. Segue o comprovante.';
-        var a = h('a', 'vg-btn vg-btn--pri', 'Enviar comprovante no WhatsApp');
-        a.href = 'https://wa.me/' + fone + '?text=' + encodeURIComponent(texto);
-        a.target = '_blank'; a.rel = 'noopener';
-        c.appendChild(a);
+      var texto = 'Olá! Sou ' + eu.nome + ' (' + eu.email + '). Paguei o acesso ao ' + lista(p.periodos) + '. Segue o comprovante.';
+      var zaps = contatos(eu.config.whatsapp);
+      if (zaps.length) {
+        var bts = h('div', 'zaps');
+        zaps.forEach(function (z) {
+          var a = h('a', 'vg-btn vg-btn--pri', eu.config.pix
+            ? 'Enviar comprovante' + (z.nome ? ' ao ' + z.nome : ' no WhatsApp')
+            : 'WhatsApp' + (z.nome ? ' do ' + z.nome : ''));
+          a.href = 'https://wa.me/' + z.fone + '?text=' + encodeURIComponent(texto);
+          a.target = '_blank'; a.rel = 'noopener';
+          bts.appendChild(a);
+        });
+        c.appendChild(bts);
       }
       pag.appendChild(c);
     });

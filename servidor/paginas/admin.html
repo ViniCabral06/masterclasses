@@ -339,7 +339,7 @@
       var cfg = r.dados;
       var c = h('div', 'caixa');
       var pix = campo('Chave Pix', 'text', cfg.pix);
-      var zap = campo('WhatsApp (só números, com DDI e DDD)', 'text', cfg.whatsapp, { inputmode: 'tel' });
+      var zap = campo('WhatsApp (um por linha ou separados por ;, nome e número com DDD. Ex.: Matheus 31 99316-9828; Vinícius 31 99270-0028)', 'text', cfg.whatsapp);
       c.appendChild(pix.frag); c.appendChild(zap.frag);
       var precos = {};
       var nums = estado.periodos.slice();

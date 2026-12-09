@@ -57,7 +57,7 @@ test('mensagens exigidas aparecem nas telas', () => {
   assert.ok(a.includes('Perto do limite grátis: considere o plano de US$ 5'));
   assert.ok(c.includes('Aguardando liberação (até 24h)'));
   assert.ok(c.includes('Vencido · Renovar para o próximo semestre'));
-  assert.ok(c.includes('Enviar comprovante no WhatsApp'));
+  assert.ok(c.includes("'Enviar comprovante'") && c.includes("' no WhatsApp'"));
 });
 
 function carregarVolta() {
