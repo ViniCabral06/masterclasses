@@ -473,6 +473,10 @@ def otimizar_fonte(m):
 
 def arquivos_do_site(ms):
     fixos = [".gitignore", ".nojekyll", "index.html", "gerar_busca.py", "publicar.py", "conferir.py", "auditar.py", "auditar_verificacao.py", "gerar_lotes_verificacao.py", "mesclar_edicoes.py", "elos.py", "referencias.py", "LEIAME.md", "CLAUDE.md", "AGENTS.md", ".claude/skills", "_tema", "Resumos"]
+    # servidor/: lista explícita, nunca a pasta inteira (node_modules e .wrangler ficam de fora)
+    fixos += ["nuvem.py", "servidor/src", "servidor/test", "servidor/migrations", "servidor/paginas", "servidor/scripts",
+              "servidor/package.json", "servidor/package-lock.json", "servidor/wrangler.jsonc",
+              "servidor/vitest.config.js", "servidor/r2-manifesto.json"]
     out = [f for f in fixos if (ROOT / f).exists()]
     for m in ms:
         src = ROOT / m["arquivo"]
@@ -552,6 +556,21 @@ def main():
             print("Corrija as pendências acima (ou peça ao Claude) antes de dar o master por pronto.\n")
     except Exception as e:
         print("(não consegui rodar o conferir.py:", e, ")")
+    nuvem_ok = False
+    if not local and "--sem-nuvem" not in args:
+        import nuvem
+        nuvem_ok = nuvem.pronto()
+        if not nuvem_ok:
+            print("(A Cloudflare não está configurada neste PC: publicando só no GitHub.)")
+    FALHA_NUVEM = "O GitHub foi atualizado, mas a Cloudflare não: rode de novo `python publicar.py` (nada se perde)"
+    if nuvem_ok:
+        try:
+            print("Montando o site da Cloudflare (_site_cf/)...")
+            nuvem.montar(ms)
+            print("Enviando a mídia nova ao R2...")
+            print(f"  {nuvem.enviar_midia(ms)} arquivo(s) enviado(s)")
+        except subprocess.CalledProcessError:
+            sys.exit("A Cloudflare falhou antes de publicar; nada foi enviado ao GitHub. Rode de novo `python publicar.py`.")
     if local:
         print("Pronto (sem enviar). Para ver: python -m http.server 8765 nesta pasta e abra http://localhost:8765"); return
     msg = next((a for a in args if not a.startswith("--")), "Atualiza masterclasses")
@@ -565,12 +584,21 @@ def main():
     if grandes:
         git("reset", "-q")
         sys.exit("Arquivo grande demais para o GitHub (limite " + str(LIMITE_MB) + " MB):\n  " + "\n  ".join(grandes))
-    if not git("diff", "--cached", "--name-only"):
-        print("Nada mudou desde a última publicação."); return
-    git("commit", "-m", msg)
-    print("Enviando para o GitHub...")
-    git("push")
-    print("Publicado! Em ~1 minuto: https://vinicabral06.github.io/masterclasses/")
+    if git("diff", "--cached", "--name-only"):
+        git("commit", "-m", msg)
+        print("Enviando para o GitHub...")
+        git("push")
+    else:
+        print("Nada mudou no GitHub desde a última publicação.")
+        if not nuvem_ok:
+            return
+    if nuvem_ok:
+        print("Publicando o Worker na Cloudflare...")
+        try:
+            nuvem.publicar_worker()
+        except Exception:
+            sys.exit(FALHA_NUVEM)
+    print("Publicado! Em ~1 minuto: https://vinicabral06.github.io/masterclasses/" + (f" e {nuvem.URL}" if nuvem_ok else ""))
 
 
 if __name__ == "__main__":
