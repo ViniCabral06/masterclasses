@@ -15,6 +15,10 @@ ROOT = Path(__file__).resolve().parent
 MIDIA = ("_img", "aulas", "audios", "imagens", "img", "midia")  # igual ao publicar.py
 EXT_R2 = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".mp3", ".m4a", ".mp4"}
 BUCKET = "masterclasses-midia"
+# R2 exige cartão na Cloudflare. Desligado: a mídia vai junto com os assets (limite 20 mil arquivos).
+# Para ligar: True aqui e descomente "r2_buckets" no servidor/wrangler.jsonc.
+USAR_R2 = False
+LIMITE_ARQUIVOS = 20000  # limite de arquivos dos assets no plano grátis
 LIMITE_ASSET = 25 * 1024 * 1024  # limite de arquivo dos assets do Worker
 NUNCA_EXT = {".py", ".md"}
 # Pastas do _tema com um arquivo por matéria (<chave>.<ext>): cada um é do período da sua matéria.
@@ -174,7 +178,7 @@ def montar(ms):
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir()
-    no_r2 = set(midia(ms))
+    no_r2 = set(midia(ms)) if USAR_R2 else set()
     fontes = [ROOT / "index.html"]
     if (ROOT / "_tema").is_dir():
         fontes += [f for f in (ROOT / "_tema").rglob("*") if f.is_file()]
@@ -212,6 +216,11 @@ def montar(ms):
     mapa = mapa_acesso(ms)
     (dest / "acesso.json").write_text(json.dumps(mapa, ensure_ascii=False, indent=1), encoding="utf-8")
     (dest / "acesso-publico.json").write_text(json.dumps({"periodos": mapa["periodos"]}), encoding="utf-8")
+    n = sum(1 for f in dest.rglob("*") if f.is_file())
+    if n > LIMITE_ARQUIVOS:
+        sys.exit(f"{n} arquivos: passa do limite grátis da Cloudflare ({LIMITE_ARQUIVOS}). Ative o R2 (USAR_R2 = True).")
+    if n > LIMITE_ARQUIVOS * 3 // 4:
+        print(f"  Aviso: {n} de {LIMITE_ARQUIVOS} arquivos do plano grátis. Hora de ativar o R2 (USAR_R2 = True).")
     grandes = [f"{chave(f)} ({f.stat().st_size / 2**20:.0f} MiB)" for f in dest.rglob("*")
                if f.is_file() and f.stat().st_size > LIMITE_ASSET]
     if grandes:
@@ -229,6 +238,8 @@ def _sha(f):
 
 def enviar_midia(ms):
     """Envia ao R2 só o que mudou desde o manifesto; regrava o manifesto. Devolve quantos enviou."""
+    if not USAR_R2:
+        return 0
     man_f = ROOT / "servidor" / "r2-manifesto.json"
     man = json.loads(man_f.read_text(encoding="utf-8")) if man_f.exists() else {}
     novo, enviar = {}, []

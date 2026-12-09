@@ -15,7 +15,7 @@ fs.writeFileSync(path.join(import.meta.dirname, CFG_ASSETS),
 
 const migrations = await readD1Migrations(path.join(import.meta.dirname, 'migrations'));
 
-const projeto = (nome, configPath, include) => ({
+const projeto = (nome, configPath, include, extra = {}) => ({
   plugins: [
     cloudflareTest({
       wrangler: { configPath },
@@ -23,6 +23,8 @@ const projeto = (nome, configPath, include) => ({
         // Só nos testes: o workerd instalado ainda não conhece a data do wrangler.jsonc.
         compatibilityDate: '2026-08-22',
         bindings: { MIGRACOES: migrations },
+        // R2 está desligado no wrangler.jsonc; o projeto 'worker' liga para testar o caminho do R2.
+        ...extra,
       },
     }),
   ],
@@ -32,7 +34,7 @@ const projeto = (nome, configPath, include) => ({
 export default defineConfig({
   test: {
     projects: [
-      projeto('worker', './wrangler.jsonc', ['test/*.test.js']),
+      projeto('worker', './wrangler.jsonc', ['test/*.test.js'], { r2Buckets: ['MIDIA'] }),
       projeto('assets', './' + CFG_ASSETS, ['test/assets/*.test.js']),
     ],
   },

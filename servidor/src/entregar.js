@@ -111,7 +111,8 @@ export async function entregar(req, env, ctx) {
   contarUso(env, ctx);
   const cc = cacheControl(caminho, url.searchParams.has('v'));
 
-  if (EXT_R2.has(extensao(caminho)) && !caminho.startsWith('_tema/')) {
+  // Sem R2 configurado (plano sem cartão), a mídia vem dos assets como o resto.
+  if (env.MIDIA && EXT_R2.has(extensao(caminho)) && !caminho.startsWith('_tema/')) {
     return daMidia(req, env, caminho, cc);
   }
 

@@ -34,5 +34,10 @@ describe('assets reais', () => {
     expect(m.status).toBe(200);
     expect(m.headers.get('location')).toBeNull();
     expect(await m.text()).toContain('master');
+    // Sem R2 (plano sem cartão), a imagem vem dos assets, com o mesmo cache de mídia.
+    const img = await chamar('/Pasta%20%C3%83/_img/a.webp');
+    expect(img.status).toBe(200);
+    expect(img.headers.get('cache-control')).toBe('private, max-age=604800');
+    expect(await env.MIDIA).toBeUndefined();
   });
 });

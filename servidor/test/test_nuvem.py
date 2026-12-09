@@ -33,6 +33,8 @@ def escrever(p, dados=b"x"):
 
 class TesteNuvem(unittest.TestCase):
     def setUp(self):
+        nuvem.USAR_R2 = True  # os testes cobrem o modo com R2; o modo sem R2 tem teste próprio
+        self.addCleanup(setattr, nuvem, "USAR_R2", False)
         self.tmp = Path(tempfile.mkdtemp())
         r = self.tmp
         escrever(r / "index.html", HUB)
@@ -93,6 +95,12 @@ class TesteNuvem(unittest.TestCase):
             nuvem.conferir_prefixos({"pastas": {"": 4}, "tema": ["_tema/"]})
         with self.assertRaises(ValueError):
             nuvem.conferir_prefixos({"pastas": {}, "tema": ["_tema"]})
+
+    def test_sem_r2_midia_vai_nos_assets(self):
+        nuvem.USAR_R2 = False
+        d = nuvem.montar(self.ms)
+        self.assertTrue((d / "Micro/_img/a.webp").is_file())
+        self.assertEqual(nuvem.enviar_midia(self.ms), 0)
 
     def test_montar(self):
         d = nuvem.montar(self.ms)
