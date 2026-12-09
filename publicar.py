@@ -137,10 +137,17 @@ def materias():
         game = re.search(r'game\s*:\s*"([^"]+)"', corpo)
         if not (nome and href):
             continue
-        out.append({"k": k, "nome": nome.group(1), "arquivo": href.group(1), "modo": "tema"})
+        pm = re.search(r'periodo\s*:\s*(\d+)', corpo)
+        periodo = int(pm.group(1)) if pm else 4
+        out.append({"k": k, "nome": nome.group(1), "arquivo": href.group(1), "modo": "tema", "periodo": periodo})
         if game:
-            out.append({"k": k, "nome": "Corredor da OSCE" if k == "th4" else nome.group(1), "arquivo": game.group(1), "modo": "carregar"})
+            out.append({"k": k, "nome": "Corredor da OSCE" if k == "th4" else nome.group(1), "arquivo": game.group(1), "modo": "carregar", "periodo": periodo})
     return out
+
+
+def scripts_flash(rel):
+    return "".join(f'<script defer src="{rel}/{js}?v={ver(js)}"></script>'
+                   for js in ("fsrs-motor.js", "flash-dados.js"))
 
 
 def bloco_cabeca(m, rel):
@@ -153,9 +160,9 @@ def bloco_cabeca(m, rel):
     pos = ("if(/[?&]vgindice=/.test(location.search)){window.__vgIndex=1;try{Storage.prototype.setItem=Storage.prototype.removeItem=Storage.prototype.clear=function(){}}catch(e){}}"
            "(function(){var h='';try{h=localStorage.getItem('vidro-pos:'+location.pathname)||''}catch(e){}"
            "window.VIDRO_NOVO=!location.hash&&!h;if(!location.hash&&h)history.replaceState(null,'',h)})();")
-    forcar = "<script>document.documentElement.dataset.vidro=%s;%s</script>" % (json.dumps(k), pos)
+    forcar = "<script>document.documentElement.dataset.vidro=%s;document.documentElement.dataset.periodo=%d;%s</script>" % (json.dumps(k), m["periodo"], pos)
     return (f"{H_INI}\n{fav}\n{forcar}\n{fontes(rel)}\n{base_visual(rel)}\n<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\">\n{IMPORTMAP}\n"
-            f"<script defer src=\"{rel}/modelos.js?v={ver('modelos.js')}\"></script><script defer src=\"{rel}/palco.js?v={ver('palco.js')}\"></script><script defer src=\"{rel}/vidro.js?v={ver('vidro.js')}\"></script><script defer src=\"{rel}/notas.js?v={ver('notas.js')}\"></script><script defer src=\"{rel}/editor.js?v={ver('editor.js')}\"></script><script defer src=\"{rel}/segmentos.js?v={ver('segmentos.js')}\"></script><script defer src=\"{rel}/extras.js?v={ver('extras.js')}\"></script><script defer src=\"{rel}/memes.js?v={ver('memes.js')}\"></script><script defer src=\"{rel}/liquido.js?v={ver('liquido.js')}\"></script><script src=\"{rel}/correcao.js?v={ver('correcao.js')}\"></script><script defer src=\"{rel}/simulado.js?v={ver('simulado.js')}\"></script><script defer src=\"{rel}/flashcards.js?v={ver('flashcards.js')}\"></script><script defer src=\"{rel}/verificar.js?v={ver('verificar.js')}\"></script><script defer src=\"{rel}/revisao.js?v={ver('revisao.js')}\"></script><script defer src=\"{rel}/foco.js?v={ver('foco.js')}\"></script><script defer src=\"{rel}/concentracao.js?v={ver('concentracao.js')}\"></script><script defer src=\"{rel}/valores.js?v={ver('valores.js')}\"></script><script defer src=\"{rel}/retafinal.js?v={ver('retafinal.js')}\"></script><script defer src=\"{rel}/elos.js?v={ver('elos.js')}\" data-v=\"{ver('elos.json')}\"></script><script defer src=\"{rel}/abas.js?v={ver('abas.js')}\"></script><script defer src=\"{rel}/siglas.js?v={ver('siglas.js')}\"></script><script defer src=\"{rel}/praticar.js?v={ver('praticar.js')}\"></script><script defer src=\"{rel}/pomodoro-motor.js?v={ver('pomodoro-motor.js')}\"></script><script defer src=\"{rel}/pomodoro.js?v={ver('pomodoro.js')}\"></script><script defer src=\"{rel}/sincronizar.js?v={ver('sincronizar.js')}\"></script>\n{H_FIM}")
+            f"<script defer src=\"{rel}/modelos.js?v={ver('modelos.js')}\"></script><script defer src=\"{rel}/palco.js?v={ver('palco.js')}\"></script><script defer src=\"{rel}/vidro.js?v={ver('vidro.js')}\"></script><script defer src=\"{rel}/notas.js?v={ver('notas.js')}\"></script><script defer src=\"{rel}/editor.js?v={ver('editor.js')}\"></script><script defer src=\"{rel}/segmentos.js?v={ver('segmentos.js')}\"></script><script defer src=\"{rel}/extras.js?v={ver('extras.js')}\"></script><script defer src=\"{rel}/memes.js?v={ver('memes.js')}\"></script><script defer src=\"{rel}/liquido.js?v={ver('liquido.js')}\"></script><script src=\"{rel}/correcao.js?v={ver('correcao.js')}\"></script><script defer src=\"{rel}/simulado.js?v={ver('simulado.js')}\"></script>{scripts_flash(rel)}<script defer src=\"{rel}/flashcards.js?v={ver('flashcards.js')}\"></script><script defer src=\"{rel}/verificar.js?v={ver('verificar.js')}\"></script><script defer src=\"{rel}/revisao.js?v={ver('revisao.js')}\"></script><script defer src=\"{rel}/foco.js?v={ver('foco.js')}\"></script><script defer src=\"{rel}/concentracao.js?v={ver('concentracao.js')}\"></script><script defer src=\"{rel}/valores.js?v={ver('valores.js')}\"></script><script defer src=\"{rel}/retafinal.js?v={ver('retafinal.js')}\"></script><script defer src=\"{rel}/elos.js?v={ver('elos.js')}\" data-v=\"{ver('elos.json')}\"></script><script defer src=\"{rel}/abas.js?v={ver('abas.js')}\"></script><script defer src=\"{rel}/siglas.js?v={ver('siglas.js')}\"></script><script defer src=\"{rel}/praticar.js?v={ver('praticar.js')}\"></script><script defer src=\"{rel}/pomodoro-motor.js?v={ver('pomodoro-motor.js')}\"></script><script defer src=\"{rel}/pomodoro.js?v={ver('pomodoro.js')}\"></script><script defer src=\"{rel}/sincronizar.js?v={ver('sincronizar.js')}\"></script>\n{H_FIM}")
 
 
 def bloco_corpo(m):
@@ -282,8 +289,8 @@ def separar_aulas(m, texto):
 def bloco_aula(m, rel):
     """Tema de vidro dentro das aulas (iframes): fundo transparente para o 3D do master aparecer atrás."""
     k = json.dumps(m["k"])
-    return (f"{H_INI}<script>document.documentElement.dataset.vidro={k};document.documentElement.classList.add('vidro-aula','vidro-ready')</script>"
-            f"{fontes(rel)}{base_visual(rel)}<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\"><script defer src=\"{rel}/notas.js?v={ver('notas.js')}\"></script><script defer src=\"{rel}/editor.js?v={ver('editor.js')}\"></script><script defer src=\"{rel}/segmentos.js?v={ver('segmentos.js')}\"></script><script defer src=\"{rel}/extras.js?v={ver('extras.js')}\"></script><script defer src=\"{rel}/memes.js?v={ver('memes.js')}\"></script><script defer src=\"{rel}/liquido.js?v={ver('liquido.js')}\"></script><script src=\"{rel}/correcao.js?v={ver('correcao.js')}\"></script><script defer src=\"{rel}/simulado.js?v={ver('simulado.js')}\"></script><script defer src=\"{rel}/flashcards.js?v={ver('flashcards.js')}\"></script><script defer src=\"{rel}/verificar.js?v={ver('verificar.js')}\"></script><script defer src=\"{rel}/siglas.js?v={ver('siglas.js')}\"></script><script defer src=\"{rel}/praticar.js?v={ver('praticar.js')}\"></script><script defer src=\"{rel}/sincronizar.js?v={ver('sincronizar.js')}\"></script>{H_FIM}")
+    return (f"{H_INI}<script>document.documentElement.dataset.vidro={k};document.documentElement.dataset.periodo={m['periodo']};document.documentElement.classList.add('vidro-aula','vidro-ready')</script>"
+            f"{fontes(rel)}{base_visual(rel)}<link rel=\"stylesheet\" href=\"{rel}/vidro.css?v={ver('vidro.css')}\"><script defer src=\"{rel}/notas.js?v={ver('notas.js')}\"></script><script defer src=\"{rel}/editor.js?v={ver('editor.js')}\"></script><script defer src=\"{rel}/segmentos.js?v={ver('segmentos.js')}\"></script><script defer src=\"{rel}/extras.js?v={ver('extras.js')}\"></script><script defer src=\"{rel}/memes.js?v={ver('memes.js')}\"></script><script defer src=\"{rel}/liquido.js?v={ver('liquido.js')}\"></script><script src=\"{rel}/correcao.js?v={ver('correcao.js')}\"></script><script defer src=\"{rel}/simulado.js?v={ver('simulado.js')}\"></script>{scripts_flash(rel)}<script defer src=\"{rel}/flashcards.js?v={ver('flashcards.js')}\"></script><script defer src=\"{rel}/verificar.js?v={ver('verificar.js')}\"></script><script defer src=\"{rel}/siglas.js?v={ver('siglas.js')}\"></script><script defer src=\"{rel}/praticar.js?v={ver('praticar.js')}\"></script><script defer src=\"{rel}/sincronizar.js?v={ver('sincronizar.js')}\"></script>{H_FIM}")
 
 
 def atualizar_aulas(m):
@@ -472,7 +479,7 @@ def otimizar_fonte(m):
 
 
 def arquivos_do_site(ms):
-    fixos = [".gitignore", ".nojekyll", "index.html", "gerar_busca.py", "publicar.py", "conferir.py", "auditar.py", "auditar_verificacao.py", "gerar_lotes_verificacao.py", "mesclar_edicoes.py", "elos.py", "referencias.py", "LEIAME.md", "CLAUDE.md", "AGENTS.md", "GEMINI.md", ".claude/skills", "_tema", "Resumos"]
+    fixos = [".gitignore", ".nojekyll", "index.html", "flashcards.html", "gerar_busca.py", "publicar.py", "conferir.py", "auditar.py", "auditar_verificacao.py", "gerar_lotes_verificacao.py", "mesclar_edicoes.py", "elos.py", "referencias.py", "LEIAME.md", "CLAUDE.md", "AGENTS.md", "GEMINI.md", ".claude/skills", "_tema", "Resumos"]
     # servidor/: lista explícita, nunca a pasta inteira (node_modules e .wrangler ficam de fora)
     fixos += ["nuvem.py", "servidor/src", "servidor/test", "servidor/migrations", "servidor/paginas", "servidor/scripts",
               "servidor/package.json", "servidor/package-lock.json", "servidor/wrangler.jsonc",
@@ -496,17 +503,57 @@ def git(*args, ok_falha=False):
     return r.stdout.strip()
 
 
+def gerar_catalogos_flash(ms):
+    calendario = json.loads((TEMA / "calendario-provas.json").read_text(encoding="utf-8"))
+    css = (TEMA / "base.css").read_text(encoding="utf-8")
+    cores = {(bool(escuro), k): cor for escuro, k, cor in re.findall(
+        r':root(\[data-theme="dark"\])?\[data-vidro="(\w+)"\]\s*\{\s*--vb-mat:\s*(#[\da-fA-F]{6})', css)}
+    for n in sorted({m["periodo"] for m in ms}):
+        materias = []
+        for m in ms:
+            k = m["k"]
+            txt = TEMA / "flash" / f"{k}.txt"
+            if m["periodo"] != n or m["modo"] != "tema" or k in ("dic", "th4") or not txt.exists():
+                continue
+            cont, bid = {}, None
+            for linha in txt.read_text(encoding="utf-8-sig").splitlines():
+                linha = linha.strip()
+                if linha.startswith("#"):
+                    bid = linha[1:].split("|")[0].strip()
+                elif bid and linha and not linha.startswith(("//", "@titulo ", "@sub ")):
+                    partes = re.split(r"\s+::\s+", linha)
+                    lacunas = re.findall(r"\{\{([^}]+)\}\}", partes[0])
+                    if lacunas or len(partes) >= 2:
+                        irmas = {int(grupo.group(1)) for l in lacunas if (grupo := re.match(r"^c(\d+)::", l, re.I))}
+                        cont[bid] = cont.get(bid, 0) + max(1, len(irmas - {0}))
+            materias.append(dict(k=k, nome=m["nome"], corClaro=cores.get((False,k), "#5f7c4c"),
+                                 corEscuro=cores.get((True,k), "#8fb877"), href=m["arquivo"],
+                                 aulas=len(cont), cartas=sum(cont.values()), cartasPorAula=cont))
+        permitidas = {m["k"] for m in materias}
+        blocos = []
+        for bloco in calendario["periodos"].get(str(n), {}).get("blocos", []):
+            chaves = [k for k in bloco["materias"] if k in permitidas]
+            if chaves:
+                blocos.append({**bloco, "materias": chaves})
+        catalogo = dict(periodo=n, semestre=calendario["semestre"], blocos=blocos, materias=materias)
+        (TEMA / "flash" / f"p{n}.json").write_text(json.dumps(catalogo, ensure_ascii=False), encoding="utf-8")
 def versionar_hub():
     """O hub (index.html) também carrega arquivos do tema; põe a versão no endereço deles (?v=...)
     para o 3D novo aparecer na hora, igual nos masters."""
-    hub = ROOT / "index.html"
+    for nome in ("index.html", "flashcards.html"):
+        hub = ROOT / nome
+        if hub.is_file():
+            versionar_pagina(hub)
+
+
+def versionar_pagina(hub):
     s = hub.read_text(encoding="utf-8")
-    t = re.sub(r'(["\'])_tema/([\w.-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?\1',
+    t = re.sub(r'(["\'])_tema/([\w./-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?\1',
                lambda m: f"{m.group(1)}_tema/{m.group(2)}?v={ver(m.group(2))}{m.group(1)}" if (TEMA / m.group(2)).exists() else m.group(0), s)
     if t != s:
         with open(hub, "w", encoding="utf-8", newline="") as fh:
             fh.write(t)
-        print("  index.html: versão do tema atualizada")
+        print(f"  {hub.name}: versão do tema atualizada")
 
 
 def main():
@@ -530,6 +577,7 @@ def main():
         grifos_das_praticas(m)
         versionar_aulas(m)
     versionar_hub()
+    gerar_catalogos_flash(ms)
     # índices estáticos de busca (isolados por matéria e por período)
     try:
         import gerar_busca
