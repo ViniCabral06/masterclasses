@@ -215,9 +215,141 @@
     return candidatos.sort((a,b) => (camada === 0 || camada === 3 ? a.due-b.due : a.r-b.r)
       || b.x.nv-a.x.nv || a.x.ordem-b.x.ordem)[0].x;
   }
+  var semEmoji = function (t) { return String(t || '').replace(/^(?:[\u2190-\u2bff\u2600-\u27bf\ufe0f\u200d]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDC00-\uDFFF]|\s)+/, '').trim(); };
+  var hash = function (s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  function nivelProva(c) {
+    if (!c) return 0;
+    var s = String(c);
+    var m = s.match(/(\d+)\s*\/\s*(\d+)/);
+    if (m) { var n = +m[1]; return Math.max(1, Math.min(5, n)); }
+    var m2 = s.match(/(\d+)\s*(?:provas?|somativas?|parciais?|vezes|quest|na\s+s\d+)/i);
+    if (m2) return Math.max(1, Math.min(5, +m2[1]));
+    if (/parcial|somativa|prova|recorrente|sempre/i.test(s)) return 1;
+    return 0;
+  }
+
+  function lacuna(inner) {
+    var m = inner.match(/^c(\d+)::([\s\S]*)$/i), n = 0, resto = inner;
+    if (m) { n = +m[1]; resto = m[2]; }
+    var p = resto.split('::');
+    return { n: n, t: p[0], d: p.slice(1).join('::') };
+  }
+  function nsLacunas(f) {
+    var ns = [];
+    String(f).replace(/\{\{([^}]+)\}\}/g, function (_, i) { var n = lacuna(i).n; if (n && ns.indexOf(n) < 0) ns.push(n); return _; });
+    return ns.sort(function (a, b) { return a - b; });
+  }
+  function idCarta(b, c) { return b.id + ':' + hash(c.f) + (c.n ? '~' + c.n : ''); }
+  function dataStr(ts) {
+    var d = ts != null ? new Date(ts) : new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function lerTextoBaralho(t) {
+    var d = { titulo: '', sub: '', baralhos: [] }, b = null;
+    t.split(/\r?\n/).forEach(function (l) {
+      l = l.trim(); if (!l || l.indexOf('//') === 0) return;
+      if (/^@titulo\s/.test(l)) { d.titulo = l.slice(8).trim(); return; }
+      if (/^@sub\s/.test(l)) { d.sub = l.slice(5).trim(); return; }
+      if (l[0] === '#') {
+        var p = l.slice(1).split('|');
+        var bid = p[0].trim();
+        var aulas = [bid.toLowerCase()];
+        if (p[2]) p[2].split(',').forEach(function (a) { a = a.trim().toLowerCase(); if (a && aulas.indexOf(a) < 0) aulas.push(a); });
+        b = { id: bid, t: semEmoji(p[1] || bid) || bid, aulas: aulas, cards: [] };
+        d.baralhos.push(b);
+        return;
+      }
+      if (!b) return;
+      var n = function (s) { return s ? s.replace(/\\n/g, '\n') : ''; };
+      var c = l.split(/\s+::\s+/);
+      var ehCloze = /\{\{[^}]+\}\}/.test(c[0]);
+      if (ehCloze) {
+        var extra = '', caiu = '';
+        if (c.length >= 3) { extra = n(c[1]); caiu = c[2]; }
+        else if (c.length === 2) {
+          if (/^(caiu|parcial|somativa|prova|recorrente)/i.test(c[1])) caiu = c[1];
+          else extra = n(c[1]);
+        }
+        var ns = nsLacunas(c[0]);
+        if (!ns.length) b.cards.push({ f: n(c[0]), v: extra, c: caiu, cloze: true });
+        else ns.forEach(function (k) { b.cards.push({ f: n(c[0]), v: extra, c: caiu, cloze: true, n: k }); });
+      } else if (c.length >= 2) {
+        b.cards.push({ f: n(c[0]), v: n(c[1]), c: c[2] || '', cloze: false });
+      }
+    });
+    d.baralhos = d.baralhos.filter(function (x) { return x.cards.length; });
+    return d;
+  }
+
+
+  function mesclarEstadoBackup(atual, recebido, agora) {
+    const out = { ...recebido, ...atual, v:3, lib:[...new Set([...(atual.lib || []), ...(recebido.lib || [])])],
+      custom:[...new Map([...(recebido.custom || []), ...(atual.custom || [])].map(c => [c.id,c])).values()],
+      tudo:!!(atual.tudo || recebido.tudo), s:{}, m:{}, histDias:{...atual.histDias} };
+    for (const estado of [atual, recebido]) {
+      for (const id of new Set([...Object.keys(estado.m || {}), ...Object.keys(estado.s || {})])) {
+        const c = normalizaCard(estado.s?.[id],estado.m?.[id],agora);
+        if (out.s[id] && out.s[id].last >= c.last) continue;
+        out.s[id] = c;
+        if (estado.m?.[id] !== undefined) out.m[id] = estado.m[id];
+      }
+      for (const [dia, n] of Object.entries(estado.histDias || {})) out.histDias[dia] = Math.max(n,out.histDias[dia] || 0);
+    }
+    return out;
+  }
+  const media = ns => ns.length ? ns.reduce((a,b) => a+b,0) / ns.length : null;
+  function calcularEstatisticasPeriodo({ agora, periodo, materias, estadosPorMat, cartasPorMat, revlogPeriodo, totalRevlogGlobal }) {
+    const eventos = revlogPeriodo.filter(e => e.per === periodo && !e.apagado && e.ts <= agora);
+    const vencidas = eventos.filter(e => e.stateAntes === 'rev' && e.dueAntes <= e.ts && e.ts >= inicioDia(agora,-29));
+    const acerto = e => Number(e.rating >= 2);
+    const retencao = evs => evs.length >= 5 ? 100 * media(evs.map(acerto)) : null;
+    const previsao30d = Array.from({length:30}, (_,d) => ({ d, data:dataStr(inicioDia(agora,d)), n:0, porMat:{} }));
+    const maturidade = { novas:0, aprendendo:0, jovens:0, maduras:0, total:0 };
+    const estabilidade = [], hist = {}, contLog = {};
+    for (const ev of eventos) { const dia = dataStr(ev.ts); contLog[dia] = (contLog[dia] || 0) + 1; }
+    const porMateria = materias.map(({k,nome}) => {
+      const S = estadosPorMat[k] || {}, es = [], ds = [];
+      for (const [dia, n] of Object.entries(S.histDias || {})) hist[dia] = (hist[dia] || 0) + n;
+      for (const {id,bid} of cartasPorMat[k] || []) {
+        if (!(bid === '_custom' || S.tudo || S.lib?.includes(bid))) continue;
+        const c = normalizaCard(S.s?.[id], S.m?.[id], agora);
+        maturidade.total++;
+        if (c.fase === 'new') maturidade.novas++;
+        else if (c.fase !== 'rev') maturidade.aprendendo++;
+        else {
+          maturidade[c.ivl >= 21 ? 'maduras' : 'jovens']++;
+          es.push(c.s); ds.push(c.d); estabilidade.push(c.s);
+          const d = Math.max(0, diasAteData(dataStr(c.due), agora));
+          if (d < 30) {
+            previsao30d[d].n++;
+            previsao30d[d].porMat[k] = (previsao30d[d].porMat[k] || 0) + 1;
+          }
+        }
+      }
+      const evs = vencidas.filter(e => e.mat === k);
+      return { k,nome, retencao30d:retencao(evs), amostra30d:evs.length, estabilidadeMedia:media(es), dificuldadeMedia:media(ds) };
+    });
+    for (const [dia, n] of Object.entries(contLog)) hist[dia] = Math.max(hist[dia] || 0,n);
+    const heatmap = Array.from({length:84}, (_,i) => {
+      const data = dataStr(inicioDia(agora,i-83)); return {data, n:hist[data] || 0};
+    });
+    let recordeStreak = 0, streak = 0, anterior;
+    for (const dia of Object.keys(hist).filter(d => hist[d] > 0 && d <= dataStr(agora)).sort()) {
+      streak = Date.parse(dia) - Date.parse(anterior) === DIA ? streak + 1 : 1;
+      recordeStreak = Math.max(recordeStreak,streak);
+      anterior = dia;
+    }
+    if (!anterior || diasAteData(anterior,agora) < -1) streak = 0;
+    const calibracao = { amostra:vencidas.length, previstaMedia:null, realMedia:null, mae:null };
+    if (vencidas.length >= 20) Object.assign(calibracao, {previstaMedia:media(vencidas.map(e => e.rPrevista)),
+      realMedia:media(vencidas.map(acerto)), mae:media(vencidas.map(e => Math.abs(e.rPrevista-acerto(e))))});
+    return { retencao30d:retencao(vencidas), amostra30d:vencidas.length, estabilidadeMedia:media(estabilidade),
+      streak, recordeStreak, totalRevlogGlobal, heatmap, maturidade, previsao30d, porMateria, calibracao };
+  }
   const api = { W_PADRAO, MIN, DIA, PASSOS_APR, PASSOS_REAPR, inicioDia, normalizaPesos, retrievability,
     intervalo, migrarCardSm2, normalizaCard, proxSrs, faseCard, ehCardPendenteHoje, ehLeech, rotIvl, rotProx };
   Object.assign(api, { diasAteData, normalizarFocoProva, resolverProvaMateria, resumirBlocosProximos, escolherProximaCarta });
+  Object.assign(api, { hash, nivelProva, lacuna, nsLacunas, idCarta, dataStr, lerTextoBaralho, mesclarEstadoBackup, calcularEstatisticasPeriodo });
   if (typeof module === 'object' && module.exports) module.exports = api;
   else raiz.VGFsrsMotor = api;
 })(typeof window === 'undefined' ? globalThis : window);
