@@ -20,10 +20,11 @@ Responda sempre em português (Brasil).
   1. puxa as mudanças do outro;
   2. aplica o tema;
   3. tira as imagens embutidas dos HTMLs (vão para `_img/` como WebP);
-  4. barra arquivos acima de 50 MB;
-  5. faz o commit e envia;
-  6. se a Cloudflare estiver configurada neste PC (`nuvem.pronto()`), monta o `_site_cf/`, envia a mídia ao R2 e faz o deploy (ver "Site privado (Cloudflare)"). `--sem-nuvem` pula esse passo.
-- Só publique quando o usuário pedir.
+  4. se a Cloudflare estiver configurada neste PC (`nuvem.pronto()`), monta o `_site_cf/` e envia a mídia nova ao R2 (se falhar aqui, nada vai para o GitHub);
+  5. barra arquivos acima de 50 MB;
+  6. faz o commit e envia ao GitHub;
+  7. se a Cloudflare está pronta, aplica as migrações do D1 e faz o `wrangler deploy` (se falhar aqui, o GitHub já está atualizado: rode `python publicar.py` de novo).
+  `--sem-nuvem` pula os passos da Cloudflare (ver "Site privado (Cloudflare)").- Só publique quando o usuário pedir.
 - **Nunca** use `git push --force`, `git reset --hard` sobre trabalho enviado, nem reescreva o histórico do `main`.
 - **Nunca** faça `git add` manual de PDFs, prompts, rascunhos, `_originais/`, `_site/` ou `_cache_otimizado/`. O `.gitignore` deixa tudo de fora de propósito: o que é site entra pelo script.
 - O script põe uma versão no endereço dos arquivos do tema nos masters (ex.: `vidro.css?v=1a2b3c4d`, tirada do conteúdo). Assim, quem abre o site recebe o tema novo na hora, sem depender de Ctrl+F5. Não edite essas versões à mão.
@@ -124,7 +125,7 @@ Responda sempre em português (Brasil).
 | `elos.py` | Monta o `_tema/elos.json`: catálogo de conceitos, regras de ligação e descrições. Corpus local em `_elos/` (fora do Git). |
 | `referencias.py` + `_tema/referencias.json` | Referências ABNT de cada aula (catálogo `R` + `AULAS` por matéria), mostradas na sidebar em **Fontes › 📚 Referências** pelo `segmentos.js`, com a aula aberta em primeiro. Na Patologia, as fontes das imagens de cada aula entram sozinhas. Slide e resumo de turma são barrados. Rode `python referencias.py` depois de mexer. |
 | `servidor/` | Site privado na Cloudflare: Worker (`src/`: login, acesso por período, API do admin, progresso, entrega de arquivos), migrações D1 (`migrations/`), páginas `paginas/{entrar,conta,admin}.html`, `r2-manifesto.json` (mídia compartilhada) e testes (`npm test`). `servidor/node_modules` nunca entra no git. Ver "Site privado (Cloudflare)". |
-| `nuvem.py` | Monta o `_site_cf/`, gera `acesso.json`/`acesso-publico.json`, envia a mídia ao R2 (`masterclasses-midia`) e roda o `wrangler deploy`. `PERIODO_RESUMOS = 4` diz a que período pertence a pasta `Resumos/`. O `publicar.py` chama. |
+| `nuvem.py` | Monta o `_site_cf/`, gera `acesso.json`/`acesso-publico.json`, envia a mídia ao R2 (`masterclasses-midia`) aplica as migrações do D1 e roda o `wrangler deploy`. `PERIODO_RESUMOS = 4` diz a que período pertence a pasta `Resumos/`. O `publicar.py` chama. |
 | `_tema/sincronizar.js` | Salva o progresso da pessoa na conta dela (API `/api/progresso`), nos masters, nas aulas e no hub. O `publicar.py` inclui. |
 | `_tema/hub-conta.js` | Estado de login no hub: botões de conta e períodos trancados. O hub carrega direto. |
 | `AGENTS.md` | Regras para o Codex (lê o CLAUDE.md e a skill). O `publicar.py` envia. |
@@ -139,7 +140,7 @@ O site passa a rodar num Worker da Cloudflare, com conta de aluno, acesso por pe
 
 - **Quem entra no quê:** cada matéria pertence a um período, lido de `SUBJECTS[k].periodo` no `index.html` (padrão 4). A pessoa só abre os períodos liberados para ela. O calendário do semestre, o Pix, o WhatsApp e os preços ficam na página de admin (`servidor/paginas/admin.html`). A caneta do editor ao vivo também libera pelo cookie de admin (`vg_admin=1`).
 - **PC novo:** instale o Node e rode `cd servidor && npm ci && npx wrangler login`. Sem isso o `nuvem.pronto()` diz que não está configurado e o `publicar.py` publica só no GitHub.
-- **Publicar:** igual: `python publicar.py "mensagem"`. Depois do commit e do envio ao GitHub, se a Cloudflare estiver pronta no PC, ele monta o `_site_cf/`, envia a mídia ao R2 e faz o deploy. `--sem-nuvem` publica só no GitHub; `--local` não muda.
+- **Publicar:** igual: `python publicar.py "mensagem"`. Se a Cloudflare estiver pronta no PC, ele monta o `_site_cf/` e envia a mídia ao R2 antes do commit (falhou? nada vai ao GitHub); depois do envio ao GitHub, aplica as migrações do D1 e faz o deploy (falhou? o GitHub já está atualizado: rode de novo). `--sem-nuvem` publica só no GitHub; `--local` não muda.
 - **Matéria de período novo:** ponha `periodo:N` na entrada de `SUBJECTS`. O resto (`acesso.json`, trava no hub, entrega dos arquivos) é automático.
 - **Pasta `Resumos/` em outro período:** mude `PERIODO_RESUMOS` no `nuvem.py`.
 - **Nunca ponha segredo em arquivo** (token, senha, chave de API, ID de conta): nem no código, nem no `wrangler.jsonc`, nem em markdown. Segredo vai por `npx wrangler secret put` ou pelo login do `wrangler`.

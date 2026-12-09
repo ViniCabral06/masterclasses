@@ -35,8 +35,9 @@ O script faz tudo em ordem:
 1. Puxa o que o outro já enviou.
 2. Aplica o tema de vidro nos masters.
 3. Tira as imagens de dentro dos HTMLs e as coloca em `_img/` como WebP. Assim um master de 80 MB vira poucos MB.
-4. Faz o commit e envia.
-5. Se a Cloudflare estiver configurada no seu PC, faz também o deploy do site privado (`--sem-nuvem` pula esse passo).
+4. Se a Cloudflare estiver configurada no seu PC, monta o site privado e envia a mídia nova (se falhar aqui, nada vai para o GitHub).
+5. Faz o commit e envia ao GitHub.
+6. Se a Cloudflare está pronta, faz o deploy (se falhar aqui, o GitHub já está atualizado: rode o script de novo). `--sem-nuvem` pula a Cloudflare.
 
 O site atualiza em cerca de 1 minuto.
 
