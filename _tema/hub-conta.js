@@ -24,7 +24,7 @@
       if (el.classList.contains('soon')) return; /* "Em breve" continua em breve */
       var n = +el.dataset.p;
       if (!logado) trancar(el, 'entrar.html', 'Entrar para acessar', ic);
-      else if (!meus[n]) trancar(el, 'conta.html?periodo=' + n, 'Comprar acesso', ic);
+      else if (!meus[n] && !(eu && eu.admin)) trancar(el, 'conta.html?periodo=' + n, 'Comprar acesso', ic); /* admin vê todos */
     });
     var vis = logado ? ['minha'].concat(eu && eu.admin ? ['admin'] : []) : ['entrar', 'cadastrar'];
     doc.querySelectorAll('[data-conta]').forEach(function (b) { b.hidden = vis.indexOf(b.dataset.conta) < 0; });

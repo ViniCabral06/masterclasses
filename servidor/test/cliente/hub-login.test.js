@@ -63,6 +63,13 @@ test('admin vê o botão Admin', () => {
   assert.deepStrictEqual(visiveis(botoes), ['minha', 'admin']);
 });
 
+test('admin vê todos os períodos abertos, mesmo sem acesso comprado', () => {
+  const { doc, periodos } = montar();
+  aplicarConta({ admin: true, periodos: [] }, 200, doc, icone);
+  assert.ok(!periodos[0].cls.has('trancado'));
+  assert.ok(!periodos[1].cls.has('trancado'));
+});
+
 test('iniciar: fetch falso 404, 401, erro de rede e 200', async () => {
   const rodar = async (resp) => {
     const { doc, periodos } = montar();
