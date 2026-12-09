@@ -346,10 +346,34 @@
     return { retencao30d:retencao(vencidas), amostra30d:vencidas.length, estabilidadeMedia:media(estabilidade),
       streak, recordeStreak, totalRevlogGlobal, heatmap, maturidade, previsao30d, porMateria, calibracao };
   }
+  function deveIrParaPontoFragil(c) {
+    const taxa = c?.reps ? (c.reps - (c.erros || 0)) / c.reps : null;
+    return { elegivel:c?.reps >= 3 && taxa < 0.7 && (c.erros >= 2 || c.lapses >= 1), taxa };
+  }
+  function montarPontoFragilDeCard(c,taxa,agora) {
+    const limpa = s => String(s || '').replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*\x60]/g,'').trim();
+    const palavras = [];
+    function termo(s) { s = limpa(s); if (s.length >= 3 && s.length <= 45 && !palavras.includes(s)) palavras.push(s); }
+    function substituir(esconder) {
+      return limpa(c.f.replace(/\{\{([^}]+)\}\}/g, (_,inner) => {
+        const l = lacuna(inner);
+        if (esconder && (!l.n || !c.n || c.n === l.n)) { termo(l.t); return '[ '+(l.d || '…')+' ]'; }
+        return l.t;
+      }));
+    }
+    let p = substituir(true);
+    if (c.cloze && !p.endsWith('?')) p = 'Complete: '+p;
+    const r = [c.cloze && substituir(false),limpa(c.v)].filter(Boolean).join('\n');
+    for (const m of String(c.v).matchAll(/\*\*(.+?)\*\*/g)) termo(m[1]);
+    return { origem:'flashcard',fcId:c.id,st:'nao',seg:'fc:'+c.baralhoId,segTit:c.baralhoTitulo,
+      qid:'fc:'+c.id,t:p.slice(0,140),tag:'Flashcard · Retenção '+Math.round(taxa*100)+'%',
+      open:{p,r,chaves:palavras.slice(0,6)},ok:0,desN:0,rec:false,ts:agora };
+  }
   const api = { W_PADRAO, MIN, DIA, PASSOS_APR, PASSOS_REAPR, inicioDia, normalizaPesos, retrievability,
     intervalo, migrarCardSm2, normalizaCard, proxSrs, faseCard, ehCardPendenteHoje, ehLeech, rotIvl, rotProx };
   Object.assign(api, { diasAteData, normalizarFocoProva, resolverProvaMateria, resumirBlocosProximos, escolherProximaCarta });
   Object.assign(api, { hash, nivelProva, lacuna, nsLacunas, idCarta, dataStr, lerTextoBaralho, mesclarEstadoBackup, calcularEstatisticasPeriodo });
+  Object.assign(api, { deveIrParaPontoFragil, montarPontoFragilDeCard });
   if (typeof module === 'object' && module.exports) module.exports = api;
   else raiz.VGFsrsMotor = api;
 })(typeof window === 'undefined' ? globalThis : window);

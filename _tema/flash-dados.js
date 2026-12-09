@@ -231,9 +231,34 @@
       });
       agendar(); return {tipo:v3?'v3':'v2',materiasAtualizadas:itens.map(([k]) => k),revlogAdicionados};
     }
+    function restaurarPontoFragil(k,key,prev) {
+      if (['dic','th4'].includes(k) || !key) return;
+      const hab = ler('vg-hab:'+k,{m:{}});
+      hab.m = hab.m || {};
+      if (prev) hab.m[key] = prev; else delete hab.m[key];
+      gravar('vg-hab:'+k,hab); sinal('vg-hab-upd',{chave:k});
+    }
+    function sincronizarPontoFragil(k,meta,state,nota,agora) {
+      const key = 'fc:'+meta.id, prev = ler('vg-hab:'+k).m?.[key] || null;
+      const res = {key,prev,mudou:false};
+      if (['dic','th4'].includes(k)) return res;
+      const {elegivel,taxa} = motor.deveIrParaPontoFragil(state);
+      if (!prev && !elegivel || taxa === null) return res;
+      const it = motor.montarPontoFragilDeCard(meta,taxa,agora);
+      const reabriu = elegivel && nota === 0 && prev?.rec;
+      Object.assign(it,{rec:taxa >= 0.7 || !!(prev?.rec && !reabriu), ok:reabriu ? 0 : prev?.ok || 0,
+        desN:prev?.desN || 0});
+      restaurarPontoFragil(k,key,{...prev,...it});
+      return {...res,mudou:true};
+    }
+    function removerPontoFragil(k,id) { restaurarPontoFragil(k,'fc:'+id,null); }
+    function contarPontosFrageisDeFlash(chaves) {
+      return chaves.filter(k => k !== 'dic' && k !== 'th4').map(k => ({k,total:
+        Object.values(ler('vg-hab:'+k).m || {}).filter(it => it.origem === 'flashcard' && !it.rec).length}));
+    }
     return { lerPerfil,gravaPerfil,lerEstado,gravaEstado,registrarRevlog,removerRevlogPorId,listarRevlog,
       contarRevlogGlobal,sincronizarRevlog,iniciarSyncRevlog,buscarCatalogoPeriodo,buscarBaralho,contarHojePeriodo,
-      exportarBackupV3,importarBackup };
+      exportarBackupV3,importarBackup,sincronizarPontoFragil,restaurarPontoFragil,removerPontoFragil,contarPontosFrageisDeFlash };
   }
   if (typeof module === 'object' && module.exports) module.exports = {criarDados};
   else browser.VGFlashDados = criarDados();
