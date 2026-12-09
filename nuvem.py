@@ -26,7 +26,7 @@ POR_MATERIA = ("questoes", "habilidades", "flash", "busca")
 NUNCA_DIR = {".claude", "servidor", "docs", "_testes", ".superpowers", "__pycache__", "node_modules"}
 # Resumos/ só tem material do 4º período. Mude aqui quando houver resumo de outro período.
 PERIODO_RESUMOS = 4
-URL = "https://masterclasses.workers.dev/"  # trocar pelo domínio final, se houver
+URL = "https://masterclasses.masterclasses-med.workers.dev/"  # trocar pelo domínio final, se houver
 
 
 def git_ls(pasta):
