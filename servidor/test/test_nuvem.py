@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Testes do nuvem.py (rode da raiz: py -m unittest servidor/test/test_nuvem.py). Sem rede nem wrangler.
-import json, shutil, sys, tempfile, unittest
+import json, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -54,14 +54,17 @@ class TesteNuvem(unittest.TestCase):
                      '<link href="_tema/base.css"><link href="_tema/vidro.css"><script src="_tema/sincronizar.js"></script>')
         escrever(r / "servidor/wrangler.jsonc", "{}")
         escrever(r / "servidor/src/index.js"); escrever(r / "servidor/node_modules/x/y.js")
-        self.antes = (nuvem.ROOT, publicar.ROOT, nuvem.executar)
+        # "Git" falso: lista o que está em self.git (caminhos rastreados) sob a pasta pedida.
+        self.git = {"Resumos/r.pdf", "Micro/micro.html", "Micro/aulas/a1.html"}
+        self.antes = (nuvem.ROOT, publicar.ROOT, nuvem.executar, nuvem.git_ls)
+        nuvem.git_ls = lambda pasta: sorted(x for x in self.git if x.startswith(pasta.rstrip("/") + "/"))
         nuvem.ROOT = r
         publicar.ROOT = r
         self.ms = [{"k": "micro", "nome": "Microbiologia", "arquivo": "Micro/micro.html", "modo": "tema"},
                    {"k": "to", "nome": "TO", "arquivo": "Técnicas operatórias/to.html", "modo": "tema"}]
 
     def tearDown(self):
-        nuvem.ROOT, publicar.ROOT, nuvem.executar = self.antes
+        nuvem.ROOT, publicar.ROOT, nuvem.executar, nuvem.git_ls = self.antes
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_mapa_acesso(self):
@@ -130,6 +133,69 @@ class TesteNuvem(unittest.TestCase):
         (self.tmp / "servidor/wrangler.jsonc").write_text('{"database_id":"abc"}')
         self.assertTrue(nuvem.pronto(executar_whoami=lambda: True))
         self.assertFalse(nuvem.pronto(executar_whoami=lambda: False))
+
+    def test_tema_por_materia_sem_vazar(self):
+        # 'dic' está em SUBJECTS sem master em ms; 'orfa' não está em SUBJECTS.
+        hub = HUB.replace("  to:{", "  dic:{\n    periodo:5,\n    name:\"DIC\",\n    game:\"x\"\n  },\n  to:{")
+        escrever(self.tmp / "index.html", hub)
+        for f in ("_tema/flash/dic.txt", "_tema/questoes/dic.json", "_tema/flash/orfa.txt",
+                  "_tema/habilidades/orfa.json", "_tema/busca/orfa.json", "_tema/questoes/sub/x.json"):
+            escrever(self.tmp / f, "x")
+        m = nuvem.mapa_acesso(self.ms)
+        self.assertEqual(m["arquivos"]["_tema/flash/dic.txt"], 5)
+        self.assertEqual(m["arquivos"]["_tema/questoes/dic.json"], 5)
+        for f in ("_tema/flash/orfa.txt", "_tema/habilidades/orfa.json", "_tema/busca/orfa.json", "_tema/questoes/sub/x.json"):
+            self.assertNotIn(f, m["arquivos"])
+            self.assertIn(f, m["admin"])
+        self.assertEqual(m["periodos"], [4, 5])
+
+    def test_montar_irmaos_do_master(self):
+        escrever(self.tmp / "Micro/pratica1.html", "<p>")
+        escrever(self.tmp / "Micro/dados.json", "{}")
+        escrever(self.tmp / "Micro/rascunho.html", "<p>")  # fora do Git: não entra
+        self.git |= {"Micro/pratica1.html", "Micro/dados.json", "Micro/rascunho.py", "Micro/notas.md"}
+        d = nuvem.montar(self.ms)
+        arqs = {p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file()}
+        self.assertIn("Micro/pratica1.html", arqs); self.assertIn("Micro/dados.json", arqs)
+        self.assertNotIn("Micro/rascunho.html", arqs)
+        self.assertNotIn("Micro/rascunho.py", arqs); self.assertNotIn("Micro/notas.md", arqs)
+        mapa = json.loads((d / "acesso.json").read_text("utf-8"))
+        self.assertTrue("Micro/pratica1.html".startswith(next(p for p in mapa["pastas"] if p == "Micro/")))
+
+    def test_montar_resumos_so_do_git(self):
+        escrever(self.tmp / "Resumos/pessoal.docx")
+        escrever(self.tmp / "Resumos/rascunho.html", "x")
+        d = nuvem.montar(self.ms)
+        self.assertFalse((d / "Resumos/rascunho.html").exists())
+        self.assertFalse((d / "Resumos/pessoal.docx").exists())
+
+    def test_git_ls_de_verdade(self):
+        git = lambda *a: subprocess.run(["git", *a], cwd=self.tmp, check=True, capture_output=True)
+        git("init", "-q")
+        git("add", "Resumos/r.pdf")
+        escrever(self.tmp / "Resumos/fora.html", "x")
+        nuvem.git_ls = self.antes[3]
+        self.assertEqual(nuvem.git_ls("Resumos"), ["Resumos/r.pdf"])
+
+    def test_enviar_midia_falha_salva_os_outros(self):
+        def falso(cmd, **kw):
+            if any("b.png" in c for c in cmd):
+                raise FileNotFoundError("npx")
+        nuvem.executar = falso
+        with self.assertRaises(SystemExit) as e:
+            nuvem.enviar_midia(self.ms)
+        self.assertIn("Node/npx", str(e.exception.code))
+        man = json.loads((self.tmp / "servidor/r2-manifesto.json").read_text("utf-8"))
+        self.assertEqual(sorted(man), ["Micro/_img/a.webp"])
+
+    def test_aviso_repo_publico(self):
+        R = lambda saida, cod=0: (lambda: type("R", (), {"returncode": cod, "stdout": saida})())
+        self.assertIn("público", nuvem.aviso_repo_publico(R("false")))
+        self.assertIsNone(nuvem.aviso_repo_publico(R("true")))
+        self.assertIsNone(nuvem.aviso_repo_publico(R("", 1)))
+        def quebra():
+            raise subprocess.TimeoutExpired("gh", 20)
+        self.assertIsNone(nuvem.aviso_repo_publico(quebra))
 
     def test_arquivos_do_site(self):
         arqs = publicar.arquivos_do_site(self.ms)

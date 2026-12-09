@@ -562,6 +562,10 @@ def main():
         nuvem_ok = nuvem.pronto()
         if not nuvem_ok:
             print("(A Cloudflare não está configurada neste PC: publicando só no GitHub.)")
+        else:
+            aviso = nuvem.aviso_repo_publico()
+            if aviso:
+                print(aviso)
     FALHA_NUVEM = "O GitHub foi atualizado, mas a Cloudflare não: rode de novo `python publicar.py` (nada se perde)"
     if nuvem_ok:
         try:

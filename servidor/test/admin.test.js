@@ -152,6 +152,31 @@ describe('admin', () => {
     expect(e.status).toBe(200);
   });
 
+  it('não bloqueia a si mesmo nem outro administrador', async () => {
+    const admId = await idDe('adm@x.com');
+    let r = await j(`/api/admin/alunos/${admId}/bloquear`, { metodo: 'POST', corpo: { bloqueado: true } });
+    expect(r.status).toBe(400);
+    expect((await r.json()).erro).toBe('Não é possível bloquear um administrador.');
+    await env.DB.prepare('UPDATE usuarios SET admin = 1 WHERE id = ?').bind(alunoId).run();
+    r = await j(`/api/admin/alunos/${alunoId}/bloquear`, { metodo: 'POST', corpo: { bloqueado: true } });
+    expect(r.status).toBe(400);
+    const b = await env.DB.prepare('SELECT count(*) AS n FROM usuarios WHERE bloqueado = 1').first();
+    expect(b.n).toBe(0);
+  });
+
+  it('POST de acesso que já existe só muda os campos enviados', async () => {
+    const sid = await criarSem();
+    const base = `/api/admin/alunos/${alunoId}/acessos`;
+    await j(base, { metodo: 'POST', corpo: { periodo: 4, semestre_id: sid, cortesia: true, ate_override: '2027-08-01' } });
+    const r = await j(base, { metodo: 'POST', corpo: { periodo: 4, semestre_id: sid } });
+    expect(r.status).toBe(201);
+    let a = await env.DB.prepare('SELECT ate_override, cortesia FROM acessos').first();
+    expect(a).toEqual({ ate_override: '2027-08-01', cortesia: 1 });
+    await j(base, { metodo: 'POST', corpo: { periodo: 4, semestre_id: sid, cortesia: false } });
+    a = await env.DB.prepare('SELECT ate_override, cortesia FROM acessos').first();
+    expect(a).toEqual({ ate_override: '2027-08-01', cortesia: 0 });
+  });
+
   it('config: grava e lê', async () => {
     let r = await j('/api/admin/config', { metodo: 'PUT', corpo: { pix: 'chave', whatsapp: '319', precos: { 4: 50, 5: 60.5 } } });
     expect(r.status).toBe(200);

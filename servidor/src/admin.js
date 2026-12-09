@@ -141,8 +141,12 @@ async function acessos(req, env, id) {
   if (req.method === 'POST') {
     await env.DB.prepare(
       `INSERT INTO acessos (usuario_id, periodo, semestre_id, ate_override, cortesia) VALUES (?, ?, ?, ?, ?)
-       ON CONFLICT(usuario_id, periodo, semestre_id) DO UPDATE SET ate_override = excluded.ate_override, cortesia = excluded.cortesia`)
-      .bind(id, c.periodo, semId, temOverride ? c.ate_override : null, c.cortesia ? 1 : 0).run();
+       ON CONFLICT(usuario_id, periodo, semestre_id) DO UPDATE SET
+         ate_override = CASE WHEN ? THEN excluded.ate_override ELSE ate_override END,
+         cortesia = CASE WHEN ? THEN excluded.cortesia ELSE cortesia END`)
+      // Num acesso que já existe, só muda o campo que veio no corpo; o que faltou fica como estava.
+      .bind(id, c.periodo, semId, temOverride ? c.ate_override : null, c.cortesia ? 1 : 0,
+        'ate_override' in c ? 1 : 0, 'cortesia' in c ? 1 : 0).run();
     return json({ ok: true, semestre_id: semId }, 201);
   }
   if (req.method === 'PUT') {
@@ -159,7 +163,10 @@ async function acessos(req, env, id) {
 async function bloquear(req, env, admin, id) {
   const c = await lerCorpo(req);
   if (!c || typeof c.bloqueado !== 'boolean') return erro('Informe bloqueado: true ou false.', 400);
-  if (!(await alunoExiste(env, id))) return erro('Aluno não encontrado.', 404);
+  const alvo = await env.DB.prepare('SELECT admin FROM usuarios WHERE id = ?').bind(id).first();
+  if (!alvo) return erro('Aluno não encontrado.', 404);
+  // Nunca bloquear a si mesmo nem outro administrador (o painel ficaria sem dono).
+  if (c.bloqueado && (id === admin.id || alvo.admin)) return erro('Não é possível bloquear um administrador.', 400);
   const stmts = [env.DB.prepare('UPDATE usuarios SET bloqueado = ? WHERE id = ?').bind(c.bloqueado ? 1 : 0, id)];
   if (c.bloqueado) stmts.push(env.DB.prepare('DELETE FROM sessoes WHERE usuario_id = ?').bind(id));
   await env.DB.batch(stmts);

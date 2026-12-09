@@ -141,4 +141,17 @@ describe('contas', () => {
     expect(eu.pedidos).toHaveLength(2);
     expect(eu.config).toEqual({ pix: 'chave', whatsapp: '319', precos: { 4: 50 } });
   });
+  it('campos grandes demais dão 400 no cadastro e no entrar', async () => {
+    const casos = [{ nome: 'a'.repeat(201) }, { email: 'a'.repeat(195) + '@x.com' },
+      { whatsapp: '9'.repeat(41) }, { senha: 's'.repeat(1025) }];
+    for (const extra of casos) {
+      const r = await chamar('/api/cadastro', { metodo: 'POST', corpo: { ...NOVO, ...extra } });
+      expect(r.status).toBe(400);
+      expect((await r.json()).erro).toBe('Algum campo está grande demais.');
+    }
+    const n = await env.DB.prepare('SELECT count(*) AS n FROM usuarios').first();
+    expect(n.n).toBe(0);
+    const e = await chamar('/api/entrar', { metodo: 'POST', corpo: { email: 'ana@teste.com', senha: 's'.repeat(1025) } });
+    expect(e.status).toBe(400);
+  });
 });

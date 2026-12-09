@@ -36,3 +36,4 @@ __pycache__/
 servidor/node_modules/
 servidor/.wrangler/
 _site_cf/
+servidor/.wrangler-teste-assets.jsonc

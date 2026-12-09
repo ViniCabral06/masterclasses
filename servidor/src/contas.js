@@ -112,9 +112,16 @@ async function criarPedido(env, usuarioId, periodos, tipo) {
     .bind(usuarioId, JSON.stringify(periodos), tipo, 'pendente', new Date().toISOString()).run();
 }
 
+// Limites de tamanho das entradas (evita gravar ou fazer hash de textos enormes).
+const LIMITES = { nome: 200, email: 200, whatsapp: 40, senha: 1024 };
+function grandeDemais(c) {
+  return Object.entries(LIMITES).some(([k, n]) => c[k] !== undefined && c[k] !== null && String(c[k]).length > n);
+}
+
 export async function cadastro(req, env) {
   const c = await lerCorpo(req);
   if (!c) return erro('Pedido inválido.', 400);
+  if (grandeDemais(c)) return erro('Algum campo está grande demais.', 400);
   const email = normEmail(c.email);
   const nome = String(c.nome || '').trim();
   if (!nome || !email.includes('@')) return erro('Preencha nome e e-mail.', 400);
@@ -142,6 +149,7 @@ export async function cadastro(req, env) {
 export async function entrar(req, env) {
   const c = await lerCorpo(req);
   if (!c) return erro('Pedido inválido.', 400);
+  if (grandeDemais(c)) return erro('Algum campo está grande demais.', 400);
   const email = normEmail(c.email);
   const agora = Date.now();
   const t = await env.DB.prepare('SELECT n, ate FROM tentativas WHERE email = ?').bind(email).first();

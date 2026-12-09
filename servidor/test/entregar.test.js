@@ -199,4 +199,29 @@ describe('entregar', () => {
     expect(r.headers.get('content-length')).toBe('10');
     expect(await r.text()).toBe('0123456789');
   });
+  it('bloqueado pedindo não-HTML dá 403; toda recusa sai com no-store', async () => {
+    const c = await alunoDo4();
+    await env.DB.prepare('UPDATE usuarios SET bloqueado = 1').run();
+    const img = await chamar('/Patologia%20m%C3%A9dica/_img/a.webp', { cookie: c });
+    expect(img.status).toBe(403);
+    expect(img.headers.get('cache-control')).toBe('no-store');
+    const h = await chamar('/Patologia%20m%C3%A9dica/x.html', { cookie: c });
+    expect(h.status).toBe(302);
+    expect(h.headers.get('cache-control')).toBe('no-store');
+    expect((await chamar('/Patologia%20m%C3%A9dica/_img/a.webp')).headers.get('cache-control')).toBe('no-store'); // 401
+    expect((await chamar('/Patologia%20m%C3%A9dica/x.html')).headers.get('cache-control')).toBe('no-store'); // 302
+    await env.DB.prepare('UPDATE usuarios SET bloqueado = 0').run();
+    await env.DB.prepare('UPDATE acessos SET periodo = 5').run();
+    expect((await chamar('/Patologia%20m%C3%A9dica/_img/a.webp', { cookie: c })).headers.get('cache-control')).toBe('no-store'); // 403
+    expect((await chamar('/publicar.py', { cookie: c })).headers.get('cache-control')).toBe('no-store'); // 404
+  });
+
+  it('erro síncrono ao contar o uso não derruba a entrega', async () => {
+    const orig = Math.random;
+    Math.random = () => 0;
+    try {
+      const r = await chamar('/entrar.html', { ctx: { waitUntil() { throw new Error('boom'); } } });
+      expect(r.status).toBe(200);
+    } finally { Math.random = orig; }
+  });
 });

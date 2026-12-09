@@ -31,11 +31,13 @@ function diaDeBrasilia() {
 
 function contarUso(env, ctx) {
   if (Math.random() >= 1 / 50) return;
-  // Cada amostra vale 50 chamadas.
-  ctx.waitUntil(
-    env.DB.prepare(
-      'INSERT INTO uso (dia, chamadas) VALUES (?, 50) ON CONFLICT(dia) DO UPDATE SET chamadas = chamadas + 50')
-      .bind(diaDeBrasilia()).run().catch(() => {}));
+  // Cada amostra vale 50 chamadas. Contar uso nunca pode derrubar a entrega (nem erro síncrono).
+  try {
+    ctx.waitUntil(
+      env.DB.prepare(
+        'INSERT INTO uso (dia, chamadas) VALUES (?, 50) ON CONFLICT(dia) DO UPDATE SET chamadas = chamadas + 50')
+        .bind(diaDeBrasilia()).run().catch(() => {}));
+  } catch {}
 }
 
 function ehHtml(req, caminho) {
@@ -46,22 +48,28 @@ function redirecionar(para) {
   return new Response(null, { status: 302, headers: { location: para, 'cache-control': 'no-store' } });
 }
 
+// Recusa nunca fica em cache (nem no navegador, nem em proxy).
+function texto(msg, status) {
+  return new Response(msg, { status, headers: { 'cache-control': 'no-store' } });
+}
+
 async function recusar(req, url, caminho, motivo, mapa) {
   const html = ehHtml(req, caminho);
   if (motivo === 'login') {
     if (html) return redirecionar('/entrar.html?volta=' + encodeURIComponent(url.pathname + url.search));
-    return new Response('Entre na sua conta.', { status: 401 });
+    return texto('Entre na sua conta.', 401);
   }
-  if (motivo === 'bloqueado') return redirecionar('/entrar.html?bloqueado=1');
+  if (motivo === 'bloqueado') {
+    return html ? redirecionar('/entrar.html?bloqueado=1') : texto('Conta bloqueada.', 403);
+  }
   if (motivo === 'periodo') {
     if (html) {
-      
       const per = periodoDe(caminho, mapa);
       return redirecionar('/conta.html?periodo=' + (typeof per === 'number' ? per : ''));
     }
-    return new Response('Sem acesso a este período.', { status: 403 });
+    return texto('Sem acesso a este período.', 403);
   }
-  return new Response('Não encontrado', { status: 404 });
+  return texto('Não encontrado', 404);
 }
 
 async function daMidia(req, env, caminho, cc) {

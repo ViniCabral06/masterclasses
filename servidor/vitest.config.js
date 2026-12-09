@@ -6,12 +6,19 @@ import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-pool-worker
 // A pasta de assets (gerada pela nuvem.py) não existe no repositório; o teste precisa dela vazia.
 fs.mkdirSync(path.join(import.meta.dirname, '..', '_site_cf'), { recursive: true });
 
+// Cópia do wrangler.jsonc de verdade com os assets apontando para test/fixture-site/:
+// testa o html_handling real com arquivos servidos pelo miniflare (fora do Git).
+const CFG_ASSETS = '.wrangler-teste-assets.jsonc';
+fs.writeFileSync(path.join(import.meta.dirname, CFG_ASSETS),
+  fs.readFileSync(path.join(import.meta.dirname, 'wrangler.jsonc'), 'utf8')
+    .replace('"../_site_cf"', '"test/fixture-site"'));
+
 const migrations = await readD1Migrations(path.join(import.meta.dirname, 'migrations'));
 
-export default defineConfig({
+const projeto = (nome, configPath, include) => ({
   plugins: [
     cloudflareTest({
-      wrangler: { configPath: './wrangler.jsonc' },
+      wrangler: { configPath },
       miniflare: {
         // Só nos testes: o workerd instalado ainda não conhece a data do wrangler.jsonc.
         compatibilityDate: '2026-08-22',
@@ -19,5 +26,14 @@ export default defineConfig({
       },
     }),
   ],
-  test: { setupFiles: ['./test/aplicar-migrations.js'], include: ['test/*.test.js'] },
+  test: { name: nome, setupFiles: ['./test/aplicar-migrations.js'], include },
+});
+
+export default defineConfig({
+  test: {
+    projects: [
+      projeto('worker', './wrangler.jsonc', ['test/*.test.js']),
+      projeto('assets', './' + CFG_ASSETS, ['test/assets/*.test.js']),
+    ],
+  },
 });

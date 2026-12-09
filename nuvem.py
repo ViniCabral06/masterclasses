@@ -8,7 +8,7 @@ Publica o site na Cloudflare (Worker + R2 + D1). Chamado pelo publicar.py.
   pronto()          diz se este PC está configurado para publicar na Cloudflare
 """
 import hashlib, json, re, shutil, subprocess, sys, unicodedata
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -17,10 +17,18 @@ EXT_R2 = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".mp3", ".m4a", ".mp4"}
 BUCKET = "masterclasses-midia"
 LIMITE_ASSET = 25 * 1024 * 1024  # limite de arquivo dos assets do Worker
 NUNCA_EXT = {".py", ".md"}
+# Pastas do _tema com um arquivo por matéria (<chave>.<ext>): cada um é do período da sua matéria.
+POR_MATERIA = ("questoes", "habilidades", "flash", "busca")
 NUNCA_DIR = {".claude", "servidor", "docs", "_testes", ".superpowers", "__pycache__", "node_modules"}
 # Resumos/ só tem material do 4º período. Mude aqui quando houver resumo de outro período.
 PERIODO_RESUMOS = 4
 URL = "https://masterclasses.workers.dev/"  # trocar pelo domínio final, se houver
+
+
+def git_ls(pasta):
+    """Arquivos rastreados pelo Git dentro de 'pasta' (caminhos relativos à raiz). Trocado nos testes."""
+    r = subprocess.run(["git", "ls-files", "-z", "--", pasta], cwd=ROOT, capture_output=True, check=True)
+    return [x for x in r.stdout.decode("utf-8").split("\0") if x]
 
 
 def executar(cmd, **kw):
@@ -111,15 +119,31 @@ def mapa_acesso(ms):
             pastas[pre] = n
         else:
             arquivos[unicodedata.normalize("NFC", m["arquivo"])] = n
-        for f in (f"_tema/questoes/{m['k']}.json", f"_tema/habilidades/{m['k']}.json",
-                  f"_tema/flash/{m['k']}.txt", f"_tema/busca/{m['k']}.json"):
-            arquivos[f] = n
     if (ROOT / "Resumos").is_dir():
         pastas["Resumos/"] = PERIODO_RESUMOS
     periodos = sorted(set(pastas.values()) | set(arquivos.values()))
     for n in periodos:
         arquivos[f"_tema/busca/p{n}.json"] = n
-    mapa = {"publico": publico(), "logado": ["conta.html"], "admin": ["_tema/editor-chave.json", "admin.html"],
+    # _tema/<pasta>/<chave>.*: período da matéria em SUBJECTS (inclusive as que não têm master, ex.: jogo).
+    # Chave sem matéria conhecida nunca cai no prefixo 'tema' (liberaria para qualquer período): fica só admin.
+    admin = ["_tema/editor-chave.json", "admin.html"]
+    for m in ms:
+        for f in (f"_tema/questoes/{m['k']}.json", f"_tema/habilidades/{m['k']}.json",
+                  f"_tema/flash/{m['k']}.txt", f"_tema/busca/{m['k']}.json"):
+            arquivos[f] = per.get(m["k"], 4)
+    for sub in POR_MATERIA:
+        d = ROOT / "_tema" / sub
+        for f in (sorted(d.rglob("*")) if d.is_dir() else []):
+            if not f.is_file():
+                continue
+            rel = chave(f)
+            if rel in arquivos:
+                continue
+            if f.parent == d and f.stem in per:
+                arquivos[rel] = per[f.stem]
+            else:
+                admin.append(rel)
+    mapa = {"publico": publico(), "logado": ["conta.html"], "admin": admin,
             "tema": ["_tema/"], "pastas": pastas, "arquivos": arquivos, "periodos": periodos}
     conferir_prefixos(mapa)
     return mapa
@@ -152,13 +176,22 @@ def montar(ms):
     dest.mkdir()
     no_r2 = set(midia(ms))
     fontes = [ROOT / "index.html"]
-    for pasta in ("_tema", "Resumos"):
-        if (ROOT / pasta).is_dir():
-            fontes += [f for f in (ROOT / pasta).rglob("*") if f.is_file()]
+    if (ROOT / "_tema").is_dir():
+        fontes += [f for f in (ROOT / "_tema").rglob("*") if f.is_file()]
+    # Resumos/: só o que está no Git (a pasta local pode ter rascunhos e arquivos pessoais).
+    if (ROOT / "Resumos").is_dir():
+        fontes += [ROOT / r for r in git_ls("Resumos") if (ROOT / r).is_file()]
     for m in ms:
         src = ROOT / m["arquivo"]
         if src.is_file():
             fontes.append(src)
+        # Arquivos do Git ao lado do master (ex.: pratica1.html, dados .json), fora das pastas de mídia.
+        if pasta_de(m):
+            pai = src.parent.relative_to(ROOT).as_posix()
+            for r in git_ls(pai):
+                sub = Path(r).relative_to(pai).parts
+                if sub and sub[0] not in MIDIA and (ROOT / r).is_file():
+                    fontes.append(ROOT / r)
         for nome in MIDIA:
             d = src.parent / nome
             if d.is_dir():
@@ -211,17 +244,26 @@ def enviar_midia(ms):
                  cwd=ROOT / "servidor", shell=(sys.platform == "win32"))
         return k
 
-    feitos = set()
+    feitos, falhas = set(), []
     try:
         with ThreadPoolExecutor(8) as ex:
-            for k in ex.map(put, enviar):
-                feitos.add(k)
+            futuros = {ex.submit(put, it): it[0] for it in enviar}
+            for fut in as_completed(futuros):
+                try:
+                    feitos.add(fut.result())
+                except OSError as e:  # npx não encontrado, por exemplo
+                    falhas.append(f"{futuros[fut]}: {e}")
+                except subprocess.CalledProcessError as e:
+                    falhas.append(f"{futuros[fut]}: {e}")
     finally:
         # grava o que deu certo (os que falharam ficam com o hash antigo e voltam na próxima)
         final = {k: man[k] for k in novo if k in man}
         final.update({k: novo[k] for k in feitos})
         man_f.parent.mkdir(parents=True, exist_ok=True)
         man_f.write_text(json.dumps(dict(sorted(final.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if falhas:
+        sys.exit("Falha ao enviar mídia para o R2 (confira se o Node/npx está instalado e o wrangler logado; "
+                 f"{len(feitos)} enviado(s) ficaram salvos):\n  " + "\n  ".join(falhas[:10]))
     return len(feitos)
 
 
@@ -253,3 +295,18 @@ def pronto(executar_whoami=None):
         return bool((executar_whoami or _whoami)())
     except Exception:
         return False
+
+
+def aviso_repo_publico(rodar=None):
+    """Aviso de uma linha se o repositório do GitHub ainda é público (o conteúdo vaza por lá).
+    Qualquer falha do gh é ignorada; nunca trava a publicação."""
+    try:
+        r = (rodar or (lambda: subprocess.run(
+            ["gh", "api", "repos/ViniCabral06/masterclasses", "--jq", ".private"], capture_output=True,
+            text=True, timeout=20)))()
+        if r.returncode == 0 and r.stdout.strip() == "false":
+            return ("AVISO: o repositório do GitHub ainda é público (e o GitHub Pages pode estar no ar): "
+                    "o conteúdo pago continua aberto. Veja 'Antes de abrir para alunos' no CLAUDE.md.")
+    except Exception:
+        pass
+    return None
