@@ -75,3 +75,11 @@ test('cursor local do IndexedDB não trafega no progresso da conta', async () =>
   await require('../_tema/sincronizar').criar(a.env).empurrar();
   assert.deepEqual(Object.keys(a.pedidos[0].corpo.itens),['vg-flash:micro']);
 });
+test('restaura preferências e progresso diário do backup de matéria em aparelho novo', async () => {
+  const {D} = ambiente(), agora=new Date(2026,8,12,10).getTime();
+  const estado={v:2,m:{a:1},so:'errei',b:'a1',lib:['a1'],semAula:true,dia:{d:'2026-09-12',ok:{a:1},nov:{a:1},extraNov:10}};
+  await D.importarBackup({v:2,chave:'micro',estado},['micro'],agora);
+  const S=D.lerEstado('micro',agora);
+  assert.equal(S.so,'errei'); assert.equal(S.b,'a1'); assert.equal(S.semAula,true);
+  assert.deepEqual(S.dia,estado.dia);
+});

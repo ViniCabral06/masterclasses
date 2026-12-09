@@ -164,8 +164,10 @@
         if (profIds.length && !ids.some(id => profIds.includes(id))) continue;
         if (prova.ciclo === 'parcial' && marcas.includes('p') && !ids.some(id => mapa[id] === 'p')) continue;
         if (prova.ciclo === 'somativa' && marcas.includes('s') && !ids.some(id => mapa[id] === 's')) continue;
+        const liberadas = ctx.liberadas || [];
+        const todasParciais = liberadas.length > 0 && liberadas.every(id => mapa[idFoco(k,id)] === 'p');
         if (prova.ciclo === 'somativa' && !marcas.includes('s') && marcas.includes('p') &&
-            ids.every(id => mapa[id] === 'p') && !ctx.todasParciais) continue;
+            ids.every(id => mapa[id] === 'p') && !todasParciais) continue;
       }
       const f = faixa(prova.diasAte, perfil);
       return { ...f, diasAte:prova.diasAte, ciclo:prova.ciclo || null, rotulo:prova.rotulo || 'Prova', ativo:f.urgencia > 0 };

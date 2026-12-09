@@ -24,8 +24,11 @@
   }
   function opcoes(chave,x,agora) {
     const perfil = dadosFlash.lerPerfil();
+    const estado = dadosFlash.lerEstado(chave,agora);
+    const materia = catalogo?.materias.find(m => m.k === chave);
+    const liberadas = estado.tudo && materia ? Object.keys(materia.cartasPorAula) : estado.lib;
     return {...M.resolverProvaMateria(chave,x.b.id,{agora,perfil,blocos:catalogo?.blocos || [],
-      aulas:x.b.aulas,focoObj:ler('vg-foco:'+chave),retaObj:ler('vg-reta:'+chave)}),pesos:perfil.pesos};
+      aulas:x.b.aulas,liberadas,focoObj:ler('vg-foco:'+chave),retaObj:ler('vg-reta:'+chave)}),pesos:perfil.pesos};
   }
   function proxSrs(cur,nota,agora,opts) {
     const r = M.proxSrs(cur,nota,agora,opts);
@@ -855,7 +858,7 @@
         : f === 'relearn' ? '· reaprendendo'
         : f === 'new' ? '· nova'
         : (st && st.due <= ag) ? '· revisão de hoje'
-        : (st && st.ivl ? '· intervalo ' + rotIvl(st.ivl) : '');
+        : '· revisão';
       var errN = st ? Math.max(st.lapses || 0, st.erros || 0) : 0;
       var tag = ((dadosFlash.lerPerfil().semAula || S.semAula) ? '' : '<span>' + esc(x.b.t) + '</span>') +
         (x.cloze ? '<span class="vgfc-badge-cl">Lacuna</span>' : '') +

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="_tema/fontes/InstrumentSans-normal400700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="_tema/tema-inicial.js?v=d6aa2bf2"></script>
-<link rel="stylesheet" href="_tema/fontes/fontes.css">
-<link rel="stylesheet" href="_tema/base.css?v=13404925">
+<link rel="stylesheet" href="_tema/fontes/fontes.css?v=0cbefc0d">
+<link rel="stylesheet" href="_tema/base.css?v=49bcc1b9">
 <script src="_tema/icones.js?v=07b653da"></script>
 <style>
 /* Hub: página de produto, clara por padrão (base.css dá cores, fonte e botões).
@@ -448,6 +448,10 @@ main{position:relative;z-index:10;height:100%}
           <div class="p-busca-res" id="p4-res" role="listbox" data-liquido></div>
         </div>
       </div>
+      <section id="p-flash" hidden aria-label="Flashcards do período">
+        <div><strong></strong><small></small></div>
+        <a class="vg-btn vg-btn--sec" href="flashcards.html">Abrir</a>
+      </section>
       <div class="cards" id="cards"></div>
       <p class="dica in" style="--i:9">Passe o mouse numa matéria para ver o modelo 3D dela.</p>
     </div>
@@ -630,6 +634,28 @@ function montarPeriodo(n){
   const q = document.getElementById('p4-q'); q.placeholder = 'Buscar no ' + n + 'º período (Ctrl+K)'; q.setAttribute('aria-label', 'Buscar nas matérias do ' + n + 'º período');
   document.dispatchEvent(new CustomEvent('hub-periodo', {detail: n}));
 }
+
+let consultaFlash = 0;
+async function atualizarFaixaFlash(n) {
+  const versao = ++consultaFlash, faixa = document.getElementById('p-flash');
+  faixa.hidden = true;
+  if (!n || !window.VGFlashDados) return;
+  const res = await VGFlashDados.buscarCatalogoPeriodo(n);
+  if (consultaFlash !== versao || !res.ok || !res.dados?.materias.length) return;
+  const perfil = VGFlashDados.lerPerfil();
+  const t = VGFlashDados.contarHojePeriodo(res.dados, perfil);
+  const custom = Object.fromEntries(Object.entries(perfil.datasCustom).filter(([id]) =>
+    res.dados.materias.some(m => m.k === id) || res.dados.blocos.some(b => b.id === id)));
+  const [prova] = VGFsrsMotor.resumirBlocosProximos(res.dados.blocos,custom,Date.now(),perfil.pilotoAuto);
+  faixa.querySelector('strong').innerHTML = VGIcone('cartas') + ' Flashcards do ' + n + 'º período';
+  faixa.querySelector('small').textContent = (t.total ? t.total + ' para hoje em ' + t.materiasComPend + ' matéria(s)' :
+    t.aulasLiberadas ? 'Revisão de hoje em dia' : 'Monte sua lista aula por aula') +
+    (prova && prova.diasAte <= 21 ? ' · ' + prova.rotulo + ' · ' + (prova.diasAte ? 'em ' + prova.diasAte + ' dias' : 'hoje') : '');
+  faixa.querySelector('a').href = 'flashcards.html#p' + n;
+  faixa.hidden = false;
+}
+document.addEventListener('hub-periodo',e => atualizarFaixaFlash(e.detail));
+document.addEventListener('DOMContentLoaded',() => atualizarFaixaFlash(perAtual));
 
 /* janela de escolha */
 document.body.insertAdjacentHTML('beforeend', `<div id="prop-dlg" hidden>
@@ -862,7 +888,9 @@ show(location.hash.slice(1)||'home', false);
 <script defer src="_tema/modelos.js?v=f0d1a2f6"></script>
 <script defer src="_tema/palco.js?v=414950ab"></script>
 <script defer src="_tema/liquido.js?v=83db6cce"></script>
-<script defer src="_tema/sincronizar.js?v=08113fb7"></script>
+<script defer src="_tema/sincronizar.js?v=0e22bc26"></script>
+<script defer src="_tema/fsrs-motor.js?v=315e34dc"></script>
+<script defer src="_tema/flash-dados.js?v=79d85349"></script>
 <script defer src="_tema/hub-conta.js?v=f6df5f3d"></script>
 <script type="module">
 try {

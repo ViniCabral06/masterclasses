@@ -1,0 +1,34 @@
+const test = require('node:test'), assert = require('node:assert/strict');
+const {ler} = require('./util');
+const C = require('../_tema/flash-central');
+test('Central usa a base visual e os módulos compartilhados', () => {
+  const html = ler('flashcards.html');
+  for (const src of ['tema-inicial.js','icones.js','fontes/fontes.css','base.css','liquido.js','valores.js','sincronizar.js','flash-central.js','fsrs-motor.js','flash-dados.js']) assert.ok(html.includes('_tema/'+src),src);
+  assert.match(html,/data-vg-central="1"/); assert.match(html,/--vg-display:\s*var\(--vb-fonte\)/);
+  assert.doesNotMatch(html,/Instrument Serif/);
+});
+test('links para a aula por arquitetura e imagens relativas', () => {
+  for (const [k,b,suf] of [['lab','a03','#a03'],['micro','a3','#a3/s1'],['semio','a3','#a3/s1'],['farmaco','k','#k0'],['farmaco','p','#p1'],['pato','aula3','?aula=aula3'],['port','a1','']]) {
+    assert.equal(C.urlAulaMaster(k,b,'P/x.html'),'P/x.html'+suf);
+  }
+  assert.equal(C.resolverImgCarta('_img/i.webp','https://site.test/P/x.html'),'https://site.test/P/_img/i.webp');
+});
+test('período por hash/query, redirecionamento e faixa do Hub', () => {
+  assert.equal(C.resolverPeriodoUrl('#p5',''),5); assert.equal(C.resolverPeriodoUrl('','?p=5'),5);
+  assert.equal(C.resolverPeriodoUrl('',''),null);
+  assert.equal(C.resolverRedirecionamentoAcesso(401,4,'/flashcards.html'),'/entrar.html?volta=%2Fflashcards.html%3Fp%3D4');
+  assert.equal(C.resolverRedirecionamentoAcesso(403,5,'/flashcards.html'),'/conta.html?periodo=5');
+  assert.equal(C.resolverRedirecionamentoAcesso(200,5,'/flashcards.html'),null);
+  const hub = ler('index.html');
+  assert.match(hub,/id="p-flash"[^>]*hidden/); assert.match(hub,/flashcards\.html#p/);
+  assert.match(hub,/!res\.ok/);
+});
+test('somativa com apenas parciais acelera tudo quando todas as aulas liberadas são parciais', () => {
+  const M=require('../_tema/fsrs-motor'), agora=new Date(2026,8,10,10).getTime();
+  const ctx={agora,perfil:{pilotoAuto:true},blocos:[{data:'2026-09-14',ciclo:'somativa',materias:['micro']}],
+    focoObj:{prova:{a1:'p'}},liberadas:['a1']};
+  assert.equal(M.resolverProvaMateria('micro','a1',ctx).urgencia,2);
+  ctx.liberadas.push('a2');
+  assert.equal(M.resolverProvaMateria('micro','a1',ctx).urgencia,0);
+  assert.equal(M.resolverProvaMateria('micro','a2',ctx).urgencia,2);
+});

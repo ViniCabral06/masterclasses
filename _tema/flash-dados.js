@@ -65,9 +65,10 @@
         tx.onabort = tx.onerror = () => reject(tx.error || Error('IndexedDB'));
       });
     }
-    async function todos() {
+    async function todos(indice,valor) {
       const db = await abrir();
-      return db ? transacao(db,'readonly',s => s.getAll()) : [...mem.values()];
+      if (db) return transacao(db,'readonly',s => indice ? s.index(indice).getAll(valor) : s.getAll());
+      return [...mem.values()].filter(e => !indice || e[indice] === valor);
     }
     // A consulta do id e a alteração usam a mesma transação, inclusive entre abas.
     async function aplicar(lote, modo) {
@@ -121,10 +122,15 @@
       });
     }
     function listarRevlog(f = {}) {
-      return serial(async () => (await todos()).filter(e => (!f.per || f.per === e.per) &&
+      return serial(async () => (await todos(f.per ? 'per' : null,f.per)).filter(e =>
         (!f.mat || e.mat === f.mat) && (!f.desdeTs || e.ts >= f.desdeTs)));
     }
-    async function contarRevlogGlobal() { return (await listarRevlog()).length; }
+    function contarRevlogGlobal() {
+      return serial(async () => {
+        const db = await abrir();
+        return db ? transacao(db,'readonly',s => s.count()) : mem.size;
+      });
+    }
     async function sincronizar(opts) {
       const resultado = {puxados:0,enviados:0,parado:false};
       const url = '/api/revlog';
@@ -141,13 +147,14 @@
             await serial(async () => {
               const atual = cursor(), excluir = new Set(atual.apagar);
               await aplicar(pagina.itens.filter(e => !excluir.has(e.id)).map(e => ({...metadados(e),apagado:e.apagado,synced:1})),'puxar');
-              gravar(CURSOR,{...atual,desde:Math.max(atual.desde,pagina.agora || 0)});
+              const ultimo = cursor();
+              gravar(CURSOR,{...ultimo,desde:Math.max(ultimo.desde,pagina.agora || 0)});
             });
             resultado.puxados += pagina.itens.length; mais = pagina.mais;
           }
           if (resultado.puxados) sinal('vg-revlog-upd');
         }
-        const pendentes = (await listarRevlog()).filter(e => !e.synced).map(metadados);
+        const pendentes = (await serial(() => todos('synced',0))).map(metadados);
         const exclusoes = cursor().apagar;
         while (pendentes.length || exclusoes.length) {
           const itens = pendentes.splice(0,1000), apagar = exclusoes.splice(0,200);
@@ -222,7 +229,12 @@
       const v3 = b?.v === 3 && !!b.materias;
       if (!v3 && (!chaves.includes(b?.chave) || !b.estado)) throw Error('Backup de outra matéria ou período');
       const itens = Object.entries(v3 ? b.materias : {[b.chave]:b.estado}).filter(([k]) => chaves.includes(k));
-      for (const [k,s] of itens) gravaEstado(k,motor.mesclarEstadoBackup(lerEstado(k,agora),s,agora));
+      const mesclados = itens.map(([k,s]) => {
+        if (!s || typeof s !== 'object' || Array.isArray(s)) throw Error('Estado de matéria inválido');
+        const atual = ler('vg-flash:'+k);
+        return [k,motor.mesclarEstadoBackup(atual,s,agora)];
+      });
+      for (const [k,s] of mesclados) gravaEstado(k,s);
       if (v3 && b.perfil) gravaPerfil({...lerPerfil(),...b.perfil});
       const revlogAdicionados = await serial(async () => {
         const ids = new Set((await todos()).map(e => e.id));
