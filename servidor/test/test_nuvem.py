@@ -135,6 +135,20 @@ class TesteNuvem(unittest.TestCase):
         self.assertEqual(len(chamadas), 1)
         self.assertIn("masterclasses-midia/Micro/_img/a.webp", chamadas[0])
 
+    def test_publicar_worker_producao_e_teste(self):
+        (self.tmp / "servidor/node_modules").mkdir(parents=True, exist_ok=True)
+        chamadas = []
+        nuvem.executar = lambda cmd, **kw: chamadas.append(cmd)
+        nuvem.publicar_worker()
+        self.assertEqual(chamadas, [
+            ["npx", "wrangler", "d1", "migrations", "apply", "masterclasses", "--remote"],
+            ["npx", "wrangler", "deploy"]])
+        chamadas.clear()
+        nuvem.publicar_worker(teste=True)
+        self.assertEqual(chamadas, [
+            ["npx", "wrangler", "d1", "migrations", "apply", "masterclasses-teste", "--remote", "--env", "teste"],
+            ["npx", "wrangler", "deploy", "--env", "teste"]])
+
     def test_pronto(self):
         (self.tmp / "servidor/wrangler.jsonc").write_text('{"database_id":"PREENCHER_NA_TAREFA_10"}')
         self.assertFalse(nuvem.pronto(executar_whoami=lambda: True))

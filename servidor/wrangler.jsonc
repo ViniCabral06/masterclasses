@@ -8,5 +8,18 @@
     { "binding": "DB", "database_name": "masterclasses", "database_id": "f987a3b9-0848-401c-9b9c-1439f82ff589", "migrations_dir": "migrations" }
   ],
   // R2 ligado. Para desligar: comente a linha abaixo e ponha USAR_R2 = False no nuvem.py.
-  "r2_buckets": [ { "binding": "MIDIA", "bucket_name": "masterclasses-midia" } ]
+  "r2_buckets": [ { "binding": "MIDIA", "bucket_name": "masterclasses-midia" } ],
+
+  // Ambiente de teste (`python publicar.py --teste`, branch dev): Worker masterclasses-teste,
+  // com banco D1 próprio (contas e progresso de teste, nunca os dos alunos).
+  // A mídia é a mesma do R2 de produção (as imagens têm nome pelo conteúdo: nada é sobrescrito).
+  "env": {
+    "teste": {
+      "name": "masterclasses-teste",
+      "d1_databases": [
+        { "binding": "DB", "database_name": "masterclasses-teste", "database_id": "570e62a2-cdc6-48a1-83b6-9ea4d7001e1f", "migrations_dir": "migrations" }
+      ],
+      "r2_buckets": [ { "binding": "MIDIA", "bucket_name": "masterclasses-midia" } ]
+    }
+  }
 }

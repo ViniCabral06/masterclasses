@@ -4,7 +4,7 @@ Publica o site na Cloudflare (Worker + R2 + D1). Chamado pelo publicar.py.
 
   montar(ms)        recria _site_cf/ (o que o Worker serve como assets) e grava acesso.json
   enviar_midia(ms)  envia ao R2 só as imagens/áudios novos ou alterados (servidor/r2-manifesto.json)
-  publicar_worker() aplica as migrações do D1 e faz o deploy do Worker
+  publicar_worker() aplica as migrações do D1 e faz o deploy do Worker (teste=True: Worker e D1 de teste)
   pronto()          diz se este PC está configurado para publicar na Cloudflare
 """
 import hashlib, json, re, shutil, subprocess, sys, unicodedata
@@ -27,6 +27,10 @@ NUNCA_DIR = {".claude", "servidor", "docs", "_testes", ".superpowers", "__pycach
 # Resumos/ só tem material do 4º período. Mude aqui quando houver resumo de outro período.
 PERIODO_RESUMOS = 4
 URL = "https://masterclasses.masterclasses-med.workers.dev/"  # trocar pelo domínio final, se houver
+# Ambiente de teste (branch dev, `python publicar.py --teste`): env "teste" do servidor/wrangler.jsonc,
+# Worker próprio e banco D1 próprio; a mídia é a mesma do R2 de produção.
+URL_TESTE = "https://masterclasses-teste.masterclasses-med.workers.dev/"
+D1 = {False: "masterclasses", True: "masterclasses-teste"}
 
 
 def git_ls(pasta):
@@ -278,13 +282,15 @@ def enviar_midia(ms):
     return len(feitos)
 
 
-def publicar_worker():
+def publicar_worker(teste=False):
+    """Migrações do D1 e deploy. teste=True: env "teste" (Worker masterclasses-teste e o D1 dele)."""
     srv = ROOT / "servidor"
     sh = sys.platform == "win32"  # npx é .cmd no Windows
+    env = ["--env", "teste"] if teste else []
     if not (srv / "node_modules").is_dir():
         executar(["npm", "ci"], cwd=srv, shell=sh)
-    executar(["npx", "wrangler", "d1", "migrations", "apply", "masterclasses", "--remote"], cwd=srv, shell=sh)
-    executar(["npx", "wrangler", "deploy"], cwd=srv, shell=sh)
+    executar(["npx", "wrangler", "d1", "migrations", "apply", D1[teste], "--remote", *env], cwd=srv, shell=sh)
+    executar(["npx", "wrangler", "deploy", *env], cwd=srv, shell=sh)
 
 
 def _d1(args):

@@ -512,7 +512,18 @@ def versionar_hub():
 def main():
     args = sys.argv[1:]
     remover, local = "--remover" in args, "--local" in args or "--preparar" in args
+    teste = "--teste" in args
     if not (remover or local):
+        # main = site dos alunos; dev = site de teste (--teste). Nunca troca: publicar no lugar errado é pior.
+        ramo = git("rev-parse", "--abbrev-ref", "HEAD")
+        if teste and "--sem-nuvem" in args:
+            sys.exit("--teste publica no Worker de teste da Cloudflare: não combina com --sem-nuvem.")
+        if teste and ramo != "dev":
+            sys.exit(f"--teste só roda no branch dev (você está no {ramo}). Rode: git switch dev")
+        if not teste and ramo != "main":
+            sys.exit(f"Você está no branch {ramo}: o site oficial sai só do main. "
+                     "Para o site de teste, rode: python publicar.py --teste \"mensagem\". "
+                     "Para o oficial: git switch main")
         print("Puxando o que já está no GitHub...")
         r = subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         if r.returncode != 0:
@@ -560,13 +571,16 @@ def main():
     if not local and "--sem-nuvem" not in args:
         import nuvem
         nuvem_ok = nuvem.pronto()
+        if not nuvem_ok and teste:
+            sys.exit("--teste precisa da Cloudflare configurada neste PC (ver 'Site privado (Cloudflare)' no CLAUDE.md).")
         if not nuvem_ok:
             print("(A Cloudflare não está configurada neste PC: publicando só no GitHub.)")
         else:
             aviso = nuvem.aviso_repo_publico()
             if aviso:
                 print(aviso)
-    FALHA_NUVEM = "O GitHub foi atualizado, mas a Cloudflare não: rode de novo `python publicar.py` (nada se perde)"
+    FALHA_NUVEM = ("O GitHub foi atualizado, mas a Cloudflare não: rode de novo `python publicar.py"
+                   + (" --teste" if teste else "") + "` (nada se perde)")
     if nuvem_ok:
         try:
             print("Montando o site da Cloudflare (_site_cf/)...")
@@ -590,18 +604,21 @@ def main():
         sys.exit("Arquivo grande demais para o GitHub (limite " + str(LIMITE_MB) + " MB):\n  " + "\n  ".join(grandes))
     if git("diff", "--cached", "--name-only"):
         git("commit", "-m", msg)
-        print("Enviando para o GitHub...")
-        git("push")
+        print("Enviando para o GitHub" + (" (branch dev)..." if teste else "..."))
+        git("push", "-u", "origin", "HEAD")
     else:
         print("Nada mudou no GitHub desde a última publicação.")
         if not nuvem_ok:
             return
     if nuvem_ok:
-        print("Publicando o Worker na Cloudflare...")
+        print("Publicando o Worker " + ("de TESTE " if teste else "") + "na Cloudflare...")
         try:
-            nuvem.publicar_worker()
+            nuvem.publicar_worker(teste=teste)
         except Exception:
             sys.exit(FALHA_NUVEM)
+    if teste:
+        print(f"Publicado no site de TESTE! Em ~1 minuto: {nuvem.URL_TESTE} (o site dos alunos não mudou)")
+        return
     print("Publicado! Em ~1 minuto: https://vinicabral06.github.io/masterclasses/" + (f" e {nuvem.URL}" if nuvem_ok else ""))
 
 

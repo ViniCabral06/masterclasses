@@ -89,6 +89,17 @@ python publicar.py "o que mudou"
 
 O script puxa as mudanças do outro, aplica o tema, tira as imagens de dentro dos HTMLs, faz o commit e envia ao GitHub. Se a Cloudflare estiver configurada no PC, também envia a mídia e faz o deploy. Não faça `git add` à mão: o que é site entra pelo script.
 
+## Site de teste (branch `dev`)
+
+O `main` é o site dos alunos. O branch `dev` publica num site de teste, com banco de contas próprio:
+
+```bash
+git switch dev
+python publicar.py --teste "o que mudou"
+```
+
+Site de teste: https://masterclasses-teste.masterclasses-med.workers.dev/. Passo a passo no [`LEIAME.md`](LEIAME.md).
+
 ## Testes
 
 ```bash

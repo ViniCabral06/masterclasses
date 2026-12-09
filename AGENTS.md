@@ -38,6 +38,11 @@ Responda sempre em português (Brasil).
   (`py publicar.py "mensagem"`).
 - Ver sem enviar: `python publicar.py --local` e `python -m http.server 8765`.
 
+### Site de teste (branch `dev`)
+`dev` publica no site de teste (https://masterclasses-teste.masterclasses-med.workers.dev/, banco D1 próprio) com
+`py publicar.py --teste "mensagem"`; `main` é o site dos alunos. O `publicar.py` recusa `--teste` fora do `dev` e o
+modo normal fora do `main`. Detalhes em "Site de teste" no CLAUDE.md.
+
 ### Publicar direto no site (Cloudflare)
 O site de verdade é https://masterclasses.masterclasses-med.workers.dev/ (Worker da Cloudflare). O `publicar.py` envia
 ao GitHub **e** faz o deploy na Cloudflare, na mesma chamada, quando o PC está configurado. Faça sempre assim:

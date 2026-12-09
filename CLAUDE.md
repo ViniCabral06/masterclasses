@@ -32,6 +32,16 @@ Responda sempre em português (Brasil).
 - Para ver no PC, sem enviar, rode `python publicar.py --local` e depois `python -m http.server 8765`.
 - Depois de publicar, confira o build com `gh api repos/ViniCabral06/masterclasses/pages/builds/latest` e abra a página alterada.
 
+## Site de teste (branch `dev`)
+
+- `main` = site dos alunos. `dev` = site de teste: https://masterclasses-teste.masterclasses-med.workers.dev/
+- O site de teste é o Worker `masterclasses-teste` (env `teste` no `servidor/wrangler.jsonc`), com **banco D1 próprio** (`masterclasses-teste`): contas, progresso e edições de teste nunca tocam nos dos alunos. A mídia é a mesma do R2 de produção (as imagens de `_img/` têm nome pelo conteúdo e não se sobrescrevem; trocar um áudio com o mesmo nome muda nos dois sites).
+- Publicar no teste: `git switch dev`, depois `python publicar.py --teste "mensagem"`. Só roda no `dev` e precisa da Cloudflare configurada no PC. O GitHub Pages continua publicando só o `main`.
+- O `publicar.py` sem `--teste` só roda no `main`: no `dev` ele recusa, para nada de teste ir ao site dos alunos por engano.
+- Use o `dev` para mudanças em `servidor/`, `_tema/`, login, acesso por período e migrações do D1. Conteúdo (aula, questão, flashcard) pode ir direto ao `main`.
+- Levar o teste ao site oficial: `git switch main`, `git pull --rebase --autostash`, `git merge dev` (conflito: pare e explique ao usuário), depois `python publicar.py "mensagem"`. Depois, traga o `main` de volta ao `dev` (`git switch dev && git merge main`) para os dois não se afastarem. Nunca `--force` em nenhum dos dois.
+- Admin no site de teste: crie a conta lá e rode `cd servidor && node scripts/tornar-admin.mjs <email> --teste`.
+
 ## Masterclass nova
 
 1. Ponha o HTML na pasta da matéria. Pode ser o arquivo gigante, com as imagens em base64.

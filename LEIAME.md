@@ -62,6 +62,27 @@ npx wrangler login
 
 Depois disso o `python publicar.py` já faz o deploy. Nunca ponha senha, token ou chave em arquivo do projeto. Detalhes no `CLAUDE.md`, seção "Site privado (Cloudflare)".
 
+## Site de teste (branch `dev`)
+
+Para testar sem mexer no site dos alunos (login, servidor, tema), trabalhe no branch `dev`:
+
+```bash
+git switch dev
+python publicar.py --teste "o que mudou"
+```
+
+Isso publica em https://masterclasses-teste.masterclasses-med.workers.dev/, com banco de contas próprio. Quando estiver bom, leve ao site oficial:
+
+```bash
+git switch main
+git merge dev
+python publicar.py "o que mudou"
+git switch dev
+git merge main
+```
+
+O `publicar.py` normal só roda no `main`, e o `--teste` só no `dev`.
+
 ## Adicionar uma masterclass nova
 
 1. Ponha o HTML numa pasta da matéria. Exemplo: `Patologia médica/Patologia.html`. Pode ser o arquivo gigante, com as imagens dentro.
