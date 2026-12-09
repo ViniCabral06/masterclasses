@@ -4,6 +4,8 @@ Este projeto é feito por duas pessoas, Vinícius e Matheus, cada um no seu comp
 O repositório https://github.com/ViniCabral06/masterclasses **é** o site: o GitHub Pages publica o ramo `main`.
 Site: https://vinicabral06.github.io/masterclasses/
 
+> Em migração para a Cloudflare (site privado, com conta e período pago): ver a seção "Site privado (Cloudflare)". Enquanto a virada não acontecer, o endereço acima continua valendo.
+
 Responda sempre em português (Brasil).
 
 ## Ao começar qualquer trabalho
@@ -19,7 +21,8 @@ Responda sempre em português (Brasil).
   2. aplica o tema;
   3. tira as imagens embutidas dos HTMLs (vão para `_img/` como WebP);
   4. barra arquivos acima de 50 MB;
-  5. faz o commit e envia.
+  5. faz o commit e envia;
+  6. se a Cloudflare estiver configurada neste PC (`nuvem.pronto()`), monta o `_site_cf/`, envia a mídia ao R2 e faz o deploy (ver "Site privado (Cloudflare)"). `--sem-nuvem` pula esse passo.
 - Só publique quando o usuário pedir.
 - **Nunca** use `git push --force`, `git reset --hard` sobre trabalho enviado, nem reescreva o histórico do `main`.
 - **Nunca** faça `git add` manual de PDFs, prompts, rascunhos, `_originais/`, `_site/` ou `_cache_otimizado/`. O `.gitignore` deixa tudo de fora de propósito: o que é site entra pelo script.
@@ -120,11 +123,28 @@ Responda sempre em português (Brasil).
 | `mesclar_edicoes.py` | Mescla nos HTMLs reais as edições feitas pela caneta ao vivo (`_tema/edicoes.json`). Roda em modo simulação por padrão; `--aplicar` grava nos HTMLs e limpa o JSON. |
 | `elos.py` | Monta o `_tema/elos.json`: catálogo de conceitos, regras de ligação e descrições. Corpus local em `_elos/` (fora do Git). |
 | `referencias.py` + `_tema/referencias.json` | Referências ABNT de cada aula (catálogo `R` + `AULAS` por matéria), mostradas na sidebar em **Fontes › 📚 Referências** pelo `segmentos.js`, com a aula aberta em primeiro. Na Patologia, as fontes das imagens de cada aula entram sozinhas. Slide e resumo de turma são barrados. Rode `python referencias.py` depois de mexer. |
+| `servidor/` | Site privado na Cloudflare: Worker (`src/`: login, acesso por período, API do admin, progresso, entrega de arquivos), migrações D1 (`migrations/`), páginas `paginas/{entrar,conta,admin}.html`, `r2-manifesto.json` (mídia compartilhada) e testes (`npm test`). `servidor/node_modules` nunca entra no git. Ver "Site privado (Cloudflare)". |
+| `nuvem.py` | Monta o `_site_cf/`, gera `acesso.json`/`acesso-publico.json`, envia a mídia ao R2 (`masterclasses-midia`) e roda o `wrangler deploy`. `PERIODO_RESUMOS = 4` diz a que período pertence a pasta `Resumos/`. O `publicar.py` chama. |
+| `_tema/sincronizar.js` | Salva o progresso da pessoa na conta dela (API `/api/progresso`), nos masters, nas aulas e no hub. O `publicar.py` inclui. |
+| `_tema/hub-conta.js` | Estado de login no hub: botões de conta e períodos trancados. O hub carrega direto. |
 | `AGENTS.md` | Regras para o Codex (lê o CLAUDE.md e a skill). O `publicar.py` envia. |
 | `.claude/skills/masterclass-medica/` | Cópia única da skill, usada pelo Claude Code e pelo Codex. Edite só aqui; o `publicar.py` envia. |
 | `.claude/skills/simulados-masterclass/` | Skill dos simulados (`/simulados-masterclass`) e o texto completo do padrão (`instrucoes.html`). Cópia única, como a outra. |
 | `conferir.py` | Confere se cada master tem o padrão do site e diz o que falta (`--auditar` roda também o `auditar.py`). |
 | `publicar.py` | Tema, otimização, índices de busca e publicação. Os blocos entre `<!--vidro:...-->` nos masters são gerados por ele: não edite à mão. |
+
+## Site privado (Cloudflare)
+
+O site passa a rodar num Worker da Cloudflare, com conta de aluno, acesso por período (pago via Pix/WhatsApp) e progresso salvo na conta. O GitHub continua guardando o código; a Cloudflare serve o site. Até a virada, o GitHub Pages segue no ar.
+
+- **Quem entra no quê:** cada matéria pertence a um período, lido de `SUBJECTS[k].periodo` no `index.html` (padrão 4). A pessoa só abre os períodos liberados para ela. O calendário do semestre, o Pix, o WhatsApp e os preços ficam na página de admin (`servidor/paginas/admin.html`). A caneta do editor ao vivo também libera pelo cookie de admin (`vg_admin=1`).
+- **PC novo:** instale o Node e rode `cd servidor && npm ci && npx wrangler login`. Sem isso o `nuvem.pronto()` diz que não está configurado e o `publicar.py` publica só no GitHub.
+- **Publicar:** igual: `python publicar.py "mensagem"`. Depois do commit e do envio ao GitHub, se a Cloudflare estiver pronta no PC, ele monta o `_site_cf/`, envia a mídia ao R2 e faz o deploy. `--sem-nuvem` publica só no GitHub; `--local` não muda.
+- **Matéria de período novo:** ponha `periodo:N` na entrada de `SUBJECTS`. O resto (`acesso.json`, trava no hub, entrega dos arquivos) é automático.
+- **Pasta `Resumos/` em outro período:** mude `PERIODO_RESUMOS` no `nuvem.py`.
+- **Nunca ponha segredo em arquivo** (token, senha, chave de API, ID de conta): nem no código, nem no `wrangler.jsonc`, nem em markdown. Segredo vai por `npx wrangler secret put` ou pelo login do `wrangler`.
+- **Testes do servidor:** `cd servidor && npm test`; `node --test servidor/test/cliente/`; `py -m unittest servidor/test/test_nuvem.py`.
+- **`servidor/node_modules/` nunca entra no git** (o `.gitignore` já barra). `_site_cf/` também é gerado: não faça `git add` dele.
 
 ## Simulados
 

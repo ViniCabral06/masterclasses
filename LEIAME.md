@@ -36,6 +36,7 @@ O script faz tudo em ordem:
 2. Aplica o tema de vidro nos masters.
 3. Tira as imagens de dentro dos HTMLs e as coloca em `_img/` como WebP. Assim um master de 80 MB vira poucos MB.
 4. Faz o commit e envia.
+5. Se a Cloudflare estiver configurada no seu PC, faz também o deploy do site privado (`--sem-nuvem` pula esse passo).
 
 O site atualiza em cerca de 1 minuto.
 
@@ -47,6 +48,18 @@ python -m http.server 8765
 ```
 
 e abra http://localhost:8765.
+
+## Site privado (Cloudflare) em um PC novo
+
+Instale o [Node](https://nodejs.org) e rode:
+
+```bash
+cd servidor
+npm ci
+npx wrangler login
+```
+
+Depois disso o `python publicar.py` já faz o deploy. Nunca ponha senha, token ou chave em arquivo do projeto. Detalhes no `CLAUDE.md`, seção "Site privado (Cloudflare)".
 
 ## Adicionar uma masterclass nova
 

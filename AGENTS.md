@@ -35,6 +35,7 @@ Responda sempre em português (Brasil).
 - Publique só com `python publicar.py "mensagem"` e só quando pedirem.
 - Ver sem enviar: `python publicar.py --local` e `python -m http.server 8765`.
 - Depois de publicar: `gh api repos/ViniCabral06/masterclasses/pages/builds/latest`.
+- Cloudflare (site privado): o `publicar.py` também faz o deploy quando o PC está configurado; `--sem-nuvem` pula. Nunca ponha segredo em arquivo. Detalhes na seção "Site privado (Cloudflare)" do `CLAUDE.md`.
 
 ## Proibido
 - `git push --force`, `--force-with-lease`, `git reset --hard` sobre trabalho enviado, amend/rebase do que já foi enviado.
