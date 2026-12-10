@@ -498,7 +498,7 @@
     '.vgfc-leech{border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:600;background:rgba(229,72,77,.14);color:#e5484d;box-shadow:inset 0 0 0 1px rgba(229,72,77,.4)}' +
     '.vgfc-leech-bar{margin:10px 0 0;padding:9px 13px;border-radius:13px;border:1px solid rgba(229,72,77,.35);background:rgba(229,72,77,.07);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}' +
     '.vgfc-back-aula{opacity:.72;font-weight:500}' +
-    /* Preferências, cartas pessoais, estatísticas e backup dentro dos Ajustes */
+    /* Preferências, cartas pessoais, estatísticas e Anki dentro dos Ajustes */
     '.vgfc-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--fc-ln);font-size:13.5px}' +
     '.vgfc-pref:first-of-type{border-top:0}' +
     '.vgfc-pref-pills{display:flex;flex-wrap:wrap;gap:6px}' +
@@ -522,7 +522,7 @@
     '.vgfc-pbar{width:100%;max-width:28px;min-height:4px;border-radius:6px 6px 2px 2px;background:var(--fc-acc);opacity:.85;transition:height .25s}' +
     '.vgfc-pbar.z{background:var(--fc-ln);opacity:.6}' +
     '.vgfc-pdia{font-size:11px;opacity:.65;line-height:1}' +
-    /* Backup e Anki */
+    /* Anki */
     '.vgfc-bk-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}' +
     /* Toast discreto (cápsula de liquid glass) */
     '.vgfc-toast{position:fixed;left:50%;bottom:24px;z-index:2147483200;transform:translateX(-50%) translateY(14px);opacity:0;padding:10px 18px;border-radius:999px;background:var(--vg-btn,rgba(255,255,255,.72));-webkit-backdrop-filter:var(--vg-blur,blur(22px) saturate(185%));backdrop-filter:var(--vg-blur,blur(22px) saturate(185%));color:var(--vb-ink,#1d1d1f);box-shadow:var(--vg-flut-sh,0 12px 32px rgba(0,0,0,.22));font:600 13.5px/1.2 var(--vb-fonte,var(--vg-text,system-ui,sans-serif));pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.22,.61,.36,1)}' +
@@ -586,10 +586,10 @@
           id: '_custom',
           t: 'Meus flashcards',
           aulas: [],
-          cards: S.custom.map(function (c) { return { id: c.id, f: c.f, v: c.v, c: '', cloze: !!c.cloze }; })
+          cards: S.custom.map(function (c) { return { id: c.id, f: c.f, v: c.v, c: '', cloze: !!c.cloze, n: c.n }; })
         };
         S.custom.forEach(function (c) {
-          todos.push({ id: '_custom:' + c.id, cid: c.id, b: customBaralho, f: c.f, v: c.v, c: '', cloze: !!c.cloze, nv: 0, custom: true });
+          todos.push({ id: '_custom:' + c.id, cid: c.id, b: customBaralho, f: c.f, v: c.v, c: '', cloze: !!c.cloze, n: c.n, nv: 0, custom: true });
         });
       } else {
         customBaralho = null;
@@ -951,13 +951,10 @@
         '</div>' + form + itens;
     }
 
-    function backupHtml() {
-      return '<div class="vgfc-aj-h">Backup e Anki</div>' +
+    function ankiHtml() {
+      return '<div class="vgfc-aj-h">Anki</div>' +
         '<div class="vgfc-bk-row">' +
-          '<button type="button" class="vgfc-mbtn" data-acao="exp-prog">' + ico('baixa') + ' Exportar progresso (.json)</button>' +
-          '<button type="button" class="vgfc-mbtn" data-acao="imp-prog">' + ico('sobe') + ' Importar progresso (.json)</button>' +
           '<button type="button" class="vgfc-mbtn" data-acao="exp-anki">' + ico('baixa') + ' Exportar para o Anki (.txt)</button>' +
-          '<input type="file" class="vgfc-imp-in" accept=".json,application/json" hidden>' +
         '</div>';
     }
 
@@ -974,7 +971,7 @@
           prefsHtml() +
           customHtml() +
           statsHtml(l) +
-          backupHtml() +
+          ankiHtml() +
           '<div class="vgfc-cont" style="margin-top:12px"><span>Neste baralho: ' + c.hj + ' para hoje · ' + c.o + ' dominadas · ' + c.n + ' erradas</span></div>' +
           lista() +
         '</div></details>';
@@ -1147,30 +1144,6 @@
     host.addEventListener('pointerup', fimSwipe, { passive: true });
     host.addEventListener('pointercancel', fimSwipe, { passive: true });
 
-    host.addEventListener('change', function (e) {
-      var inp = e.target.closest && e.target.closest('.vgfc-imp-in');
-      if (!inp || !inp.files || !inp.files[0]) return;
-      var fr = new FileReader();
-      fr.onload = async function () {
-        try {
-          var parsed = JSON.parse(String(fr.result || ''));
-          var est = parsed && parsed.estado ? parsed.estado : parsed;
-          if (!est || typeof est !== 'object' || (!est.s && !est.m && !est.lib && !est.custom)) throw new Error('inv');
-          await dadosFlash.importarBackup(parsed.estado ? parsed : {v:2,chave,estado:est},[chave]);
-          S = normalizaEstado(chave);
-          reconstruirTodos();
-          undoStack = [];
-          monta(false); pinta();
-          notificaAtualizacao(chave);
-          mostrarToast('Progresso importado');
-        } catch (_) {
-          mostrarToast('Arquivo de backup inválido');
-        }
-      };
-      fr.readAsText(inp.files[0]);
-      inp.value = '';
-    });
-
     host.addEventListener('click', function (e) {
       if (Date.now() < swipedUntil) return;
       var b = e.target.closest('button'); if (!b || !host.contains(b)) return;
@@ -1238,15 +1211,6 @@
         var br = dados.baralhos.filter(function (x) { return x.id === bid; })[0];
         if (opts.onFechar) opts.onFechar(true);
         if (!irParaAula(br)) mostrarToast('Abra a aula na barra lateral para revisar');
-      }
-      else if (a === 'exp-prog') {
-        var nome = 'flashcards-' + chave + '-' + hojeStr() + '.json';
-        baixarArquivo(nome, JSON.stringify({ app: 'masterclasses-flashcards', v: 2, chave: chave, exportadoEm: new Date().toISOString(), estado: S }, null, 2), 'application/json;charset=utf-8');
-        mostrarToast('Backup do progresso baixado');
-      }
-      else if (a === 'imp-prog') {
-        var imp = host.querySelector('.vgfc-imp-in');
-        if (imp) imp.click();
       }
       else if (a === 'exp-anki') {
         var barExp = baralhosVisiveis();

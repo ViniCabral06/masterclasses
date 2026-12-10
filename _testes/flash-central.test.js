@@ -32,3 +32,23 @@ test('somativa com apenas parciais acelera tudo quando todas as aulas liberadas 
   assert.equal(M.resolverProvaMateria('micro','a1',ctx).urgencia,0);
   assert.equal(M.resolverProvaMateria('micro','a2',ctx).urgencia,2);
 });
+test('aba própria Criar flashcards, ao lado de Revisar', () => {
+  assert.deepEqual(C.ABAS,['Baralhos','Revisar','Criar flashcards','Estatísticas','Ajustes FSRS']);
+});
+test('carta com foto: junta o texto e a foto, e acha as fotos usadas', () => {
+  const url='/api/fotos/'+'a'.repeat(32);
+  assert.equal(C.comFotos('Que achado é este?',[url]),'Que achado é este?\n![foto]('+url+')');
+  assert.equal(C.comFotos('  ',[url]),'![foto]('+url+')');
+  assert.equal(C.comFotos('Só texto',[]),'Só texto');
+  assert.deepEqual(C.separarFotos('Que achado?\n![foto]('+url+')'),{texto:'Que achado?',fotos:[url]});
+});
+test('excluir carta libera só as fotos que nenhuma outra usa', () => {
+  const a='a'.repeat(32), b='b'.repeat(32);
+  const carta={f:'![foto](/api/fotos/'+a+')',v:'![foto](/api/fotos/'+b+')'};
+  const outras=[{f:'x',v:'![x](/api/fotos/'+b+')'}];
+  assert.deepEqual(C.fotosOrfas(carta,outras),[a]);
+});
+test('sem botões de backup: o progresso já fica salvo na conta', () => {
+  assert.doesNotMatch(ler('_tema/flash-central.js'),/Salvar backup|Importar backup|Backup e Anki/);
+  assert.doesNotMatch(ler('_tema/flashcards.js'),/exp-prog|imp-prog|Backup e Anki/);
+});

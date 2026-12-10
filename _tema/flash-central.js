@@ -20,13 +20,30 @@
       return ['https:','http:','file:'].includes(url.protocol) ? url.href : '';
     } catch (_) { return ''; }
   }
-  if (typeof module === 'object' && module.exports) {
-    module.exports = {urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
+  const ABAS = ['Baralhos','Revisar','Criar flashcards','Estatísticas','Ajustes FSRS'];
+  // Foto da carta = linha ![foto](/api/fotos/<id>) no texto.
+  const FOTO_CONTA = /!\[[^\]]*\]\(\/api\/fotos\/([a-f0-9]{32})\)/g;
+  function comFotos(texto,urls) {
+    return [String(texto || '').trim(),...urls.map(u => '![foto]('+u+')')].filter(Boolean).join('\n');
   }
-  const M = window.VGFsrsMotor, D = window.VGFlashDados;
+  function separarFotos(s) {
+    const fotos=[];
+    const texto=String(s || '').replace(/!\[[^\]]*\]\(([^)\s]+)\)/g,(_,u) => {fotos.push(u); return '';}).trim();
+    return {texto,fotos};
+  }
+  function fotosOrfas(carta,outras) {
+    const ids = c => [...(c.f+'\n'+(c.v || '')).matchAll(FOTO_CONTA)].map(m => m[1]);
+    const usadas = new Set(outras.flatMap(ids));
+    return [...new Set(ids(carta))].filter(id => !usadas.has(id));
+  }
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
+  }
+  const M = window.VGFsrsMotor, D = window.VGFlashDados, F = window.VGFlashFotos, A = window.VGAnki;
   const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g,
     c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-  const app = $('fc-app'), abas = ['Baralhos','Revisar','Estatísticas','Ajustes FSRS'];
+  const app = $('fc-app');
+  const [BARALHOS,REVISAR,CRIAR,ESTATISTICAS] = [0,1,2,3];
   const ic = n => window.VGIcone(n);
   const botao = (acao,rotulo,attrs='',pri=false) => `<button class="vg-btn vg-btn--${pri?'pri':'sec'}" data-acao="${acao}" ${attrs}>${rotulo}</button>`;
   const pct = n => n == null ? '—' : n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
@@ -36,6 +53,9 @@
   const cache = new Map(), abertas = new Set();
   let aba = 0, periodo, cat, perfil, stats, entradas = [], atual, virada, escopo, historico = [], ultimas = [];
   let edicao = 0, versaoFila = 0, escopoPrevisao = '', avisoTimer, pendentes = 0;
+  // Rascunho da carta: sobrevive a trocar de aba e a redesenhos vindos da sincronização.
+  const rascunho = {mat:'',frente:'',verso:'',fotos:{frente:[],verso:[]}};
+  let matAnki = '', avisoAnki = '', ocupadoAnki = false;
   function mensagem(msg) {
     $('fc-aviso').textContent = msg;
     clearTimeout(avisoTimer); avisoTimer = setTimeout(() => {$('fc-aviso').textContent='';},4000);
@@ -121,7 +141,7 @@
   }
   async function iniciarRevisao(k,bid) {
     const vez = ++versaoFila;
-    aba = 1; escopo = {k,bid}; historico=[]; ultimas=[]; atual=null; entradas=[]; virada=false;
+    aba = REVISAR; escopo = {k,bid}; historico=[]; ultimas=[]; atual=null; entradas=[]; virada=false;
     nav(); app.innerHTML='<h1>Revisar</h1><p>Carregando cartas…</p>';
     const grupos = await Promise.all(cat.materias.filter(m => !k || m.k === k).map(async m => {
       const S = D.lerEstado(m.k);
@@ -132,7 +152,7 @@
       return visiveis.flatMap(b => b.cards.map(c => ({id:b.id === '_custom'?'_custom:'+c.id:M.idCarta(b,c),
         mat:m.k,bid:b.id,b,c,nv:M.nivelProva(c.c)})));
     }));
-    if (vez !== versaoFila || aba !== 1) return;
+    if (vez !== versaoFila || aba !== REVISAR) return;
     entradas=grupos.flat(); escolher(); await desenhar();
   }
   function escolher(evitarId) {
@@ -250,8 +270,6 @@
   function ajustes() {
     const cal=stats.calibracao;
     const datas=[...cat.materias.map(m=>({id:m.k,nome:m.nome})),...cat.blocos.map(b=>({id:b.id,nome:b.rotulo,data:b.data,ciclo:b.ciclo}))];
-    const pessoais=cat.materias.flatMap(m=>D.lerEstado(m.k).custom.map(c =>
-      `<p>${esc(m.nome)} · ${esc(c.f)} ${botao('remover','Excluir',sel('data-k',m.k)+' '+sel('data-id',c.id))}</p>`)).join('');
     return `<h1>Ajustes FSRS</h1><section class="fc-panel"><h2>Calendário de provas</h2>
       ${marca('pilotoAuto','Piloto automático',perfil.pilotoAuto)}
       <p>${cat.blocos.length?'Ajuste as datas à sua turma.':'O calendário oficial do semestre ainda não foi publicado. Você pode cadastrar as datas da sua turma.'}</p>
@@ -271,30 +289,153 @@
       <section class="fc-panel"><h2>Calibração pessoal</h2><progress max="400" value="${stats.totalRevlogGlobal}" aria-label="Histórico de revisões"></progress>
       <p>${stats.totalRevlogGlobal} / 400 revisões no perfil. ${cal.previstaMedia === null ?
         'O diagnóstico aparece após 20 revisões vencidas no período.':`Prevista ${pct(cal.previstaMedia*100)} · Real ${pct(cal.realMedia*100)} · Erro médio absoluto ${pct(cal.mae*100)}.`}</p></section>
-      <section class="fc-panel"><h2>Meus flashcards</h2>${pessoais}
-      <form id="fc-criar"><label>Matéria <select name="mat">${opcoesMat()}</select></label>
-      <textarea name="frente" required aria-label="Pergunta" placeholder="Pergunta ou frase com {{lacuna}}"></textarea>
-      <textarea name="verso" aria-label="Resposta" placeholder="Resposta"></textarea>
+      <section class="fc-panel"><h2>Anki (.apkg)</h2>
+      <p class="fc-muted">Exportar leva as aulas da sua lista e os seus flashcards, com as fotos. Importar coloca as cartas do Anki nos seus flashcards, como novas.</p>
+      <div class="fc-row"><label>Importar para <select data-campo="anki-mat">${opcoesMat()}</select></label>
+      <label class="vg-btn vg-btn--sec">Importar do Anki <input type="file" data-campo="anki-importar" accept=".apkg" aria-label="Baralho do Anki" ${ocupadoAnki?'disabled':''}></label>
+      ${botao('anki','Exportar para o Anki',ocupadoAnki?'disabled':'',true)}</div>
+      <p id="fc-anki-aviso" role="status">${esc(avisoAnki)}</p>
+      <div id="fc-anki-apagar">${botaoApagarImportadas()}</div></section>`;
+  }
+  const importadas = k => D.lerEstado(k).custom.filter(c => c.id.startsWith('anki-'));
+  function botaoApagarImportadas() {
+    const k=matAnki || cat.materias[0]?.k, n=k ? importadas(k).length : 0;
+    return n ? `<p>${botao('apagar-importadas',`Apagar as ${n} cartas importadas de ${esc(materia(k).nome)}`,sel('data-k',k))}</p>` : '';
+  }
+  function avisarAnki(msg) {
+    avisoAnki=msg;
+    const p=$('fc-anki-aviso'); if (p) p.textContent=msg;
+  }
+  function apagarCartas(k,ids) {
+    const S=D.lerEstado(k), sai=S.custom.filter(c=>ids.has(c.id));
+    S.custom=S.custom.filter(c=>!ids.has(c.id));
+    for (const c of sai) {
+      const cid='_custom:'+c.id;
+      delete S.s[cid]; delete S.m[cid]; delete S.dia.nov[cid]; delete S.dia.ok[cid];
+      D.removerPontoFragil(k,cid);
+    }
+    D.gravaEstado(k,S);
+    const outras=cat.materias.flatMap(m=>D.lerEstado(m.k).custom);
+    for (const foto of new Set(sai.flatMap(c=>fotosOrfas(c,outras)))) F.apagar(foto);
+  }
+  const IMAGENS = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
+  async function exportarAnki() {
+    avisarAnki('Preparando o arquivo do Anki…');
+    const {SQL}=await A.carregar();
+    const cartas=[], midias=new Map();
+    for (const m of cat.materias) {
+      const S=D.lerEstado(m.k);
+      const grupos=S.tudo || S.lib.length ? (await deck(m.k)).baralhos.filter(b=>S.tudo || S.lib.includes(b.id)) : [];
+      if (S.custom.length) grupos.push({id:'_custom',t:'Meus flashcards',cards:S.custom});
+      const absoluto = s => String(s || '').replace(IMAGENS,(_,alt,src)=>'!['+alt+']('+resolverImgCarta(src,m.href)+')');
+      for (const b of grupos) for (const c of b.cards) {
+        cartas.push({baralho:'Masterclasses::'+m.nome+'::'+b.t.replace(/::/g,' '),tags:m.k,f:absoluto(c.f),v:absoluto(c.v),cloze:c.cloze});
+      }
+    }
+    if (!cartas.length) return avisarAnki('Adicione uma aula à lista ou crie um flashcard antes de exportar.');
+    let semFoto=0;
+    for (const c of cartas) for (const [,,src] of (c.f+'\n'+c.v).matchAll(IMAGENS)) {
+      if (midias.has(src)) continue;
+      midias.set(src,null);
+      try {
+        const r=await fetch(src,{credentials:'same-origin'});
+        if (!r.ok) throw Error();
+        const blob=await r.blob(), ext=(blob.type.split('/')[1] || 'jpg').replace('jpeg','jpg').replace('+xml','');
+        midias.set(src,{nome:'mc-'+M.hash(src)+'.'+ext,dados:new Uint8Array(await blob.arrayBuffer())});
+        avisarAnki('Juntando as imagens… '+midias.size);
+      } catch (_) {semFoto++;}
+    }
+    baixar('masterclasses-p'+periodo+'.apkg',await A.criarApkg(SQL,cartas,midias),'application/octet-stream');
+    avisarAnki(`Arquivo gerado com ${cartas.length} cartas. Abra-o no Anki para importar.`+(semFoto?` ${semFoto} imagens não puderam ser incluídas.`:''));
+  }
+  async function importarAnki(arquivo,k) {
+    if (arquivo.size > 150e6) return avisarAnki('Arquivo grande demais (máximo 150 MB).');
+    avisarAnki('Lendo o baralho…');
+    const {SQL,zstd}=await A.carregar();
+    const r=await A.lerApkg(SQL,zstd,new Uint8Array(await arquivo.arrayBuffer()));
+    if (!r.cartas.length) return avisarAnki('Não encontrei cartas que o site consiga mostrar nesse arquivo.');
+    // Só envia as fotos das cartas que cabem na matéria.
+    const cabem=new Set(A.juntarImportadas(D.lerEstado(k).custom,r.cartas).custom.map(c=>c.id));
+    const cartas=r.cartas.filter(c=>cabem.has(A.idImportada(c.chave)));
+    const DO_ANKI=/!\[[^\]]*\]\(anki-media:([^)]+)\)/g;
+    const nomes=[...new Set(cartas.flatMap(c=>[...(c.f+'\n'+c.v).matchAll(DO_ANKI)].map(m=>m[1])))];
+    const urls=new Map();
+    let motivo='', parar=false;
+    for (const [i,nome] of nomes.entries()) {
+      if (parar) break;
+      avisarAnki(`Enviando as fotos… ${i+1} de ${nomes.length}`);
+      try {
+        const dados=await r.midia(decodeURIComponent(nome));
+        if (!dados) continue;
+        urls.set(nome,await F.enviar(await F.preparar(new Blob([dados]))));
+      } catch (e) {
+        motivo=e.message;
+        // Sem sessão, sem espaço ou sem servidor: as próximas também falhariam.
+        parar=[401,403,404,503].includes(e.status) || /100 MB|Sem conexão/.test(e.message);
+      }
+    }
+    const comUrl = s => s.replace(DO_ANKI,(_,nome)=>urls.has(nome)?'![foto]('+urls.get(nome)+')':'(imagem não importada)');
+    const S=D.lerEstado(k);
+    const j=A.juntarImportadas(S.custom,cartas.map(c=>({...c,f:comUrl(c.f),v:comUrl(c.v)})));
+    S.custom=j.custom; D.gravaEstado(k,S);
+    const fora=r.cartas.length-cartas.length+j.fora, semFoto=nomes.length-urls.size;
+    avisarAnki([`Importei ${j.novas} cartas novas para ${materia(k).nome}.`,
+      j.atualizadas?`${j.atualizadas} já existiam e foram atualizadas.`:'',
+      semFoto?`${semFoto} fotos não foram importadas${motivo?' ('+motivo+')':''}.`:'',
+      r.puladas?`${r.puladas} cartas puladas (oclusão de imagem ou vazias).`:'',
+      fora?`${fora} ficaram de fora: cada matéria aceita até ${A.MAX_CARTAS} flashcards seus.`:''].filter(Boolean).join(' '));
+  }
+  async function comAnki(fn) {
+    if (ocupadoAnki) return;
+    ocupadoAnki=true;
+    try { await fn(); }
+    catch (e) { avisarAnki(/Anki|Baralho|Sem conexão/.test(e.message) ? e.message : 'Não consegui concluir. Confira se o arquivo é um .apkg do Anki.'); }
+    finally { ocupadoAnki=false; await desenhar(); }
+  }
+  function campoCarta(lado,rotulo,dica) {
+    return `<div class="fc-campo"><textarea name="${lado}" aria-label="${rotulo}" placeholder="${dica}">${esc(rascunho[lado])}</textarea>
+      <div class="fc-row fc-fotos" data-fotos="${lado}">${miniaturas(lado)}</div>
+      <div><label class="vg-btn vg-btn--sec">${ic('imagem')}Adicionar foto <input type="file" accept="image/*" multiple data-campo="foto" data-lado="${lado}" aria-label="Foto: ${rotulo.toLowerCase()}"></label></div></div>`;
+  }
+  function miniaturas(lado) {
+    return rascunho.fotos[lado].map((u,i)=>`<figure class="fc-mini"><img src="${esc(u)}" alt="Foto ${i+1}">
+      <button type="button" class="vg-chip" data-acao="tirar-foto" data-lado="${lado}" data-n="${i}">Tirar</button></figure>`).join('');
+  }
+  function criar() {
+    const pessoais=cat.materias.flatMap(m=>D.lerEstado(m.k).custom.map(c => {
+      const f=separarFotos(c.f), fotos=[...f.fotos,...separarFotos(c.v).fotos];
+      return `<div class="fc-row fc-between fc-aula"><div class="fc-row">${fotos.slice(0,2).map(u=>`<img class="fc-thumb" loading="lazy" src="${esc(resolverImgCarta(u,m.href))}" alt="">`).join('')}
+        <span>${esc(m.nome)} · ${esc(f.texto.slice(0,120) || 'Carta com foto')}</span></div>${botao('remover','Excluir',sel('data-k',m.k)+' '+sel('data-id',c.id))}</div>`;
+    })).join('');
+    return `<h1>Criar flashcards</h1><section class="fc-panel"><form id="fc-criar">
+      <label>Matéria <select name="mat">${opcoesMat()}</select></label>
+      ${campoCarta('frente','Pergunta','Pergunta ou frase com {{lacuna}}')}
+      ${campoCarta('verso','Resposta','Resposta')}
+      <p class="fc-muted">Também dá para colar uma imagem com Ctrl+V. Antes de enviar, corte ou cubra nome, data e outros dados do paciente.</p>
       <div><button class="vg-btn vg-btn--pri">Criar flashcard</button></div></form></section>
-      <section class="fc-panel"><h2>Backup e Anki</h2><div class="fc-row">${botao('exportar','Salvar backup')}
-      <label class="vg-btn vg-btn--sec">Importar backup <input type="file" data-campo="importar" accept=".json" aria-label="Arquivo de backup"></label>
-      ${botao('anki','Exportar para Anki')}</div></section>`;
+      <section class="fc-panel"><h2>Meus flashcards</h2>${pessoais || '<p class="fc-muted">Nenhum flashcard seu ainda.</p>'}</section>`;
   }
   function nav() {
-    $('fc-abas').innerHTML=abas.map((t,i)=>`<button class="vg-chip" data-aba="${i}" aria-pressed="${aba===i}">${t}</button>`).join('');
+    $('fc-abas').innerHTML=ABAS.map((t,i)=>`<button class="vg-chip" data-aba="${i}" aria-pressed="${aba===i}">${t}</button>`).join('');
   }
   async function desenhar() {
     if (!cat) return;
     const n=++edicao;
     perfil=D.lerPerfil(); nav();
-    if (aba===1) {app.innerHTML=revisao(); return;}
+    if (aba===REVISAR) {app.innerHTML=revisao(); return;}
+    if (aba===CRIAR) {
+      app.innerHTML=criar();
+      if (rascunho.mat) app.querySelector('#fc-criar select').value=rascunho.mat;
+      return;
+    }
     const [logs,total]=await Promise.all([D.listarRevlog({per:periodo}),D.contarRevlogGlobal()]);
     if (n!==edicao) return;
     stats=M.calcularEstatisticasPeriodo({agora:Date.now(),periodo,materias:cat.materias,...estadoCartas(),revlogPeriodo:logs,totalRevlogGlobal:total});
-    const html=aba===0 ? await baralhos() : aba===2 ? estatisticas() : ajustes();
+    const html=aba===BARALHOS ? await baralhos() : aba===ESTATISTICAS ? estatisticas() : ajustes();
     if (n===edicao) {
       app.innerHTML=html;
       const select=app.querySelector('[data-campo="previsao"]'); if (select) select.value=escopoPrevisao;
+      const anki=app.querySelector('[data-campo="anki-mat"]'); if (anki && matAnki) anki.value=matAnki;
     }
   }
   function baixar(nome,conteudo,tipo) {
@@ -329,29 +470,40 @@
       const S=D.lerEstado(mat); S.dia.extraNov+=10; D.gravaEstado(mat,S); escolher();
     } else if (a==='meta') salvarPerfil('retencaoBase',Number(n)/100);
     else if (a==='restaurar') salvarPerfil('datasCustom',{});
-    else if (a==='remover') {
-      const S=D.lerEstado(k), cid='_custom:'+id;
-      S.custom=S.custom.filter(c=>c.id!==id); delete S.s[cid]; delete S.m[cid]; delete S.dia.nov[cid]; delete S.dia.ok[cid];
-      D.gravaEstado(k,S); D.removerPontoFragil(k,cid);
-    } else if (a==='exportar') {
-      const b=await D.exportarBackupV3(periodo,cat.materias.map(m=>m.k));
-      return baixar('flashcards-p'+periodo+'.json',JSON.stringify(b,null,2),'application/json');
+    else if (a==='remover') apagarCartas(k,new Set([id]));
+    else if (a==='tirar-foto') {
+      const lado=b.dataset.lado; rascunho.fotos[lado].splice(Number(n),1); return mostrarFotos(lado);
     } else if (a==='anki') {
-      const linhas=['#separator:tab','#html:true','#tags column:3'];
-      for (const m of cat.materias) {
-        const S=D.lerEstado(m.k);
-        const grupos=S.tudo || S.lib.length ? (await deck(m.k)).baralhos.filter(b=>S.tudo || S.lib.includes(b.id)) : [];
-        for (const b of [...grupos,{id:'_custom',cards:S.custom}]) for (const c of b.cards) {
-          const textos=faces(c,m.href).map(s=>s.replace(/\r?\n/g,'<br>').replace(/\t/g,' '));
-          linhas.push(textos.join('\t')+'\t'+m.k+' '+b.id);
-        }
-      }
-      return baixar('anki-p'+periodo+'.txt',linhas.join('\n'),'text/plain;charset=utf-8');
+      return comAnki(exportarAnki);
+    } else if (a==='apagar-importadas') {
+      const ids=new Set(importadas(k).map(c=>c.id));
+      if (!confirm(`Apagar as ${ids.size} cartas importadas de ${materia(k).nome}? Não dá para desfazer.`)) return;
+      apagarCartas(k,ids); avisarAnki('Cartas importadas apagadas.');
     }
     await desenhar();
   }
+  function mostrarFotos(lado) {
+    const caixa=app.querySelector(`[data-fotos="${lado}"]`);
+    if (caixa) caixa.innerHTML=miniaturas(lado);
+  }
+  async function anexar(lado,arquivos) {
+    for (const arquivo of arquivos) {
+      mensagem('Enviando foto…');
+      try {
+        rascunho.fotos[lado].push(await F.enviar(await F.preparar(arquivo)));
+        mostrarFotos(lado); mensagem('Foto adicionada.');
+      } catch (e) {mensagem(e.message); return;}
+    }
+  }
   async function editar(el) {
     const campo=el.dataset.campo;
+    if (campo==='foto') {const arquivos=[...el.files]; el.value=''; return anexar(el.dataset.lado,arquivos);}
+    if (campo==='anki-mat') {matAnki=el.value; $('fc-anki-apagar').innerHTML=botaoApagarImportadas(); return;}
+    if (campo==='anki-importar') {
+      const arquivo=el.files[0], k=app.querySelector('[data-campo="anki-mat"]').value; el.value='';
+      if (arquivo) await comAnki(()=>importarAnki(arquivo,k));
+      return;
+    }
     if (campo==='previsao') escopoPrevisao=el.value;
     else if (['pilotoAuto','misturar','semAula'].includes(campo)) salvarPerfil(campo,el.checked);
     else if (campo==='limNov') salvarPerfil(campo,Number(el.value));
@@ -361,8 +513,6 @@
       const data=row.querySelector('input').value;
       if (data) datas[id]={data,ciclo:row.querySelector('select').value}; else delete datas[id];
       salvarPerfil('datasCustom',datas);
-    } else if (campo==='importar' && el.files.length) {
-      await D.importarBackup(JSON.parse(await el.files[0].text()),cat.materias.map(m=>m.k)); mensagem('Backup importado.');
     } else return;
     const aberto=el.closest('details')?.open;
     await desenhar();
@@ -371,14 +521,25 @@
   function proteger(fn) { return (...args)=>Promise.resolve().then(()=>fn(...args)).catch(() => mensagem('Não foi possível concluir. Tente novamente.')); }
   app.addEventListener('click',proteger(e=>{const b=e.target.closest('[data-acao]'); if (b) return acao(b);}));
   app.addEventListener('change',proteger(e=>editar(e.target)));
-  app.addEventListener('input',e=>{if (e.target.dataset.campo==='meta') e.target.nextElementSibling.value=e.target.value+'%';});
+  app.addEventListener('input',e=>{
+    if (e.target.dataset.campo==='meta') e.target.nextElementSibling.value=e.target.value+'%';
+    if (e.target.closest('#fc-criar') && ['mat','frente','verso'].includes(e.target.name)) rascunho[e.target.name]=e.target.value;
+  });
+  app.addEventListener('paste',e=>{
+    const lado=e.target.name, arquivos=[...(e.clipboardData?.files || [])].filter(f=>f.type.startsWith('image/'));
+    if (!arquivos.length || !e.target.closest('#fc-criar') || !['frente','verso'].includes(lado)) return;
+    e.preventDefault(); proteger(anexar)(lado,arquivos);
+  });
   app.addEventListener('submit',e=>{
     if (e.target.id!=='fc-criar') return;
-    e.preventDefault(); const f=new FormData(e.target), k=f.get('mat'), frente=f.get('frente').trim(), verso=f.get('verso').trim();
+    e.preventDefault(); const f=new FormData(e.target), k=f.get('mat');
+    const frente=comFotos(f.get('frente'),rascunho.fotos.frente), verso=comFotos(f.get('verso'),rascunho.fotos.verso);
     const cloze=/\{\{[^}]+\}\}/.test(frente);
-    if (!frente || (!cloze && !verso)) return mensagem('Preencha a pergunta e a resposta.');
+    if (!frente || (!cloze && !verso)) return mensagem('Preencha a pergunta e a resposta (texto ou foto).');
     const S=D.lerEstado(k); S.custom.push({id:crypto.randomUUID(),f:frente,v:verso,cloze,ts:Date.now()});
-    D.gravaEstado(k,S); desenhar(); mensagem('Flashcard criado.');
+    D.gravaEstado(k,S);
+    Object.assign(rascunho,{mat:k,frente:'',verso:'',fotos:{frente:[],verso:[]}});
+    desenhar(); mensagem('Flashcard criado.');
   });
   $('fc-abas').addEventListener('click',proteger(e=>{
     const b=e.target.closest('[data-aba]'); if (!b) return;
@@ -389,11 +550,11 @@
   app.addEventListener('pointercancel',()=>{toque=null;});
   app.addEventListener('pointerup',e=>{
     if (!toque) return; const dx=e.clientX-toque.x, dy=e.clientY-toque.y; toque=null;
-    if (aba!==1 || Math.abs(dx)<70 || Math.abs(dy)>Math.abs(dx)*0.6) return;
+    if (aba!==REVISAR || Math.abs(dx)<70 || Math.abs(dy)>Math.abs(dx)*0.6) return;
     if (!virada) {virada=true; desenhar();} else avaliar(dx<0?0:2);
   });
   document.addEventListener('keydown',e=>{
-    if (aba!==1 || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.repeat || document.querySelector('.vgv-bg')) return;
+    if (aba!==REVISAR || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.repeat || document.querySelector('.vgv-bg')) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='z') {e.preventDefault(); desfazer();}
     else if (atual && e.code==='Space' && e.target.tagName!=='BUTTON') {e.preventDefault(); virada=true; desenhar();}
     else if (atual && /^[1-4]$/.test(e.key) && virada) {e.preventDefault(); avaliar(Number(e.key)-1);}
@@ -404,11 +565,11 @@
   }
   $('fc-tema').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark'; localStorage.setItem('vidro-tema',t); tema(t);};
   addEventListener('vg-tema-sistema',e=>tema(e.detail)); tema(document.documentElement.dataset.theme || 'light');
-  addEventListener('vg-revlog-upd',()=>{if (cat && aba!==1) desenhar();});
+  addEventListener('vg-revlog-upd',()=>{if (cat && aba!==REVISAR && aba!==CRIAR) desenhar();});
   addEventListener('storage',e=>{
     if (e.key==='vidro-tema' && e.newValue) tema(e.newValue);
     if (!cat || !/^(vg-fsrs-perfil|vg-flash:|vg-hab:)/.test(e.key || '')) return;
-    if (aba===1) {perfil=D.lerPerfil(); escolher();} desenhar();
+    if (aba===REVISAR) {perfil=D.lerPerfil(); escolher();} desenhar();
   });
   async function iniciar() {
     periodo=resolverPeriodoUrl(location.hash,location.search);
