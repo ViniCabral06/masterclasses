@@ -52,3 +52,17 @@ test('sem botões de backup: o progresso já fica salvo na conta', () => {
   assert.doesNotMatch(ler('_tema/flash-central.js'),/Salvar backup|Importar backup|Backup e Anki/);
   assert.doesNotMatch(ler('_tema/flashcards.js'),/exp-prog|imp-prog|Backup e Anki/);
 });
+
+const idsProva = ['a1','a2','a3','a4'], dataProva = {data:'2027-01-15',ciclo:'parcial'};
+const comIntervalo = {...dataProva,escopo:'sel',aulas:['a1','a2'],de:'a1',ate:'a2'};
+test('intervalo de aulas da prova', () => {
+  assert.deepEqual(C.montarDataProva(dataProva,{ate:'a2'},idsProva),comIntervalo);
+  assert.deepEqual(C.montarDataProva(dataProva,{de:'a3',ate:'a1'},idsProva).aulas,['a1','a2','a3']);
+  assert.deepEqual(C.montarDataProva(comIntervalo,{de:'a1',ate:'a4'},idsProva),dataProva);
+  assert.equal(C.montarDataProva(comIntervalo,{data:''},idsProva),null);
+});
+test('mudar a data não apaga o intervalo, nem sem a lista de aulas', () => {
+  for (const lista of [idsProva,[]]) {
+    assert.deepEqual(C.montarDataProva(comIntervalo,{data:'2027-02-01'},lista),{...comIntervalo,data:'2027-02-01'});
+  }
+});

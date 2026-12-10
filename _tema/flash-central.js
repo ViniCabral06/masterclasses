@@ -41,8 +41,23 @@
     const minhas=new Set(custom.map(c => c.id));
     return turma.filter(c => c.mat === k && !minhas.has(c.meu));
   }
+  // Data da prova de uma matéria. "de/até" = primeira e última aula que caem; todas = sem intervalo.
+  function montarDataProva(anterior,mudanca,idsAulas) {
+    const v={...anterior,...mudanca};
+    if (!v.data) return null;
+    const base={data:v.data,ciclo:v.ciclo || 'final'};
+    if (!idsAulas.length) {
+      const {escopo,aulas,de,ate}=anterior || {};
+      return ate ? {...base,escopo,aulas,de,ate} : base;
+    }
+    const ultima=idsAulas.length-1;
+    const pos=(id,padrao) => idsAulas.includes(id) ? idsAulas.indexOf(id) : padrao;
+    const [i,j]=[pos(v.de,0),pos(v.ate,ultima)].sort((a,b) => a-b);
+    if (i === 0 && j === ultima) return base;
+    return {...base,escopo:'sel',aulas:idsAulas.slice(i,j+1),de:idsAulas[i],ate:idsAulas[j]};
+  }
   if (typeof module === 'object' && module.exports) {
-    module.exports = {cartasDaTurma,ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
+    module.exports = {montarDataProva,cartasDaTurma,ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
   }
   const M = window.VGFsrsMotor, D = window.VGFlashDados, F = window.VGFlashFotos, A = window.VGAnki;
   const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g,
@@ -74,6 +89,7 @@
     return cache.get(k);
   }
   function materia(k) { return cat.materias.find(m => m.k === k); }
+  function aulasDaMateria(k) { return deck(k).then(d => d.baralhos.filter(b => M.ehAula(b.id))).catch(() => []); }
   function opcoesMat() { return cat.materias.map(m => `<option value="${esc(m.k)}">${esc(m.nome)}</option>`).join(''); }
   function contexto(k,agora) {
     const ler = chave => { try {return JSON.parse(localStorage.getItem(chave));} catch (_) {return null;} };
@@ -283,8 +299,19 @@
       <span class="fc-muted">${m.amostra30d} revisões vencidas · Estabilidade ${dias(m.estabilidadeMedia)} · Dificuldade ${m.dificuldadeMedia?.toFixed(1) || '—'}</span></div>`).join('')}</section>
       <section class="fc-panel"><h2>Meus pontos frágeis</h2>${fracos.length?fracos.map(m=>`<p><a href="${esc(materia(m.k).href)}">${esc(materia(m.k).nome)}</a> · ${m.total} flashcards</p>`).join(''):'Nenhum flashcard ativo neste período.'}</section>`;
   }
-  function ajustes() {
-    const cal=stats.calibracao;
+  // "Cai da … até …": só nas matérias que já têm data.
+  async function intervalosDeProva() {
+    const pares=await Promise.all(cat.materias.filter(m => perfil.datasCustom[m.k]?.data).map(async m => {
+      const aulas=await aulasDaMateria(m.k), atual=perfil.datasCustom[m.k];
+      if (!aulas.length) return [m.k,''];
+      const lista=(campo,rotulo,padrao) => `<label>${rotulo} <select data-campo="${campo}" ${sel('data-id',m.k)}>${aulas.map(a =>
+        `<option value="${esc(a.id)}" ${a.id===(atual[campo] || padrao)?'selected':''}>${esc(a.t)}</option>`).join('')}</select></label>`;
+      return [m.k,`<div class="fc-row fc-intervalo">${lista('de','Cai da',aulas[0].id)}${lista('ate','até',aulas[aulas.length-1].id)}</div>`];
+    }));
+    return Object.fromEntries(pares);
+  }
+  async function ajustes() {
+    const cal=stats.calibracao, intervalos=await intervalosDeProva();
     const datas=[...cat.materias.map(m=>({id:m.k,nome:m.nome})),...cat.blocos.map(b=>({id:b.id,nome:b.rotulo,data:b.data,ciclo:b.ciclo}))];
     return `<h1>Ajustes FSRS</h1><section class="fc-panel"><h2>Calendário de provas</h2>
       ${marca('pilotoAuto','Piloto automático',perfil.pilotoAuto)}
@@ -293,7 +320,7 @@
         const ciclo = perfil.datasCustom[d.id]?.ciclo || d.ciclo || 'final';
         return `<div class="fc-aula"><label>${esc(d.nome)} <input type="date" data-campo="data" ${sel('data-id',d.id)}
           value="${esc(perfil.datasCustom[d.id]?.data || d.data || '')}"></label>
-          <label>Ciclo <select data-campo="ciclo" ${sel('data-id',d.id)}>${['parcial','somativa','final'].map(c=>`<option ${c===ciclo?'selected':''}>${c}</option>`).join('')}</select></label></div>`;
+          <label>Ciclo <select data-campo="ciclo" ${sel('data-id',d.id)}>${['parcial','somativa','final'].map(c=>`<option ${c===ciclo?'selected':''}>${c}</option>`).join('')}</select></label>${intervalos[d.id] || ''}</div>`;
       }).join('')}${botao('restaurar','Restaurar datas oficiais')}</details></section>
       <section class="fc-panel"><h2>Meta de retenção</h2><div class="fc-row">
       ${[[85,'Leve'],[90,'Padrão'],[95,'Pré-prova']].map(([n,t])=>botao('meta',n+'% '+t,sel('data-n',n))).join('')}</div>
@@ -452,7 +479,7 @@
     const [logs,total]=await Promise.all([D.listarRevlog({per:periodo}),D.contarRevlogGlobal()]);
     if (n!==edicao) return;
     stats=M.calcularEstatisticasPeriodo({agora:Date.now(),periodo,materias:cat.materias,...estadoCartas(),revlogPeriodo:logs,totalRevlogGlobal:total});
-    const html=aba===BARALHOS ? await baralhos() : aba===ESTATISTICAS ? estatisticas() : ajustes();
+    const html=aba===BARALHOS ? await baralhos() : aba===ESTATISTICAS ? estatisticas() : await ajustes();
     if (n===edicao) {
       app.innerHTML=html;
       const select=app.querySelector('[data-campo="previsao"]'); if (select) select.value=escopoPrevisao;
@@ -537,10 +564,12 @@
     else if (['pilotoAuto','misturar','semAula'].includes(campo)) salvarPerfil(campo,el.checked);
     else if (campo==='limNov') salvarPerfil(campo,Number(el.value));
     else if (campo==='meta') salvarPerfil('retencaoBase',Number(el.value)/100);
-    else if (campo==='data' || campo==='ciclo') {
-      const row=el.closest('.fc-aula'), id=el.dataset.id, datas={...perfil.datasCustom};
-      const data=row.querySelector('input').value;
-      if (data) datas[id]={data,ciclo:row.querySelector('select').value}; else delete datas[id];
+    else if (['data','ciclo','de','ate'].includes(campo)) {
+      const row=el.closest('.fc-aula'), id=el.dataset.id;
+      const naTela={data:row.querySelector('input').value,ciclo:row.querySelector('[data-campo="ciclo"]').value,[campo]:el.value};
+      const aulas=materia(id) ? await aulasDaMateria(id) : [];
+      const datas={...D.lerPerfil().datasCustom}, nova=montarDataProva(datas[id],naTela,aulas.map(a=>a.id));
+      if (nova) datas[id]=nova; else delete datas[id];
       salvarPerfil('datasCustom',datas);
     } else return;
     const aberto=el.closest('details')?.open;
