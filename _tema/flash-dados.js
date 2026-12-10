@@ -279,9 +279,18 @@
       if (!c) return false;
       c.turma = valor; gravaEstado(k,S); return true;
     }
-    function retirarTurma(id) { return chamarTurma('/api/comunidade/'+encodeURIComponent(id),{method:'DELETE'}); }
+    // Carta excluída antes da aprovação: o aviso fica guardado até o servidor receber, senão ela
+    // ainda poderia ser aprovada.
+    const RETIRAR = 'vg-flash-retirar';
+    async function retirarTurma(id) {
+      gravar(RETIRAR,[...new Set([...ler(RETIRAR,[]),id])]);
+      const r = await chamarTurma('/api/comunidade/'+encodeURIComponent(id),{method:'DELETE'});
+      if (r?.ok) gravar(RETIRAR,ler(RETIRAR,[]).filter(x => x !== id));
+      return r;
+    }
     async function enviarTurma(chaves) {
       const res = {recusa:''};
+      for (const id of ler(RETIRAR,[])) await retirarTurma(id);
       for (const k of chaves) for (const c of lerEstado(k).custom.filter(c => c.turma === 1)) {
         const r = await chamarTurma('/api/comunidade',{method:'POST',headers:{'content-type':'application/json'},
           body:JSON.stringify({id:c.id,mat:k,f:c.f,v:c.v,cloze:!!c.cloze,...(c.aula ? {aula:c.aula} : {})})});

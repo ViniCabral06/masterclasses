@@ -70,3 +70,13 @@ test('a aula vai junto com a carta compartilhada', async () => {
   await D.enviarTurma(['img']);
   assert.equal(pedidos[0][2].aula,'a02');
 });
+test('excluir sem conexão: o aviso é repetido na próxima vez, até o servidor receber', async () => {
+  let online = false;
+  const {D,pedidos} = ambiente(() => {if (!online) throw TypeError('offline'); return [200];});
+  await D.retirarTurma('a');
+  await D.enviarTurma(['img']);
+  online = true;
+  await D.enviarTurma(['img']);
+  await D.enviarTurma(['img']);
+  assert.deepEqual(pedidos.map(p => p.slice(0,2)),Array(3).fill(['DELETE','/api/comunidade/a']));
+});
