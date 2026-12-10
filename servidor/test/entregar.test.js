@@ -7,6 +7,9 @@ const MAPA = {
   publico: ['index.html', 'entrar.html', 'faltando.html', 'vai', 'mal'],
   pastas: { 'Patologia médica/': 4 },
   tema: ['_tema/'],
+  arquivos: { 'flashcards.html': 'tema', '_tema/flash/p4.json': 4, '_tema/flash/micro.txt': 4,
+    '_tema/flash/p5.json': 5, '_tema/flash/to.txt': 5 },
+  admin: ['_tema/calendario-provas.json'],
 };
 // ASSETS falso: guarda as URLs pedidas e devolve um texto simples (404 para 'faltando').
 const pedidas = [];
@@ -57,6 +60,24 @@ beforeEach(async () => {
 });
 
 describe('entregar', () => {
+  it('entrega a Central, catálogo e baralho apenas conforme o acesso do aluno', async () => {
+    const anon = await chamar('/flashcards.html');
+    expect(anon.status).toBe(302);
+    expect(anon.headers.get('location')).toBe('/entrar.html?volta=%2Fflashcards.html');
+    const cookie = await alunoDo4();
+    for (const url of ['/flashcards.html', '/_tema/flash/p4.json', '/_tema/flash/micro.txt']) {
+      expect((await chamar(url, {cookie})).status).toBe(200);
+    }
+    for (const url of ['/_tema/flash/p5.json', '/_tema/flash/to.txt']) {
+      expect((await chamar(url, {cookie})).status).toBe(403);
+    }
+    // O Worker oculta recursos exclusivos de admin com 404.
+    expect((await chamar('/_tema/calendario-provas.json', {cookie})).status).toBe(404);
+    await env.DB.prepare('DELETE FROM acessos').run();
+    const semPeriodo = await chamar('/flashcards.html', {cookie});
+    expect(semPeriodo.status).toBe(302);
+    expect(semPeriodo.headers.get('location')).toBe('/conta.html?periodo=');
+  });
   it('sem login: HTML vai para a tela de entrada, com a volta', async () => {
     const r = await chamar('/Patologia%20m%C3%A9dica/x.html');
     expect(r.status).toBe(302);

@@ -6,6 +6,7 @@
 !.gitignore
 !.nojekyll
 !index.html
+!flashcards.html
 !publicar.py
 !conferir.py
 !elos.py

@@ -94,6 +94,11 @@
 
   function salvaV() { gravar(SK_V, ST); }
   function salvaH() { gravar(SK_H, HAB); atualizaBotaoFoco(); }
+  function recarregarHab() {
+    HAB = ler(SK_H, { m: {} });
+    HAB.m = HAB.m || {};
+    atualizaBotaoFoco();
+  }
 
   /* Detecção adaptativa de entrada (mouse vs touch) */
   var inputMode = (matchMedia('(hover: none), (pointer: coarse)').matches) ? 'touch' : 'mouse';
@@ -2107,6 +2112,7 @@
 
   var PMOD = null;
   function abrirPainel() {
+    recarregarHab();
     estilo();
     if (PMOD) PMOD.remove();
     var filtro = 'frag';
@@ -2296,7 +2302,10 @@
     }).observe(D.body, { childList: true, subtree: true });
     addEventListener('hashchange', agendar);
     addEventListener('storage', function (e) {
-      if (e.key === SK_H) { HAB = ler(SK_H, { m: {} }); varrer(); }
+      if (e.key === SK_H) { recarregarHab(); varrer(); }
+    });
+    addEventListener('vg-hab-upd', function (e) {
+      if (e.detail && e.detail.chave === K) recarregarHab();
     });
   }
 
