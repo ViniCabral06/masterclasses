@@ -66,12 +66,17 @@ export async function lerFoto(req, env) {
   const [u, falha] = await quem(req, env);
   if (falha) return falha;
   const id = idDaUrl(req);
-  const linha = id && env.MIDIA && (await buscar(env, u, id) || await deOutros(env, u, id));
+  const minha = id && env.MIDIA && await buscar(env, u, id);
+  const linha = minha || (id && env.MIDIA && await deOutros(env, u, id));
   if (!linha) return naoAchou();
   const obj = await env.MIDIA.get(linha.chave);
   if (!obj) return naoAchou();
   return new Response(obj.body, {
-    headers: { 'content-type': linha.tipo, 'cache-control': 'private, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' },
+    headers: {
+      'content-type': linha.tipo, 'x-content-type-options': 'nosniff',
+      // A foto dos outros pode ser tirada da turma: o navegador não guarda por muito tempo.
+      'cache-control': minha ? 'private, max-age=31536000, immutable' : 'private, max-age=3600',
+    },
   });
 }
 

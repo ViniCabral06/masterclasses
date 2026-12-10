@@ -195,3 +195,27 @@ it('carta com mais de 6 fotos não é compartilhada', async () => {
   expect((await compartilhar(ana, { f: comFotos([...urls, await subirFoto(ana, 7)]) })).status).toBe(400);
   expect((await compartilhar(ana, { f: comFotos(urls) })).status).toBe(201);
 });
+
+it('tirar da turma uma carta com foto esconde a foto de novo e devolve à autora', async () => {
+  const url = await subirFoto(ana);
+  await compartilhar(ana, { f: `![foto](${url})` });
+  const { id } = (await fila())[0];
+  await moderar('aprovar', [id]);
+  // quem não é dono não guarda a foto para sempre no navegador
+  expect((await chamar(url, { cookie: bia })).headers.get('cache-control')).not.toContain('immutable');
+  await moderar('recusar', [id]);
+  expect((await chamar(url, { cookie: bia })).status).toBe(404);
+  expect((await chamar(url, { cookie: ana })).status).toBe(200);
+});
+
+it('a foto que outra carta aprovada ainda usa continua na turma', async () => {
+  const url = await subirFoto(ana);
+  await compartilhar(ana, { f: `![foto](${url})` });
+  await compartilhar(ana, { id: 'c2', f: `Outra ![foto](${url})` });
+  const [um, dois] = (await fila()).map((c) => c.id);
+  await moderar('aprovar', [um, dois]);
+  await moderar('recusar', [um]);
+  expect((await chamar(url, { cookie: bia })).status).toBe(200);
+  await moderar('recusar', [dois]);
+  expect((await chamar(url, { cookie: bia })).status).toBe(404);
+});

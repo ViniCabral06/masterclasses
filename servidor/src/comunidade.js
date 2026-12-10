@@ -102,6 +102,28 @@ async function aprovar(env, c) {
   return true;
 }
 
+// Tirar da turma devolve as fotos ao autor, e os outros deixam de ver. A que outra carta aprovada
+// ainda usa continua no site.
+async function tirar(env, c) {
+  const stmts = [];
+  for (const id of fotosDaCarta(c)) {
+    const emUso = await env.DB.prepare(
+      "SELECT 1 FROM comunidade WHERE estado = 'aprovada' AND per = ? AND id != ? AND instr(f || v, ?) > 0 LIMIT 1")
+      .bind(c.per, c.id, id).first();
+    const foto = !emUso && await env.DB.prepare('SELECT chave, tipo FROM comunidade_fotos WHERE id = ? AND per = ?')
+      .bind(id, c.per).first();
+    if (!foto) continue;
+    if (c.autor_id) {
+      const bytes = (await env.MIDIA?.head(foto.chave))?.size || 0;
+      stmts.push(env.DB.prepare('INSERT OR IGNORE INTO fotos (usuario_id, id, chave, tipo, bytes) VALUES (?, ?, ?, ?, ?)')
+        .bind(c.autor_id, id, foto.chave, foto.tipo, bytes));
+    }
+    stmts.push(env.DB.prepare('DELETE FROM comunidade_fotos WHERE id = ? AND per = ?').bind(id, c.per));
+  }
+  stmts.push(env.DB.prepare("UPDATE comunidade SET estado = 'recusada' WHERE id = ?").bind(c.id));
+  await env.DB.batch(stmts);
+}
+
 // GET /api/admin/cartas?estado=pendente|aprovada  e  POST {acao: 'aprovar'|'recusar', ids}
 export async function moderar(req, env) {
   if (req.method === 'GET') {
@@ -130,7 +152,8 @@ export async function moderar(req, env) {
       if (await aprovar(env, c)) { aprovadas++; continue; }
       semFoto++;
     }
-    await env.DB.prepare("UPDATE comunidade SET estado = 'recusada' WHERE id = ?").bind(id).run();
+    if (c.estado === 'aprovada') await tirar(env, c);
+    else await env.DB.prepare("UPDATE comunidade SET estado = 'recusada' WHERE id = ?").bind(id).run();
     if (acao === 'recusar') recusadas++;
   }
   return json({ ok: true, aprovadas, recusadas, semFoto, faltam: ids.slice(feitas) });
