@@ -22,13 +22,13 @@
   function atalhoCentral() {
     return '<a class="vg-btn vgfc-central" target="_top" href="'+esc(urlCentral(periodo,BASE))+'">'+ico('cartas')+'Central do período</a>';
   }
-  function opcoes(chave,x,agora) {
+  function opcoes(chave,x,agora,baralhos) {
     const perfil = dadosFlash.lerPerfil();
     const estado = dadosFlash.lerEstado(chave,agora);
     const materia = catalogo?.materias.find(m => m.k === chave);
     const liberadas = estado.tudo && materia ? Object.keys(materia.cartasPorAula) : estado.lib.filter(id => id !== '_turma');
-    return {...M.resolverProvaMateria(chave,x.b.id,{agora,perfil,blocos:catalogo?.blocos || [],
-      aulas:x.b.aulas,liberadas,focoObj:ler('vg-foco:'+chave),retaObj:ler('vg-reta:'+chave)}),pesos:perfil.pesos};
+    return {...M.resolverProvaCarta(chave,x.b,x,baralhos,{agora,perfil,blocos:catalogo?.blocos || [],
+      liberadas,focoObj:ler('vg-foco:'+chave),retaObj:ler('vg-reta:'+chave)}),pesos:perfil.pesos};
   }
   function proxSrs(cur,nota,agora,opts) {
     const r = M.proxSrs(cur,nota,agora,opts);
@@ -117,7 +117,7 @@
   }
   function ler(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
   function normalizaEstado(chave) { return dadosFlash.lerEstado(chave); }
-  function addCartaPessoal(chave, frente, verso, turma) {
+  function addCartaPessoal(chave, frente, verso, turma, aula) {
     frente = String(frente || '').trim();
     verso = String(verso || '').trim();
     if (!frente) return null;
@@ -125,6 +125,7 @@
     if (!ehCloze && !verso) return null;
     var S = normalizaEstado(chave);
     var item = { id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), f: frente, v: verso, cloze: ehCloze, ts: Date.now(), turma: turma ? 1 : 0 };
+    if (aula) item.aula = aula;
     S.custom.push(item);
     dadosFlash.gravaEstado(chave,S);
     if (turma) dadosFlash.enviarTurma([chave]).then(function (r) {
@@ -591,10 +592,10 @@
           id: '_custom',
           t: 'Meus flashcards',
           aulas: [],
-          cards: S.custom.map(function (c) { return { id: c.id, f: c.f, v: c.v, c: '', cloze: !!c.cloze, n: c.n }; })
+          cards: S.custom.map(function (c) { return { id: c.id, f: c.f, v: c.v, c: '', cloze: !!c.cloze, n: c.n, aula: c.aula }; })
         };
         S.custom.forEach(function (c) {
-          todos.push({ id: '_custom:' + c.id, cid: c.id, b: customBaralho, f: c.f, v: c.v, c: '', cloze: !!c.cloze, n: c.n, nv: 0, custom: true });
+          todos.push({ id: '_custom:' + c.id, cid: c.id, b: customBaralho, f: c.f, v: c.v, c: '', cloze: !!c.cloze, n: c.n, aula: c.aula, nv: 0, custom: true });
         });
       } else {
         customBaralho = null;
@@ -669,8 +670,9 @@
     function escolherProxAnki(evitarId) {
       const agora = Date.now(), urgencias = new Map();
       const itens = doBaralho().map(x => {
-        if (!urgencias.has(x.b.id)) urgencias.set(x.b.id,opcoes(chave,x,agora).urgencia);
-        return { ...x,mat:chave,bid:x.b.id,st:S.s[x.id],m:S.m[x.id],urgencia:urgencias.get(x.b.id),ordem:ordemMap[x.id] || 0 };
+        const alvo = x.b.id+':'+(x.aula || '');
+        if (!urgencias.has(alvo)) urgencias.set(alvo,opcoes(chave,x,agora,dados.baralhos).urgencia);
+        return { ...x,mat:chave,bid:x.b.id,st:S.s[x.id],m:S.m[x.id],urgencia:urgencias.get(alvo),ordem:ordemMap[x.id] || 0 };
       });
       return M.escolherProximaCarta(itens,{agora,misturar:false,restNov:limiteNovasRestante(),evitarId,pesos:dadosFlash.lerPerfil().pesos});
     }
@@ -876,7 +878,7 @@
         (x.c ? '<span class="vgfc-caiu' + fqCls + '">' + esc(x.c) + '</span>' : '') +
         (leech ? '<span class="vgfc-leech">Carta difícil</span>' : '') +
         num;
-      var optsFsrs = opcoes(chave,x,ag);
+      var optsFsrs = opcoes(chave,x,ag,dados.baralhos);
       var d0 = rotProx(proxSrs(st, 0, ag, optsFsrs)), d1 = rotProx(proxSrs(st, 1, ag, optsFsrs)), d2 = rotProx(proxSrs(st, 2, ag, optsFsrs)), d3 = rotProx(proxSrs(st, 3, ag, optsFsrs));
       var podeVoltar = S.so === 'hoje' ? hist.length > 0 : pos > 0;
       var leechBar = (virado && leech && !x.custom)
@@ -1041,7 +1043,7 @@
       undoStack.push(undoRec);
       if (undoStack.length > 15) undoStack.shift();
 
-      var optsFsrs = opcoes(chave,x,ag);
+      var optsFsrs = opcoes(chave,x,ag,dados.baralhos);
       var novo = proxSrs(prevS,nota,ag,optsFsrs);
       S.s[x.id] = novo.card;
       undoRec.revlogId = crypto.randomUUID();
@@ -1198,7 +1200,7 @@
         var tf2 = host.querySelector('[data-cf="f"]'), tv2 = host.querySelector('[data-cf="v"]');
         var fr = tf2 ? tf2.value.trim() : '', vs = tv2 ? tv2.value.trim() : '';
         var tt2 = host.querySelector('[data-cf="turma"]');
-        var item = addCartaPessoal(chave, fr, vs, tt2 && tt2.checked);
+        var item = addCartaPessoal(chave, fr, vs, tt2 && tt2.checked, soAula || aulaAtual());
         if (!item) { mostrarToast('Preencha pergunta e resposta (ou use {{lacuna}})'); return; }
         S = normalizaEstado(chave);
         reconstruirTodos();
@@ -1442,6 +1444,7 @@
       }
     } catch (_) {}
     estilo();
+    var aulaAberta = aulaAtual();
     var old = D.querySelector('.vgfc-qmod-bg'); if (old) old.remove();
     var limpo = String(texto || '').replace(/\s+/g, ' ').trim();
     var bg = D.createElement('div');
@@ -1494,7 +1497,7 @@
     }
     function fechar() { bg.remove(); D.removeEventListener('keydown', onK, true); }
     function salvar() {
-      var item = addCartaPessoal(chave, tf.value, tv.value, box.querySelector('#vgfc-qt').checked);
+      var item = addCartaPessoal(chave, tf.value, tv.value, box.querySelector('#vgfc-qt').checked, aulaAberta);
       if (!item) { mostrarToast(modo === 'cl' ? 'Marque pelo menos uma {{lacuna}} na frase' : 'Escreva a pergunta e a resposta'); return; }
       fechar();
       mostrarToast('Flashcard salvo em Meus flashcards');
