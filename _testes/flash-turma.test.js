@@ -64,3 +64,9 @@ test('o baralho Da turma não repete a carta que a pessoa ainda tem', () => {
   const turma = [{id:'t1',mat:'img',f:'A'},{id:'t2',mat:'img',f:'B',meu:'minha'},{id:'t3',mat:'lab',f:'C'},{id:'t4',mat:'img',f:'D',meu:'excluida'}];
   assert.deepEqual(cartasDaTurma(turma,'img',[{id:'minha'}]).map(c => c.id),['t1','t4']);
 });
+test('a aula vai junto com a carta compartilhada', async () => {
+  const {D,pedidos,gravar} = ambiente(() => [201]);
+  gravar('img',[{...carta('a',1),aula:'a02'}]);
+  await D.enviarTurma(['img']);
+  assert.equal(pedidos[0][2].aula,'a02');
+});

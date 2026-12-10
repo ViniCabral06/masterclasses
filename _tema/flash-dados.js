@@ -284,7 +284,7 @@
       const res = {recusa:''};
       for (const k of chaves) for (const c of lerEstado(k).custom.filter(c => c.turma === 1)) {
         const r = await chamarTurma('/api/comunidade',{method:'POST',headers:{'content-type':'application/json'},
-          body:JSON.stringify({id:c.id,mat:k,f:c.f,v:c.v,cloze:!!c.cloze})});
+          body:JSON.stringify({id:c.id,mat:k,f:c.f,v:c.v,cloze:!!c.cloze,...(c.aula ? {aula:c.aula} : {})})});
         if (r?.ok) {
           if (!marcarTurma(k,c.id,2)) await retirarTurma(c.id); // excluída enquanto enviava
         } else if (r?.status === 400) {

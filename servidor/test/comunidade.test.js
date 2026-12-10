@@ -142,3 +142,12 @@ it('o resumo do admin conta as cartas esperando', async () => {
   await compartilhar(ana);
   expect((await (await chamar('/api/admin/resumo', { cookie: adm })).json()).cartas).toBe(1);
 });
+
+it('a aula do autor vai junto; valor estranho é ignorado', async () => {
+  await compartilhar(ana, { aula: 'a02' });
+  await compartilhar(ana, { id: 'c2', f: 'Outra', aula: '<b>' });
+  await moderar('aprovar', (await fila()).map((c) => c.id));
+  const [um, dois] = await daTurma(bia);
+  expect(um.aula).toBe('a02');
+  expect(dois.aula).toBeUndefined();
+});

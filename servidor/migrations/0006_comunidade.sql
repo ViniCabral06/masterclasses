@@ -8,6 +8,7 @@ CREATE TABLE comunidade (
   f TEXT NOT NULL,
   v TEXT NOT NULL,
   cloze INTEGER NOT NULL DEFAULT 0,
+  aula TEXT NOT NULL DEFAULT '',
   estado TEXT NOT NULL DEFAULT 'pendente',
   UNIQUE (autor_id, carta_id)
 );

@@ -22,7 +22,7 @@ const fotoDaPessoa = (env, usuarioId, id) =>
   env.DB.prepare('SELECT chave, tipo FROM fotos WHERE usuario_id = ? AND id = ?').bind(usuarioId, id).first();
 const fotoDoSite = (env, id) => env.DB.prepare('SELECT chave, tipo FROM comunidade_fotos WHERE id = ? LIMIT 1').bind(id).first();
 
-// POST /api/comunidade  {id, mat, f, v, cloze}
+// POST /api/comunidade  {id, mat, f, v, cloze, aula?}
 export async function compartilhar(req, env) {
   const [u, falha] = await quem(req, env);
   if (falha) return falha;
@@ -33,6 +33,8 @@ export async function compartilhar(req, env) {
     || typeof f !== 'string' || !f.trim() || typeof v !== 'string' || f.length > MAX_TEXTO || v.length > MAX_TEXTO) {
     return erro('Carta inválida.', 400);
   }
+  // Aula estranha não derruba a carta: ela só fica sem aula.
+  const aula = typeof c.aula === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(c.aula) ? c.aula : '';
   const per = (await lerMapa(env)).arquivos?.[`_tema/flash/${mat}.txt`];
   if (!Number.isInteger(per)) return erro('Matéria desconhecida.', 400);
   if (!temPeriodo(u, per)) return erro('Sem acesso a este período.', 403);
@@ -46,8 +48,8 @@ export async function compartilhar(req, env) {
   const { n } = await env.DB.prepare("SELECT count(*) AS n FROM comunidade WHERE autor_id = ? AND estado = 'pendente'").bind(u.id).first();
   if (n >= MAX_PENDENTES) return erro('Você tem muitas cartas esperando aprovação.', 429);
   await env.DB.prepare(
-    'INSERT OR IGNORE INTO comunidade (autor_id, carta_id, per, mat, f, v, cloze) VALUES (?, ?, ?, ?, ?, ?, ?)')
-    .bind(u.id, id, per, mat, f, v, cloze ? 1 : 0).run();
+    'INSERT OR IGNORE INTO comunidade (autor_id, carta_id, per, mat, f, v, cloze, aula) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(u.id, id, per, mat, f, v, cloze ? 1 : 0, aula).run();
   return json({ ok: true }, 201);
 }
 
@@ -67,10 +69,11 @@ export async function lerComunidade(req, env) {
   const per = Number(new URL(req.url).searchParams.get('per'));
   if (!temPeriodo(u, per)) return erro('Sem acesso a este período.', 403);
   const { results } = await env.DB.prepare(
-    "SELECT id, autor_id, carta_id, mat, f, v, cloze FROM comunidade WHERE estado = 'aprovada' AND per = ? ORDER BY id").bind(per).all();
+    "SELECT id, autor_id, carta_id, mat, f, v, cloze, aula FROM comunidade WHERE estado = 'aprovada' AND per = ? ORDER BY id").bind(per).all();
   return json({
     cartas: results.map((c) => ({
       id: 't' + c.id, mat: c.mat, f: c.f, v: c.v, cloze: !!c.cloze,
+      ...(c.aula ? { aula: c.aula } : {}),
       ...(c.autor_id === u.id ? { meu: c.carta_id } : {}),
     })),
   });
