@@ -145,6 +145,15 @@
     }
     return futuros(blocos.filter(b => b.materias.includes(k)).map(b => ({ ...b, ...custom[b.id] })));
   }
+  // Pegadinhas, documentos e cartas pessoais não são uma aula.
+  function ehAula(bid) { return !['pega','doc','vir','_custom','_turma'].includes(bid); }
+  // Carta própria ou da turma que tem aula segue a regra da aula dela.
+  function resolverProvaCarta(k, baralho, carta, baralhos, ctx) {
+    const aula = ['_custom','_turma'].includes(baralho.id) && String(carta?.aula || '').toLowerCase();
+    const dela = aula && (baralhos || []).find(b => b.id.toLowerCase() === aula || b.aulas?.includes(aula));
+    const alvo = dela || baralho;
+    return resolverProvaMateria(k, alvo.id, { ...ctx, aulas: alvo.aulas });
+  }
   function resolverProvaMateria(k, bid, ctx) {
     const {agora, perfil = {}, blocos = [], retaObj} = ctx;
     const base = { ...faixa(null, perfil), diasAte:null, ciclo:null, rotulo:null, ativo:false };
@@ -152,14 +161,15 @@
     const provas = proximasProvas(k, blocos, perfil.datasCustom || {}, agora);
     const {mapa, profIds} = normalizarFocoProva(k, ctx.focoObj);
     const marcas = Object.values(mapa), ids = [bid, ...(ctx.aulas || [])].map(id => idFoco(k,id));
-    const especial = ['pega','doc','vir','_custom','_turma'].includes(bid);
+    const especial = !ehAula(bid);
     if (!provas.length && retaObj?.data) {
       const diasAte = diasAteData(retaObj.data, agora);
       if (diasAte !== null && diasAte >= 0) provas.push({ ...retaObj, diasAte, rotulo:'Reta final' });
     }
     for (const prova of provas) {
-      if (!especial) {
-        if (prova.escopo === 'sel' && !prova.aulas?.some(a => ids.includes(idFoco(k,a)))) continue;
+      if (!especial && prova.escopo === 'sel' && !prova.aulas?.some(a => ids.includes(idFoco(k,a)))) continue;
+      // Intervalo escolhido junto da data (de/até) vale no lugar das marcas do Foco.
+      if (!especial && !(prova.escopo === 'sel' && prova.ate)) {
         if (['p','s','ps'].includes(prova.escopo) && !ids.some(id => mapa[id] === prova.escopo)) continue;
         if (profIds.length && !ids.some(id => profIds.includes(id))) continue;
         if (prova.ciclo === 'parcial' && marcas.includes('p') && !ids.some(id => mapa[id] === 'p')) continue;
@@ -373,7 +383,7 @@
   }
   const api = { W_PADRAO, MIN, DIA, PASSOS_APR, PASSOS_REAPR, inicioDia, normalizaPesos, retrievability,
     intervalo, migrarCardSm2, normalizaCard, proxSrs, faseCard, ehCardPendenteHoje, ehLeech, rotIvl, rotProx };
-  Object.assign(api, { diasAteData, normalizarFocoProva, resolverProvaMateria, resumirBlocosProximos, escolherProximaCarta });
+  Object.assign(api, { ehAula, resolverProvaCarta, diasAteData, normalizarFocoProva, resolverProvaMateria, resumirBlocosProximos, escolherProximaCarta });
   Object.assign(api, { hash, nivelProva, lacuna, nsLacunas, idCarta, dataStr, lerTextoBaralho, mesclarEstadoBackup, calcularEstatisticasPeriodo });
   Object.assign(api, { deveIrParaPontoFragil, montarPontoFragilDeCard });
   if (typeof module === 'object' && module.exports) module.exports = api;

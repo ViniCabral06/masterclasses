@@ -131,3 +131,28 @@ test('escolherProximaCarta prioriza bloco urgente e aplica anti-monotonia no mod
   const proxSeq = M.escolherProximaCarta(itens, { agora, misturar: false, ultimasMats: ['farmaco', 'farmaco'] });
   assert.equal(proxSeq.id, 'f1');
 });
+
+const aulasProva = [{id:'a1',aulas:['a1']},{id:'a2',aulas:['a2','extra']},{id:'pega',aulas:['pega']}];
+const intervaloA1 = {data:'2027-01-15',ciclo:'parcial',escopo:'sel',aulas:['a1'],de:'a1',ate:'a1'};
+const ctxProva = {agora:new Date(2027,0,10,12).getTime(),perfil:{datasCustom:{img:intervaloA1}}};
+const urg = (b,c={},x=ctxProva) => M.resolverProvaCarta('img',b,c,aulasProva,x).urgencia;
+
+test('só a aula que cai acelera, no site e nas cartas próprias e da turma', () => {
+  assert.equal(urg(aulasProva[0]),2);
+  assert.equal(urg(aulasProva[1]),0);
+  for (const id of ['_custom','_turma']) {
+    assert.equal(urg({id},{aula:'a1'}),2);
+    assert.equal(urg({id},{aula:'a2'}),0);
+    assert.equal(urg({id},{aula:'extra'}),0);
+  }
+});
+test('sem aula, com aula que não existe mais ou fora de aula, continua acelerando', () => {
+  assert.equal(urg({id:'_custom'}),2);
+  assert.equal(urg({id:'_custom'},{aula:'a99'}),2);
+  assert.equal(urg(aulasProva[2]),2);
+});
+test('o intervalo escolhido vale no lugar das marcas do Foco', () => {
+  const x = {...ctxProva,focoObj:{prova:{a2:'p'}}};
+  assert.equal(urg(aulasProva[0],{},x),2);
+  assert.equal(urg(aulasProva[1],{},x),0);
+});
