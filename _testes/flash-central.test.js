@@ -73,3 +73,12 @@ test('carrega o baralho quando alguma carta própria ou da turma tem aula', () =
   assert.equal(C.precisaDoBaralho(S,[{id:'t1',aula:'a1'}],'_turma'),true);
   assert.equal(C.precisaDoBaralho(S,[],'a1'),true);
 });
+test('sem conseguir baixar o baralho, as cartas próprias entram assim mesmo', async () => {
+  const falha = async () => { throw new Error('sem conexão'); };
+  const S = {tudo:false,lib:[],custom:[{id:'x',aula:'a8'}]};
+  assert.deepEqual(await C.baralhoParaRevisar(S,[],undefined,falha),{baralhos:[]});
+  assert.deepEqual(await C.baralhoParaRevisar({...S,lib:['_turma']},[],'_turma',falha),{baralhos:[]});
+  // Quando as cartas a revisar são as do próprio baralho, o erro continua aparecendo.
+  await assert.rejects(C.baralhoParaRevisar({...S,lib:['a1']},[],undefined,falha));
+  await assert.rejects(C.baralhoParaRevisar(S,[],'a1',falha));
+});

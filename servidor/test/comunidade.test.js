@@ -219,3 +219,10 @@ it('a foto que outra carta aprovada ainda usa continua na turma', async () => {
   await moderar('recusar', [dois]);
   expect((await chamar(url, { cookie: bia })).status).toBe(404);
 });
+
+it('no que já está na turma, as mais novas vêm primeiro', async () => {
+  await compartilhar(ana);
+  await compartilhar(ana, { id: 'c2', f: 'Outra' });
+  await moderar('aprovar', (await fila()).map((c) => c.id));
+  expect((await fila('aprovada')).map((c) => c.f)).toEqual(['Outra', 'Que achado?']);
+});

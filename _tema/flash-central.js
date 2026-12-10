@@ -60,8 +60,19 @@
   function precisaDoBaralho(S,cartasTurma,bid) {
     return !!bid && bid !== '_turma' || !!S.tudo || S.lib.length > 0 || [...S.custom,...cartasTurma].some(c => c.aula);
   }
+  // Se o baralho só serve para saber a aula das cartas próprias ou da turma e não baixou, elas
+  // entram na revisão assim mesmo.
+  async function baralhoParaRevisar(S,cartasTurma,bid,buscar) {
+    const vazio={baralhos:[]};
+    if (!precisaDoBaralho(S,cartasTurma,bid)) return vazio;
+    try { return await buscar(); }
+    catch (e) {
+      if (bid && bid !== '_turma' || !bid && (S.tudo || S.lib.some(x => x !== '_turma'))) throw e;
+      return vazio;
+    }
+  }
   if (typeof module === 'object' && module.exports) {
-    module.exports = {precisaDoBaralho,montarDataProva,cartasDaTurma,ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
+    module.exports = {baralhoParaRevisar,precisaDoBaralho,montarDataProva,cartasDaTurma,ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
   }
   const M = window.VGFsrsMotor, D = window.VGFlashDados, F = window.VGFlashFotos, A = window.VGAnki;
   const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g,
@@ -183,8 +194,7 @@
     nav(); app.innerHTML='<h1>Revisar</h1><p>Carregando cartas…</p>';
     const grupos = await Promise.all(cat.materias.filter(m => !k || m.k === k).map(async m => {
       const S = D.lerEstado(m.k);
-      const precisa = precisaDoBaralho(S,cartasDaTurma(turma,m.k,S.custom),bid);
-      const d = precisa ? await deck(m.k) : {baralhos:[]};
+      const d = await baralhoParaRevisar(S,cartasDaTurma(turma,m.k,S.custom),bid,() => deck(m.k));
       const visiveis = d.baralhos.filter(b => bid ? b.id === bid : S.tudo || S.lib.includes(b.id));
       if (!bid && S.custom.length) visiveis.push({id:'_custom',t:'Meus flashcards',cards:S.custom});
       const t = baralhoTurma(m.k,S);

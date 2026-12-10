@@ -130,7 +130,8 @@ export async function moderar(req, env) {
     const estado = new URL(req.url).searchParams.get('estado') === 'aprovada' ? 'aprovada' : 'pendente';
     const { results } = await env.DB.prepare(
       `SELECT c.id, c.per, c.mat, c.f, c.v, c.cloze, u.nome AS autor FROM comunidade c
-       LEFT JOIN usuarios u ON u.id = c.autor_id WHERE c.estado = ? ORDER BY c.id LIMIT ${MAX_LOTE}`).bind(estado).all();
+       LEFT JOIN usuarios u ON u.id = c.autor_id WHERE c.estado = ?
+       ORDER BY c.id ${estado === 'aprovada' ? 'DESC' : 'ASC'} LIMIT ${MAX_LOTE}`).bind(estado).all();
     const { n } = await env.DB.prepare('SELECT count(*) AS n FROM comunidade WHERE estado = ?').bind(estado).first();
     return json({ cartas: results.map((c) => ({ ...c, cloze: !!c.cloze })), total: n });
   }
