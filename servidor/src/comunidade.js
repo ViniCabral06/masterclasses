@@ -5,6 +5,10 @@ import { lerMapa } from './acesso.js';
 const MAX_TEXTO = 4000;
 const MAX_PENDENTES = 300;
 const MAX_LOTE = 100;
+const MAX_FOTOS = 6;
+// O plano grátis corta o pedido em 50 consultas ao banco: cada um modera um pedaço e devolve o resto.
+// Uma carta gasta até 2 + 4 por foto; começando a última com 15, o pior caso fica abaixo de 50.
+const ORCAMENTO = 15;
 const erro = (msg, status) => json({ erro: msg }, status);
 
 async function quem(req, env) {
@@ -17,6 +21,7 @@ export const temPeriodo = (u, per) => u.admin || u.periodos.some((p) => p.period
 
 const imagens = (texto) => [...texto.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]);
 const idDaFoto = (url) => /^\/api\/fotos\/([a-f0-9]{32})$/.exec(url)?.[1];
+const fotosDaCarta = (c) => [...new Set(imagens(c.f + '\n' + c.v).map(idDaFoto))];
 
 const fotoDaPessoa = (env, usuarioId, id) =>
   env.DB.prepare('SELECT chave, tipo FROM fotos WHERE usuario_id = ? AND id = ?').bind(usuarioId, id).first();
@@ -38,8 +43,10 @@ export async function compartilhar(req, env) {
   const per = (await lerMapa(env)).arquivos?.[`_tema/flash/${mat}.txt`];
   if (!Number.isInteger(per)) return erro('Matéria desconhecida.', 400);
   if (!temPeriodo(u, per)) return erro('Sem acesso a este período.', 403);
+  const urls = [...new Set(imagens(f + '\n' + v))];
+  if (urls.length > MAX_FOTOS) return erro(`Cada carta compartilhada leva até ${MAX_FOTOS} fotos.`, 400);
   // Só fotos enviadas por aqui: nada de imagem de outro site na tela da turma.
-  for (const url of imagens(f + '\n' + v)) {
+  for (const url of urls) {
     const foto = idDaFoto(url);
     if (!foto || !(await fotoDaPessoa(env, u.id, foto) || await fotoDoSite(env, foto))) {
       return erro('Só dá para compartilhar fotos enviadas por você.', 400);
@@ -81,9 +88,8 @@ export async function lerComunidade(req, env) {
 
 // Aprovar passa as fotos da conta do autor para o site. Devolve false se alguma não existe mais.
 async function aprovar(env, c) {
-  const ids = [...new Set(imagens(c.f + '\n' + c.v).map(idDaFoto))];
   const stmts = [];
-  for (const id of ids) {
+  for (const id of fotosDaCarta(c)) {
     const minha = await fotoDaPessoa(env, c.autor_id, id);
     const foto = minha || await fotoDoSite(env, id);
     if (!foto) return false;
@@ -111,10 +117,14 @@ export async function moderar(req, env) {
   const { acao, ids } = corpo || {};
   if (!['aprovar', 'recusar'].includes(acao) || !Array.isArray(ids) || !ids.length || ids.length > MAX_LOTE
     || !ids.every(Number.isInteger)) return erro('Pedido inválido.', 400);
-  let aprovadas = 0, recusadas = 0, semFoto = 0;
+  let aprovadas = 0, recusadas = 0, semFoto = 0, gasto = 0, feitas = 0;
   for (const id of ids) {
+    if (gasto > ORCAMENTO) break;
+    feitas++;
     const c = await env.DB.prepare('SELECT id, autor_id, per, f, v, estado FROM comunidade WHERE id = ?').bind(id).first();
+    gasto += 2;
     if (!c) continue;
+    gasto += 4 * fotosDaCarta(c).length;
     if (acao === 'aprovar') {
       if (c.estado !== 'pendente') continue;
       if (await aprovar(env, c)) { aprovadas++; continue; }
@@ -123,5 +133,5 @@ export async function moderar(req, env) {
     await env.DB.prepare("UPDATE comunidade SET estado = 'recusada' WHERE id = ?").bind(id).run();
     if (acao === 'recusar') recusadas++;
   }
-  return json({ ok: true, aprovadas, recusadas, semFoto });
+  return json({ ok: true, aprovadas, recusadas, semFoto, faltam: ids.slice(feitas) });
 }

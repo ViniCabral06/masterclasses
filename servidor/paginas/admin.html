@@ -223,12 +223,16 @@
     l.appendChild(i); l.appendChild(h('span', '', texto));
     return { rotulo: l, input: i };
   }
-  function moderar(oque, ids) {
+  // O servidor modera um pedaço por vez: repete até acabar e mostra a soma.
+  function moderar(oque, ids, soma) {
+    soma = soma || { aprovadas: 0, recusadas: 0, semFoto: 0 };
     acao('POST', '/api/admin/cartas', { acao: oque, ids: ids }, function (d) {
+      Object.keys(soma).forEach(function (k) { soma[k] += d[k]; });
+      if (d.faltam.length) return moderar(oque, d.faltam, soma);
       var t = [];
-      if (d.aprovadas) t.push(d.aprovadas + (d.aprovadas === 1 ? ' carta aprovada.' : ' cartas aprovadas.'));
-      if (d.recusadas) t.push(d.recusadas + (d.recusadas === 1 ? ' carta recusada.' : ' cartas recusadas.'));
-      if (d.semFoto) t.push(d.semFoto + ' sem aprovar porque a foto foi apagada.');
+      if (soma.aprovadas) t.push(soma.aprovadas + (soma.aprovadas === 1 ? ' carta aprovada.' : ' cartas aprovadas.'));
+      if (soma.recusadas) t.push(soma.recusadas + (soma.recusadas === 1 ? ' carta recusada.' : ' cartas recusadas.'));
+      if (soma.semFoto) t.push(soma.semFoto + ' sem aprovar porque a foto foi apagada.');
       mostrar(t.join(' '), 'ok');
       atualizarResumo().then(abrirAba);
     });

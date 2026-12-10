@@ -6,13 +6,13 @@ const MAPA = { periodos: [4, 5], publico: ['index.html'], arquivos: { '_tema/fla
 const ENV = { ...env, ASSETS: { fetch: async () => new Response(JSON.stringify(MAPA)) } };
 const ORIGEM = 'https://site.test';
 
-async function chamar(caminho, { metodo = 'GET', corpo, bytes, cookie, origem = ORIGEM } = {}) {
+async function chamar(caminho, { metodo = 'GET', corpo, bytes, cookie, origem = ORIGEM, db } = {}) {
   const h = { origin: origem };
   if (corpo !== undefined) h['content-type'] = 'application/json';
   if (bytes) h['content-type'] = 'image/webp';
   if (cookie) h.cookie = cookie;
   const body = bytes || (corpo === undefined ? undefined : JSON.stringify(corpo));
-  return worker.fetch(new Request(ORIGEM + caminho, { method: metodo, headers: h, body }), ENV, { waitUntil() {} });
+  return worker.fetch(new Request(ORIGEM + caminho, { method: metodo, headers: h, body }), db ? { ...ENV, DB: db } : ENV, { waitUntil() {} });
 }
 async function conta(email, periodo, admin = false) {
   const r = await chamar('/api/cadastro', { metodo: 'POST', corpo: { nome: email.split('@')[0], email, whatsapp: '31', senha: 'segredo123', periodos: [4] } });
@@ -150,4 +150,48 @@ it('a aula do autor vai junto; valor estranho é ignorado', async () => {
   const [um, dois] = await daTurma(bia);
   expect(um.aula).toBe('a02');
   expect(dois.aula).toBeUndefined();
+});
+
+// Conta as consultas de um pedido: o plano grátis da Cloudflare corta em 50.
+function bancoContado() {
+  const banco = { consultas: 0 };
+  const embrulhar = (s) => ({
+    real: s,
+    bind: (...a) => embrulhar(s.bind(...a)),
+    first: (...a) => (banco.consultas++, s.first(...a)),
+    all: () => (banco.consultas++, s.all()),
+    run: () => (banco.consultas++, s.run()),
+  });
+  banco.DB = {
+    prepare: (sql) => embrulhar(env.DB.prepare(sql)),
+    batch: (lista) => (banco.consultas += lista.length, env.DB.batch(lista.map((s) => s.real))),
+  };
+  return banco;
+}
+const comFotos = (urls) => urls.map((u) => `![f](${u})`).join(' ');
+const seisFotos = async () => {
+  const urls = [];
+  for (let n = 1; n <= 6; n++) urls.push(await subirFoto(ana, n));
+  return urls;
+};
+
+it('aprovar muitas de uma vez não passa de 50 consultas por pedido', async () => {
+  const urls = await seisFotos();
+  for (let i = 0; i < 8; i++) await compartilhar(ana, { id: 'c' + i, f: i + ' ' + comFotos(urls) });
+  let ids = (await fila()).map((c) => c.id), aprovadas = 0;
+  while (ids.length) {
+    const banco = bancoContado();
+    const r = await (await chamar('/api/admin/cartas', { metodo: 'POST', corpo: { acao: 'aprovar', ids }, cookie: adm, db: banco.DB })).json();
+    expect(banco.consultas).toBeLessThanOrEqual(50);
+    expect(r.faltam.length).toBeLessThan(ids.length);
+    aprovadas += r.aprovadas;
+    ids = r.faltam;
+  }
+  expect(aprovadas).toBe(8);
+});
+
+it('carta com mais de 6 fotos não é compartilhada', async () => {
+  const urls = await seisFotos();
+  expect((await compartilhar(ana, { f: comFotos([...urls, await subirFoto(ana, 7)]) })).status).toBe(400);
+  expect((await compartilhar(ana, { f: comFotos(urls) })).status).toBe(201);
 });
