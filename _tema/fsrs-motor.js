@@ -152,7 +152,7 @@
     const provas = proximasProvas(k, blocos, perfil.datasCustom || {}, agora);
     const {mapa, profIds} = normalizarFocoProva(k, ctx.focoObj);
     const marcas = Object.values(mapa), ids = [bid, ...(ctx.aulas || [])].map(id => idFoco(k,id));
-    const especial = ['pega','doc','vir','_custom'].includes(bid);
+    const especial = ['pega','doc','vir','_custom','_turma'].includes(bid);
     if (!provas.length && retaObj?.data) {
       const diasAte = diasAteData(retaObj.data, agora);
       if (diasAte !== null && diasAte >= 0) provas.push({ ...retaObj, diasAte, rotulo:'Reta final' });

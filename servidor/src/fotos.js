@@ -1,5 +1,7 @@
-// Fotos dos flashcards: cada conta vê, envia e apaga só as suas.
+// Fotos dos flashcards: cada conta envia e apaga só as suas. Ver: as próprias e as que viraram
+// do site numa carta da turma aprovada (ver comunidade.js).
 import { json, usuarioDaSessao } from './contas.js';
+import { temPeriodo } from './comunidade.js';
 
 const MAX_FOTO = 2_000_000;
 const MAX_CONTA = 100_000_000;
@@ -49,12 +51,22 @@ export async function subirFoto(req, env) {
   return json({ ok: true, url }, 201);
 }
 
+// Foto que não é da pessoa: do site, se ela tem o período; o admin também vê as que esperam aprovação.
+async function deOutros(env, u, id) {
+  const { results } = await env.DB.prepare('SELECT per, chave, tipo FROM comunidade_fotos WHERE id = ?').bind(id).all();
+  const doSite = results.find((r) => temPeriodo(u, r.per));
+  if (doSite || !u.admin) return doSite;
+  return env.DB.prepare(
+    `SELECT f.chave, f.tipo FROM fotos f JOIN comunidade c ON c.autor_id = f.usuario_id
+     WHERE f.id = ? AND c.estado = 'pendente' AND instr(c.f || c.v, f.id) > 0 LIMIT 1`).bind(id).first();
+}
+
 // GET /api/fotos/<id>
 export async function lerFoto(req, env) {
   const [u, falha] = await quem(req, env);
   if (falha) return falha;
   const id = idDaUrl(req);
-  const linha = id && env.MIDIA && await buscar(env, u, id);
+  const linha = id && env.MIDIA && (await buscar(env, u, id) || await deOutros(env, u, id));
   if (!linha) return naoAchou();
   const obj = await env.MIDIA.get(linha.chave);
   if (!obj) return naoAchou();

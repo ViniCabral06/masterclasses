@@ -7,6 +7,7 @@ import { lerProgresso, gravarProgresso } from './progresso.js';
 import { lerEdicoes, lerImagem } from './edicoes.js';
 import { lerRevlog, gravarRevlog } from './revlog.js';
 import { subirFoto, lerFoto, apagarFoto } from './fotos.js';
+import { compartilhar, retirar, lerComunidade } from './comunidade.js';
 
 const ROTAS = {
   'POST /api/cadastro': cadastro,
@@ -20,6 +21,8 @@ const ROTAS = {
   'GET /api/revlog': lerRevlog,
   'POST /api/revlog': gravarRevlog,
   'POST /api/fotos': subirFoto,
+  'GET /api/comunidade': lerComunidade,
+  'POST /api/comunidade': compartilhar,
 };
 
 export default {
@@ -33,6 +36,7 @@ export default {
       if (req.method === 'GET') return lerFoto(req, env);
       if (req.method === 'DELETE') return apagarFoto(req, env);
     }
+    if (req.method === 'DELETE' && pathname.startsWith('/api/comunidade/')) return retirar(req, env);
     const rota = ROTAS[`${req.method} ${pathname}`];
     if (rota) return rota(req, env, ctx);
     if (pathname.startsWith('/api/')) return new Response('Não encontrado', { status: 404 });

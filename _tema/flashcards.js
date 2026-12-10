@@ -26,7 +26,7 @@
     const perfil = dadosFlash.lerPerfil();
     const estado = dadosFlash.lerEstado(chave,agora);
     const materia = catalogo?.materias.find(m => m.k === chave);
-    const liberadas = estado.tudo && materia ? Object.keys(materia.cartasPorAula) : estado.lib;
+    const liberadas = estado.tudo && materia ? Object.keys(materia.cartasPorAula) : estado.lib.filter(id => id !== '_turma');
     return {...M.resolverProvaMateria(chave,x.b.id,{agora,perfil,blocos:catalogo?.blocos || [],
       aulas:x.b.aulas,liberadas,focoObj:ler('vg-foco:'+chave),retaObj:ler('vg-reta:'+chave)}),pesos:perfil.pesos};
   }
@@ -117,22 +117,26 @@
   }
   function ler(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
   function normalizaEstado(chave) { return dadosFlash.lerEstado(chave); }
-  function addCartaPessoal(chave, frente, verso) {
+  function addCartaPessoal(chave, frente, verso, turma) {
     frente = String(frente || '').trim();
     verso = String(verso || '').trim();
     if (!frente) return null;
     var ehCloze = /\{\{[^}]+\}\}/.test(frente);
     if (!ehCloze && !verso) return null;
     var S = normalizaEstado(chave);
-    var item = { id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), f: frente, v: verso, cloze: ehCloze, ts: Date.now() };
+    var item = { id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), f: frente, v: verso, cloze: ehCloze, ts: Date.now(), turma: turma ? 1 : 0 };
     S.custom.push(item);
     dadosFlash.gravaEstado(chave,S);
+    if (turma) dadosFlash.enviarTurma([chave]).then(function (r) {
+      if (r.recusa) mostrarToast('Não deu para compartilhar: ' + r.recusa);
+    });
     notificaAtualizacao(chave);
     return item;
   }
   function rmCartaPessoal(chave, cid) {
     var S = normalizaEstado(chave);
     var fullId = '_custom:' + cid;
+    if (S.custom.some(function (x) { return x.id === cid && x.turma; })) dadosFlash.retirarTurma(cid);
     S.custom = S.custom.filter(function (x) { return x.id !== cid; });
     dadosFlash.removerPontoFragil(chave,fullId);
     delete S.s[fullId];
@@ -508,6 +512,7 @@
     '.vgfc-form textarea:focus{outline:none;border-color:var(--fc-acc)}' +
     '.vgfc-form-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}' +
     '.vgfc-form-dica{font-size:12px;opacity:.68}' +
+    '.vgfc-form label.vgfc-turma,.vgfc-qmod label.vgfc-turma{display:flex;gap:8px;align-items:center;font-size:13.5px;opacity:1;cursor:pointer;margin:6px 0 0}' +
     '.vgfc-clist{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}' +
     '.vgfc-citem{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--fc-ln);background:var(--fc-bg);font-size:13px}' +
     '.vgfc-citem span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}' +
@@ -936,6 +941,8 @@
         ? '<div class="vgfc-form">' +
             '<textarea data-cf="f" placeholder="Pergunta — ou frase com {{lacuna}} para Cloze…"></textarea>' +
             '<textarea data-cf="v" placeholder="Resposta (opcional se você usou {{lacuna}})…"></textarea>' +
+            '<label class="vgfc-turma"><input type="checkbox" data-cf="turma" checked> Compartilhar com a turma</label>' +
+            '<span class="vgfc-form-dica">Depois de aprovada, aparece para todos do período, sem o seu nome.</span>' +
             '<div class="vgfc-form-acts"><span class="vgfc-form-dica">Dica: use {{termo}} para criar lacuna automática.</span><div style="display:flex;gap:8px"><button type="button" class="vgfc-mbtn" data-acao="cancela-custom">Cancelar</button><button type="button" class="vgfc-mbtn pri" data-acao="salva-custom">Salvar carta</button></div></div>' +
           '</div>'
         : '';
@@ -1190,7 +1197,8 @@
       else if (a === 'salva-custom') {
         var tf2 = host.querySelector('[data-cf="f"]'), tv2 = host.querySelector('[data-cf="v"]');
         var fr = tf2 ? tf2.value.trim() : '', vs = tv2 ? tv2.value.trim() : '';
-        var item = addCartaPessoal(chave, fr, vs);
+        var tt2 = host.querySelector('[data-cf="turma"]');
+        var item = addCartaPessoal(chave, fr, vs, tt2 && tt2.checked);
         if (!item) { mostrarToast('Preencha pergunta e resposta (ou use {{lacuna}})'); return; }
         S = normalizaEstado(chave);
         reconstruirTodos();
@@ -1454,6 +1462,8 @@
       '<textarea id="vgfc-qf" placeholder="Escreva a pergunta para lembrar deste trecho…"></textarea>' +
       '<label for="vgfc-qv">Verso (resposta)</label>' +
       '<textarea id="vgfc-qv" placeholder="Resposta…"></textarea>' +
+      '<label class="vgfc-turma"><input type="checkbox" id="vgfc-qt" checked> Compartilhar com a turma</label>' +
+      '<span class="vgfc-form-dica">Depois de aprovada, aparece para todos do período, sem o seu nome.</span>' +
       '<div class="vgfc-qmod-acts">' +
         '<button type="button" class="vgfc-mbtn" data-qm="cancel">Cancelar</button>' +
         '<button type="button" class="vgfc-mbtn pri" data-qm="save">Salvar nos flashcards</button>' +
@@ -1484,7 +1494,7 @@
     }
     function fechar() { bg.remove(); D.removeEventListener('keydown', onK, true); }
     function salvar() {
-      var item = addCartaPessoal(chave, tf.value, tv.value);
+      var item = addCartaPessoal(chave, tf.value, tv.value, box.querySelector('#vgfc-qt').checked);
       if (!item) { mostrarToast(modo === 'cl' ? 'Marque pelo menos uma {{lacuna}} na frase' : 'Escreva a pergunta e a resposta'); return; }
       fechar();
       mostrarToast('Flashcard salvo em Meus flashcards');

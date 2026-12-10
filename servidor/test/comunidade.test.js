@@ -1,0 +1,144 @@
+import { env } from 'cloudflare:test';
+import { it, expect, beforeEach } from 'vitest';
+import worker from '../src/index.js';
+
+const MAPA = { periodos: [4, 5], publico: ['index.html'], arquivos: { '_tema/flash/img.txt': 4, '_tema/flash/to.txt': 5 } };
+const ENV = { ...env, ASSETS: { fetch: async () => new Response(JSON.stringify(MAPA)) } };
+const ORIGEM = 'https://site.test';
+
+async function chamar(caminho, { metodo = 'GET', corpo, bytes, cookie, origem = ORIGEM } = {}) {
+  const h = { origin: origem };
+  if (corpo !== undefined) h['content-type'] = 'application/json';
+  if (bytes) h['content-type'] = 'image/webp';
+  if (cookie) h.cookie = cookie;
+  const body = bytes || (corpo === undefined ? undefined : JSON.stringify(corpo));
+  return worker.fetch(new Request(ORIGEM + caminho, { method: metodo, headers: h, body }), ENV, { waitUntil() {} });
+}
+async function conta(email, periodo, admin = false) {
+  const r = await chamar('/api/cadastro', { metodo: 'POST', corpo: { nome: email.split('@')[0], email, whatsapp: '31', senha: 'segredo123', periodos: [4] } });
+  const { id } = await env.DB.prepare('SELECT id FROM usuarios WHERE email = ?').bind(email).first();
+  if (periodo) await env.DB.prepare('INSERT INTO acessos (usuario_id, periodo, semestre_id) VALUES (?, ?, 1)').bind(id, periodo).run();
+  if (admin) await env.DB.prepare('UPDATE usuarios SET admin = 1 WHERE id = ?').bind(id).run();
+  return r.headers.getSetCookie().find((x) => x.startsWith('vg_sessao=')).split(';')[0];
+}
+const webp = (n = 1) => new Uint8Array([...Buffer.from('RIFF'), 0, 0, 0, 0, ...Buffer.from('WEBP'), n]);
+const subirFoto = async (cookie, n = 1) => (await (await chamar('/api/fotos', { metodo: 'POST', bytes: webp(n), cookie })).json()).url;
+const carta = (extra = {}) => ({ id: 'c1', mat: 'img', f: 'Que achado?', v: 'Pneumotórax', cloze: false, ...extra });
+const compartilhar = (cookie, extra) => chamar('/api/comunidade', { metodo: 'POST', corpo: carta(extra), cookie });
+const daTurma = async (cookie, per = 4) => (await (await chamar('/api/comunidade?per=' + per, { cookie })).json()).cartas;
+const fila = async (estado = 'pendente') => (await (await chamar('/api/admin/cartas?estado=' + estado, { cookie: adm })).json()).cartas;
+const moderar = (acao, ids, cookie = adm) => chamar('/api/admin/cartas', { metodo: 'POST', corpo: { acao, ids }, cookie });
+
+let ana, bia, outro, adm;
+beforeEach(async () => {
+  for (const t of ['comunidade', 'comunidade_fotos', 'fotos', 'acessos', 'semestres', 'usuarios', 'sessoes', 'pedidos', 'tentativas']) {
+    await env.DB.prepare(`DELETE FROM ${t}`).run();
+  }
+  await env.DB.prepare("INSERT INTO semestres (id, nome, inicio, fim) VALUES (1, 's', '2026-01-01', '2099-12-31')").run();
+  ana = await conta('ana@x.com', 4);
+  bia = await conta('bia@x.com', 4);
+  outro = await conta('outro@x.com', 5);
+  adm = await conta('adm@x.com', null, true);
+});
+
+it('exige conta com o período da matéria', async () => {
+  expect((await compartilhar(undefined)).status).toBe(401);
+  expect((await compartilhar(outro)).status).toBe(403);
+  expect((await chamar('/api/comunidade?per=4', { cookie: outro })).status).toBe(403);
+  expect((await chamar('/api/comunidade?per=4')).status).toBe(401);
+  expect((await chamar('/api/comunidade', { metodo: 'POST', corpo: carta(), cookie: ana, origem: 'https://mal.test' })).status).toBe(403);
+});
+
+it('recusa carta inválida, imagem de fora e foto que não é da pessoa', async () => {
+  expect((await compartilhar(ana, { mat: 'nada' })).status).toBe(400);
+  expect((await compartilhar(ana, { f: '  ' })).status).toBe(400);
+  expect((await compartilhar(ana, { v: 'x'.repeat(4001) })).status).toBe(400);
+  expect((await compartilhar(ana, { f: '![x](https://outro.site/rastreio.png)' })).status).toBe(400);
+  const daBia = await subirFoto(bia, 7);
+  expect((await compartilhar(ana, { f: `![foto](${daBia})` })).status).toBe(400);
+});
+
+it('só aparece para a turma depois que o admin aprova', async () => {
+  expect((await compartilhar(ana)).status).toBe(201);
+  expect(await daTurma(bia)).toEqual([]);
+  const [p] = await fila();
+  expect(p).toMatchObject({ mat: 'img', f: 'Que achado?', v: 'Pneumotórax', autor: 'ana' });
+  expect((await moderar('aprovar', [p.id])).status).toBe(200);
+  const [c] = await daTurma(bia);
+  expect(c).toMatchObject({ mat: 'img', f: 'Que achado?', v: 'Pneumotórax', cloze: false });
+  expect(c.autor).toBeUndefined();
+  expect(c.meu).toBeUndefined();
+  expect((await daTurma(ana))[0].meu).toBe('c1');
+  expect(await fila()).toEqual([]);
+});
+
+it('só admin vê a fila e aprova', async () => {
+  await compartilhar(ana);
+  const [p] = await fila();
+  expect((await chamar('/api/admin/cartas', { cookie: ana })).status).toBe(403);
+  expect((await moderar('aprovar', [p.id], ana)).status).toBe(403);
+});
+
+it('a foto continua privada até aprovar e depois passa a ser do site', async () => {
+  const url = await subirFoto(ana);
+  await compartilhar(ana, { f: `Que achado?\n![foto](${url})` });
+  expect((await chamar(url, { cookie: bia })).status).toBe(404);
+  expect((await chamar(url, { cookie: adm })).status).toBe(200);
+  await moderar('aprovar', [(await fila())[0].id]);
+  expect((await chamar(url, { cookie: bia })).status).toBe(200);
+  expect((await chamar(url, { cookie: ana })).status).toBe(200);
+  expect((await chamar(url, { cookie: outro })).status).toBe(404);
+  // deixa de contar na conta da autora, e ela não consegue mais apagar
+  expect((await env.DB.prepare('SELECT count(*) AS n FROM fotos').first()).n).toBe(0);
+  await chamar(url, { metodo: 'DELETE', cookie: ana });
+  expect((await chamar(url, { cookie: bia })).status).toBe(200);
+});
+
+it('recusada não aparece e a foto continua só da pessoa', async () => {
+  const url = await subirFoto(ana);
+  await compartilhar(ana, { f: `![foto](${url})` });
+  await moderar('recusar', [(await fila())[0].id]);
+  expect(await daTurma(bia)).toEqual([]);
+  expect(await fila()).toEqual([]);
+  expect((await chamar(url, { cookie: bia })).status).toBe(404);
+  expect((await chamar(url, { cookie: ana })).status).toBe(200);
+});
+
+it('o admin pode tirar uma carta que já tinha aprovado', async () => {
+  await compartilhar(ana);
+  const { id } = (await fila())[0];
+  await moderar('aprovar', [id]);
+  expect((await fila('aprovada')).map((c) => c.id)).toEqual([id]);
+  await moderar('recusar', [id]);
+  expect(await daTurma(bia)).toEqual([]);
+});
+
+it('quem excluiu a carta antes da aprovação tira ela da fila; aprovada fica', async () => {
+  await compartilhar(ana);
+  await compartilhar(ana, { id: 'c2', f: 'Outra' });
+  const [primeira] = await fila();
+  await moderar('aprovar', [primeira.id]);
+  for (const id of ['c1', 'c2']) expect((await chamar('/api/comunidade/' + id, { metodo: 'DELETE', cookie: ana })).status).toBe(200);
+  expect(await fila()).toEqual([]);
+  expect(await daTurma(bia)).toHaveLength(1);
+});
+
+it('mandar a mesma carta de novo não duplica', async () => {
+  await compartilhar(ana);
+  expect((await compartilhar(ana)).status).toBe(201);
+  expect(await fila()).toHaveLength(1);
+});
+
+it('não aprova carta cuja foto sumiu', async () => {
+  const url = await subirFoto(ana);
+  await compartilhar(ana, { f: `![foto](${url})` });
+  await chamar(url, { metodo: 'DELETE', cookie: ana });
+  const r = await moderar('aprovar', [(await fila())[0].id]);
+  expect(await r.json()).toMatchObject({ aprovadas: 0, semFoto: 1 });
+  expect(await daTurma(bia)).toEqual([]);
+});
+
+it('o resumo do admin conta as cartas esperando', async () => {
+  await compartilhar(ana);
+  expect((await (await chamar('/api/admin/resumo', { cookie: adm })).json()).cartas).toBe(1);
+});

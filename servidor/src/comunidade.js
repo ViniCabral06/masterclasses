@@ -1,0 +1,124 @@
+// Cartas da turma: o aluno compartilha, o admin aprova, o período inteiro vê.
+import { json, usuarioDaSessao } from './contas.js';
+import { lerMapa } from './acesso.js';
+
+const MAX_TEXTO = 4000;
+const MAX_PENDENTES = 300;
+const MAX_LOTE = 100;
+const erro = (msg, status) => json({ erro: msg }, status);
+
+async function quem(req, env) {
+  const u = await usuarioDaSessao(req, env);
+  if (!u) return [null, erro('Entre na sua conta.', 401)];
+  if (u.bloqueado) return [null, erro('Conta bloqueada.', 403)];
+  return [u, null];
+}
+export const temPeriodo = (u, per) => u.admin || u.periodos.some((p) => p.periodo === per);
+
+const imagens = (texto) => [...texto.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((m) => m[1]);
+const idDaFoto = (url) => /^\/api\/fotos\/([a-f0-9]{32})$/.exec(url)?.[1];
+
+const fotoDaPessoa = (env, usuarioId, id) =>
+  env.DB.prepare('SELECT chave, tipo FROM fotos WHERE usuario_id = ? AND id = ?').bind(usuarioId, id).first();
+const fotoDoSite = (env, id) => env.DB.prepare('SELECT chave, tipo FROM comunidade_fotos WHERE id = ? LIMIT 1').bind(id).first();
+
+// POST /api/comunidade  {id, mat, f, v, cloze}
+export async function compartilhar(req, env) {
+  const [u, falha] = await quem(req, env);
+  if (falha) return falha;
+  let c;
+  try { c = await req.json(); } catch { return erro('JSON inválido.', 400); }
+  const { id, mat, f, v = '', cloze } = c || {};
+  if (typeof id !== 'string' || !id || id.length > 80 || typeof mat !== 'string' || !/^[a-z0-9]+$/.test(mat)
+    || typeof f !== 'string' || !f.trim() || typeof v !== 'string' || f.length > MAX_TEXTO || v.length > MAX_TEXTO) {
+    return erro('Carta inválida.', 400);
+  }
+  const per = (await lerMapa(env)).arquivos?.[`_tema/flash/${mat}.txt`];
+  if (!Number.isInteger(per)) return erro('Matéria desconhecida.', 400);
+  if (!temPeriodo(u, per)) return erro('Sem acesso a este período.', 403);
+  // Só fotos enviadas por aqui: nada de imagem de outro site na tela da turma.
+  for (const url of imagens(f + '\n' + v)) {
+    const foto = idDaFoto(url);
+    if (!foto || !(await fotoDaPessoa(env, u.id, foto) || await fotoDoSite(env, foto))) {
+      return erro('Só dá para compartilhar fotos enviadas por você.', 400);
+    }
+  }
+  const { n } = await env.DB.prepare("SELECT count(*) AS n FROM comunidade WHERE autor_id = ? AND estado = 'pendente'").bind(u.id).first();
+  if (n >= MAX_PENDENTES) return erro('Você tem muitas cartas esperando aprovação.', 429);
+  await env.DB.prepare(
+    'INSERT OR IGNORE INTO comunidade (autor_id, carta_id, per, mat, f, v, cloze) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(u.id, id, per, mat, f, v, cloze ? 1 : 0).run();
+  return json({ ok: true }, 201);
+}
+
+// DELETE /api/comunidade/<id da carta>: quem excluiu a carta antes da aprovação sai da fila.
+export async function retirar(req, env) {
+  const [u, falha] = await quem(req, env);
+  if (falha) return falha;
+  const carta = decodeURIComponent(new URL(req.url).pathname.slice('/api/comunidade/'.length));
+  await env.DB.prepare("DELETE FROM comunidade WHERE autor_id = ? AND carta_id = ? AND estado != 'aprovada'").bind(u.id, carta).run();
+  return json({ ok: true });
+}
+
+// GET /api/comunidade?per=4: as cartas aprovadas do período, sem dizer de quem são.
+export async function lerComunidade(req, env) {
+  const [u, falha] = await quem(req, env);
+  if (falha) return falha;
+  const per = Number(new URL(req.url).searchParams.get('per'));
+  if (!temPeriodo(u, per)) return erro('Sem acesso a este período.', 403);
+  const { results } = await env.DB.prepare(
+    "SELECT id, autor_id, carta_id, mat, f, v, cloze FROM comunidade WHERE estado = 'aprovada' AND per = ? ORDER BY id").bind(per).all();
+  return json({
+    cartas: results.map((c) => ({
+      id: 't' + c.id, mat: c.mat, f: c.f, v: c.v, cloze: !!c.cloze,
+      ...(c.autor_id === u.id ? { meu: c.carta_id } : {}),
+    })),
+  });
+}
+
+// Aprovar passa as fotos da conta do autor para o site. Devolve false se alguma não existe mais.
+async function aprovar(env, c) {
+  const ids = [...new Set(imagens(c.f + '\n' + c.v).map(idDaFoto))];
+  const stmts = [];
+  for (const id of ids) {
+    const minha = await fotoDaPessoa(env, c.autor_id, id);
+    const foto = minha || await fotoDoSite(env, id);
+    if (!foto) return false;
+    stmts.push(env.DB.prepare('INSERT OR IGNORE INTO comunidade_fotos (id, per, chave, tipo) VALUES (?, ?, ?, ?)')
+      .bind(id, c.per, foto.chave, foto.tipo));
+    if (minha) stmts.push(env.DB.prepare('DELETE FROM fotos WHERE usuario_id = ? AND id = ?').bind(c.autor_id, id));
+  }
+  stmts.push(env.DB.prepare("UPDATE comunidade SET estado = 'aprovada' WHERE id = ?").bind(c.id));
+  await env.DB.batch(stmts);
+  return true;
+}
+
+// GET /api/admin/cartas?estado=pendente|aprovada  e  POST {acao: 'aprovar'|'recusar', ids}
+export async function moderar(req, env) {
+  if (req.method === 'GET') {
+    const estado = new URL(req.url).searchParams.get('estado') === 'aprovada' ? 'aprovada' : 'pendente';
+    const { results } = await env.DB.prepare(
+      `SELECT c.id, c.per, c.mat, c.f, c.v, c.cloze, u.nome AS autor FROM comunidade c
+       LEFT JOIN usuarios u ON u.id = c.autor_id WHERE c.estado = ? ORDER BY c.id LIMIT ${MAX_LOTE}`).bind(estado).all();
+    const { n } = await env.DB.prepare('SELECT count(*) AS n FROM comunidade WHERE estado = ?').bind(estado).first();
+    return json({ cartas: results.map((c) => ({ ...c, cloze: !!c.cloze })), total: n });
+  }
+  let corpo;
+  try { corpo = await req.json(); } catch { return erro('JSON inválido.', 400); }
+  const { acao, ids } = corpo || {};
+  if (!['aprovar', 'recusar'].includes(acao) || !Array.isArray(ids) || !ids.length || ids.length > MAX_LOTE
+    || !ids.every(Number.isInteger)) return erro('Pedido inválido.', 400);
+  let aprovadas = 0, recusadas = 0, semFoto = 0;
+  for (const id of ids) {
+    const c = await env.DB.prepare('SELECT id, autor_id, per, f, v, estado FROM comunidade WHERE id = ?').bind(id).first();
+    if (!c) continue;
+    if (acao === 'aprovar') {
+      if (c.estado !== 'pendente') continue;
+      if (await aprovar(env, c)) { aprovadas++; continue; }
+      semFoto++;
+    }
+    await env.DB.prepare("UPDATE comunidade SET estado = 'recusada' WHERE id = ?").bind(id).run();
+    if (acao === 'recusar') recusadas++;
+  }
+  return json({ ok: true, aprovadas, recusadas, semFoto });
+}

@@ -9,7 +9,7 @@
     return status === 403 ? '/conta.html?periodo='+n : null;
   }
   function urlAulaMaster(k,bid,href) {
-    if (k === 'port' || ['pega','vir','doc','_custom'].includes(bid)) return href;
+    if (k === 'port' || ['pega','vir','doc','_custom','_turma'].includes(bid)) return href;
     if (k === 'pato') return href+'?aula='+encodeURIComponent(bid);
     if (k === 'farmaco') return href+'#'+bid+('kmn'.includes(bid)?'0':'1');
     return href+'#'+encodeURIComponent(bid)+(['micro','semio'].includes(k)?'/s1':'');
@@ -36,8 +36,13 @@
     const usadas = new Set(outras.flatMap(ids));
     return [...new Set(ids(carta))].filter(id => !usadas.has(id));
   }
+  // Cartas aprovadas da matéria, menos as que a pessoa ainda tem em "Meus flashcards".
+  function cartasDaTurma(turma,k,custom) {
+    const minhas=new Set(custom.map(c => c.id));
+    return turma.filter(c => c.mat === k && !minhas.has(c.meu));
+  }
   if (typeof module === 'object' && module.exports) {
-    module.exports = {ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
+    module.exports = {cartasDaTurma,ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
   }
   const M = window.VGFsrsMotor, D = window.VGFlashDados, F = window.VGFlashFotos, A = window.VGAnki;
   const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g,
@@ -54,8 +59,12 @@
   let aba = 0, periodo, cat, perfil, stats, entradas = [], atual, virada, escopo, historico = [], ultimas = [];
   let edicao = 0, versaoFila = 0, escopoPrevisao = '', avisoTimer, pendentes = 0;
   // Rascunho da carta: sobrevive a trocar de aba e a redesenhos vindos da sincronização.
-  const rascunho = {mat:'',frente:'',verso:'',fotos:{frente:[],verso:[]}};
-  let matAnki = '', avisoAnki = '', ocupadoAnki = false;
+  const rascunho = {mat:'',frente:'',verso:'',fotos:{frente:[],verso:[]},turma:true};
+  let matAnki = '', avisoAnki = '', ocupadoAnki = false, turma = [];
+  function baralhoTurma(k,S) {
+    const cards=cartasDaTurma(turma,k,S.custom);
+    return cards.length ? {id:'_turma',t:'Da turma',aulas:[],cards} : null;
+  }
   function mensagem(msg) {
     $('fc-aviso').textContent = msg;
     clearTimeout(avisoTimer); avisoTimer = setTimeout(() => {$('fc-aviso').textContent='';},4000);
@@ -69,7 +78,7 @@
   function contexto(k,agora) {
     const ler = chave => { try {return JSON.parse(localStorage.getItem(chave));} catch (_) {return null;} };
     const estado = D.lerEstado(k,agora);
-    const liberadas = estado.tudo ? Object.keys(materia(k).cartasPorAula) : estado.lib;
+    const liberadas = estado.tudo ? Object.keys(materia(k).cartasPorAula) : estado.lib.filter(id => id !== '_turma');
     return {agora,perfil,blocos:cat.blocos,liberadas,focoObj:ler('vg-foco:'+k),retaObj:ler('vg-reta:'+k)};
   }
   function estadoCartas() {
@@ -87,6 +96,7 @@
         for (let i=vistos[bid] || 0; i<n; i++) lista.push({bid});
       }
       for (const c of S.custom) lista.push({id:'_custom:'+c.id,bid:'_custom'});
+      if (S.lib.includes('_turma')) for (const c of cartasDaTurma(turma,m.k,S.custom)) lista.push({id:'_turma:'+c.id,bid:'_turma'});
     }
     return {estadosPorMat:estados,cartasPorMat:cartas};
   }
@@ -106,11 +116,15 @@
     const S = D.lerEstado(m.k), total = D.contarHojePeriodo({materias:[m]},perfil);
     const ret = stats.porMateria.find(p => p.k === m.k);
     const prox = M.resolverProvaMateria(m.k,'_custom',contexto(m.k,Date.now()));
-    const args = sel('data-k',m.k);
+    const args = sel('data-k',m.k), daTurma = cartasDaTurma(turma,m.k,S.custom).length;
     let lista = '';
     if (abertas.has(m.k)) {
       const d = await deck(m.k);
+      const naLista = S.lib.includes('_turma'), attrsTurma = args+' '+sel('data-bid','_turma');
       lista = `<p>${botao('todas',S.tudo?'Voltar à seleção de aulas':'Liberar todas as aulas',args)}</p>` +
+        (daTurma ? `<div class="fc-row fc-between fc-aula"><span><b>Da turma</b> <small>(${daTurma}) · feitas por alunos</small></span><div class="fc-row">
+          ${botao('turma',naLista?'Na lista':'+ Adicionar',args+` aria-pressed="${naLista}"`)}
+          ${botao('estudar','Estudar',attrsTurma)}</div></div>` : '') +
         d.baralhos.map(b => {
           const attrs = args+' '+sel('data-bid',b.id), liberada = S.tudo || S.lib.includes(b.id);
           return `<div class="fc-row fc-between fc-aula"><span>${esc(b.t)} <small>(${b.cards.length})</small></span><div class="fc-row">
@@ -120,7 +134,7 @@
     }
     return `<article class="fc-panel" style="--mat-c:${m.corClaro};--mat-d:${m.corEscuro}"><div class="fc-row fc-between"><div>
       <button class="fc-lesson" data-acao="expandir" ${args} aria-expanded="${abertas.has(m.k)}"><span class="fc-dot"></span>${esc(m.nome)}</button>
-      <div class="fc-muted">${total.aulasLiberadas}/${m.aulas} aulas · ${total.total} para hoje · Retenção ${pct(ret?.retencao30d)}
+      <div class="fc-muted">${total.aulasLiberadas}/${m.aulas} aulas · ${total.total} para hoje · Retenção ${pct(ret?.retencao30d)}${daTurma?' · '+daTurma+' da turma':''}
       ${prox.ativo?' · '+esc(prox.rotulo):''}</div></div>${botao('estudar','Estudar',args)}</div>${lista}</article>`;
   }
   async function baralhos() {
@@ -149,7 +163,9 @@
       const d = precisa ? await deck(m.k) : {baralhos:[]};
       const visiveis = d.baralhos.filter(b => bid ? b.id === bid : S.tudo || S.lib.includes(b.id));
       if (!bid && S.custom.length) visiveis.push({id:'_custom',t:'Meus flashcards',cards:S.custom});
-      return visiveis.flatMap(b => b.cards.map(c => ({id:b.id === '_custom'?'_custom:'+c.id:M.idCarta(b,c),
+      const t = baralhoTurma(m.k,S);
+      if (t && (bid ? bid === '_turma' : S.lib.includes('_turma'))) visiveis.push(t);
+      return visiveis.flatMap(b => b.cards.map(c => ({id:b.id === '_custom' || b.id === '_turma'?b.id+':'+c.id:M.idCarta(b,c),
         mat:m.k,bid:b.id,b,c,nv:M.nivelProva(c.c)})));
     }));
     if (vez !== versaoFila || aba !== REVISAR) return;
@@ -310,6 +326,7 @@
     const S=D.lerEstado(k), sai=S.custom.filter(c=>ids.has(c.id));
     S.custom=S.custom.filter(c=>!ids.has(c.id));
     for (const c of sai) {
+      if (c.turma) D.retirarTurma(c.id);
       const cid='_custom:'+c.id;
       delete S.s[cid]; delete S.m[cid]; delete S.dia.nov[cid]; delete S.dia.ok[cid];
       D.removerPontoFragil(k,cid);
@@ -327,6 +344,7 @@
       const S=D.lerEstado(m.k);
       const grupos=S.tudo || S.lib.length ? (await deck(m.k)).baralhos.filter(b=>S.tudo || S.lib.includes(b.id)) : [];
       if (S.custom.length) grupos.push({id:'_custom',t:'Meus flashcards',cards:S.custom});
+      const t=S.lib.includes('_turma') && baralhoTurma(m.k,S); if (t) grupos.push(t);
       const absoluto = s => String(s || '').replace(IMAGENS,(_,alt,src)=>'!['+alt+']('+resolverImgCarta(src,m.href)+')');
       for (const b of grupos) for (const c of b.cards) {
         cartas.push({baralho:'Masterclasses::'+m.nome+'::'+b.t.replace(/::/g,' '),tags:m.k,f:absoluto(c.f),v:absoluto(c.v),cloze:c.cloze});
@@ -405,13 +423,15 @@
     const pessoais=cat.materias.flatMap(m=>D.lerEstado(m.k).custom.map(c => {
       const f=separarFotos(c.f), fotos=[...f.fotos,...separarFotos(c.v).fotos];
       return `<div class="fc-row fc-between fc-aula"><div class="fc-row">${fotos.slice(0,2).map(u=>`<img class="fc-thumb" loading="lazy" src="${esc(resolverImgCarta(u,m.href))}" alt="">`).join('')}
-        <span>${esc(m.nome)} · ${esc(f.texto.slice(0,120) || 'Carta com foto')}</span></div>${botao('remover','Excluir',sel('data-k',m.k)+' '+sel('data-id',c.id))}</div>`;
+        <span>${esc(m.nome)} · ${esc(f.texto.slice(0,120) || 'Carta com foto')}${c.turma?' <small>· Compartilhada</small>':''}</span></div>${botao('remover','Excluir',sel('data-k',m.k)+' '+sel('data-id',c.id))}</div>`;
     })).join('');
     return `<h1>Criar flashcards</h1><section class="fc-panel"><form id="fc-criar">
       <label>Matéria <select name="mat">${opcoesMat()}</select></label>
       ${campoCarta('frente','Pergunta','Pergunta ou frase com {{lacuna}}')}
       ${campoCarta('verso','Resposta','Resposta')}
       <p class="fc-muted">Também dá para colar uma imagem com Ctrl+V. Antes de enviar, corte ou cubra nome, data e outros dados do paciente.</p>
+      <div><label><input type="checkbox" name="turma" ${rascunho.turma?'checked':''}>Compartilhar com a turma</label>
+      <p class="fc-muted">Depois de aprovada, a carta e as fotos ficam no site para todos do período, sem o seu nome. Desmarque para só você ver.</p></div>
       <div><button class="vg-btn vg-btn--pri">Criar flashcard</button></div></form></section>
       <section class="fc-panel"><h2>Meus flashcards</h2>${pessoais || '<p class="fc-muted">Nenhum flashcard seu ainda.</p>'}</section>`;
   }
@@ -422,6 +442,7 @@
     if (!cat) return;
     const n=++edicao;
     perfil=D.lerPerfil(); nav();
+    for (const m of cat.materias) m.turma=cartasDaTurma(turma,m.k,D.lerEstado(m.k).custom).length;
     if (aba===REVISAR) {app.innerHTML=revisao(); return;}
     if (aba===CRIAR) {
       app.innerHTML=criar();
@@ -457,9 +478,13 @@
       const S=D.lerEstado(k);
       if (a==='todas') S.tudo=!S.tudo;
       else {
-        if (S.tudo) {S.lib=Object.keys(materia(k).cartasPorAula); S.tudo=false;}
+        if (S.tudo) {S.lib=[...Object.keys(materia(k).cartasPorAula),...S.lib.filter(id=>id==='_turma')]; S.tudo=false;}
         S.lib=S.lib.includes(bid)?S.lib.filter(id=>id!==bid):[...S.lib,bid];
       }
+      D.gravaEstado(k,S);
+    } else if (a==='turma') {
+      const S=D.lerEstado(k);
+      S.lib=S.lib.includes('_turma')?S.lib.filter(id=>id!=='_turma'):[...S.lib,'_turma'];
       D.gravaEstado(k,S);
     } else if (a==='virar') virada=true;
     else if (a==='avaliar') return avaliar(Number(n));
@@ -485,6 +510,10 @@
   function mostrarFotos(lado) {
     const caixa=app.querySelector(`[data-fotos="${lado}"]`);
     if (caixa) caixa.innerHTML=miniaturas(lado);
+  }
+  async function enviarParaTurma(chaves) {
+    const r=await D.enviarTurma(chaves);
+    if (r.recusa) mensagem('Não deu para compartilhar: '+r.recusa);
   }
   async function anexar(lado,arquivos) {
     for (const arquivo of arquivos) {
@@ -523,7 +552,9 @@
   app.addEventListener('change',proteger(e=>editar(e.target)));
   app.addEventListener('input',e=>{
     if (e.target.dataset.campo==='meta') e.target.nextElementSibling.value=e.target.value+'%';
-    if (e.target.closest('#fc-criar') && ['mat','frente','verso'].includes(e.target.name)) rascunho[e.target.name]=e.target.value;
+    if (!e.target.closest('#fc-criar')) return;
+    if (['mat','frente','verso'].includes(e.target.name)) rascunho[e.target.name]=e.target.value;
+    if (e.target.name==='turma') rascunho.turma=e.target.checked;
   });
   app.addEventListener('paste',e=>{
     const lado=e.target.name, arquivos=[...(e.clipboardData?.files || [])].filter(f=>f.type.startsWith('image/'));
@@ -536,10 +567,11 @@
     const frente=comFotos(f.get('frente'),rascunho.fotos.frente), verso=comFotos(f.get('verso'),rascunho.fotos.verso);
     const cloze=/\{\{[^}]+\}\}/.test(frente);
     if (!frente || (!cloze && !verso)) return mensagem('Preencha a pergunta e a resposta (texto ou foto).');
-    const S=D.lerEstado(k); S.custom.push({id:crypto.randomUUID(),f:frente,v:verso,cloze,ts:Date.now()});
+    const S=D.lerEstado(k); S.custom.push({id:crypto.randomUUID(),f:frente,v:verso,cloze,ts:Date.now(),turma:rascunho.turma?1:0});
     D.gravaEstado(k,S);
     Object.assign(rascunho,{mat:k,frente:'',verso:'',fotos:{frente:[],verso:[]}});
-    desenhar(); mensagem('Flashcard criado.');
+    desenhar(); mensagem(rascunho.turma?'Flashcard criado. A turma vê depois da aprovação.':'Flashcard criado.');
+    if (rascunho.turma) proteger(enviarParaTurma)([k]);
   });
   $('fc-abas').addEventListener('click',proteger(e=>{
     const b=e.target.closest('[data-aba]'); if (!b) return;
@@ -587,7 +619,9 @@
     cat=res.dados; perfil=D.lerPerfil();
     $('fc-voltar').href='index.html#p'+periodo; $('fc-voltar').innerHTML=ic('seta-esq')+periodo+'º período';
     $('fc-titulo').textContent=document.title='Flashcards · '+periodo+'º período';
+    turma=await D.lerTurma(periodo);
     D.iniciarSyncRevlog(); await desenhar();
+    await enviarParaTurma(cat.materias.map(m=>m.k));
   }
   addEventListener('hashchange',()=>location.reload());
   proteger(iniciar)();

@@ -207,6 +207,7 @@
         const aulas = new Set((S.tudo ? Object.keys(cont) : S.lib).filter(id => id in cont));
         aulasLiberadas += aulas.size;
         if (S.custom.length) { aulas.add('_custom'); cont._custom = S.custom.length; }
+        if (m.turma && S.lib.includes('_turma')) { aulas.add('_turma'); cont._turma = m.turma; }
         vistas += Object.keys(S.dia.nov || {}).length; extras += S.dia.extraNov || 0;
         let rev = 0, nov = 0;
         for (const [id,c] of Object.entries(S.s)) {
@@ -268,7 +269,36 @@
       return chaves.filter(k => k !== 'dic' && k !== 'th4').map(k => ({k,total:
         Object.values(ler('vg-hab:'+k).m || {}).filter(it => it.origem === 'flashcard' && !it.rec).length}));
     }
-    return { lerPerfil,gravaPerfil,lerEstado,gravaEstado,registrarRevlog,removerRevlogPorId,listarRevlog,
+    // Cartas da turma. Na carta própria: turma 1 = falta enviar, 2 = enviada.
+    async function chamarTurma(url,o = {}) {
+      if (bloqueado || !fetchFn) return null;
+      try { return await fetchFn(url,{credentials:'same-origin',...o}); } catch (_) { return null; }
+    }
+    function marcarTurma(k,id,valor) {
+      const S = lerEstado(k), c = S.custom.find(x => x.id === id);
+      if (!c) return false;
+      c.turma = valor; gravaEstado(k,S); return true;
+    }
+    function retirarTurma(id) { return chamarTurma('/api/comunidade/'+encodeURIComponent(id),{method:'DELETE'}); }
+    async function enviarTurma(chaves) {
+      const res = {recusa:''};
+      for (const k of chaves) for (const c of lerEstado(k).custom.filter(c => c.turma === 1)) {
+        const r = await chamarTurma('/api/comunidade',{method:'POST',headers:{'content-type':'application/json'},
+          body:JSON.stringify({id:c.id,mat:k,f:c.f,v:c.v,cloze:!!c.cloze})});
+        if (r?.ok) {
+          if (!marcarTurma(k,c.id,2)) await retirarTurma(c.id); // excluída enquanto enviava
+        } else if (r?.status === 400) {
+          marcarTurma(k,c.id,0);
+          res.recusa = (await r.json().catch(() => ({}))).erro || 'Carta não aceita.';
+        } else if (r?.status !== 403) return res; // sem conexão ou sessão: tenta na próxima vez
+      }
+      return res;
+    }
+    async function lerTurma(periodo) {
+      const r = await chamarTurma('/api/comunidade?per='+Number(periodo),{cache:'no-store'});
+      try { return r?.ok ? (await r.json()).cartas || [] : []; } catch (_) { return []; }
+    }
+    return { enviarTurma,retirarTurma,lerTurma,lerPerfil,gravaPerfil,lerEstado,gravaEstado,registrarRevlog,removerRevlogPorId,listarRevlog,
       contarRevlogGlobal,sincronizarRevlog,iniciarSyncRevlog,buscarCatalogoPeriodo,buscarBaralho,contarHojePeriodo,
       exportarBackupV3,importarBackup,sincronizarPontoFragil,restaurarPontoFragil,removerPontoFragil,contarPontosFrageisDeFlash };
   }
