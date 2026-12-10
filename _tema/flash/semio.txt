@@ -25,7 +25,7 @@ Qual a temperatura que define **febre** e qual define **febrícula**? :: **Febre
 Quais achados caracterizam a **fácies cushingoide**? :: Face em **lua cheia**, rubor facial, acne e hirsutismo (excesso de corticoide / síndrome de Cushing). :: Caiu em 4 provas
 Paciente ganha **5 kg em poucas horas**. Qual o significado semiológico (e pesar é ectoscopia)? :: **Acúmulo de líquido** (edema/ascite), nunca gordura. E **pesar NÃO é ectoscopia** (exige instrumento). :: Caiu em 3 somativas
 Fronte olímpica, nariz em sela, mandíbula prognata e dentes de Hutchinson definem qual fácies e doença? :: **Fácies luética** — **sífilis congênita**. :: Caiu em 4 provas
-Exoftalmia e olhar de espanto definem a fácies {{hipertireoidea}}, enquanto boca entreaberta, face alongada e palato ogival definem a fácies {{adenoideana}}. :: Caiu em 2 parciais
+Exoftalmia e olhar de espanto definem a fácies {{c1::hipertireoidea}}; boca entreaberta, face alongada e palato ogival, a fácies {{c2::adenoideana}}. :: Caiu em 2 parciais
 Dislalia × Disartria? :: **Dislalia:** troca de fonemas (ex.: "Cebolinha").\n**Disartria:** distúrbio motor da articulação da fala, com linguagem preservada. :: Caiu em 1 parcial
 Posição **genupeitoral (prece maometana)** sugere qual condição? :: **Derrame pericárdico** (alivia a compressão).
 Edema mole (Godet/cacifo) × Edema duro? :: **Mole (cacifo):** IC, insuficiência renal, cirrose/hipoalbuminemia.\n**Duro (sem cacifo):** linfedema e mixedema.
@@ -43,7 +43,7 @@ Dor em queimação/choque, com **alodinia**, respeitando um dermátomo (ex.: her
 Ictus cordis normal (normolíneo) × HVE? :: **Normal:** 5º EIC na LHC esquerda, 1–2 polpas.\n**HVE:** propulsivo, desviado para **baixo e para fora**, > 2 polpas (difuso se ≥ 3 polpas). :: Caiu em 5 somativas
 Quais são os **3 sinais semiológicos de HVD** no precórdio? :: 1. **Retração sistólica apical**\n2. **Levantamento em massa do precórdio** (impulsão paraesternal)\n3. **Pulsação epigástrica**.\n(Pegadinha: ictus propulsivo desviado é de HVE!) :: Caiu em 4 somativas
 Principal fator que determina a **fonese de B1** e exemplos de hiper × hipofonese? :: **Posição das cúspides AV no início da sístole** (mais abertas = B1 mais forte).\n**Hiper:** PR curto, taquicardia, febre, anemia, **EMt não calcificada**.\n**Hipo:** PR longo, **EMt calcificada**, IMt, IC grave, enfisema/derrame.
-B1 **variável** ocorre na {{fibrilação atrial}} e B1 **em canhão** ocorre no {{BAVT (bloqueio AV total)}}.
+B1 **variável** ocorre na {{c1::fibrilação atrial}}, e B1 **em canhão**, no {{c2::BAVT (bloqueio AV total)}}.
 Posição para auscultar **B3, B4 e estenose mitral** × posição para **insuficiência aórtica e atrito pericárdico**? :: **B3/B4/EMt:** decúbito lateral esquerdo (DLE) com **campânula**.\n**IAo / atrito:** sentado, inclinado para a frente, em **expiração**.
 
 # a6 | 💓 Aula 6 · Bulhas: Desdobramentos, B3 e B4
@@ -60,13 +60,13 @@ Ritmo tríplice × Ritmo de galope? :: **Ritmo tríplice** (B1 + B2 + B3 ou B4) 
 Regra dos sopros (sistólico × diastólico) nas valvas semilunares e AV? :: **Semilunares (Ao/Pulm):** Estenose = **sistólico** · Insuficiência = **diastólico**.\n**AV (Mitral/Tricúspide):** Estenose = **diastólico** · Insuficiência = **sistólico**.\n(Todo sopro diastólico é patológico; frêmito a partir de **4+/6+**.)
 **Estenose aórtica (EAo):** tipo de sopro, irradiação, pulso e tríade clínica? :: Sopro **sistólico ejetivo (diamante)** no foco aórtico → **irradia para carótidas**; pulso ***parvus et tardus***; B4; tríade **angina + síncope + dispneia**. :: Caiu em 5 provas
 **Insuficiência mitral (IMt)** × **Estenose mitral (EMt)** na ausculta? :: **IMt:** sopro **holossistólico** no foco mitral → **irradia para axila**, B1 hipofonética, B3.\n**EMt:** **ruflar diastólico** (DLE + campânula), B1 hiperfonética (se não calcificada), estalido de abertura. :: Caiu em 3 somativas
-Na **Insuficiência Aórtica (IAo)**, o sopro é {{diastólico aspirativo}} (melhor no foco de Erb sentado/expiração), o pulso é de {{Corrigan (martelo d'água)}} e o ruflar apical na IAo grave chama-se sopro de {{Austin Flint}}.
+Na **insuficiência aórtica**, o sopro é {{c1::diastólico aspirativo}} (foco de Erb, sentado, em expiração), o pulso é o de {{c2::Corrigan (martelo d'água)}} e o ruflar apical da IAo grave é o sopro de {{c3::Austin Flint}}.
 **Tamponamento cardíaco:** Tríade de Beck + pulso característico? :: **Hipotensão + hipofonese de bulhas + turgência jugular** (e **pulso paradoxal**: queda > 10 mmHg na PAS à inspiração).
 
 # a8 | 📈 Aula 8 · Ritmos, Pulsos e Pressão Arterial
 Pulso radial contado em **50 ppm** é {{bradisfigmia}}, enquanto FC auscultada em **55 bpm** é {{bradicardia}}. :: Normal de ambos: 60–100. Nunca troque os termos! :: Caiu em 9 provas
 Quais são os **5 achados clínicos clássicos da Fibrilação Atrial (FA)**? :: 1. Ritmo **irregularmente irregular**\n2. **Fonese variável de B1**\n3. **Ausência de B4**\n4. **Déficit de pulso** (FC > FP)\n5. **Poliúria** nas crises (liberação de ANP). :: Caiu em 6 somativas
-No **BAVT**, encontram-se FC baixa, B1 {{em canhão}}, onda *a* {{em canhão}} no pulso venoso jugular e síncope de {{Stokes-Adams}}.
+No **BAVT**, há FC baixa, B1 {{c1::em canhão}}, onda *a* {{c1::em canhão}} no pulso venoso jugular e síncope de {{c2::Stokes-Adams}}.
 Erros na aferição da PA: o que acontece com **manguito estreito** ou **braço abaixo do coração**? :: **Superestimam a PA** (leitura falsamente alta). Manguito largo demais **subestima**. Diferença **> 20 mmHg entre braços** → pensar em **dissecção de aorta**.
 
 # a9 | 🚨 Aula 9 · Dor Torácica

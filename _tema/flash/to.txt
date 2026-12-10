@@ -6,7 +6,7 @@ Quais foram os dois saltos que tornaram a cirurgia viável? :: **Antissepsia** (
 No centro cirúrgico, quem cobre quem: a luva ou o punho do avental? :: A **luva cobre o punho do avental** (oclusão do punho). :: Nunca caiu
 Onde se faz cada uma: assepsia, antissepsia, desinfecção e esterilização? :: **Assepsia:** conjunto de medidas que impede a entrada de germes.\n**Antissepsia:** pele e mucosa.\n**Desinfecção:** superfícies.\n**Esterilização:** instrumental (autoclave), mata até esporos. :: Caiu em 8 provas
 Qual flora é o alvo da antissepsia das mãos, e por quê? :: A **flora transitória**: superficial, mais virulenta e a principal causadora de infecção. :: Caiu em 8 provas
-Por que a {{clorexidina}} é o antisséptico preferido? :: É mais germicida, tem **efeito residual** e dá menos alergia que o PVPI. :: Caiu em 8 provas
+Por que a clorexidina é o antisséptico preferido? :: É mais germicida, tem **efeito residual** e dá menos alergia que o PVPI. :: Caiu em 8 provas
 Por onde começa a escovação e quanto tempo dura na primeira cirurgia? :: Começa pelas **unhas**, vai das mãos para os antebraços e dura **3 a 5 min** (2 a 3 min nas seguintes).\nMãos sempre acima dos cotovelos. :: Caiu em 4 provas
 
 # a02 | 🔪 Aula 2 · Nomenclatura, tempos cirúrgicos e instrumental
@@ -15,7 +15,7 @@ Orquiectomia, orquidopexia e orquiotomia: qual a diferença? :: **Orquiectomia**
 Quanto dura cada fase do pós-operatório? :: **Imediato:** 24 h.\n**Mediato:** até o 7º dia.\n**Tardio:** depois do 7º dia. :: Caiu em 4 provas
 Peroperatório × perioperatório :: **Peroperatório:** da incisão ao fim do curativo.\n**Perioperatório:** pré + per + pós. :: Caiu em 4 provas
 Quais são os quatro tempos cirúrgicos principais? :: **Diérese → hemostasia → exérese → síntese.**\nAntissepsia, anestesia e curativo não entram. :: Caiu em 7 provas
-O que é {{divulsão}}? :: Separar tecidos **abrindo** a tesoura ou a pinça, sem cortar. :: Caiu em 7 provas
+O que é divulsão? :: Separar tecidos **abrindo** a tesoura ou a pinça, sem cortar. :: Caiu em 7 provas
 Para que serve cada instrumento: Kelly, Backhaus, Farabeuf, porta-agulha? :: **Kelly:** hemostasia (e preensão).\n**Backhaus:** fixa campos.\n**Farabeuf:** afastador.\n**Porta-agulha:** síntese. :: Caiu em 1 prova
 Quando acontece cada etapa do checklist da OMS? :: **Sign in:** antes da anestesia.\n**Time out:** antes da incisão.\n**Sign out:** antes de sair da sala. :: Nunca caiu
 

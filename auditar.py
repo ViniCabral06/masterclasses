@@ -117,7 +117,7 @@ def auditar_questoes_json(texto):
     return total, deseq
 
 
-FLASH_FRENTE_PROIBIDA = re.compile(r"^\s*(compare|descreva|fale sobre|quais s[aã]o (os|as) \d+)", re.I)
+FLASH_FRENTE_PROIBIDA = re.compile(r"^\s*(fale sobre|resuma|explique tudo)", re.I)
 FLASH_LACUNA = re.compile(r"\{\{([^}]+)\}\}")
 
 
@@ -145,6 +145,19 @@ def auditar_flash(k):
             continue
         total += 1
         p = []
+        for src in re.findall(r"!\[[^\]]*\]\(([^)]*)\)?", l):
+            if src.startswith("../"):
+                p.append(f"imagem com ../ (use _img/…): {src[:40]}")
+            elif re.search(r"\s|\(", src) or not src.endswith(tuple(".webp .png .jpg .jpeg .gif .svg".split())):
+                p.append(f"caminho de imagem inválido (sem espaço nem parênteses): {src[:40]}")
+        if re.search(r"!\[[^\]\s][^\]]*\]\(", frente):
+            p.append("imagem com legenda na frente (a legenda entrega a resposta)")
+        if re.search(r"!\[[^\]]*\]\(", frente) and not texto_flash(frente):
+            p.append("imagem sem comando na frente (diga o que se quer)")
+        if re.search(r"(?<!!)_{3,}|(?<!!)\[\s*\](?!\()|\[\s*…\s*\]", frente):
+            p.append("lacuna falsa (use {{c1::…}})")
+        if lac and "?" in FLASH_LACUNA.sub("", frente):
+            p.append("Cloze com pergunta (vira pergunta e resposta)")
         if lac:
             nums = {}
             for x in lac:
@@ -161,13 +174,22 @@ def auditar_flash(k):
                 p.append("frase da lacuna longa (> 220)")
         else:
             if FLASH_FRENTE_PROIBIDA.search(texto_flash(frente)):
-                p.append("frente proibida (Compare/Descreva/Fale sobre/Quais são os N)")
+                p.append("frente sem limite (Fale sobre/Resuma/Explique tudo)")
+            if re.search(r"\bN[ÃA]O\b|\bexceto\b|\bincorret", texto_flash(frente)):
+                p.append("negação na frente (pergunte o certo)")
+            if texto_flash(frente).count("?") > 1 or re.search(r"\?\s*\S|\be (qual|quais|como|por que|o que|onde)\b[^?]*\?", texto_flash(frente), re.I):
+                p.append("duas perguntas numa frente")
             if len(texto_flash(frente)) > 160:
                 p.append(f"frente longa ({len(texto_flash(frente))} > 160)")
             verso = re.split(r"\\n\*?Por qu[eê]:", c[1])[0]
             tv = len(texto_flash(verso))
             if tv > 200:
                 p.append(f"verso longo ({tv} > 200)")
+            nl = len([x for x in verso.split("\\n") if x.strip()])
+            if nl > 4:
+                p.append(f"verso com {nl} linhas (máx. 4)")
+            if re.fullmatch(r"\s*(sim|n[aã]o)\.?\s*", texto_flash(c[1]), re.I):
+                p.append("Sim/Não seco (pergunte o efeito ou ponha o porquê)")
         if p:
             probs.append((i, "; ".join(p), texto_flash(frente)[:60]))
     return total, probs

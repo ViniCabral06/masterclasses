@@ -458,37 +458,103 @@ Todo master novo (de qualquer período, seja do Vinícius ou do Matheus) nasce i
 
 ## L.3.1 Flashcards: regra de criação (informação mínima, padrão Wozniak)
 
-Vale para o Claude e para outro modelo (prompt pronto em `flashcards-PROMPT.md`, nesta pasta). Baralho antigo fora do padrão é refeito aos poucos, uma matéria por vez; o `auditar.py` aponta as cartas que precisam.
+Vale para quem faz à mão, para o Claude e para outro modelo (prompt pronto em `flashcards-PROMPT.md`, nesta pasta). O modelo de estilo é o baralho de Fisiologia renal e endócrina feito à mão: frente curta e direta, verso telegráfico. Baralho fora do padrão é refeito; o `auditar.py` aponta as cartas que precisam.
 
-**Fonte.** O master (texto da aula, inclusive os aprofundamentos) e as questões de prova da matéria. Nada de fora: se não está no master nem na prova, não vira carta. A prioridade sai do que mais cai: comece pelos segmentos com grifo de frequência mais alto e dê mais cartas a eles.
+**Fonte.** O master (texto da aula, inclusive os aprofundamentos) e as questões de prova da matéria. Nada de fora: se não está no master nem na prova, não vira carta (nem número, unidade ou exemplo). Português do Brasil, com os termos da aula. A prioridade sai do que mais cai: comece pelos segmentos com grifo de frequência mais alto e dê mais cartas a eles.
+
+**Frequência pelo grifo, nunca estimada.** O 3º campo vem do grifo de frequência que cobre o fato da carta: `<mark class="f3" data-refs="S79:25,S80:16,P81:3">` (ou `class="fq fq3"`). Cada item de `data-refs` é uma prova (`S` = somativa, `P` = parcial, sem letra = prova; depois do `:` ou do `.` vem a questão). Conte as provas diferentes (duas questões da mesma prova contam uma vez): "Caiu em 2 somativas", "Caiu em 3 provas (2 parciais + 1 somativa)". Fato sem grifo fica sem frequência. Para outro modelo, cole o **HTML** da aula, que guarda os grifos; o texto copiado da tela perde.
 
 **Uma ideia por carta.** Cada carta testa um conceito, uma relação causa→efeito, um critério, um número ou uma exceção. A frente tem contexto para fazer sentido sozinha (sem "e no caso anterior?"). Corte enchimento.
 
-**Pergunta e resposta** para definição, mecanismo ("por que X causa Y?"), função, exceção e conduta. Verso com 1–2 frases curtas ou até 3 itens.
-- **Proibido na frente:** "Compare…", "Descreva…", "Fale sobre…", "Quais são os N…" (lista longa), pergunta respondida com Sim/Não.
-- **Lista:** uma carta por item, ou uma frase Cloze com cartas irmãs. Lista fechada só entra inteira se ela mesma cai na prova, com no máximo 5 itens e um mnemônico.
-- **Quantidade entre parênteses:** quando a carta pede critérios, sintomas, sinais, achados, componentes ou qualquer conjunto, a frente diz quantos são entre parênteses, para quem estuda saber quando a resposta está completa: "Critérios maiores de Jones para a febre reumática (5)", "Tríade de Beck (3)", "Componentes da tetralogia de Fallot (4)". Escreva como título, sem "Quais são os…". Conjunto com mais de 5 itens vira subgrupos, cada um com o seu número.
-- **Pares que se confundem** (Lambert-Eaton × miastenia, estenose × insuficiência): carta que pergunta só o traço que separa os dois ("O que acontece com a força no esforço repetido na Lambert-Eaton, e por quê?"). Tabela de comparação vai para a Revisão em 1 hora, não para o baralho.
+**Uma pergunta por frente.** "Como funcionam os diuréticos de alça e quais são eles?" são duas cartas: a pessoa acerta uma metade, erra a outra e não sabe o que marcar. Pedir duas coisas só vale no rótulo curto ("Mácula densa: função e localização") quando cada uma cabe numa linha.
+
+**Uma resposta certa.** A frente aponta para uma resposta só, que quem estudou dá sem hesitar. "Função renal na glicemia" ou "Qual a função geral do eixo somatotrófico?" aceitam meia dúzia de respostas: diga o recorte ("Qual o papel do rim na glicemia no jejum prolongado?"). Se a carta pede "o principal", o verso dá esse um e, se precisar, os outros depois.
+
+**Pergunta e resposta: pode perguntar de tudo; o limite é o verso.** Definir, descrever, comparar, listar, explicar o mecanismo, pedir a clínica ou a conduta: tudo vale, desde que a resposta caiba numa olhada. Formatos que funcionam:
+- **Pergunta direta:** "Qual transportador leva iodeto da célula folicular para o coloide?" → "Pendrina."
+- **Por quê:** "Por que a hipocalcemia causa tetania?" → uma frase de mecanismo.
+- **Como funciona:** "Como as sulfonilureias estimulam a insulina?" → "Fecham canais de K⁺ sensíveis ao ATP e despolarizam a célula beta."
+- **Rótulo + o que se pede:** "Mácula densa: função e localização" → duas linhas. A frente diz o que se quer (função, clínica, mecanismo, origem, efeito); prefira "Leptina: origem e efeito" a só "Leptina".
+- **Diferença entre dois:** "Qual a diferença entre gigantismo e acromegalia?" → uma linha para cada. Vale também para pares que se confundem (Lambert-Eaton × miastenia): o verso traz só o traço que separa os dois.
+- **Lista / clínica:** "Clínica da hipocalcemia (6)" → itens curtos separados por vírgula.
+- **Perfil de exames:** "Hiperparatireoidismo secundário: Ca, PTH e fosfato" → "Ca ↓ ou normal\nPTH ↑\nFosfato ↑", uma linha por exame.
+- **Par em cartas espelho:** "Pulsos rápidos de GnRH favorecem qual gonadotrofina?" e "Pulsos lentos de GnRH favorecem qual gonadotrofina?": cada carta pergunta um lado, e nenhuma mostra a resposta da outra.
 - **Mini-caso:** quando o tema cai como caso, a frente traz uma linha clínica ("Fumante, sibilo fixo e localizado → em que pensar?"), no jeito da prova.
 
-**Cloze** para número, prazo, dose, critério, classificação e termo técnico dentro de uma regra.
+**Quantidade entre parênteses:** quando a carta pede critérios, sintomas, sinais, achados, componentes ou qualquer conjunto, a frente diz quantos são entre parênteses, para quem estuda saber quando a resposta está completa: "Critérios maiores de Jones para a febre reumática (5)", "O que estimula a secreção de GH? (8)", "Tríade de Beck (3)". Pode ser título ou pergunta.
+
+**Estilo do verso:**
+- **Resposta primeiro**, telegráfica: fragmentos valem, sem "É importante lembrar que…".
+- **Até 4 linhas e ~200 caracteres.** Uma linha por ideia; use →, ↑, ↓ e `\n` para quebrar.
+- **Lista:** itens de 1 a 4 palavras, separados por vírgula. Item que precisa de explicação vira carta própria. Mais de ~8 itens: divida em subgrupos, cada um com o seu número ("O que estimula GH" e "O que inibe GH").
+- O porquê curto, quando ajuda, vai no fim: `\n*Por quê: …*`. Mnemônico ou exemplo clínico da aula também cabem ali, em itálico, quando ajudam a fixar.
+- **Número com unidade e referência:** "Ureia > 50 mg/dL", "TFG < 60 mL/min/1,73 m² por > 3 meses". Número solto não serve na prova. A unidade é a que a aula dá; não invente.
+- **Negrito só no termo-chave**, no máximo 2 por carta. Negrito em tudo não destaca nada.
+- **Nome técnico e sigla conferidos:** um erro numa carta faz a turma decorar errado ("SGLT-2", não "SGTL-2"; "hipotálamo", não "tálamo"). Revise a grafia antes de publicar.
+
+**Evite** (não é proibido, mas rende pouco):
+- **Frente sem limite:** "Fale sobre…", "Explique tudo sobre…", "Resuma…" viram redação. Diga o que se quer.
+- **Sim/Não seco:** "O consumo de O₂ renal depende do sódio reabsorvido? → Sim" se acerta no chute. Pergunte o efeito ("aumenta ou diminui?", "qual a relação?") ou ponha o porquê no verso.
+- **O mesmo fato em duas cartas** com respostas diferentes ("Doença de Addison" → hipoaldosteronismo; "Doença de Addison é o quê?" → insuficiência adrenal primária): junte numa carta só, com a resposta completa.
+- **Tabela de comparação grande:** vai para a Revisão em 1 hora, não para o baralho.
+- **Negação na frente:** "Qual NÃO é…", "…exceto" treinam reconhecer o errado, não lembrar o certo. Pergunte o certo.
+- **Sigla incomum sem explicação:** o flashcard não tem o balão das siglas. Sigla que não é do dia a dia vai por extenso na frente ("síndrome de secreção inapropriada do ADH (SIADH)"); TSH, ECG e PA não precisam.
+
+**Cartas parecidas (interferência).** É onde mais se erra: zonas da adrenal, tipos de diurético, células da adeno-hipófise, hepatites. Frentes iguais que mudam uma palavra estão certas ("Zona glomerulosa secreta o quê?", "Zona fasciculada secreta o quê?"): cada uma tem uma resposta só. O que evita a troca na prova:
+- **um mnemônico no verso que amarra o grupo**, repetido nas cartas dele ("*Sal, Açúcar, Sexo: quanto mais fundo, mais doce*" para glomerulosa → aldosterona, fasciculada → cortisol, reticular → androgênios);
+- **uma carta que separa o grupo** pelo traço que confunde, além das cartas de cada um ("Diuréticos: quais poupam potássio e quais espoliam?");
+- a frente de uma carta nunca traz a resposta de outra do mesmo grupo.
+
+**Carta que todo mundo erra se reescreve.** Se uma carta volta errada de novo e de novo (o motor marca como sanguessuga), o defeito costuma ser da carta: pede duas coisas, a frente é vaga ou briga com outra parecida. Divida, dê o recorte ou acrescente a pista; não repita igual.
+
+**Cloze** para número, prazo, dose, critério, classificação e termo técnico dentro de uma regra, e para sequência de mecanismo, onde ele rende mais que a pergunta: "Na célula beta, a glicose entra pelo {{c1::GLUT2}}, gera ATP, que fecha o canal de {{c2::K⁺ sensível ao ATP}}; a célula despolariza, abre o canal de {{c3::Ca²⁺}} e libera insulina." Misture os dois formatos na mesma aula; a pergunta continua sendo a base.
 - Sintaxe `{{c1::termo}}` ou `{{c1::termo::dica}}` (sem espaço em volta do `::` de dentro). A dica aparece no lugar da lacuna: use quando a lacuna for ambígua (`{{c1::0,01 mg/kg::dose}}`, `{{c1::zona 3::região do lóbulo}}`).
 - **Até 3 lacunas por frase.** Lacunas independentes recebem números diferentes (`c1`, `c2`, `c3`): cada uma vira uma carta irmã, com as outras à mostra como contexto. Lacunas que formam uma cadeia (passos de um mecanismo, sequência) podem ter o **mesmo número** e somem juntas, no máximo 3.
+- **O que fica à mostra não pode entregar a lacuna.** Em par de opostos ou simétrico (ácido × base, alcalino × ácido, Gs × Gi, sobe × desce, potência × eficácia, hiper × hipo), esconda **os dois lados com o mesmo número**: "Ácido fraco se acumula no lado mais {{c1::alcalino}}; base fraca, no lado mais {{c1::ácido}}." Com um lado visível, o outro sai por eliminação, e a carta não testa nada. Antes de fechar a carta, leia a frente como quem não sabe a matéria: se dá para acertar pelo resto da frase, esconda mais ou reescreva.
+- **Nada de lacuna falsa** (`____`, `…`, `[ ]` escritos à mão): use `{{c1::…}}`, para o verso mostrar a frase inteira com a resposta no lugar.
+- **Cloze não leva pergunta.** Frase com lacuna é afirmação; se a carta precisa perguntar algo ("Cite 2 exceções", "o que pensar?"), ela vira pergunta e resposta, ou duas cartas. Nunca esconda o termo que a própria carta pergunta ("O que é {{divulsão}}?" vira "O que é [ … ]?").
 - Não esconda o que a gramática entrega nem palavra óbvia. Frase curta: Cloze em parágrafo vira memória da forma da frase.
 - O 2º campo do Cloze é a nota de apoio (o porquê, um exemplo do master); o 3º, a frequência.
 
-**Ida e volta** (agente↔doença, droga↔efeito) só quando os dois sentidos caem na prova. **Imagem** do master (`![legenda](caminho)`) quando o reconhecimento visual é cobrado.
+**Ida e volta** (agente↔doença, droga↔efeito) só quando os dois sentidos caem na prova.
+
+**Cartas com imagem: sempre bem-vindas.** Lâmina, peça, RX, TC, USG, ECG, foto clínica: em matéria que cobra reconhecimento visual (Patologia, Imagem, Semiologia, Microbiologia), toda imagem que pode cair na prova merece carta. Dois jeitos, e os dois valem:
+- **Imagem na frente, o que ela mostra no verso:** a frente traz a imagem e **um comando curto que diz o que se quer**: "Diagnóstico?", "Tempo de evolução do infarto?", "O que cada seta indica?", "Qual placa tem mais chance de romper?", "Lâmina (HE): qual o achado?". Imagem sozinha, sem comando, deixa a pessoa sem saber se respondia o órgão, a doença ou o achado. O verso dá a resposta primeiro e, embaixo, **o achado da imagem que leva a ela** ("12–24 h\nPalidez demarcada, necrose de coagulação nítida"), porque é esse achado que a prova pede para reconhecer.
+- **Texto na frente, imagem no verso:** "Estria lipídica: aspecto macroscópico" → "Faixas branco-amareladas na íntima" + a foto. Serve para quem ainda não viu a imagem; a carta acima, para quem precisa reconhecê-la.
+
+Cuidados:
+- **A frente não entrega a resposta.** No `![legenda](_img/…)` a legenda aparece embaixo da imagem: na frente, ela fica vazia ou só com a fonte; o diagnóstico vai no verso. Recorte da imagem os rótulos e textos do livro ("Fig. 12-3 · placa de ateroma") que dizem o que ela é.
+- **Seta ou letra só quando a pergunta usa:** setas e letras (A, B) na imagem viram o comando ("O que a seta superior indica?", "Qual vaso, A ou B, é mais obstrutivo?").
+- **Verso não é foto de texto:** imagem de tabela, slide ou lista no lugar da resposta ("Manifestações maiores da FR (5)" → foto da tabela) não se lê no celular nem entra na busca. Escreva a resposta; a imagem fica só se mostrar algo que o texto não mostra.
+- **Uma imagem, uma pergunta.** Várias imagens na mesma carta só quando mostram o mesmo achado em exemplos diferentes (três vegetações de endocardite).
+- **Série de imagens parecidas é grupo de cartas parecidas:** as fases do infarto, os tipos de placa e as formas da cardiopatia chagásica pedem o mnemônico e a carta que separa (ver "Cartas parecidas").
+- **Coloração e aumento** no comando quando mudam a leitura ("HE, 400×", "Tricrômico de Masson").
+- **Imagem nítida no celular:** recorte no achado, sem margem inútil. As imagens vêm do master ou de livro/atlas, com origem confirmada (seção B.1); a fonte vai no verso.
+- **Caminho:** sempre a partir da pasta da matéria: `![](_img/nome-do-arquivo.webp)`. Nas aulas de Patologia o `<img>` usa `../_img/…`: na carta, tire o `../` (senão a imagem não aparece). Nome de arquivo sem espaço e sem parênteses. A imagem vai na mesma linha da carta; para quebrar, `\n`. Imagem nova (que não está na aula) vai para o `_img/` da matéria, de preferência em WebP.
+- **Carta que já existe ganha a imagem no verso:** mudar a frente zera o progresso de quem já estuda aquela carta (o motor reconhece a carta pela frente). Vale para qualquer ajuste: corrigir o verso não custa nada; mexer na frente, só quando ela estiver errada.
+
+**Conferência antes de fechar a carta** (para quem faz à mão e para o modelo):
+1. A frente pede uma coisa só, com uma resposta certa?
+2. Dá para acertar sem ter estudado, pelo resto da frase ou por eliminação? Se sim, esconda mais ou reescreva.
+3. O verso começa pela resposta e cabe em 4 linhas?
+4. Lista tem o (N) na frente?
+5. Nome, sigla, número e unidade estão certos?
+6. Há cartas parecidas? O grupo tem mnemônico e uma carta que separa?
+7. O fato tem grifo de frequência? Então a frequência, contada pelo `data-refs`, está no 3º campo; sem grifo, sem frequência.
+8. A carta está numa linha só, com ` :: ` só entre os campos?
+9. Carta com imagem: a frente tem um comando, e nada nela (legenda, rótulo do livro) entrega a resposta?
 
 **Formato no arquivo** (nunca tabela Markdown):
 ```
 Por que a VPP23 funciona mal em < 2 anos? :: Polissacarídeo puro gera resposta **T-independente**: só IgM, sem memória. :: Caiu em 2 somativas
+Mácula densa: função e localização :: Detecta o NaCl que chega ao túbulo.\nFim do ramo ascendente espesso / início do túbulo distal.
+Hiperparatireoidismo secundário: Ca, PTH e fosfato :: Ca ↓ ou normal\nPTH ↑\nFosfato ↑
 Critérios maiores de Jones para a febre reumática (5) :: **Cardite**, **poliartrite**, **coreia de Sydenham**, **eritema marginado** e **nódulos subcutâneos**.\n*Mnemônico: J♥NES (J = articulações, ♥ = cardite, N = nódulos, E = eritema, S = Sydenham).* :: Caiu em 2 somativas
 Na anafilaxia pós-vacina, a dose de adrenalina IM é {{c1::0,01 mg/kg::dose}}, aplicada no {{c2::vasto lateral da coxa::músculo}}. :: Máximo de 0,3 mg na criança. :: Caiu em 1 parcial
 Na febre reumática, a {{c1::proteína M}} do {{c1::S. pyogenes}} gera anticorpos que reagem com a {{c1::miosina cardíaca}} (mimetismo molecular). :: Só após faringite, nunca impetigo.
 ```
-O porquê curto de uma carta de pergunta vai no fim do verso: `\n*Por quê: …*`.
 
-**Tamanho:** frente até ~160 caracteres; verso até ~200. Por aula, de 12 a 25 cartas, mais onde mais cai. A frequência (`Caiu em N somativas/parciais`) entra sempre que o tema da carta caiu.
+**Tamanho:** frente até ~160 caracteres; verso até 4 linhas e ~200 caracteres. Por aula, uma carta para cada fato que pode cair; como referência, de 12 a 25, mais onde mais cai (aula densa pode passar disso). A frequência (`Caiu em N somativas/parciais`) entra sempre que o tema da carta caiu (matéria sem provas no acervo fica sem ela).
 
 ## L.4 Validação antes de dar por pronto
 1. `python publicar.py --local` — aplica tema, otimiza imagens, gera índices de busca.
