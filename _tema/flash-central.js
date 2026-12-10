@@ -79,7 +79,7 @@
   let edicao = 0, versaoFila = 0, escopoPrevisao = '', avisoTimer, pendentes = 0;
   // Rascunho da carta: sobrevive a trocar de aba e a redesenhos vindos da sincronização.
   const rascunho = {mat:'',aula:undefined,frente:'',verso:'',fotos:{frente:[],verso:[]},turma:true};
-  let matAnki = '', avisoAnki = '', ocupadoAnki = false, turma = [];
+  let matAnki = '', aulaAnki = '', avisoAnki = '', ocupadoAnki = false, turma = [];
   function baralhoTurma(k,S) {
     const cards=cartasDaTurma(turma,k,S.custom);
     return cards.length ? {id:'_turma',t:'Da turma',aulas:[],cards} : null;
@@ -320,6 +320,7 @@
   }
   async function ajustes() {
     const cal=stats.calibracao, intervalos=await intervalosDeProva();
+    const kAnki=matAnki || cat.materias[0]?.k, aulasAnki=kAnki ? await aulasDaMateria(kAnki) : [];
     const datas=[...cat.materias.map(m=>({id:m.k,nome:m.nome})),...cat.blocos.map(b=>({id:b.id,nome:b.rotulo,data:b.data,ciclo:b.ciclo}))];
     return `<h1>Ajustes FSRS</h1><section class="fc-panel"><h2>Calendário de provas</h2>
       ${marca('pilotoAuto','Piloto automático',perfil.pilotoAuto)}
@@ -342,7 +343,9 @@
         'O diagnóstico aparece após 20 revisões vencidas no período.':`Prevista ${pct(cal.previstaMedia*100)} · Real ${pct(cal.realMedia*100)} · Erro médio absoluto ${pct(cal.mae*100)}.`}</p></section>
       <section class="fc-panel"><h2>Anki (.apkg)</h2>
       <p class="fc-muted">Exportar leva as aulas da sua lista e os seus flashcards, com as fotos. Importar coloca as cartas do Anki nos seus flashcards, como novas.</p>
-      <div class="fc-row"><label>Importar para <select data-campo="anki-mat">${opcoesMat()}</select></label>
+      <div class="fc-row fc-intervalo"><label>Importar para <select data-campo="anki-mat">${opcoesMat()}</select></label>
+      <label>Aula <select data-campo="anki-aula">${opcoesAula(aulasAnki,aulaAnki)}</select></label></div>
+      <div class="fc-row">
       <label class="vg-btn vg-btn--sec">Importar do Anki <input type="file" data-campo="anki-importar" accept=".apkg" aria-label="Baralho do Anki" ${ocupadoAnki?'disabled':''}></label>
       ${botao('anki','Exportar para o Anki',ocupadoAnki?'disabled':'',true)}</div>
       <p id="fc-anki-aviso" role="status">${esc(avisoAnki)}</p>
@@ -401,14 +404,14 @@
     baixar('masterclasses-p'+periodo+'.apkg',await A.criarApkg(SQL,cartas,midias),'application/octet-stream');
     avisarAnki(`Arquivo gerado com ${cartas.length} cartas. Abra-o no Anki para importar.`+(semFoto?` ${semFoto} imagens não puderam ser incluídas.`:''));
   }
-  async function importarAnki(arquivo,k) {
+  async function importarAnki(arquivo,k,aula) {
     if (arquivo.size > 150e6) return avisarAnki('Arquivo grande demais (máximo 150 MB).');
     avisarAnki('Lendo o baralho…');
     const {SQL,zstd}=await A.carregar();
     const r=await A.lerApkg(SQL,zstd,new Uint8Array(await arquivo.arrayBuffer()));
     if (!r.cartas.length) return avisarAnki('Não encontrei cartas que o site consiga mostrar nesse arquivo.');
     // Só envia as fotos das cartas que cabem na matéria.
-    const cabem=new Set(A.juntarImportadas(D.lerEstado(k).custom,r.cartas).custom.map(c=>c.id));
+    const cabem=new Set(A.juntarImportadas(D.lerEstado(k).custom,r.cartas.map(c=>({...c,aula}))).custom.map(c=>c.id));
     const cartas=r.cartas.filter(c=>cabem.has(A.idImportada(c.chave)));
     const DO_ANKI=/!\[[^\]]*\]\(anki-media:([^)]+)\)/g;
     const nomes=[...new Set(cartas.flatMap(c=>[...(c.f+'\n'+c.v).matchAll(DO_ANKI)].map(m=>m[1])))];
@@ -429,7 +432,7 @@
     }
     const comUrl = s => s.replace(DO_ANKI,(_,nome)=>urls.has(nome)?'![foto]('+urls.get(nome)+')':'(imagem não importada)');
     const S=D.lerEstado(k);
-    const j=A.juntarImportadas(S.custom,cartas.map(c=>({...c,f:comUrl(c.f),v:comUrl(c.v)})));
+    const j=A.juntarImportadas(S.custom,cartas.map(c=>({...c,f:comUrl(c.f),v:comUrl(c.v),aula})));
     S.custom=j.custom; D.gravaEstado(k,S);
     const fora=r.cartas.length-cartas.length+j.fora, semFoto=nomes.length-urls.size;
     avisarAnki([`Importei ${j.novas} cartas novas para ${materia(k).nome}.`,
@@ -574,10 +577,18 @@
       return;
     }
     if (campo==='foto') {const arquivos=[...el.files]; el.value=''; return anexar(el.dataset.lado,arquivos);}
-    if (campo==='anki-mat') {matAnki=el.value; $('fc-anki-apagar').innerHTML=botaoApagarImportadas(); return;}
+    if (campo==='anki-aula') {aulaAnki=el.value; return;}
+    if (campo==='anki-mat') {
+      matAnki=el.value; aulaAnki=''; $('fc-anki-apagar').innerHTML=botaoApagarImportadas();
+      const lista=app.querySelector('[data-campo="anki-aula"]'); lista.innerHTML=opcoesAula([],'');
+      const aulas=await aulasDaMateria(el.value);
+      if (matAnki===el.value) lista.innerHTML=opcoesAula(aulas,aulaAnki);
+      return;
+    }
     if (campo==='anki-importar') {
       const arquivo=el.files[0], k=app.querySelector('[data-campo="anki-mat"]').value; el.value='';
-      if (arquivo) await comAnki(()=>importarAnki(arquivo,k));
+      const aula=app.querySelector('[data-campo="anki-aula"]').value;
+      if (arquivo) await comAnki(()=>importarAnki(arquivo,k,aula));
       return;
     }
     if (campo==='previsao') escopoPrevisao=el.value;

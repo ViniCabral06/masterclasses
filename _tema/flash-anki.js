@@ -330,7 +330,9 @@
     let tamanho = JSON.stringify(out).length, novas = 0, atualizadas = 0, fora = 0;
     for (const c of cartas) {
       const id = idImportada(c.chave), i = posicao.get(id);
-      const item = {id,f:c.f,v:c.v,cloze:c.cloze,...(c.n ? {n:c.n} : {}),ts:agora};
+      // Reimportar sem escolher aula mantém a que a carta já tinha.
+      const aula = c.aula || (i === undefined ? '' : out[i].aula);
+      const item = {id,f:c.f,v:c.v,cloze:c.cloze,...(c.n ? {n:c.n} : {}),...(aula ? {aula} : {}),ts:agora};
       const extra = JSON.stringify(item).length+1-(i === undefined ? 0 : JSON.stringify(out[i]).length+1);
       if (tamanho+extra > MAX_TEXTO || (i === undefined && out.length >= MAX_CARTAS)) {fora++; continue;}
       tamanho += extra;

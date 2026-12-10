@@ -161,3 +161,11 @@ test('a Central oferece importar e exportar .apkg e carrega o módulo', () => {
   assert.ok(html.indexOf('_tema/flash-anki.js')<html.indexOf('_tema/flash-central.js'));
   assert.match(js,/Importar do Anki/); assert.match(js,/Exportar para o Anki/); assert.match(js,/accept="\.apkg"/);
 });
+test('a aula vai nas cartas importadas e não se perde ao reimportar sem escolher', () => {
+  const carta = {chave:'1',f:'P',v:'R',cloze:false};
+  const um = A.juntarImportadas([],[{...carta,aula:'a3'}],1).custom;
+  assert.equal(um[0].aula,'a3');
+  assert.equal(A.juntarImportadas(um,[carta],2).custom[0].aula,'a3');
+  assert.equal(A.juntarImportadas(um,[{...carta,aula:'a5'}],2).custom[0].aula,'a5');
+  assert.equal('aula' in A.juntarImportadas([],[carta],1).custom[0],false);
+});
