@@ -503,6 +503,50 @@ def git(*args, ok_falha=False):
     return r.stdout.strip()
 
 
+CONFLITO = "Conflito ao puxar as mudanças do outro. Resolva os arquivos marcados (ou peça ajuda ao Claude) e rode de novo."
+
+
+def parar_se_houver_conflito():
+    if git("ls-files", "-u"):
+        sys.exit(CONFLITO)
+
+
+def puxar():
+    """Puxa o que o outro publicou, sem desfazer um merge que ainda não foi enviado.
+
+    O `git pull --rebase` reaplica os commits um a um: um merge feito aqui (`git merge dev`) viraria
+    linha reta e os conflitos já resolvidos voltariam."""
+    parar_se_houver_conflito()
+    if git("rev-parse", "-q", "--verify", "MERGE_HEAD", ok_falha=True):
+        sys.exit("Há um merge pela metade. Termine com `git commit` (ou desista com `git merge --abort`) e rode de novo.")
+    print("Puxando o que já está no GitHub...")
+    git("fetch")
+    # O GitHub não tem nada que falte aqui: não há o que puxar.
+    if subprocess.run(["git", "merge-base", "--is-ancestor", "@{u}", "HEAD"], cwd=ROOT, capture_output=True).returncode == 0:
+        return
+    if git("rev-list", "--merges", "@{u}..HEAD", ok_falha=True):
+        sys.exit("Há um merge que ainda não foi enviado, e o GitHub tem commits novos. Para não desfazer o merge, "
+                 "rode `git pull --no-rebase` (se der conflito, resolva e faça `git commit`) e publique de novo.")
+    r = subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    if r.returncode != 0:
+        print(r.stdout, r.stderr)
+        sys.exit(CONFLITO)
+    # O autostash pode dar conflito ao devolver o que não estava commitado, e o pull ainda assim sai com sucesso.
+    parar_se_houver_conflito()
+
+
+def enviar(msg, teste=False):
+    """Faz o commit do que está no índice e envia ao GitHub o que ele ainda não tem (inclusive um merge
+    feito à mão, mesmo sem arquivo novo). Devolve False se não havia o que enviar."""
+    if git("diff", "--cached", "--name-only"):
+        git("commit", "-m", msg)
+    elif git("rev-list", "--count", "@{u}..HEAD", ok_falha=True) in ("", "0"):
+        return False
+    print("Enviando para o GitHub" + (" (branch dev)..." if teste else "..."))
+    git("push", "-u", "origin", "HEAD")
+    return True
+
+
 def gerar_catalogos_flash(ms):
     calendario = json.loads((TEMA / "calendario-provas.json").read_text(encoding="utf-8"))
     css = (TEMA / "base.css").read_text(encoding="utf-8")
@@ -571,11 +615,7 @@ def main():
             sys.exit(f"Você está no branch {ramo}: o site oficial sai só do main. "
                      "Para o site de teste, rode: python publicar.py --teste \"mensagem\". "
                      "Para o oficial: git switch main")
-        print("Puxando o que já está no GitHub...")
-        r = subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
-        if r.returncode != 0:
-            print(r.stdout, r.stderr)
-            sys.exit("Conflito ao puxar as mudanças do outro. Resolva os arquivos marcados (ou peça ajuda ao Claude) e rode de novo.")
+        puxar()
     ms = materias()
     print("Matérias no hub:", ", ".join(f"{m['nome']} ({m['modo']})" for m in ms))
     for m in ms:
@@ -650,11 +690,7 @@ def main():
     if grandes:
         git("reset", "-q")
         sys.exit("Arquivo grande demais para o GitHub (limite " + str(LIMITE_MB) + " MB):\n  " + "\n  ".join(grandes))
-    if git("diff", "--cached", "--name-only"):
-        git("commit", "-m", msg)
-        print("Enviando para o GitHub" + (" (branch dev)..." if teste else "..."))
-        git("push", "-u", "origin", "HEAD")
-    else:
+    if not enviar(msg, teste):
         print("Nada mudou no GitHub desde a última publicação.")
         if not nuvem_ok:
             return
