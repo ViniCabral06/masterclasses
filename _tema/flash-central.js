@@ -56,8 +56,12 @@
     if (i === 0 && j === ultima) return base;
     return {...base,escopo:'sel',aulas:idsAulas.slice(i,j+1),de:idsAulas[i],ate:idsAulas[j]};
   }
+  // Cartas com aula precisam do baralho, para saber se a aula cai na prova.
+  function precisaDoBaralho(S,cartasTurma,bid) {
+    return !!bid && bid !== '_turma' || !!S.tudo || S.lib.length > 0 || [...S.custom,...cartasTurma].some(c => c.aula);
+  }
   if (typeof module === 'object' && module.exports) {
-    module.exports = {montarDataProva,cartasDaTurma,ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
+    module.exports = {precisaDoBaralho,montarDataProva,cartasDaTurma,ABAS,comFotos,separarFotos,fotosOrfas,urlAulaMaster,resolverImgCarta,resolverPeriodoUrl,resolverRedirecionamentoAcesso}; return;
   }
   const M = window.VGFsrsMotor, D = window.VGFlashDados, F = window.VGFlashFotos, A = window.VGAnki;
   const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g,
@@ -74,7 +78,7 @@
   let aba = 0, periodo, cat, perfil, stats, entradas = [], atual, virada, escopo, historico = [], ultimas = [];
   let edicao = 0, versaoFila = 0, escopoPrevisao = '', avisoTimer, pendentes = 0;
   // Rascunho da carta: sobrevive a trocar de aba e a redesenhos vindos da sincronização.
-  const rascunho = {mat:'',frente:'',verso:'',fotos:{frente:[],verso:[]},turma:true};
+  const rascunho = {mat:'',aula:undefined,frente:'',verso:'',fotos:{frente:[],verso:[]},turma:true};
   let matAnki = '', avisoAnki = '', ocupadoAnki = false, turma = [];
   function baralhoTurma(k,S) {
     const cards=cartasDaTurma(turma,k,S.custom);
@@ -90,6 +94,10 @@
   }
   function materia(k) { return cat.materias.find(m => m.k === k); }
   function aulasDaMateria(k) { return deck(k).then(d => d.baralhos.filter(b => M.ehAula(b.id))).catch(() => []); }
+  function opcoesAula(aulas,escolhida) {
+    return '<option value="">Sem aula específica</option>'+aulas.map(a =>
+      `<option value="${esc(a.id)}" ${a.id===escolhida?'selected':''}>${esc(a.t)}</option>`).join('');
+  }
   function opcoesMat() { return cat.materias.map(m => `<option value="${esc(m.k)}">${esc(m.nome)}</option>`).join(''); }
   function contexto(k,agora) {
     const ler = chave => { try {return JSON.parse(localStorage.getItem(chave));} catch (_) {return null;} };
@@ -175,14 +183,14 @@
     nav(); app.innerHTML='<h1>Revisar</h1><p>Carregando cartas…</p>';
     const grupos = await Promise.all(cat.materias.filter(m => !k || m.k === k).map(async m => {
       const S = D.lerEstado(m.k);
-      const precisa = !!bid || S.tudo || S.lib.length > 0;
+      const precisa = precisaDoBaralho(S,cartasDaTurma(turma,m.k,S.custom),bid);
       const d = precisa ? await deck(m.k) : {baralhos:[]};
       const visiveis = d.baralhos.filter(b => bid ? b.id === bid : S.tudo || S.lib.includes(b.id));
       if (!bid && S.custom.length) visiveis.push({id:'_custom',t:'Meus flashcards',cards:S.custom});
       const t = baralhoTurma(m.k,S);
       if (t && (bid ? bid === '_turma' : S.lib.includes('_turma'))) visiveis.push(t);
       return visiveis.flatMap(b => b.cards.map(c => ({id:b.id === '_custom' || b.id === '_turma'?b.id+':'+c.id:M.idCarta(b,c),
-        mat:m.k,bid:b.id,b,c,nv:M.nivelProva(c.c)})));
+        mat:m.k,bid:b.id,b,c,baralhos:d.baralhos,nv:M.nivelProva(c.c)})));
     }));
     if (vez !== versaoFila || aba !== REVISAR) return;
     entradas=grupos.flat(); escolher(); await desenhar();
@@ -191,8 +199,8 @@
     const agora=Date.now(), estados=new Map(), metas=new Map(), contextos=new Map();
     const opcoes = entradas.map((x,ordem) => {
       if (!estados.has(x.mat)) {estados.set(x.mat,D.lerEstado(x.mat)); contextos.set(x.mat,contexto(x.mat,agora));}
-      const S=estados.get(x.mat), chave=x.mat+':'+x.bid;
-      if (!metas.has(chave)) metas.set(chave,M.resolverProvaMateria(x.mat,x.bid,{...contextos.get(x.mat),aulas:x.b.aulas}));
+      const S=estados.get(x.mat), chave=x.mat+':'+x.bid+':'+(x.c.aula || '');
+      if (!metas.has(chave)) metas.set(chave,M.resolverProvaCarta(x.mat,x.b,x.c,x.baralhos,contextos.get(x.mat)));
       const meta=metas.get(chave);
       return {...x,ordem,st:S.s[x.id],m:S.m[x.id],meta,urgencia:meta.urgencia};
     });
@@ -248,7 +256,7 @@
   function avaliar(nota) {
     if (!atual || !virada) return;
     const x=atual, agora=Date.now(), S=D.lerEstado(x.mat,agora), dia=S.dia.d;
-    const meta=M.resolverProvaMateria(x.mat,x.bid,{...contexto(x.mat,agora),aulas:x.b.aulas});
+    const meta=M.resolverProvaCarta(x.mat,x.b,x.c,x.baralhos,contexto(x.mat,agora));
     const r=M.proxSrs(S.s[x.id],nota,agora,{...meta,pesos:perfil.pesos,legadoM:S.m[x.id]});
     const id=crypto.randomUUID();
     const undo={x,id,dia,s:S.s[x.id],m:S.m[x.id],ok:S.dia.ok[x.id],nov:S.dia.nov[x.id],ts:agora};
@@ -446,14 +454,15 @@
     return rascunho.fotos[lado].map((u,i)=>`<figure class="fc-mini"><img src="${esc(u)}" alt="Foto ${i+1}">
       <button type="button" class="vg-chip" data-acao="tirar-foto" data-lado="${lado}" data-n="${i}">Tirar</button></figure>`).join('');
   }
-  function criar() {
+  function criar(aulas,aula) {
     const pessoais=cat.materias.flatMap(m=>D.lerEstado(m.k).custom.map(c => {
       const f=separarFotos(c.f), fotos=[...f.fotos,...separarFotos(c.v).fotos];
       return `<div class="fc-row fc-between fc-aula"><div class="fc-row">${fotos.slice(0,2).map(u=>`<img class="fc-thumb" loading="lazy" src="${esc(resolverImgCarta(u,m.href))}" alt="">`).join('')}
         <span>${esc(m.nome)} · ${esc(f.texto.slice(0,120) || 'Carta com foto')}${c.turma?' <small>· Compartilhada</small>':''}</span></div>${botao('remover','Excluir',sel('data-k',m.k)+' '+sel('data-id',c.id))}</div>`;
     })).join('');
     return `<h1>Criar flashcards</h1><section class="fc-panel"><form id="fc-criar">
-      <label>Matéria <select name="mat">${opcoesMat()}</select></label>
+      <div class="fc-row fc-intervalo"><label>Matéria <select name="mat">${opcoesMat()}</select></label>
+      <label>Aula <select name="aula">${opcoesAula(aulas,aula)}</select></label></div>
       ${campoCarta('frente','Pergunta','Pergunta ou frase com {{lacuna}}')}
       ${campoCarta('verso','Resposta','Resposta')}
       <p class="fc-muted">Também dá para colar uma imagem com Ctrl+V. Antes de enviar, corte ou cubra nome, data e outros dados do paciente.</p>
@@ -472,7 +481,10 @@
     for (const m of cat.materias) m.turma=cartasDaTurma(turma,m.k,D.lerEstado(m.k).custom).length;
     if (aba===REVISAR) {app.innerHTML=revisao(); return;}
     if (aba===CRIAR) {
-      app.innerHTML=criar();
+      const k=rascunho.mat || cat.materias[0]?.k;
+      const aulas=k ? await aulasDaMateria(k) : [];
+      if (n!==edicao) return;
+      app.innerHTML=criar(aulas,rascunho.aula ?? (k ? D.lerEstado(k).ultAula : ''));
       if (rascunho.mat) app.querySelector('#fc-criar select').value=rascunho.mat;
       return;
     }
@@ -553,6 +565,14 @@
   }
   async function editar(el) {
     const campo=el.dataset.campo;
+    // Outra matéria, outras aulas: troca só a lista, sem apagar o que foi digitado.
+    if (el.name==='mat' && el.closest('#fc-criar')) {
+      rascunho.mat=el.value; rascunho.aula=undefined;
+      const lista=app.querySelector('#fc-criar [name="aula"]'); lista.innerHTML=opcoesAula([],'');
+      const aulas=await aulasDaMateria(el.value);
+      if (rascunho.mat===el.value) lista.innerHTML=opcoesAula(aulas,D.lerEstado(el.value).ultAula);
+      return;
+    }
     if (campo==='foto') {const arquivos=[...el.files]; el.value=''; return anexar(el.dataset.lado,arquivos);}
     if (campo==='anki-mat') {matAnki=el.value; $('fc-anki-apagar').innerHTML=botaoApagarImportadas(); return;}
     if (campo==='anki-importar') {
@@ -582,7 +602,7 @@
   app.addEventListener('input',e=>{
     if (e.target.dataset.campo==='meta') e.target.nextElementSibling.value=e.target.value+'%';
     if (!e.target.closest('#fc-criar')) return;
-    if (['mat','frente','verso'].includes(e.target.name)) rascunho[e.target.name]=e.target.value;
+    if (['mat','aula','frente','verso'].includes(e.target.name)) rascunho[e.target.name]=e.target.value;
     if (e.target.name==='turma') rascunho.turma=e.target.checked;
   });
   app.addEventListener('paste',e=>{
@@ -596,9 +616,11 @@
     const frente=comFotos(f.get('frente'),rascunho.fotos.frente), verso=comFotos(f.get('verso'),rascunho.fotos.verso);
     const cloze=/\{\{[^}]+\}\}/.test(frente);
     if (!frente || (!cloze && !verso)) return mensagem('Preencha a pergunta e a resposta (texto ou foto).');
-    const S=D.lerEstado(k); S.custom.push({id:crypto.randomUUID(),f:frente,v:verso,cloze,ts:Date.now(),turma:rascunho.turma?1:0});
+    const aula=f.get('aula') || '';
+    const S=D.lerEstado(k); S.custom.push({id:crypto.randomUUID(),f:frente,v:verso,cloze,ts:Date.now(),turma:rascunho.turma?1:0,...(aula?{aula}:{})});
+    S.ultAula=aula;
     D.gravaEstado(k,S);
-    Object.assign(rascunho,{mat:k,frente:'',verso:'',fotos:{frente:[],verso:[]}});
+    Object.assign(rascunho,{mat:k,aula,frente:'',verso:'',fotos:{frente:[],verso:[]}});
     desenhar(); mensagem(rascunho.turma?'Flashcard criado. A turma vê depois da aprovação.':'Flashcard criado.');
     if (rascunho.turma) proteger(enviarParaTurma)([k]);
   });

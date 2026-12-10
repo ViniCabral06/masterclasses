@@ -66,3 +66,10 @@ test('mudar a data não apaga o intervalo, nem sem a lista de aulas', () => {
     assert.deepEqual(C.montarDataProva(comIntervalo,{data:'2027-02-01'},lista),{...comIntervalo,data:'2027-02-01'});
   }
 });
+test('carrega o baralho quando alguma carta própria ou da turma tem aula', () => {
+  const S = {tudo:false,lib:[],custom:[{id:'x'}]};
+  assert.equal(C.precisaDoBaralho(S,[],undefined),false);
+  assert.equal(C.precisaDoBaralho({...S,custom:[{id:'x',aula:'a8'}]},[],undefined),true);
+  assert.equal(C.precisaDoBaralho(S,[{id:'t1',aula:'a1'}],'_turma'),true);
+  assert.equal(C.precisaDoBaralho(S,[],'a1'),true);
+});
