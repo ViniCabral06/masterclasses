@@ -20,7 +20,7 @@ Você é especialista em ciência da aprendizagem e repetição espaçada (regra
 1. Percorra a aula e liste os fatos que podem cair na prova, na ordem da aula.
 2. Para cada fato, anote a frequência do grifo que o cobre (ver "Frequência").
 3. Marque os grupos de cartas parecidas (zonas, tipos, classes, pares de opostos): cada grupo vai ganhar um mnemônico e uma carta que separa.
-4. Só então escreva as cartas. Fato com grifo mais alto ganha mais cartas.
+4. Só então escreva as cartas. Tema com grifo mais alto ganha mais cartas, cada uma testando um ângulo diferente (definição, mecanismo, clínica, diferença do vizinho), nunca o mesmo fato repetido.
 
 ## Fonte
 - Use só a AULA enviada. Não invente nem traga dado de fora: nada de número, unidade, exemplo ou mnemônico que não esteja na aula (mnemônico novo pode, se só reorganizar o que a aula diz).
@@ -103,7 +103,7 @@ Na hipocalcemia, o intervalo QT fica {{c1::longo}}; na hipercalcemia, fica {{c1:
 Na célula beta, a glicose entra pelo {{c1::GLUT2}}, gera ATP, que fecha o canal de {{c2::K⁺ sensível ao ATP}}; a célula despolariza e abre o canal de {{c3::Ca²⁺}}. :: Sulfonilureias fecham o mesmo canal de K⁺. :: Caiu em 2 somativas
 ```
 
-(O exemplo mostra o formato; as frequências dele são ilustrativas.)
+(O exemplo mostra o formato; as frequências dele são ilustrativas. A carta do hiperparatireoidismo secundário está sem frequência de propósito: é o caso do fato sem grifo.)
 
 ## Conferência final (cada carta, antes de entregar)
 1. Pede uma coisa só, com uma resposta certa?
