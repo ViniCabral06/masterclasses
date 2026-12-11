@@ -421,6 +421,16 @@
   }
 
   /* ---------- detecção automática da aula atual em qualquer master ---------- */
+  /* na Farmacologia (100 mil elementos) procurar o painel aberto com querySelector varre a página
+     inteira a cada clique; a lista por classe o navegador já mantém pronta */
+  var listaPanes = D.getElementsByClassName('pane');
+  function paneAberto() {
+    for (var i = 0; i < listaPanes.length; i++) {
+      var c = listaPanes[i].classList;
+      if (c.contains('active') || c.contains('on')) return listaPanes[i];
+    }
+    return D.querySelector('section.on,section.active');
+  }
   function aulaAtual() {
     /* 1) Patologia dentro de iframe de aula (aulas/aula1.html, tgi2.html, pratica2.html) */
     if (K === 'pato') {
@@ -471,7 +481,7 @@
     /* 4) Farmacologia: .pane.active (id="pane-k1") ou .it.active[data-id="k1"] */
     if (K === 'farmaco') {
       var fit = D.querySelector('.it.active[data-id],.it.on[data-id]');
-      var fp = D.querySelector('.pane.active,.pane.on,section.on,section.active');
+      var fp = fit ? null : paneAberto();
       var fid = (fit && fit.getAttribute('data-id')) || (fp && fp.id) || location.hash.replace(/^#/, '');
       fid = String(fid || '').replace(/^pane-/, '');
       var mf = fid.match(/^(?:arena-)?([kmnprsvdugl])(?:\d|quiz|-cob|$)/i);
@@ -1852,7 +1862,7 @@
       return D.querySelector('main section.section:not([hidden])');
     }
     if (K === 'micro' || K === 'semio') return D.querySelector('#view .page');
-    if (K === 'farmaco') return D.querySelector('.pane.active,.pane.on,section.on,section.active');
+    if (K === 'farmaco') return paneAberto();
     if (K === 'port') return D.querySelector('main section.on,main .pane.active,main .page,main');
     /* fallback automático para matérias novas (padrão Caderno ou Microbiologia) */
     return D.querySelector('main section.section:not([hidden])') || D.querySelector('#view .page') || D.querySelector('main .pane.active,main section.active,main .page');

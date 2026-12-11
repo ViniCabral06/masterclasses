@@ -2,7 +2,7 @@
 (function () {
 window.VidroPalco = function (THREE, COL) {
 
-async function createStage(canvas, { cheap = false, bloom = true, fps = 60, dust = 1800, exposure = .9, dpr = 1.75, fog = .045, background = 0x04070b, alpha = false, listen = true, start = true } = {}) {
+async function createStage(canvas, { cheap = false, bloom = true, fps = 60, dust = 1800, exposure = .9, dpr = 1.75, idleFps = 0, fog = .045, background = 0x04070b, alpha = false, listen = true, start = true } = {}) {
   const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !cheap, alpha, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, dpr));
@@ -118,6 +118,11 @@ async function createStage(canvas, { cheap = false, bloom = true, fps = 60, dust
     W.onDegrade && W.onDegrade(level);
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // descanso: com a pessoa parada (lendo ou olhando o menu) o 3D desenha menos quadros; qualquer
+  // movimento, toque, rolagem ou tecla volta na hora ao ritmo normal
+  let mexeu = performance.now();
+  if (idleFps) ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchmove']
+    .forEach(ev => addEventListener(ev, () => { mexeu = performance.now(); }, { passive: true, capture: true }));
   let _running = !!start, rafId = 0;
   function agendar() { if (!rafId && _running && !document.hidden) rafId = requestAnimationFrame(loop); }
   Object.defineProperty(W, 'running', {
@@ -139,9 +144,11 @@ async function createStage(canvas, { cheap = false, bloom = true, fps = 60, dust
     if (!_running || document.hidden) { clock.getDelta(); return; }
     agendar();
     if (!W.semPausa && document.documentElement.classList.contains('vl-pausa')) { clock.getDelta(); return; }
-    acc += clock.getDelta(); if (acc < minDt * .98) return;
-    const raw = acc, dt = Math.min(acc, .05); acc = 0; t += reduce ? dt * .15 : dt;
-    if (t > 2.5 && level < 4 && raw < .5) {
+    const parado = idleFps && t > 3 && performance.now() - mexeu > 4000;
+    const passo = parado ? Math.max(minDt, 1 / idleFps) : minDt;
+    acc += clock.getDelta(); if (acc < passo * .98) return;
+    const raw = acc, dt = Math.min(acc, parado ? .1 : .05); acc = 0; t += reduce ? dt * .15 : dt;
+    if (!parado && t > 2.5 && level < 4 && raw < Math.max(.5, minDt)) {
       ema += (raw - ema) * .08;
       if (ema > minDt * 1.55 + .004) { if ((slowFor += raw) > 1.6) { slowFor = 0; ema = minDt; degrade(); } } else slowFor = Math.max(0, slowFor - raw * .5);
     }

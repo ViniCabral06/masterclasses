@@ -122,7 +122,7 @@ async function montarBg() {
   try {
     const [{ createStage }, M] = await lib();
     const canvas = bg.querySelector('canvas');
-    stage = await createStage(canvas, { cheap: true, bloom: false, fps: 30, dust: small ? 0 : 200, dpr: 1, fog: .03, alpha: true, exposure: 1, start: false });
+    stage = await createStage(canvas, { cheap: true, bloom: false, fps: 30, idleFps: 15, dust: small ? 0 : 200, dpr: 1, fog: .03, alpha: true, exposure: 1, start: false });
     // se mesmo no mínimo o aparelho não acompanhar, o fundo 3D desliga sozinho (sem gravar a escolha)
     stage.onSlow = () => { html.classList.add('vidro-calmo'); stage.running = false; setFxLabel(); };
     const model = K === 'farmaco' ? M.makePills({ cheap: true }) : K === 'micro' ? M.makeBugs({ cheap: true }) : K === 'pato' ? M.makeMicroscope({ cheap: true }) : K === 'prev' ? M.makeVaccine({ cheap: true }) : K === 'port' ? M.makeBook({ cheap: true }) : K === 'huma' ? M.makeDialogo({ cheap: true }) : K === 'img' ? M.makeRaiox({ cheap: true }) : K === 'lab' ? M.makeTubo({ cheap: true }) : K === 'semio' ? M.makeHeart({ cheap: true }) : K === 'dic' ? M.makeLeito({ cheap: true }) : K === 'to' ? M.makeBisturi({ cheap: true }) : M.makeCells({ cheap: true, n: 15, span: 5.5, size: .62 });

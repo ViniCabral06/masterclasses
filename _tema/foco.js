@@ -62,9 +62,14 @@
       segs: a => [...a.el.querySelectorAll('.it[data-id]')].map(el => ({ el, key: el.dataset.id })),
       dados: () => AD.farmaco.aulas().map(a => {
         const segs = {}, its = AD.farmaco.segs(a);
-        its.forEach(s => { const d = D.querySelector('.done-t[data-id="' + s.key + '"]'), p = d && d.closest('section.pane');
-          const rs = p ? uniq([...p.querySelectorAll('mark[data-refs]')].flatMap(m => refsDe('data-refs="' + m.dataset.refs + '"'))) : [];
-          segs[s.key] = { p: rs.filter(r => /^P/i.test(r)).length, s: rs.filter(r => !/^P/i.test(r)).length }; });
+        // as questões de cada segmento não mudam: conta uma vez só (procurar de novo a cada clique travava o menu)
+        const guardado = AD.farmaco.contado || (AD.farmaco.contado = new Map());
+        its.forEach(s => { let c = guardado.get(s.key);
+          if (!c) { const d = D.querySelector('.done-t[data-id="' + s.key + '"]'), p = d && d.closest('section.pane');
+            const rs = p ? uniq([...p.querySelectorAll('mark[data-refs]')].flatMap(m => refsDe('data-refs="' + m.dataset.refs + '"'))) : [];
+            c = { p: rs.filter(r => /^P/i.test(r)).length, s: rs.filter(r => !/^P/i.test(r)).length };
+            if (p || D.readyState === 'complete') guardado.set(s.key, c); } // segmento sem questões também fica guardado
+          segs[s.key] = c; });
         const ins = [...a.el.querySelectorAll('.it input')];
         return { key: a.key, nome: ((a.head.title || '').match(/^Aula[^:]*/) || [''])[0], done: ins.length > 0 && ins.every(i => i.checked), segs };
       }),

@@ -900,7 +900,7 @@ show(location.hash.slice(1)||'home', false);
 }}
 </script>
 <script defer src="_tema/modelos.js?v=f0d1a2f6"></script>
-<script defer src="_tema/palco.js?v=414950ab"></script>
+<script defer src="_tema/palco.js?v=744bb193"></script>
 <script defer src="_tema/liquido.js?v=f4ef8ad5"></script>
 <script defer src="_tema/sincronizar.js?v=08113fb7"></script>
 <script defer src="_tema/hub-conta.js?v=f6df5f3d"></script>
@@ -911,7 +911,7 @@ const {makeFrog,makeRing,makePills,makeBugs,makeMicroscope,makeVaccine,makeDialo
 COL.hub = 0x5f7c4c;
 const {createStage} = window.VidroPalco(THREE, COL);
 /* estúdio calibrado: fundo transparente (a página dá a cor), sem neblina nem superexposição */
-const W = await createStage(document.getElementById('gl'), {alpha:true, bloom:false, fog:0, dust:0, exposure:.88, dpr:(window.FRACO || window.LENTO) ? 1 : Math.min(devicePixelRatio, 1.5), fps:(window.FRACO || window.LENTO) ? 30 : 60, start:false});
+const W = await createStage(document.getElementById('gl'), {idleFps:30, alpha:true, bloom:false, fog:0, dust:0, exposure:.88, dpr:(window.FRACO || window.LENTO) ? 1 : Math.min(devicePixelRatio, 1.5), fps:(window.FRACO || window.LENTO) ? 30 : 60, start:false});
 W.onDegrade = () => { document.documentElement.classList.remove('refract'); window.Liquido && Liquido.off(); };
 /* atenua as luzes genéricas do palco.js para evitar soma com o estúdio */
 const palcoPts = [];
