@@ -180,7 +180,7 @@ def auditar_flash(k):
                 p.append("frente sem limite (Fale sobre/Resuma/Explique tudo)")
             if re.search(r"\bN[ÃA]O\b|\bexceto\b|\bincorret", texto_flash(frente)):
                 p.append("negação na frente (pergunte o certo)")
-            if texto_flash(frente).count("?") > 1 or re.search(r"\?\s*\S|\be (qual|quais|como|por que|o que|onde)\b[^?]*\?", texto_flash(frente), re.I):
+            if texto_flash(frente).count("?") > 1 or re.search(r"\?\s*(?!\(\d+\)\s*$)\S|\be (qual|quais|como|por que|o que|onde)\b[^?]*\?", texto_flash(frente), re.I):
                 p.append("duas perguntas numa frente")
             if len(texto_flash(frente)) > 160:
                 p.append(f"frente longa ({len(texto_flash(frente))} > 160)")

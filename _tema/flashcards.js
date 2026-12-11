@@ -62,9 +62,15 @@
   }
 
   /* formata texto: **negrito**, *itálico*, `código`, \n, imagens ![alt](src), e cloze {{...}} */
+  /* o caminho da imagem na carta é a partir da pasta da matéria (_img/…);
+     nas páginas de aulas/ (Patologia) a pasta da matéria fica um nível acima */
+  function srcCarta(src) {
+    if (/^(?:[a-z]+:|\/|\.\.\/)/i.test(src)) return src;
+    return /\/aulas\/[^\/]*$/.test(location.pathname) ? '../' + src : src;
+  }
   function fmtBase(s) {
     var out = esc(s).replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
-      return '<figure class="vgfc-fig"><img src="' + src + '" alt="' + alt + '" loading="lazy" decoding="async">' + (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>';
+      return '<figure class="vgfc-fig"><img src="' + srcCarta(src) + '" alt="' + alt + '" loading="lazy" decoding="async">' + (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>';
     });
     return out
       .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
