@@ -188,6 +188,17 @@
       const d = D.lerEstado(m.k).dia; return n+(d.extraNov || 0)-Object.keys(d.nov).length;
     },perfil.limNov));
   }
+  function restantesRev() {
+    if (!perfil.limRev) return Infinity;
+    return Math.max(0,cat.materias.reduce((n,m) => {
+      const d = D.lerEstado(m.k).dia; return n+(d.extraRev || 0)-Object.keys(d.rev || {}).length;
+    },perfil.limRev));
+  }
+  function contadorDia() {
+    let nov=0, rev=0;
+    for (const m of cat.materias) { const d=D.lerEstado(m.k).dia; nov+=Object.keys(d.nov || {}).length; rev+=Object.keys(d.rev || {}).length; }
+    return `Hoje: ${nov}${perfil.limNov?'/'+perfil.limNov:''} novas · ${rev}${perfil.limRev?'/'+perfil.limRev:''} revisões`;
+  }
   async function iniciarRevisao(k,bid) {
     const vez = ++versaoFila;
     aba = REVISAR; escopo = {k,bid}; historico=[]; ultimas=[]; atual=null; entradas=[]; virada=false;
@@ -215,11 +226,13 @@
       return {...x,ordem,st:S.s[x.id],m:S.m[x.id],meta,urgencia:meta.urgencia};
     });
     const restNov = restantesNovas();
+    const restRev = restantesRev();
     const novas = opcoes.filter(x => M.faseCard(x.st,x.m) === 'new').length;
-    pendentes = Math.min(novas,restNov) + opcoes.filter(x => M.faseCard(x.st,x.m) !== 'new' &&
+    const revs = opcoes.filter(x => M.faseCard(x.st,x.m) === 'rev' && M.ehCardPendenteHoje(x.st,x.m,agora)).length;
+    pendentes = Math.min(novas,restNov) + Math.min(revs,restRev) + opcoes.filter(x => !['new','rev'].includes(M.faseCard(x.st,x.m)) &&
       M.ehCardPendenteHoje(x.st,x.m,agora)).length;
     atual = M.escolherProximaCarta(opcoes,{agora,misturar:perfil.misturar,ultimasMats:ultimas,evitarId,
-      restNov,pesos:perfil.pesos}); virada=false;
+      restNov,restRev,pesos:perfil.pesos}); virada=false;
   }
   function formatar(s,href) {
     // Processa imagens como tokens separados para não aplicar markdown dentro de atributos HTML.
@@ -246,7 +259,8 @@
     const undo=botao('undo',ic('desfaz')+'Desfazer',historico.length?'':'disabled');
     if (!atual) return `<div class="fc-review"><h1>Revisar</h1><section class="fc-panel"><h2>${escopo?'Nenhuma carta pendente':'Escolha seu baralho'}</h2>
       <div class="fc-row">${voltar}${!escopo?botao('estudar','Estudar tudo de hoje','',true):''}
-      ${perfil.limNov && restantesNovas() === 0?botao('extra','+10 novas hoje'):''}${undo}</div></section></div>`;
+      ${perfil.limNov && restantesNovas() === 0?botao('extra','+10 novas hoje'):''}${perfil.limRev && restantesRev() === 0?botao('extra-rev','+10 revisões hoje'):''}${undo}</div>
+      <p>${contadorDia()}</p></section></div>`;
     const x=atual, m=materia(x.mat), S=D.lerEstado(x.mat), [frente,verso]=faces(x.c,m.href);
     const nome = !perfil.semAula && !S.semAula || virada ? `${esc(m.nome)} · ${esc(x.b.t)}` : 'Modo prova';
     const ctx=escopo?.k ? (perfil.semAula && !virada?'Sessão por matéria':'Sessão selecionada') : 'Tudo de hoje';
@@ -269,9 +283,10 @@
     const meta=M.resolverProvaCarta(x.mat,x.b,x.c,x.baralhos,contexto(x.mat,agora));
     const r=M.proxSrs(S.s[x.id],nota,agora,{...meta,pesos:perfil.pesos,legadoM:S.m[x.id]});
     const id=crypto.randomUUID();
-    const undo={x,id,dia,s:S.s[x.id],m:S.m[x.id],ok:S.dia.ok[x.id],nov:S.dia.nov[x.id],ts:agora};
+    const undo={x,id,dia,s:S.s[x.id],m:S.m[x.id],ok:S.dia.ok[x.id],nov:S.dia.nov[x.id],rev:S.dia.rev[x.id],ts:agora};
     S.s[x.id]=r.card;
     if (r.stateAntes === 'new') S.dia.nov[x.id]=1;
+    else if (r.stateAntes === 'rev') S.dia.rev[x.id]=1;
     if (r.card.fase === 'rev') {S.m[x.id]=1; S.dia.ok[x.id]=1;}
     else {if (!nota) S.m[x.id]=0; delete S.dia.ok[x.id];}
     S.histDias[dia]=(S.histDias[dia] || 0)+1;
@@ -288,7 +303,7 @@
     historico.pop(); ultimas.pop();
     function restaurar(obj,v) {if (v === undefined) delete obj[x.id]; else obj[x.id]=v;}
     restaurar(S.s,u.s); restaurar(S.m,u.m);
-    if (u.dia === S.dia.d) {restaurar(S.dia.ok,u.ok); restaurar(S.dia.nov,u.nov);}
+    if (u.dia === S.dia.d) {restaurar(S.dia.ok,u.ok); restaurar(S.dia.nov,u.nov); restaurar(S.dia.rev,u.rev);}
     if (--S.histDias[u.dia] <= 0) delete S.histDias[u.dia];
     D.gravaEstado(x.mat,S); D.removerRevlogPorId(u.id);
     if (u.fragil.mudou) D.restaurarPontoFragil(x.mat,u.fragil.key,u.fragil.prev);
@@ -347,7 +362,9 @@
       <p>Com estabilidade de 10 dias, o intervalo estimado é de ${M.intervalo(10,perfil.retencaoBase,perfil.maxIvl,perfil.pesos)} dias.</p></section>
       <section class="fc-panel"><h2>Preferências de estudo</h2><div class="fc-row">
       ${marca('misturar','Misturar matérias',perfil.misturar)}${marca('semAula','Modo prova',perfil.semAula)}
-      <label>Novas por dia <select data-campo="limNov">${[0,10,15,20,30].map(n=>`<option value="${n}" ${n===perfil.limNov?'selected':''}>${n || 'Sem limite'}</option>`).join('')}</select></label></div></section>
+      <label>Novas por dia <input type="number" inputmode="numeric" min="0" max="999" step="1" data-campo="limNov" placeholder="Sem limite" value="${perfil.limNov || ''}"></label>
+      <label>Máximo de revisões por dia <input type="number" inputmode="numeric" min="0" max="9999" step="1" data-campo="limRev" placeholder="Sem limite" value="${perfil.limRev || ''}"></label></div>
+      <p>Deixe vazio para não ter limite. Com limite de revisões, as cartas mais esquecidas entram primeiro e as demais ficam para outro dia. ${contadorDia()}</p></section>
       <section class="fc-panel"><h2>Calibração pessoal</h2><progress max="400" value="${stats.totalRevlogGlobal}" aria-label="Histórico de revisões"></progress>
       <p>${stats.totalRevlogGlobal} / 400 revisões no perfil. ${cal.previstaMedia === null ?
         'O diagnóstico aparece após 20 revisões vencidas no período.':`Prevista ${pct(cal.previstaMedia*100)} · Real ${pct(cal.realMedia*100)} · Erro médio absoluto ${pct(cal.mae*100)}.`}</p></section>
@@ -545,6 +562,9 @@
     else if (a==='extra') {
       const mat=escopo?.k || cat.materias[0]?.k; if (!mat) return;
       const S=D.lerEstado(mat); S.dia.extraNov+=10; D.gravaEstado(mat,S); escolher();
+    } else if (a==='extra-rev') {
+      const mat=escopo?.k || cat.materias[0]?.k; if (!mat) return;
+      const S=D.lerEstado(mat); S.dia.extraRev=(S.dia.extraRev || 0)+10; D.gravaEstado(mat,S); escolher();
     } else if (a==='meta') salvarPerfil('retencaoBase',Number(n)/100);
     else if (a==='restaurar') salvarPerfil('datasCustom',{});
     else if (a==='remover') apagarCartas(k,new Set([id]));
@@ -603,7 +623,10 @@
     }
     if (campo==='previsao') escopoPrevisao=el.value;
     else if (['pilotoAuto','misturar','semAula'].includes(campo)) salvarPerfil(campo,el.checked);
-    else if (campo==='limNov') salvarPerfil(campo,Number(el.value));
+    else if (campo==='limNov' || campo==='limRev') {
+      const max = campo==='limNov' ? 999 : 9999, n = Math.floor(Number(el.value));
+      salvarPerfil(campo,Number.isFinite(n) && n > 0 ? Math.min(n,max) : 0);
+    }
     else if (campo==='meta') salvarPerfil('retencaoBase',Number(el.value)/100);
     else if (['data','ciclo','de','ate'].includes(campo)) {
       const row=el.closest('.fc-aula'), id=el.dataset.id;

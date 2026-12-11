@@ -197,12 +197,12 @@
     return [...porData.values()].sort((a,b) => a.diasAte - b.diasAte);
   }
   function escolherProximaCarta(itens, opts) {
-    const { agora, misturar = true, ultimasMats = [], restNov = Infinity } = opts;
+    const { agora, misturar = true, ultimasMats = [], restNov = Infinity, restRev = Infinity } = opts;
     const fila = [];
     for (const x of itens) {
       const c = normalizaCard(x.st, x.m, agora);
       const curta = c.fase === 'learn' || c.fase === 'relearn';
-      if ((c.fase === 'rev' && c.due > agora) || (c.fase === 'new' && restNov <= 0)) continue;
+      if ((c.fase === 'rev' && (c.due > agora || restRev <= 0)) || (c.fase === 'new' && restNov <= 0)) continue;
       const camada = curta ? (c.due <= agora ? 0 : 3) : c.fase === 'rev' ? 1 : 2;
       const r = camada === 1 ? retrievability((inicioDia(agora) - inicioDia(c.last)) / DIA, c.s, opts.pesos) : 0;
       fila.push({ x, camada, r, due: c.due });

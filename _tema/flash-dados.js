@@ -18,7 +18,7 @@
     function gravar(k, obj) { if (!bloqueado) storage?.setItem(k,JSON.stringify(obj)); }
     function perfil(p) {
       return { v:1, retencaoBase:0.90, maxIvl:365, misturar:true, pilotoAuto:true, semAula:false,
-        limNov:0, pesos:null, pesosAtualizadosEm:null, datasCustom:{}, ultSync:null, ...p };
+        limNov:0, limRev:0, pesos:null, pesosAtualizadosEm:null, datasCustom:{}, ultSync:null, ...p };
     }
     function lerPerfil() { return perfil(ler('vg-fsrs-perfil')); }
     function gravaPerfil(p) { const v = perfil(p); gravar('vg-fsrs-perfil',v); return v; }
@@ -34,8 +34,8 @@
         s[id] = motor.normalizaCard(s[id],m[id],agora); migrado = true;
       }
       const dia = motor.dataStr(agora);
-      if (S.dia?.d !== dia) S.dia = {d:dia,ok:{},nov:{},extraNov:0};
-      else S.dia = {ok:{}, nov:{}, extraNov:0, ...S.dia};
+      if (S.dia?.d !== dia) S.dia = {d:dia,ok:{},nov:{},rev:{},extraNov:0,extraRev:0};
+      else S.dia = {ok:{}, nov:{}, rev:{}, extraNov:0, extraRev:0, ...S.dia};
       if (migrado) gravaEstado(k,S);
       return S;
     }
@@ -200,7 +200,7 @@
       return motor.lerTextoBaralho(await r.text());
     }
     function contarHojePeriodo(cat,p,agora = Date.now()) {
-      let revApr = 0, novas = 0, aulasLiberadas = 0, vistas = 0, extras = 0;
+      let revApr = 0, novas = 0, aulasLiberadas = 0, vistas = 0, extras = 0, revFeitas = 0, extrasRev = 0;
       const contagens = [];
       for (const m of cat.materias) {
         const S = lerEstado(m.k,agora), cont = {...m.cartasPorAula}, porAula = {};
@@ -209,6 +209,7 @@
         if (S.custom.length) { aulas.add('_custom'); cont._custom = S.custom.length; }
         if (m.turma && S.lib.includes('_turma')) { aulas.add('_turma'); cont._turma = m.turma; }
         vistas += Object.keys(S.dia.nov || {}).length; extras += S.dia.extraNov || 0;
+        revFeitas += Object.keys(S.dia.rev || {}).length; extrasRev += S.dia.extraRev || 0;
         let rev = 0, nov = 0;
         for (const [id,c] of Object.entries(S.s)) {
           const bid = id.split(':')[0];
@@ -220,6 +221,7 @@
         revApr += rev; novas += nov; contagens.push({rev,nov});
       }
       if (p.limNov) novas = Math.min(novas,Math.max(0,p.limNov + extras - vistas));
+      if (p.limRev) revApr = Math.min(revApr,Math.max(0,p.limRev + extrasRev - revFeitas));
       return {total:revApr+novas,revApr,novas,materiasComPend:contagens.filter(c => c.rev || (novas && c.nov)).length,aulasLiberadas};
     }
     async function exportarBackupV3(periodo,chaves) {
