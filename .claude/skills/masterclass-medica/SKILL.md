@@ -462,7 +462,7 @@ Vale para quem faz à mão, para o Claude e para outro modelo (prompt pronto em 
 
 **Fonte.** O master (texto da aula) e as questões de prova da matéria. O que o master marca como extra (classe `extra`, rótulo "EXTRA" ou "Extra — não está no PDF") só vira carta se for a base para entender algo cobrado, e nunca tem frequência própria. Nada de fora: se não está no master nem na prova, não vira carta (nem número, unidade ou exemplo). Português do Brasil, com os termos da aula. A prioridade sai do que mais cai: comece pelos segmentos com grifo de frequência mais alto e dê mais cartas a eles, cada uma testando um ângulo diferente (definição, mecanismo, clínica, diferença do vizinho), nunca o mesmo fato repetido.
 
-**Frequência pelo grifo, nunca estimada.** O 3º campo vem do grifo de frequência que cobre o fato da carta: `<mark class="f3" data-refs="S79:25,S80:16,P81:3">` (ou `class="fq fq3"`). Cada item de `data-refs` é uma prova (`S` = somativa, `P` = parcial, sem letra = prova; depois do `:` ou do `.` vem a questão). Conte as provas diferentes (duas questões da mesma prova contam uma vez): "Caiu em 2 somativas", "Caiu em 3 provas (2 parciais + 1 somativa)". Nas matérias em caderno (Preventiva, Humanização, Laboratorial, Técnicas), a frequência fica no JSON de cada segmento, `"refs":["p80-11","s83-30"]` (`p` = parcial, `s` = somativa, depois do `-` vem a questão), e na página vira `<mark class="exam3" data-refs="…">`: o `refs` do segmento vale para as cartas dos pontos que o segmento destaca (`keys`, `trap`), não para cada frase dele. Fato sem grifo, ou matéria sem nenhuma referência de prova legível, fica sem frequência. Para outro modelo, use o `flashcards-PROMPT.md`: uma aula por pedido, com o id da aula informado e o **HTML** dela, que guarda os grifos (o texto copiado da tela perde).
+**Frequência pelo grifo, nunca estimada.** O 3º campo vem do grifo de frequência que cobre o fato da carta: `<mark class="f3" data-refs="S79:25,S80:16,P81:3">` (ou `class="fq fq3"`). Cada item de `data-refs` é uma prova (`S` = somativa, `P` = parcial, sem letra = prova; depois do `:` ou do `.` vem a questão). Conte as provas diferentes (duas questões da mesma prova contam uma vez): "Caiu em 2 somativas", "Caiu em 3 provas (2 parciais + 1 somativa)". Nas matérias em caderno (Preventiva, Humanização, Laboratorial, Técnicas), a frequência fica no JSON de cada segmento, `"refs":["p80-11","s83-30"]` (`p` = parcial, `s` = somativa, depois do `-` vem a questão), e na página vira `<mark class="exam3" data-refs="…">`: o `refs` do segmento vale para as cartas dos pontos que o segmento destaca (`keys`, `trap`), não para cada frase dele. Vale o grifo cujo texto marcado contém a **resposta** da carta ou o termo-chave dela (grifo no parágrafo ao lado ou no título não vale); resposta que junta dois grifos soma as provas diferentes dos dois. Fato sem grifo, ou matéria sem nenhuma referência de prova legível, fica sem frequência. Na dúvida, sem frequência: a menos é melhor que errada. Para outro modelo, use o `flashcards-PROMPT.md`: uma aula por pedido, com o id da aula informado e o **HTML** dela, que guarda os grifos (o texto copiado da tela perde).
 
 **Uma ideia por carta.** Cada carta testa um conceito, uma relação causa→efeito, um critério, um número ou uma exceção. Um conjunto fechado (critérios, clínica, tríade, perfil de exames) conta como uma ideia: vai numa carta só, com o (N). A frente tem contexto para fazer sentido sozinha (sem "e no caso anterior?"). Corte enchimento.
 
@@ -524,6 +524,7 @@ Vale para quem faz à mão, para o Claude e para outro modelo (prompt pronto em 
 
 Cuidados:
 - **A frente não entrega a resposta.** No `![legenda](_img/…)` a legenda aparece embaixo da imagem: na frente, ela fica vazia ou só com a fonte; o diagnóstico vai no verso. Recorte da imagem os rótulos e textos do livro ("Fig. 12-3 · placa de ateroma") que dizem o que ela é.
+- **O que a imagem mostra vem do texto, não do palpite:** a resposta e o achado do verso saem da legenda, do `alt` ou do parágrafo que cita a imagem (ou de quem olhou a imagem, na carta feita à mão). Modelo que não vê a imagem não deduz pelo nome do arquivo; imagem sem texto que diga o que é fica sem carta e vai num aviso `//` para revisão.
 - **Seta ou letra só quando a pergunta usa:** setas e letras (A, B) na imagem viram o comando ("O que a seta superior indica?", "Qual vaso, A ou B, é mais obstrutivo?").
 - **Verso não é foto de texto:** imagem de tabela, slide ou lista no lugar da resposta ("Manifestações maiores da FR (5)" → foto da tabela) não se lê no celular nem entra na busca. Escreva a resposta; a imagem fica só se mostrar algo que o texto não mostra.
 - **Uma imagem, uma pergunta.** Várias imagens na mesma carta só quando mostram o mesmo achado em exemplos diferentes (três vegetações de endocardite).
@@ -540,9 +541,9 @@ Cuidados:
 4. Lista tem o (N) na frente?
 5. Nome, sigla, número e unidade estão certos?
 6. Há cartas parecidas? O grupo tem mnemônico e uma carta que separa?
-7. O fato tem grifo de frequência? Então a frequência, contada pelo `data-refs` (ou pelo `"refs"` do segmento, nos cadernos), está no 3º campo; sem grifo, sem frequência.
+7. O fato tem grifo de frequência? Então a frequência, contada pelo `data-refs` do grifo que contém a resposta (ou pelo `"refs"` do segmento, nos cadernos), está no 3º campo; sem grifo, sem frequência.
 8. A carta está numa linha só, com ` :: ` só entre os campos?
-9. Carta com imagem: a frente tem um comando, e nada nela (legenda, rótulo do livro) entrega a resposta?
+9. Carta com imagem: a frente tem um comando, nada nela (legenda, rótulo do livro) entrega a resposta, e a resposta é o que a aula diz da imagem?
 
 **Formato no arquivo** (nunca tabela Markdown):
 ```
