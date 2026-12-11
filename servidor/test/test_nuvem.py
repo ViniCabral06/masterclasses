@@ -69,6 +69,20 @@ class TesteNuvem(unittest.TestCase):
         nuvem.ROOT, publicar.ROOT, nuvem.executar, nuvem.git_ls = self.antes
         shutil.rmtree(self.tmp, ignore_errors=True)
 
+    def test_central_e_baralhos_por_periodo(self):
+        escrever(self.tmp / "flashcards.html", "<html></html>")
+        for caminho in ("_tema/flash/p4.json", "_tema/flash/p5.json", "_tema/calendario-provas.json"):
+            escrever(self.tmp / caminho, "{}")
+        with (self.tmp / "index.html").open("a", encoding="utf-8") as f:
+            f.write('<script>const dir="_tema/flash", cal="_tema/calendario-provas.json";</script>')
+        dest = nuvem.montar(self.ms)
+        m = json.loads((dest / "acesso.json").read_text(encoding="utf-8"))
+        self.assertTrue((dest / "flashcards.html").is_file())
+        self.assertEqual(m["arquivos"]["flashcards.html"], "tema")
+        for n in (4, 5):
+            self.assertEqual(m["arquivos"][f"_tema/flash/p{n}.json"], n)
+        self.assertIn("_tema/calendario-provas.json", m["admin"])
+        self.assertFalse(any(p.startswith("_tema/flash/") or p == "_tema/calendario-provas.json" for p in m["publico"]))
     def test_mapa_acesso(self):
         m = nuvem.mapa_acesso(self.ms)
         self.assertEqual(m["pastas"]["Técnicas operatórias/"], 5)

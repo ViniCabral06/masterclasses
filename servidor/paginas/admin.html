@@ -45,6 +45,11 @@
   .aviso.amarelo{border-color:#d4a20a;background:#fff4cc;color:#6b4e00}
   :root[data-theme="dark"] .aviso.amarelo{background:#3a3010;color:#f2d680}
   .senha{font-family:ui-monospace,Consolas,monospace;font-size:1.1rem;padding:8px 12px;border-radius:10px;background:var(--vb-bg-soft);border:1px solid var(--vb-line);word-break:break-all}
+  .lado{margin-top:8px}
+  .texto{white-space:pre-wrap;overflow-wrap:anywhere}
+  .lado img{display:block;max-width:100%;max-height:240px;margin-top:6px;border-radius:10px;border:1px solid var(--vb-line)}
+  .marcar{display:inline-flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
+  .marcar input{min-height:0;width:20px;height:20px}
   [hidden]{display:none!important}
   @media (max-width:520px){.vg-btn{flex:1 1 auto}}
 </style>
@@ -120,12 +125,13 @@
     }).catch(function () { mostrar('Sem conexão. Tente de novo.', 'erro'); });
   }
 
-  var ABAS = [['pedidos', 'Pedidos'], ['alunos', 'Alunos'], ['calendario', 'Calendário'], ['config', 'Configuração'], ['uso', 'Uso de hoje']];
+  var ABAS = [['pedidos', 'Pedidos'], ['cartas', 'Cartas da turma'], ['alunos', 'Alunos'], ['calendario', 'Calendário'], ['config', 'Configuração'], ['uso', 'Uso de hoje']];
   function desenharAbas() {
     var barra = $('abas');
     barra.textContent = '';
     ABAS.forEach(function (a) {
-      var t = a[1] + (a[0] === 'pedidos' && estado.pendentes ? ' (' + estado.pendentes + ')' : '');
+      var n = a[0] === 'pedidos' ? estado.pendentes : a[0] === 'cartas' ? estado.cartas : 0;
+      var t = a[1] + (n ? ' (' + n + ')' : '');
       var b = h('button', 'vg-chip' + (estado.aba === a[0] ? ' on' : ''), t);
       b.type = 'button';
       b.setAttribute('role', 'tab');
@@ -139,11 +145,11 @@
     desenharAbas();
     var p = $('painel');
     p.textContent = '';
-    ({ pedidos: abaPedidos, alunos: abaAlunos, calendario: abaCalendario, config: abaConfig, uso: abaUso })[estado.aba](p);
+    ({ pedidos: abaPedidos, cartas: abaCartas, alunos: abaAlunos, calendario: abaCalendario, config: abaConfig, uso: abaUso })[estado.aba](p);
   }
   function atualizarResumo() {
     return api('GET', '/api/admin/resumo').then(function (r) {
-      if (r.ok) { estado.pendentes = r.dados.pendentes; estado.uso = r.dados; }
+      if (r.ok) { estado.pendentes = r.dados.pendentes; estado.cartas = r.dados.cartas; estado.uso = r.dados; }
       return r;
     });
   }
@@ -184,6 +190,109 @@
           c.appendChild(ac);
         }
         p.appendChild(c);
+      });
+    });
+  }
+
+  /* ---- Cartas da turma ---- */
+  var nomesMat = {};
+  function carregarNomes() {
+    return Promise.all(estado.periodos.map(function (n) {
+      return api('GET', '_tema/flash/p' + n + '.json').then(function (r) {
+        ((r.ok && r.dados.materias) || []).forEach(function (m) { nomesMat[m.k] = m.nome; });
+      }).catch(function () {});
+    }));
+  }
+  // A foto vira imagem; o resto entra como texto puro.
+  function ladoCarta(titulo, texto) {
+    var d = h('div', 'lado');
+    var fotos = [];
+    var limpo = texto.replace(/!\[[^\]]*\]\((\/api\/fotos\/[a-f0-9]{32})\)/g, function (_, u) { fotos.push(u); return ''; }).trim();
+    d.appendChild(h('div', 'peq', titulo));
+    if (limpo) d.appendChild(h('div', 'texto', limpo));
+    fotos.forEach(function (u) {
+      var a = h('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+      var i = document.createElement('img'); i.src = u; i.alt = 'Foto da carta';
+      a.appendChild(i); d.appendChild(a);
+    });
+    return d;
+  }
+  function marcar(texto) {
+    var l = h('label', 'marcar'), i = document.createElement('input');
+    i.type = 'checkbox';
+    l.appendChild(i); l.appendChild(h('span', '', texto));
+    return { rotulo: l, input: i };
+  }
+  // O servidor modera um pedaço por vez: repete até acabar e mostra a soma.
+  function moderar(oque, ids, soma) {
+    soma = soma || { aprovadas: 0, recusadas: 0, semFoto: 0 };
+    acao('POST', '/api/admin/cartas', { acao: oque, ids: ids }, function (d) {
+      Object.keys(soma).forEach(function (k) { soma[k] += d[k]; });
+      if (d.faltam.length) return moderar(oque, d.faltam, soma);
+      var t = [];
+      if (soma.aprovadas) t.push(soma.aprovadas + (soma.aprovadas === 1 ? ' carta aprovada.' : ' cartas aprovadas.'));
+      if (soma.recusadas) t.push(soma.recusadas + (soma.recusadas === 1 ? ' carta recusada.' : ' cartas recusadas.'));
+      if (soma.semFoto) t.push(soma.semFoto + ' sem aprovar porque a foto foi apagada.');
+      mostrar(t.join(' '), 'ok');
+      atualizarResumo().then(abrirAba);
+    });
+  }
+  function abaCartas(p) {
+    var naTurma = !!estado.naTurma;
+    var filtro = h('div', 'abas');
+    [[false, 'Esperando aprovação'], [true, 'Já na turma']].forEach(function (f) {
+      var b = h('button', 'vg-chip' + (naTurma === f[0] ? ' on' : ''), f[1]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(naTurma === f[0]));
+      b.onclick = function () { estado.naTurma = f[0]; mostrar(''); abrirAba(); };
+      filtro.appendChild(b);
+    });
+    p.appendChild(filtro);
+    var lista = h('div');
+    p.appendChild(lista);
+    Promise.all([api('GET', '/api/admin/cartas?estado=' + (naTurma ? 'aprovada' : 'pendente')), carregarNomes()]).then(function (res) {
+      var r = res[0];
+      if (!r.ok) return mostrar(msgErro(r), 'erro');
+      var cartas = r.dados.cartas, escolhas = [];
+      if (!cartas.length) return lista.appendChild(h('p', 'peq', naTurma ? 'Nenhuma carta na turma ainda.' : 'Nenhuma carta esperando.'));
+      if (r.dados.total > cartas.length) lista.appendChild(h('p', 'peq', 'Mostrando ' + cartas.length + ' de ' + r.dados.total + '.'));
+      if (!naTurma) {
+        var lote = h('div', 'caixa linha');
+        var todas = marcar('Marcar todas');
+        todas.input.onchange = function () { escolhas.forEach(function (e) { e.input.checked = todas.input.checked; }); };
+        lote.appendChild(todas.rotulo);
+        var bs = h('div', 'linha');
+        var marcadas = function (oque) {
+          var ids = escolhas.filter(function (e) { return e.input.checked; }).map(function (e) { return e.id; });
+          if (!ids.length) return mostrar('Marque pelo menos uma carta.', 'erro');
+          if (oque === 'recusar' && !confirm('Recusar ' + ids.length + ' carta(s)?')) return;
+          moderar(oque, ids);
+        };
+        bs.appendChild(botao('Aprovar marcadas', 'vg-btn--pri', function () { marcadas('aprovar'); }));
+        bs.appendChild(botao('Recusar marcadas', 'vg-btn--sec', function () { marcadas('recusar'); }));
+        lote.appendChild(bs);
+        lista.appendChild(lote);
+      }
+      cartas.forEach(function (x) {
+        var c = h('div', 'caixa');
+        var topo = h('div', 'linha');
+        var quem = (nomesMat[x.mat] || x.mat) + ' · ' + (x.autor || 'conta excluída');
+        if (naTurma) topo.appendChild(h('span', 'nome', quem));
+        else {
+          var m = marcar(quem);
+          escolhas.push({ id: x.id, input: m.input });
+          topo.appendChild(m.rotulo);
+        }
+        c.appendChild(topo);
+        c.appendChild(ladoCarta(x.cloze ? 'Frase com lacuna' : 'Pergunta', x.f));
+        if (x.v) c.appendChild(ladoCarta('Resposta', x.v));
+        var ac = h('div', 'acoes');
+        if (!naTurma) ac.appendChild(botao('Aprovar', 'vg-btn--pri', function () { moderar('aprovar', [x.id]); }));
+        ac.appendChild(botao(naTurma ? 'Tirar da turma' : 'Recusar', 'vg-btn--sec', function () {
+          if (confirm(naTurma ? 'Tirar esta carta da turma?' : 'Recusar esta carta?')) moderar('recusar', [x.id]);
+        }));
+        c.appendChild(ac);
+        lista.appendChild(c);
       });
     });
   }

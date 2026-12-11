@@ -460,11 +460,11 @@ Todo master novo (de qualquer período, seja do Vinícius ou do Matheus) nasce i
 
 Vale para quem faz à mão, para o Claude e para outro modelo (prompt pronto em `flashcards-PROMPT.md`, nesta pasta). O modelo de estilo é o baralho de Fisiologia renal e endócrina feito à mão: frente curta e direta, verso telegráfico. Baralho fora do padrão é refeito; o `auditar.py` aponta as cartas que precisam.
 
-**Fonte.** O master (texto da aula, inclusive os aprofundamentos) e as questões de prova da matéria. Nada de fora: se não está no master nem na prova, não vira carta (nem número, unidade ou exemplo). Português do Brasil, com os termos da aula. A prioridade sai do que mais cai: comece pelos segmentos com grifo de frequência mais alto e dê mais cartas a eles.
+**Fonte.** O master (texto da aula) e as questões de prova da matéria. O que o master marca como extra (classe `extra`, rótulo "EXTRA" ou "Extra — não está no PDF") só vira carta se for a base para entender algo cobrado, e nunca tem frequência própria. Nada de fora: se não está no master nem na prova, não vira carta (nem número, unidade ou exemplo). Português do Brasil, com os termos da aula. A prioridade sai do que mais cai: comece pelos segmentos com grifo de frequência mais alto e dê mais cartas a eles.
 
-**Frequência pelo grifo, nunca estimada.** O 3º campo vem do grifo de frequência que cobre o fato da carta: `<mark class="f3" data-refs="S79:25,S80:16,P81:3">` (ou `class="fq fq3"`). Cada item de `data-refs` é uma prova (`S` = somativa, `P` = parcial, sem letra = prova; depois do `:` ou do `.` vem a questão). Conte as provas diferentes (duas questões da mesma prova contam uma vez): "Caiu em 2 somativas", "Caiu em 3 provas (2 parciais + 1 somativa)". Fato sem grifo fica sem frequência. Para outro modelo, cole o **HTML** da aula, que guarda os grifos; o texto copiado da tela perde.
+**Frequência pelo grifo, nunca estimada.** O 3º campo vem do grifo de frequência que cobre o fato da carta: `<mark class="f3" data-refs="S79:25,S80:16,P81:3">` (ou `class="fq fq3"`). Cada item de `data-refs` é uma prova (`S` = somativa, `P` = parcial, sem letra = prova; depois do `:` ou do `.` vem a questão). Conte as provas diferentes (duas questões da mesma prova contam uma vez): "Caiu em 2 somativas", "Caiu em 3 provas (2 parciais + 1 somativa)". Nas matérias em caderno (Preventiva, Humanização, Laboratorial, Técnicas), a frequência fica no JSON de cada segmento, `"refs":["p80-11","s83-30"]` (`p` = parcial, `s` = somativa, depois do `-` vem a questão), e na página vira `<mark class="exam3" data-refs="…">`: o `refs` do segmento vale para as cartas dos pontos que o segmento destaca (`keys`, `trap`), não para cada frase dele. Fato sem grifo, ou matéria sem nenhuma referência de prova legível, fica sem frequência. Para outro modelo, use o `flashcards-PROMPT.md`: uma aula por pedido, com o id da aula informado e o **HTML** dela, que guarda os grifos (o texto copiado da tela perde).
 
-**Uma ideia por carta.** Cada carta testa um conceito, uma relação causa→efeito, um critério, um número ou uma exceção. A frente tem contexto para fazer sentido sozinha (sem "e no caso anterior?"). Corte enchimento.
+**Uma ideia por carta.** Cada carta testa um conceito, uma relação causa→efeito, um critério, um número ou uma exceção. Um conjunto fechado (critérios, clínica, tríade, perfil de exames) conta como uma ideia: vai numa carta só, com o (N). A frente tem contexto para fazer sentido sozinha (sem "e no caso anterior?"). Corte enchimento.
 
 **Uma pergunta por frente.** "Como funcionam os diuréticos de alça e quais são eles?" são duas cartas: a pessoa acerta uma metade, erra a outra e não sabe o que marcar. Pedir duas coisas só vale no rótulo curto ("Mácula densa: função e localização") quando cada uma cabe numa linha.
 
@@ -540,7 +540,7 @@ Cuidados:
 4. Lista tem o (N) na frente?
 5. Nome, sigla, número e unidade estão certos?
 6. Há cartas parecidas? O grupo tem mnemônico e uma carta que separa?
-7. O fato tem grifo de frequência? Então a frequência, contada pelo `data-refs`, está no 3º campo; sem grifo, sem frequência.
+7. O fato tem grifo de frequência? Então a frequência, contada pelo `data-refs` (ou pelo `"refs"` do segmento, nos cadernos), está no 3º campo; sem grifo, sem frequência.
 8. A carta está numa linha só, com ` :: ` só entre os campos?
 9. Carta com imagem: a frente tem um comando, e nada nela (legenda, rótulo do livro) entrega a resposta?
 

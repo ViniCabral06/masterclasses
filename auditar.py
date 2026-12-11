@@ -134,7 +134,7 @@ def auditar_flash(k):
     if not arq.exists():
         return 0, []
     total, probs = 0, []
-    for i, linha in enumerate(arq.read_text(encoding="utf-8").splitlines(), 1):
+    for i, linha in enumerate(arq.read_text(encoding="utf-8-sig").splitlines(), 1):
         l = linha.strip()
         if not l or l.startswith(("//", "@", "#")):
             continue
@@ -142,6 +142,9 @@ def auditar_flash(k):
         frente = c[0]
         lac = FLASH_LACUNA.findall(frente)
         if not lac and len(c) < 2:
+            # o site ignora essa linha em silêncio: em geral é carta quebrada em duas linhas
+            total += 1
+            probs.append((i, "linha sem ` :: ` e sem lacuna: o site ignora (carta quebrada? use \\n)", l[:60]))
             continue
         total += 1
         p = []
@@ -181,6 +184,10 @@ def auditar_flash(k):
                 p.append("duas perguntas numa frente")
             if len(texto_flash(frente)) > 160:
                 p.append(f"frente longa ({len(texto_flash(frente))} > 160)")
+            if len(c) < 2 or not c[1].strip() or re.match(r"\s*(caiu|parcia|somativ|prova)", c[1], re.I):
+                p.append("carta sem resposta (o 2º campo vazio ou lido como frequência; carta quebrada?)")
+                probs.append((i, "; ".join(p), texto_flash(frente)[:60]))
+                continue
             verso = re.split(r"\\n\*?Por qu[eê]:", c[1])[0]
             tv = len(texto_flash(verso))
             if tv > 200:

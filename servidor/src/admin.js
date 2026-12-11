@@ -2,6 +2,7 @@
 import { json, usuarioDaSessao, hashSenha } from './contas.js';
 import { lerMapa } from './acesso.js';
 import { gravarEdicoes, subirImagem } from './edicoes.js';
+import { moderar } from './comunidade.js';
 
 const LIMITE_DIA = 100000;
 const ALFABETO = 'abcdefghjkmnpqrstuvwxyz23456789';
@@ -58,7 +59,8 @@ const idDe = (s) => (/^\d+$/.test(s) ? Number(s) : null);
 async function resumo(env) {
   const p = await env.DB.prepare("SELECT count(*) AS n FROM pedidos WHERE estado = 'pendente'").first();
   const u = await env.DB.prepare('SELECT chamadas FROM uso WHERE dia = ?').bind(hojeBrasilia()).first();
-  return json({ pendentes: p.n, usoHoje: u ? u.chamadas : 0, limiteDia: LIMITE_DIA });
+  const c = await env.DB.prepare("SELECT count(*) AS n FROM comunidade WHERE estado = 'pendente'").first();
+  return json({ pendentes: p.n, cartas: c.n, usoHoje: u ? u.chamadas : 0, limiteDia: LIMITE_DIA });
 }
 
 async function listarPedidos(env, url) {
@@ -284,5 +286,6 @@ export async function admin(req, env) {
     if (partes.length === 2 && a === 'img') return subirImagem(req, env);
   }
   if (r === 'config' && partes.length === 1 && ['GET', 'PUT'].includes(m)) return config(req, env);
+  if (r === 'cartas' && partes.length === 1 && ['GET', 'POST'].includes(m)) return moderar(req, env);
   return new Response('Não encontrado', { status: 404 });
 }

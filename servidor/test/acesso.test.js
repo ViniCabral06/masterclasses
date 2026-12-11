@@ -101,3 +101,15 @@ describe('decidir', () => {
     expect(decidir('conta.html', mapa, bl, agora).motivo).toBe('bloqueado');
   });
 });
+test('Central e catálogos aplicam as regras ao aluno comum', () => {
+  const m = {...mapa, admin:[...mapa.admin,'_tema/calendario-provas.json'], arquivos:{...mapa.arquivos,
+    'flashcards.html':'tema','_tema/flash/p4.json':4,'_tema/flash/p5.json':5,'_tema/flash/micro.txt':4,'_tema/flash/to.txt':5}};
+  const decide = (p,u) => decidir(p,m,u,new Date('2027-01-01'));
+  expect(decide('flashcards.html',null).motivo).toBe('login');
+  expect(decide('flashcards.html',{...p4,bloqueado:true}).motivo).toBe('bloqueado');
+  expect(decide('flashcards.html',aluno()).motivo).toBe('periodo');
+  for (const p of ['flashcards.html','_tema/flash/p4.json','_tema/flash/micro.txt']) expect(decide(p,p4).ok).toBe(true);
+  for (const p of ['_tema/flash/p5.json','_tema/flash/to.txt']) expect(decide(p,p4).motivo).toBe('periodo');
+  expect(decide('_tema/calendario-provas.json',p4).motivo).toBe('proibido');
+  for (const p of [...Object.keys(m.arquivos),...m.admin]) expect(decide(p,{admin:true}).ok).toBe(true);
+});

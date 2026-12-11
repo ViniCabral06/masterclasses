@@ -1,10 +1,20 @@
 # Prompt: flashcards de uma aula (para colar em outro modelo)
 
-Como usar: cole o texto abaixo da linha `---` e, no fim, o **HTML** das aulas do master (com os grifos `<mark … data-refs>`; texto copiado da tela perde os grifos e, com eles, a frequência). A resposta volta como texto puro: cole no `_tema/flash/<chave>.txt` e rode `python auditar.py --detalhes`. Regra completa: skill `masterclass-medica`, seção L.3.1.
+Como usar:
+1. **Uma aula por pedido.** O master inteiro tem vários MB e não cabe no modelo.
+2. Cole o texto abaixo da linha `---` e preencha os dois campos do fim:
+   - **ID DA AULA:** a linha de cabeçalho do baralho, com o id que a aula tem no master (`a3 | Aula 3 · Tireoide`). Confira no `_tema/flash/<chave>.txt` ou na barra lateral do master.
+   - **AULA:** o **HTML** da aula, que guarda os grifos de frequência (texto copiado da tela perde os grifos e, com eles, a frequência). De onde copiar:
+     - Patologia: o arquivo `aulas/aulaN.html` daquela aula;
+     - masters em caderno (Preventiva, Humanização, Laboratorial, Técnicas): o trecho do JSON daquela aula (o objeto com as `"sections"` dela);
+     - os outros: no navegador, com a aula aberta, botão direito no texto → Inspecionar → no elemento que envolve a aula, botão direito → Copiar → Copiar outerHTML.
+3. A resposta volta como texto puro: cole no `_tema/flash/<chave>.txt` e rode `python auditar.py --detalhes`. Linhas começando com `//` são avisos do modelo para quem revisa.
+
+Regra completa: skill `masterclass-medica`, seção L.3.1.
 
 ---
 
-Você é especialista em ciência da aprendizagem e repetição espaçada (regras de Piotr Wozniak / SuperMemo). Transforme as AULAS abaixo em flashcards de alta retenção para estudantes de medicina. Escreva em português do Brasil, com os termos que a aula usa.
+Você é especialista em ciência da aprendizagem e repetição espaçada (regras de Piotr Wozniak / SuperMemo). Transforme a AULA abaixo em flashcards de alta retenção para estudantes de medicina. Escreva em português do Brasil, com os termos que a aula usa.
 
 ## Antes de escrever (não entregue esta parte)
 1. Percorra a aula e liste os fatos que podem cair na prova, na ordem da aula.
@@ -13,15 +23,17 @@ Você é especialista em ciência da aprendizagem e repetição espaçada (regra
 4. Só então escreva as cartas. Fato com grifo mais alto ganha mais cartas.
 
 ## Fonte
-- Use só as AULAS enviadas. Não invente nem traga dado de fora: nada de número, unidade, exemplo ou mnemônico que não esteja na aula (mnemônico novo pode, se só reorganizar o que a aula diz).
+- Use só a AULA enviada. Não invente nem traga dado de fora: nada de número, unidade, exemplo ou mnemônico que não esteja na aula (mnemônico novo pode, se só reorganizar o que a aula diz).
+- Conteúdo marcado como extra (caixa com classe `extra`, rótulo "EXTRA" ou "Extra — não está no PDF") é aprofundamento além da aula do professor: só vira carta se for a base para entender algo cobrado, e nunca tem frequência própria.
 
 ## Frequência (3º campo)
 - Vem do grifo de frequência da aula: `<mark class="f3" data-refs="S79:25,S80:16,P81:3">` (ou `class="fq fq3"`). Cada item de `data-refs` é uma prova: `S` = somativa, `P` = parcial, sem letra = prova; o que vem depois de `:` ou `.` é a questão (`S80.4` e `S80:4` são a mesma coisa).
 - Conte as provas **diferentes** (duas questões da mesma prova contam uma vez: `81:16,81:8` = 1 prova) do grifo que cobre o fato da carta: `S79:25,S80:16` → `Caiu em 2 somativas`; `S80:3,P81:2,P82:7` → `Caiu em 3 provas (2 parciais + 1 somativa)`; um só tipo → `Caiu em N parciais` ou `Caiu em N somativas`; sem letra → `Caiu em N provas`.
-- Fato sem grifo, ou grifo que não cobre exatamente aquele fato: deixe o campo de fora. Nunca estime.
+- Em aula no formato de caderno (JSON com `"sections"`), a frequência fica no segmento: `"refs":["p80-11","p81-09","s83-30"]` (`p` = parcial, `s` = somativa, depois do `-` vem a questão; conte as provas diferentes). Ela vale para as cartas dos pontos que o segmento destaca (`keys`, `trap`), não para cada frase do segmento. Na página pronta, o mesmo aparece como `<mark class="exam3" data-refs="…">`.
+- Fato sem grifo, grifo que não cobre exatamente aquele fato, ou aula sem nenhuma referência de prova: deixe o campo de fora. Nunca estime.
 
 ## Regras de conteúdo
-- Uma ideia por carta: um conceito, uma relação causa→efeito, um critério, um número ou uma exceção.
+- Uma ideia por carta: um conceito, uma relação causa→efeito, um critério, um número ou uma exceção. Um conjunto fechado (critérios, clínica, tríade, perfil de exames) conta como uma ideia: vai numa carta só, com o (N).
 - A frente faz sentido sozinha, sem depender de outra carta. Corte palavras de enchimento.
 - Uma pergunta por frente: "Como funcionam os diuréticos de alça e quais são eles?" são duas cartas. Duas coisas só no rótulo curto ("Mácula densa: função e localização"), quando cada uma cabe numa linha.
 - Uma resposta certa: a frente aponta para uma resposta só. "Função renal na glicemia" é vaga; diga o recorte ("Qual o papel do rim na glicemia no jejum prolongado?").
@@ -77,7 +89,7 @@ Frente até ~160 caracteres; verso até 4 linhas e ~200 caracteres. Uma carta pa
 - **Cada carta numa linha só.** Quebra de linha dentro do verso é escrita como `\n` (barra e n), nunca uma quebra de verdade. Nada de "•" ou "-" no começo de linha.
 - Campos separados por ` :: ` (com espaço dos dois lados). Não use ` :: ` dentro do texto.
 - Pergunta: `Frente :: Verso :: Frequência`. Cloze: `Frase com {{c1::lacuna}} :: Nota de apoio :: Frequência`. Sem frequência, a linha termina no campo anterior. Nota de apoio nunca começa com "Caiu", "Parcial", "Somativa" ou "Prova".
-- Antes das cartas de cada aula, uma linha `# <id-da-aula> | <título da aula>` (o id que a aula tem no master, como `a3`). Cartas na ordem da aula.
+- A primeira linha é `# ` seguido do ID DA AULA informado no fim, copiado como veio (ex.: `# a3 | Aula 3 · Tireoide`). Não invente nem mude o id. Cartas na ordem da aula.
 
 Exemplo de saída:
 
@@ -100,9 +112,12 @@ Na célula beta, a glicose entra pelo {{c1::GLUT2}}, gera ATP, que fecha o canal
 4. Lista tem o (N)?
 5. Nome, sigla, número e unidade estão como na aula?
 6. Grupo de cartas parecidas tem mnemônico e uma carta que separa?
-7. A frequência saiu do `data-refs` do grifo, contada certa? Sem grifo, sem frequência.
+7. A frequência saiu do grifo (`data-refs`) ou do `"refs"` do segmento, contada certa? Sem grifo, sem frequência; conteúdo extra, sem frequência.
 8. A carta está numa linha só, com ` :: ` só entre os campos?
 9. Carta com imagem: a frente tem um comando e a imagem vai sem legenda?
 
-AULAS (HTML do master, com os grifos):
+ID DA AULA:
+[ex.: a3 | Aula 3 · Tireoide]
+
+AULA (HTML, com os grifos):
 [cole aqui]

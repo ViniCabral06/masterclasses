@@ -63,7 +63,7 @@ describe('admin', () => {
   it('resumo', async () => {
     await env.DB.prepare('INSERT INTO uso VALUES (?, 42)').bind('2027-01-15').run();
     const r = await (await j('/api/admin/resumo')).json();
-    expect(r).toEqual({ pendentes: 2, usoHoje: 42, limiteDia: 100000 });
+    expect(r).toEqual({ pendentes: 2, cartas: 0, usoHoje: 42, limiteDia: 100000 });
   });
 
   it('liberar sem semestre dá 409 e o pedido segue pendente', async () => {

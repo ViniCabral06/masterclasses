@@ -4,7 +4,7 @@
 (function () {
   var URL_API = '/api/progresso';
   var META = 'vg-sinc', REC = 'vg-sinc-rec';
-  var FORA = { 'vg-sinc': 1, 'vidro-lento': 1, 'vidro-semgpu': 1, 'vidro-leve': 1 };
+  var FORA = { 'vg-sinc': 1, 'vg-revlog-sinc': 1, 'vidro-lento': 1, 'vidro-semgpu': 1, 'vidro-leve': 1 };
   var LOTE_CHAVES = 2000, LOTE_BYTES = 1500000;
 
   function deFora(k) { return !!FORA[k] || k.indexOf('vg-ed-') === 0; }
