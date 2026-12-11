@@ -779,7 +779,7 @@ Esquistossomose hepatoesplênica descompensada: definição e gatilhos :: Hipert
 // _img/fc76608e76d14743.webp (zonas 1-2-3 numeradas na foto): os números entregam a resposta; revisor decide.
 // _img/795a5b00373aef05.webp: legenda só descreve (veias portais dilatadas), não nomeia a lesão ("pileflebite" só no nome do arquivo); sem carta.
 
-# tgi6 | 🧪 TGI 6 · Patologia Hepática II e Pâncreas
+# tgi6 | 🧪 TGI 6 · Patologia Hepática II
 // Contradição: no seg. 7, o texto e o grifo 78:11 descrevem o fígado da hepatite fulminante como menor, retraído e amolecido; o grifo 79:5 (fulminante medicamentosa) diz "ligeiramente aumentado, friável". Usei "menor, retraído, amolecido" (texto principal + quadro "O que mais cai") e não fiz carta do tamanho pelo 79:5.
 // Os data-refs desta aula não têm letra (ex.: 78:9): a frequência saiu como "provas", embora a aula diga que eram somativas.
 // Grifos desta aula marcam a citação ("Somativa 78, Q9"); usei como cobertura o fato que a frase do grifo afirma.
