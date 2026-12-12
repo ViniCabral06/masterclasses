@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="_tema/base.css">
 <link rel="stylesheet" href="_tema/vidro.css">
 <script src="_tema/icones.js"></script>
+<script src="_tema/fsrs-motor.js"></script>
+<script src="_tema/flash-parecidas.js"></script>
 <style>
   html,body{margin:0;min-height:100%}
   body{font-family:var(--vb-fonte);background:var(--vb-bg-soft);color:var(--vb-ink);min-height:100vh}
@@ -50,6 +52,12 @@
   .lado img{display:block;max-width:100%;max-height:240px;margin-top:6px;border-radius:10px;border:1px solid var(--vb-line)}
   .marcar{display:inline-flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
   .marcar input{min-height:0;width:20px;height:20px}
+  .tag.coberto{border-color:#d4a20a;background:#fff4cc;color:#6b4e00}
+  dialog.comparar{width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px;border:1px solid var(--vb-line);border-radius:var(--vb-raio);background:var(--vb-surface);color:var(--vb-ink)}
+  dialog.comparar::backdrop{background:rgba(0,0,0,.55)}
+  .colunas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+  .colunas > div{min-width:0;padding:10px 12px;border:1px solid var(--vb-line);border-radius:12px}
+  @media (max-width:640px){.colunas{grid-template-columns:1fr}}
   [hidden]{display:none!important}
   @media (max-width:520px){.vg-btn{flex:1 1 auto}}
 </style>
@@ -195,13 +203,76 @@
   }
 
   /* ---- Cartas da turma ---- */
-  var nomesMat = {};
+  var nomesMat = {}, pastasMat = {};
   function carregarNomes() {
     return Promise.all(estado.periodos.map(function (n) {
       return api('GET', '_tema/flash/p' + n + '.json').then(function (r) {
-        ((r.ok && r.dados.materias) || []).forEach(function (m) { nomesMat[m.k] = m.nome; });
+        ((r.ok && r.dados.materias) || []).forEach(function (m) { nomesMat[m.k] = m.nome; pastasMat[m.k] = '/' + String(m.href || '').replace(/[^\/]*$/, ''); });
       }).catch(function () {});
     }));
+  }
+  // Baralho oficial de cada matéria, para avisar quando a carta da turma repete o que já está lá.
+  var comparadores = {};
+  function comparadorDe(k) {
+    if (!comparadores[k]) comparadores[k] = fetch('_tema/flash/' + k + '.txt', { credentials: 'same-origin', cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('baralho ' + k);
+        return r.text();
+      })
+      .then(function (t) { return VGFlashParecidas.comparador(VGFsrsMotor.lerTextoBaralho(t)); })
+      .catch(function () { delete comparadores[k]; return null; });
+    return comparadores[k];
+  }
+  // Carta do baralho: fotos saem da pasta do master e a lacuna aparece entre colchetes.
+  function ladoBaralho(titulo, texto, pasta) {
+    var fotos = [];
+    var limpo = texto.replace(/!\[[^\]]*\]\(([^)\s]+)\)/g, function (_, u) { fotos.push(u); return ''; })
+      .replace(/\{\{(?:c\d+::)?([\s\S]*?)(?:::[^{}]*)?\}\}/gi, '[$1]').replace(/\*\*/g, '').trim();
+    var d = h('div', 'lado');
+    d.appendChild(h('div', 'peq', titulo));
+    if (limpo) d.appendChild(h('div', 'texto', limpo));
+    fotos.forEach(function (u) {
+      var i = document.createElement('img'); i.alt = 'Foto da carta';
+      i.src = new URL(u, location.origin + pasta).href;
+      d.appendChild(i);
+    });
+    return d;
+  }
+  function comparar(x, achada, pendente) {
+    var j = h('dialog', 'comparar');
+    j.appendChild(h('h2', '', 'Comparar cartas'));
+    var colunas = h('div', 'colunas');
+    var turma = h('div');
+    turma.appendChild(h('div', 'nome', 'Carta da turma'));
+    turma.appendChild(ladoCarta(x.cloze ? 'Frase com lacuna' : 'Pergunta', x.f));
+    if (x.v) turma.appendChild(ladoCarta('Resposta', x.v));
+    var oficial = h('div'), c = achada.carta, pasta = pastasMat[x.mat] || '/';
+    oficial.appendChild(h('div', 'nome', 'Baralho da aula'));
+    oficial.appendChild(h('div', 'peq', achada.aula));
+    oficial.appendChild(ladoBaralho(c.cloze ? 'Frase com lacuna' : 'Pergunta', c.f, pasta));
+    if (c.v) oficial.appendChild(ladoBaralho('Resposta', c.v, pasta));
+    colunas.appendChild(turma); colunas.appendChild(oficial);
+    j.appendChild(colunas);
+    var ac = h('div', 'acoes');
+    if (pendente) {
+      ac.appendChild(botao('Aprovar', 'vg-btn--pri', function () { j.close(); moderar('aprovar', [x.id]); }));
+      ac.appendChild(botao('Recusar', 'vg-btn--sec', function () { j.close(); moderar('recusar', [x.id]); }));
+    }
+    ac.appendChild(botao('Fechar', 'vg-btn--sec', function () { j.close(); }));
+    j.appendChild(ac);
+    j.addEventListener('close', function () { j.remove(); });
+    document.body.appendChild(j);
+    j.showModal();
+  }
+  function avisarCoberta(x, cartao, acoes) {
+    comparadorDe(x.mat).then(function (achar) {
+      var achada = achar && achar(x);
+      if (!achada) return;
+      var aviso = h('div', 'lado');
+      aviso.appendChild(h('span', 'tag coberto', 'Conteúdo já coberto!'));
+      cartao.insertBefore(aviso, cartao.children[1]);
+      acoes.appendChild(botao('Comparar lado a lado', 'vg-btn--sec', function () { comparar(x, achada, true); }));
+    });
   }
   // A foto vira imagem; o resto entra como texto puro.
   function ladoCarta(titulo, texto) {
@@ -293,6 +364,7 @@
         }));
         c.appendChild(ac);
         lista.appendChild(c);
+        if (!naTurma) avisarCoberta(x, c, ac);
       });
     });
   }

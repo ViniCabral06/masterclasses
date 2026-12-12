@@ -717,7 +717,8 @@
     aba=Number(b.dataset.aba); versaoFila++; return desenhar();
   }));
   let toque;
-  app.addEventListener('pointerdown',e=>{if (e.target.closest('.fc-face')) toque={x:e.clientX,y:e.clientY};});
+  // Deslizar é só com dedo ou caneta: no mouse, arrastar (selecionar texto) passava a carta.
+  app.addEventListener('pointerdown',e=>{if (e.pointerType!=='mouse' && e.target.closest('.fc-face')) toque={x:e.clientX,y:e.clientY};});
   app.addEventListener('pointercancel',()=>{toque=null;});
   app.addEventListener('pointerup',e=>{
     if (!toque) return; const dx=e.clientX-toque.x, dy=e.clientY-toque.y; toque=null;
