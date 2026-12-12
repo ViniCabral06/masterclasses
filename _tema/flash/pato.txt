@@ -2,7 +2,7 @@
 @sub 15 aulas separadas (Cardiovascular, Respiratório e TGI/Fígado) + Pegadinhas — adicione aula por aula à sua lista da disciplina ou libere tudo de uma vez.
 
 # aula1 | 🫀 Cardio 1 · Ateroma e HAS
-![](_img/55255f3366d9a655.webp)\nArtéria muscular (HE): o que é a faixa eosinofílica ondulada, em fita? :: Lâmina elástica interna\nMarca o limite externo da íntima; ondulação por contração pós-morte da média
+![](_img/85f5192176fb9a3e.webp)\nArtéria muscular (HE): o que é a faixa eosinofílica ondulada, em fita? :: Lâmina elástica interna\nMarca o limite externo da íntima; ondulação por contração pós-morte da média
 Aterosclerose acomete principalmente qual camada da artéria? :: Íntima\n*Pegadinha de prova: não é a média.*\n![](_img/406d85e6cb643ccc.webp) :: Caiu em 4 parciais
 Aterosclerose x arteriolosclerose: que calibre cada uma acomete? :: Aterosclerose: artérias de grande e médio calibre\nArteriolosclerose: arteríolas (hialina na HAS e DM; hiperplásica na HAS maligna)\n*Mönckeberg: calcificação da média, sem obstruir a luz.* :: Caiu em 4 parciais
 Por que o fluxo turbulento favorece a formação de placa? :: O fluxo laminar ativa genes ateroprotetores (KLF2, eNOS); o turbulento não. :: Caiu em 2 parciais
@@ -11,9 +11,9 @@ Fatores de risco de aterosclerose cobrados como verdadeiros nas provas (4) :: Ta
 Que tipo de diabetes já apareceu como item falso entre os fatores de risco de aterosclerose? :: Diabetes insipidus\n*O fator de risco é o diabetes mellitus.* :: Caiu em 1 parcial
 Tabagismo: mecanismos de dano arterial (4) :: Disfunção endotelial, oxidação do LDL, trombogenicidade, vasoconstrição\n*Pegadinha: é dos fatores mais potentes de lesão endotelial, não dos menos.* :: Caiu em 1 parcial
 Em que pontos das artérias a placa se forma preferencialmente? :: Bifurcações e óstios de ramos (renal, mesentérica)\n*Por quê: fluxo turbulento.*\n![](_img/c9749536f5735d5b.webp) :: Caiu em 2 parciais
-![](_img/ccbbf7d58c231110.webp)\nAorta de necropsia: diagnóstico macroscópico? :: Aterosclerose de aorta\nElevações branco-amareladas confluentes; relevo e coloração heterogêneos
-![](_img/7d579526ecee71f1.webp)\nPeça de aorta abdominal: diagnóstico? :: Aneurisma sacular\nDilatação excêntrica, em bolsa, partindo de um ponto da parede, acima da bifurcação
-![](_img/aa9daa06a0d3458c.webp)\nAneurisma aberto: o que é o material aderido à parede? :: Trombo mural (parietal)\nAcastanhado, friável, estratificado; formado pelo fluxo turbulento e lento na dilatação
+![](_img/9288cfdc3e1bcad5.webp)\nAorta de necropsia: diagnóstico macroscópico? :: Aterosclerose de aorta\nElevações branco-amareladas confluentes; relevo e coloração heterogêneos
+![](_img/20f387c194526d25.webp)\nPeça de aorta abdominal: diagnóstico? :: Aneurisma sacular\nDilatação excêntrica, em bolsa, partindo de um ponto da parede, acima da bifurcação
+![](_img/98269bd1c10313b6.webp)\nAneurisma aberto: o que é o material aderido à parede? :: Trombo mural (parietal)\nAcastanhado, friável, estratificado; formado pelo fluxo turbulento e lento na dilatação
 Aneurisma associado à aterosclerose: segmento da aorta e perfil de paciente mais comuns :: Aorta abdominal\nHomens tabagistas :: Caiu em 1 parcial
 Sequência da patogênese da aterosclerose na íntima (6) :: Lesão endotelial → LDL retido e oxidado → monócitos aderem e viram macrófagos → células espumosas → CML migram da média → capa fibrosa\n*Célula espumosa não vem antes da lipoproteína.*
 O acúmulo de {{c1::células espumosas}} na íntima é, morfologicamente, a {{c2::estria gordurosa}}. :: Macrófagos e CML englobam lipídios.\n![](_img/350f9ed1da051b5c.webp) :: Caiu em 2 parciais
@@ -23,7 +23,7 @@ CML da placa: origem e mudança de fenótipo :: Migram da média para a íntima;
 ![](_img/3e2fe981a60e77de.webp)\nPeça superior: o que as placas fazem com os óstios dos ramos? :: Circundam e estreitam os óstios\n→ isquemia renal e mesentérica (na peça inferior, íntima lisa e óstios livres)
 ![](_img/6816994d64e38537.webp)\nPlaca (HE): o que indica CF? :: Capa fibrosa\nFaixa rosa-pálida homogênea, densa, paucicelular, logo abaixo da luz
 ![](_img/6816994d64e38537.webp)\nPlaca (HE): o que indica NC? :: Centro necrótico\nÁrea amorfa, mais clara, com fendas de colesterol em agulha
-![](_img/6bc62ff05d63c0b5.webp)\nPlaca (HE): o que são as células de citoplasma volumoso e espumoso abaixo da capa fibrosa? :: Macrófagos xantomatosos\nAspecto em favo; é onde atuam as metaloproteinases
+![](_img/5e96d8c7e85c2a1b.webp)\nPlaca (HE): o que são as células de citoplasma volumoso e espumoso abaixo da capa fibrosa? :: Macrófagos xantomatosos\nAspecto em favo; é onde atuam as metaloproteinases
 ![](_img/223b1c01ae2af267.webp)\nLâmina de placa: achados (2) :: Células espumosas, cristais (fendas) de colesterol
 Placa estável ("dura"): composição e clínica :: Predomínio fibroso, pouco lipídio\nCresce e estenosa → angina estável, claudicação\n*Dura estenosa; mole rompe.*\n![](_img/19c8a6307869b989.webp) :: Caiu em 1 parcial
 ![](_img/328117e0f80dad54.webp)\nQual das duas coronárias (A ou B) tem lesão? :: As duas\nA: luz normal, íntima difusamente espessada; B: placa excêntrica, luz reduzida\n*Luz normal não exclui doença (Glagov).*
@@ -36,8 +36,8 @@ Placa estável ("dura"): composição e clínica :: Predomínio fibroso, pouco l
 O que a ruptura da placa expõe ao sangue? (3) :: Constituintes trombogênicos: colágeno, fator tecidual, lipídios\n→ trombose :: Caiu em 1 parcial
 ![](_img/353e075091fd00cd.webp)\nAneurisma de aorta abdominal aberto (à direita): que sequência explica o conteúdo do saco? :: Dilatação → fluxo turbulento e estase → trombo mural\nVermelho-escuro, estratificado, aderido à parede
 A rigidez arterial e a perda de complacência aórtica aumentam a {{c1::pós-carga::pré ou pós?}}, que gera a hipertrofia do VE. :: Pré-carga é volume de retorno venoso (erro da anotação do slide). :: Caiu em 1 parcial
-![](_img/8aa76e1e31bbf3ca.webp)\nCoração (HE): qual a camada? :: Endocárdio\nEndotélio, camada subendotelial, mioelástica; transição para o miocárdio, mais eosinofílico
-![](_img/afd07a1aeb3af10e.webp)\nCoração (HE): qual a camada? :: Epicárdio (pericárdio visceral)\nSubepicárdica rica em adipócitos, com vasos coronarianos; revestida por mesotélio
+![](_img/ffede7a1adae7311.webp)\nCoração (HE): qual a camada? :: Endocárdio\nEndotélio, camada subendotelial, mioelástica; transição para o miocárdio, mais eosinofílico
+![](_img/933b52f4bb28e6ad.webp)\nCoração (HE): qual a camada? :: Epicárdio (pericárdio visceral)\nSubepicárdica rica em adipócitos, com vasos coronarianos; revestida por mesotélio
 Critérios diagnósticos da cardiopatia hipertensiva (2) :: Hipertrofia concêntrica do VE sem outra causa\nHAS clínica ou sinal morfológico de HAS em outro órgão (nefroesclerose, retinopatia) :: Caiu em 3 parciais
 ![](_img/90d8b2065357dd48.webp)\nCorte transversal ventricular: padrão de hipertrofia? :: Hipertrofia concêntrica do VE\nParede do VE muito espessa em relação ao VD; cavidade não dilatada, até reduzida :: Caiu em 3 parciais
 ![](_img/97e49cda0eee29c8.webp)\nVE hipertrófico: o que são as áreas esbranquiçadas e firmes apontadas pelas setas? :: Fibrose\nProduto da isquemia crônica que a própria hipertrofia gera
@@ -59,8 +59,8 @@ Principal causa (~90%) de isquemia miocárdica? :: Obstrução do fluxo coronari
 Na DAC, os sintomas aos esforços surgem com obstrução acima de {{c1::75%}}; em repouso, acima de {{c2::90%}}. :: *Por quê: em repouso a demanda de O2 é menor.* :: Caiu em 1 parcial
 Circulação colateral coronariana: em que tipo de obstrução é mais comum e eficaz? :: Obstruções lentas e crônicas (mais em idosos)\nNão se forma a tempo numa oclusão trombótica aguda
 Locais mais afetados pela aterosclerose coronariana (3) :: Região proximal da descendente anterior (DA), da coronária direita (CD) e da circunflexa (CX) :: Caiu em 1 parcial
-![](_img/6b58819e167d69ea.webp)\nPeça, painel esquerdo (corte da coronária): qual o achado? :: Placa ateromatosa amarelada com trombo vinhoso sobrejacente\nLuz quase obliterada
-![](_img/6b58819e167d69ea.webp)\nPeça, painel direito (corte do coração): qual o achado no VE? :: Hipertrofia concêntrica acentuada do VE\nMiocárdio muito espessado; a seta aponta o óstio da DA
+![](_img/cb30f0d592695f44.webp)\nPeça, painel esquerdo (corte da coronária): qual o achado? :: Placa ateromatosa amarelada com trombo vinhoso sobrejacente\nLuz quase obliterada
+![](_img/cb30f0d592695f44.webp)\nPeça, painel direito (corte do coração): qual o achado no VE? :: Hipertrofia concêntrica acentuada do VE\nMiocárdio muito espessado; a seta aponta o óstio da DA
 ![](_img/97d9bab962010c9c.webp)\nCoronária (HE), painel A: que tipo de trombo? :: Trombo mural (parcial)\nLuz residual pérvia → SCA sem supra de ST\n*Mural = sem supra; oclusivo = com supra*
 ![](_img/97d9bab962010c9c.webp)\nCoronária (HE), painel B: que tipo de trombo? :: Trombo oclusivo\nPreenche toda a luz, sem canal residual → SCA com supra de ST\n*Mural = sem supra; oclusivo = com supra*
 Angina: o que acontece com troponina e CK-MB, e por quê? :: Não se elevam\nIsquemia curta (15 s a 15 min), sem necrose :: Caiu em 2 parciais
@@ -126,12 +126,12 @@ No cor pulmonale crônico, a parede do VD hipertrofiado mede {{c1::> 1,0 cm}}. :
 Cor pulmonale agudo × crônico: qual a diferença principal? :: Hipertrofia do VD\nCrônico: VD dilatado COM hipertrofia\nAgudo (TEP maciço): VD dilatado SEM hipertrofia\n*Crônico teve tempo de Crescer a parede.* :: Caiu em 2 parciais
 ![](_img/ec951c1f09ea7b07.webp)\nDiagnóstico? :: Cor pulmonale\nCoração dilatado
 ![](_img/7a27798454a39ca3.webp)\nPeça com VD e VE: qual câmara está alterada e como? :: VD dilatado, com parede espessada (cor pulmonale)\nRelação de espessura VD:VE (~1:3) distorcida a favor do VD
-![](_img/a1ebea09ed8011e0.webp)\nDiagnóstico? :: Fígado em noz-moscada (hepatomegalia congestiva da IC direita)\nÁreas vermelho-escuras centrolobulares alternando com áreas claras periportais :: Caiu em 1 parcial
+![](_img/45053b5993ad4673.webp)\nDiagnóstico? :: Fígado em noz-moscada (hepatomegalia congestiva da IC direita)\nÁreas vermelho-escuras centrolobulares alternando com áreas claras periportais :: Caiu em 1 parcial
 Por que a congestão hepática da IC direita é centrolobular? :: É a região do lóbulo mais distante do suprimento → a primeira a sofrer o represamento retrógrado. :: Caiu em 1 parcial
 Doença de Chagas: agente e via de transmissão vetorial :: *Trypanosoma cruzi*\nFezes/urina de triatomíneos hematófagos (barbeiro, *Triatoma infestans*) :: Caiu em 1 parcial
 Na fase aguda de Chagas, o mecanismo inicial é a {{c1::invasão direta dos cardiomiócitos}} pelos {{c2::tripomastigotas}}. :: Causa inflamação branda; a maioria dos casos é assintomática. :: Caiu em 1 parcial
-![](_img/555f415adaf8e57d.webp)\nLâmina de Chagas aguda: qual o achado? :: Pancardite\nInfiltrado inflamatório entre os miocardiócitos, dissociando as fibras :: Caiu em 1 parcial
-![](_img/72a1b2bcc7334506.webp)![](_img/d40f1e752381d982.webp)\nO que a seta aponta? :: Ninho de amastigotas\nAgregado de estruturas pequenas, arredondadas, basofílicas no citoplasma do cardiomiócito :: Caiu em 2 parciais
+![](_img/081dc5fd8ac55b32.webp)\nLâmina de Chagas aguda: qual o achado? :: Pancardite\nInfiltrado inflamatório entre os miocardiócitos, dissociando as fibras :: Caiu em 1 parcial
+![](_img/4bf8d7ef86c917d9.webp)![](_img/d40f1e752381d982.webp)\nO que a seta aponta? :: Ninho de amastigotas\nAgregado de estruturas pequenas, arredondadas, basofílicas no citoplasma do cardiomiócito :: Caiu em 2 parciais
 Fase crônica de Chagas: parasitismo e diagnóstico :: Parasitismo escasso; anticorpos elevados e persistentes\n→ diagnóstico por sorologia
 Que tipo de IC a cardiopatia chagásica crônica causa? :: **Sistólica**: sobrecarga volumétrica, dificuldade de bombear\nNão é diastólica :: Caiu em 4 parciais
 ![](_img/7316d971fac5af68.webp)\nDiagnóstico? :: Cardiopatia chagásica crônica\nCardiomegalia com dilatação de todas as câmaras (padrão global)
@@ -152,8 +152,8 @@ Quanto o megaesôfago aumenta o risco de carcinoma? :: 4 a 6 vezes a população
 Megacólon chagásico: qual o risco de câncer em relação à população geral? :: Não aumenta (≠ megaesôfago, 4 a 6 vezes)\n*Esôfago Engana (câncer); Cólon fica Calmo.* :: Caiu em 1 parcial
 ![](_img/b6102139f4916f12.webp)\nLâmina de megacólon: qual o achado? :: Destruição do plexo mioentérico\nGânglios reduzidos ou ausentes, com infiltrado residual e fibrose :: Caiu em 2 parciais
 ![](_img/f92e3ef02a182975.webp)\nDiagnóstico? :: Megacólon\nAlça colônica de calibre muito aumentado, parede espessada :: Caiu em 2 parciais
-![](_img/ced0ec8da0a3e354.webp)\nCaso de IAM: o que o asterisco marca? :: Área de necrose coagulativa (infarto)\nCor e textura distintas do miocárdio viável, perto da valva mitral e do músculo papilar
-![](_img/3f26788fb1f3132e.webp)\nLâmina do caso de IAM: qual o achado? :: Miocardiócitos sem núcleos (cariólise)\nNecrose de coagulação
+![](_img/51bf351468282925.webp)\nCaso de IAM: o que o asterisco marca? :: Área de necrose coagulativa (infarto)\nCor e textura distintas do miocárdio viável, perto da valva mitral e do músculo papilar
+![](_img/23945171c38e1ef7.webp)\nLâmina do caso de IAM: qual o achado? :: Miocardiócitos sem núcleos (cariólise)\nNecrose de coagulação
 // Contradição: o texto do megaesôfago diz "sintoma-guia é dor ao deglutir", mas a lista e a tabela-resumo dizem "disfagia". Nenhuma carta usa o sintoma-guia.
 // Ninho de amastigotas: as duas lâminas (detalhe 1 e 2) mostram o mesmo achado e foram juntas na frente de uma carta só, para não repetir o fato.
 // Sem carta (esquemas didáticos ou ilustração, não são foto de reconhecimento): _img/37ee975052c09c06.webp (dilatação × hipertrofia), _img/3dae35616eea1b93.webp (rosário ilustrativo), _img/af8402df24a27014.webp (epimísio/perimísio/endomísio), _img/c13d25e63053dfc0.webp (esôfago normal × acalasia).
@@ -170,7 +170,7 @@ Tríade clássica da estenose aórtica grave (3) :: Dispneia, síncope, angina d
 ![](_img/4e1a3e4f4f8593d2.webp)\nDiagnóstico? :: Estenose aórtica calcificada\nMassas calcificadas, esbranquiçadas e irregulares nas cúspides; orifício reduzido
 Estenose x insuficiência: tipo de sobrecarga e de hipertrofia da câmara a montante :: Estenose → sobrecarga de **pressão** → hipertrofia concêntrica\nInsuficiência → sobrecarga de **volume** → hipertrofia excêntrica (dilatação) :: Caiu em 1 parcial
 Que câmara sofre a sobrecarga nas valvopatias mitrais e nas aórticas? :: Mitrais → átrio esquerdo\nAórticas → ventrículo esquerdo\n*Sempre a câmara a montante da valva doente*
-![](_img/81d9decff1ee919c.webp)\nO que aconteceu com o VE e por quê? :: Grande dilatação do VE\nInsuficiência aórtica → sobrecarga de volume → hipertrofia excêntrica :: Caiu em 1 parcial
+![](_img/aa147439e0ca13e7.webp)\nO que aconteceu com o VE e por quê? :: Grande dilatação do VE\nInsuficiência aórtica → sobrecarga de volume → hipertrofia excêntrica :: Caiu em 1 parcial
 Principal causa de estenose mitral :: Febre reumática, disparadamente :: Caiu em 2 parciais
 A estenose aórtica calcificada atinge cerca de {{c1::3%}} da população acima de 65 anos. :: Também chamada calcificação aórtica senil. :: Caiu em 1 parcial
 Causas de insuficiência mitral (3) :: Endocardite infecciosa, prolapso da valva mitral, ruptura de músculo papilar/cordas tendíneas :: Caiu em 1 parcial
@@ -187,8 +187,8 @@ Pericardite da febre reumática: de que tipo? :: Fibrinosa, não purulenta ("pã
 ![](_img/fe7bf926161a64e4.webp)\nValva mitral: qual o achado na borda? :: Trombos pequenos, róseo-acinzentados na linha de coaptação\nCardite reumática aguda (lesão endotelial)\n*FR: pequenas e delicadas; EI: grandes e destrutivas*
 ![](_img/2cf03bef3098603c.webp)\nDiagnóstico? :: Vegetações da cardite reumática aguda\nPequenas verrucosidades na linha de fechamento da mitral\n*FR: pequenas e delicadas; EI: grandes e destrutivas*
 Nódulo de Aschoff: composição :: Colágeno eosinofílico central\nMacrófagos epitelioides (células de Anitschkow) e linfócitos ao redor
-![](_img/bbad8e5288046c7b.webp)\nLâmina de miocárdio: diagnóstico? :: **Nódulo de Aschoff**: patognomônico de febre reumática\nMais comum no miocárdio :: Caiu em 1 parcial
-![](_img/96b1009d843c455b.webp)\nValva mitral na febre reumática: quais os dois achados histológicos? :: Necrose fibrinoide e tecido de granulação\nAgressão e reparo ao mesmo tempo
+![](_img/b718b90a76a2c655.webp)\nLâmina de miocárdio: diagnóstico? :: **Nódulo de Aschoff**: patognomônico de febre reumática\nMais comum no miocárdio :: Caiu em 1 parcial
+![](_img/30d046dc4931f6a9.webp)\nValva mitral na febre reumática: quais os dois achados histológicos? :: Necrose fibrinoide e tecido de granulação\nAgressão e reparo ao mesmo tempo
 Critérios de Jones: que combinação fecha o diagnóstico? :: 2 maiores OU 1 maior + 2 menores\n+ evidência de infecção estreptocócica prévia :: Caiu em 1 parcial
 Manifestações maiores de Jones (5) :: Cardite, poliartrite migratória, coreia de Sydenham, eritema marginado, nódulos subcutâneos :: Caiu em 2 parciais
 Artralgia x poliartrite migratória: qual é critério maior de Jones? :: Poliartrite migratória de grandes articulações: maior\nArtralgia (só dor): menor\n*Inflamação objetiva = maior; só dor = menor* :: Caiu em 1 parcial
@@ -215,11 +215,11 @@ Vegetação da endocardite infecciosa x da cardite reumática aguda: aspecto :: 
 Endocardite aguda x subaguda: valva e agente típico :: Aguda: valva normal, S. aureus (alta virulência), destrutiva\nSubaguda: valva lesada, S. viridans (baixa virulência) :: Caiu em 2 parciais
 Nódulos de Osler são {{c1::dolorosos}}, nos dedos; lesões de Janeway são {{c1::indolores}}, em palmas e plantas. :: *Osler dói.* Manchas de Roth: retina, centro pálido. :: Caiu em 1 parcial
 Aneurisma micótico: qual a origem, apesar do nome? :: Bacteriana, não fúngica\nVasculite aguda onde o êmbolo séptico se aloja
-![](_img/81d9decff1ee919c.webp)\nO que a seta indica? :: Vegetação em lacínia aórtica\nMassa irregular e destrutiva aderida à cúspide
+![](_img/aa147439e0ca13e7.webp)\nO que a seta indica? :: Vegetação em lacínia aórtica\nMassa irregular e destrutiva aderida à cúspide
 ![](_img/3af3513dd39fc527.webp)\nValva aórtica: qual o achado? :: Vegetação de endocardite bacteriana\nMassa friável, aderida, de superfície irregular
 
 # aula5 | 🫁 Resp 1 · Distúrbios Circulatórios Pulmonares
-![](_img/0e9682b554a5d0f9.webp)\nLâmina: como diferenciar pneumócito tipo I do tipo II? :: Tipo I: achatado, núcleo alongado, citoplasma quase invisível\nTipo II: cuboide, núcleo arredondado, saliente na luz
+![](_img/c91a9530be3a3b30.webp)\nLâmina: como diferenciar pneumócito tipo I do tipo II? :: Tipo I: achatado, núcleo alongado, citoplasma quase invisível\nTipo II: cuboide, núcleo arredondado, saliente na luz
 Pneumócito tipo II: funções (2) :: Produz **surfactante**; célula de **reparo** do epitélio alveolar
 Suprimento arterial do pulmão: quais as duas fontes e o que cada uma faz? :: Ramos da a. pulmonar: sangue venoso para hematose\nArtérias brônquicas: nutrem o próprio tecido pulmonar\n*Duplo → fator protetor contra isquemia* :: Caiu em 1 parcial
 ![](_img/fdec53fcbe10a627.webp)\nDiagnóstico? :: TVP\nPanturrilha empastada, hiperemiada, mais edemaciada e tensa que a contralateral
@@ -235,12 +235,12 @@ Por que o TEP maciço pode causar morte súbita? (2) :: Hipóxia aguda, falênci
 Qual a consequência de episódios repetidos de TEP? :: Hipertensão pulmonar (secundária)\n*Não precisa de um evento maciço único* :: Caiu em 2 parciais
 Só {{c1::10%}} dos TEP evoluem para infarto pulmonar, graças à {{c2::dupla circulação}}. :: Infarta quando a circulação brônquica já falha (ex.: IC prévia) :: Caiu em 1 parcial
 Infarto pulmonar: forma e orientação :: Cone ou cunha\nBase voltada para a pleura, ápice para o vaso obstruído\n*Mais comum em lobos inferiores; pleura recoberta por fibrina*
-![](_img/459cd1454a7296f8.webp)\nPeça: quais os dois achados? :: Êmbolo no vaso e infarto pulmonar a jusante\n*Causa e consequência lado a lado*
+![](_img/99f794fdfea2639b.webp)\nPeça: quais os dois achados? :: Êmbolo no vaso e infarto pulmonar a jusante\n*Causa e consequência lado a lado*
 ![](_img/6006f081e83a9656.webp) ![](_img/7705ba6c2e077cea.webp)\nDiagnóstico? :: Infarto pulmonar hemorrágico\nÁrea enegrecida, de bordas bem demarcadas, na base\n*Hemorrágico pela dupla circulação*
 ![](_img/47324e9c41b1335a.webp)\nLâmina (panorâmica): diagnóstico? :: Infarto pulmonar\nNecrose hemorrágica central com a arquitetura dos septos preservada (necrose de coagulação)
-![](_img/146ab080c3cc522b.webp)\nLâmina: qual o achado? :: Extensa hemorragia intra-alveolar (infarto pulmonar)\nHemácias preenchendo os alvéolos → cor vermelho-azulada
-![](_img/72f6b9c7fafa9091.webp)\nInfarto pulmonar: lesão inicial ou mais evoluída? :: Inicial\nSeptos interalveolares ainda com núcleos\n*Núcleos nos septos = início; hemácias degeneradas + neutrófilos = dias depois*
-![](_img/1040530f99fe2e53.webp)\nInfarto pulmonar: lesão inicial ou mais evoluída? :: Mais evoluída\nHemácias degeneradas e neutrófilos nos alvéolos\n*Núcleos nos septos = início; hemácias degeneradas + neutrófilos = dias depois*
+![](_img/1a4f01c691522521.webp)\nLâmina: qual o achado? :: Extensa hemorragia intra-alveolar (infarto pulmonar)\nHemácias preenchendo os alvéolos → cor vermelho-azulada
+![](_img/3126dafee66a1f14.webp)\nInfarto pulmonar: lesão inicial ou mais evoluída? :: Inicial\nSeptos interalveolares ainda com núcleos\n*Núcleos nos septos = início; hemácias degeneradas + neutrófilos = dias depois*
+![](_img/251bf67e0c2c7841.webp)\nInfarto pulmonar: lesão inicial ou mais evoluída? :: Mais evoluída\nHemácias degeneradas e neutrófilos nos alvéolos\n*Núcleos nos septos = início; hemácias degeneradas + neutrófilos = dias depois*
 Hipertensão pulmonar: pressão pulmonar {{c1::> 25 mmHg}}. :: Normal: cerca de 1/6 da pressão sistêmica :: Caiu em 1 parcial
 ![](_img/fdf79bd77be5d2ef.webp)\nLâmina (hipertensão pulmonar): qual o achado? :: Espessamento concêntrico da parede com obstrução da luz do vaso
 ![](_img/feaa0cdd3d12d821.webp)\nLâmina (hipertensão pulmonar): qual a lesão? :: **Lesão plexiforme**\nEmaranhado de canais vasculares neoformados → doença grave e irreversível
@@ -266,7 +266,7 @@ DAD: fase aguda/exsudativa {{c1::4 a 7 dias}}; proliferativa {{c2::7 dias a 3 se
 ![](_img/3b225bc25a542356.webp)\nLâmina (DAD): o que é o material eosinofílico na parede alveolar e de onde vem? :: Membrana hialina\nProteínas plasmáticas (com fibrina) extravasadas pela barreira alvéolo-capilar lesada
 ![](_img/8f67c75ce16d746b.webp)\nDAD, macroscopia: qual fase? :: Proliferativa\nVermelho-acinzentado, mais pesado e mais firme\n*Vinhoso → vermelho-acinzentado → fibrose*
 ![](_img/c8dc7e4460b16cb3.webp)\nLâmina (DAD): qual fase? :: Proliferativa\nEspaços aéreos ocluídos ou dilatados; septos mais celulares (reparo)\n*Membrana hialina → pneumócito II → fibrose*
-![](_img/54a9ba398d561e23.webp)\nLâmina (DAD): qual fase? :: Fibrótica\nPneumócitos II na parede remodelada; fibrose intersticial no septo\n*Membrana hialina → pneumócito II → fibrose*
+![](_img/3c8a8ebfa348c44c.webp)\nLâmina (DAD): qual fase? :: Fibrótica\nPneumócitos II na parede remodelada; fibrose intersticial no septo\n*Membrana hialina → pneumócito II → fibrose*
 // Os data-refs desta aula não têm letra (P/S): todas as frequências saíram como "provas", embora o texto fale em Parciais 78–82 e o quadro "O que mais cai" cite somativas.
 // Contradição: o texto principal diz "≥ 60%" da circulação para morte súbita; o EXTRA diz "≥50–60%". Usei 60% (texto principal e grifo 80:19).
 // Imagem _img/21055a1ea10f033e.webp: legenda da aula diz "membranas hialinas", mas o título da fonte (Unicamp) é "Hiperplasia e hipertrofia dos pneumócitos II". Usei a legenda; conferir.
@@ -302,11 +302,11 @@ Cor pulmonale crônico: definição :: Hipertrofia/dilatação do VD secundária
 Bronquite crônica: tosse com muco excessivo na maioria dos dias por {{c1::3 meses}}, em pelo menos {{c2::2 anos consecutivos}}. :: Diagnóstico clínico. :: Caiu em 1 parcial
 ![](_img/2e0ae2a9c6bc4c81.webp)\nPeça (brônquio na pinça): diagnóstico? :: Bronquite crônica\nParede brônquica espessada e esbranquiçada.
 Bronquite crônica grave: sequência do epitélio (3) :: Metaplasia escamosa → displasia → carcinoma. :: Caiu em 1 parcial
-![](_img/48ea5234e5e6cfa1.webp)\nLâmina de brônquio: achados (3) :: Glândulas submucosas hipertrofiadas, ↑ células caliciformes, luz obstruída por muco\nBronquite crônica. :: Caiu em 2 parciais
+![](_img/382b7906bfbdd4e2.webp)\nLâmina de brônquio: achados (3) :: Glândulas submucosas hipertrofiadas, ↑ células caliciformes, luz obstruída por muco\nBronquite crônica. :: Caiu em 2 parciais
 ![](_img/bc1276c7e9b01a24.webp)\nLâmina de bronquite crônica: achado na submucosa? :: Infiltrado inflamatório crônico\nEntre feixes de conjuntivo, por irritação repetida.
 Índice de Reid normal: {{c1::até 0,4}}; na bronquite crônica: {{c1::> 0,5–0,7}}. :: Caiu em 1 parcial
 Cor pulmonale na DPOC: na bronquite predominante é {{c1::comum}}; no enfisema predominante é {{c1::terminal}}. :: Bronquite retém CO₂ e hipoxemia. :: Caiu em 1 parcial
-![](_img/22aadd8e59b61863.webp)\nAchado do exame físico? :: Tórax em tonel\nDiâmetro anteroposterior aumentado, por hiperinsuflação crônica.
+![](_img/a1508af529bf248b.webp)\nAchado do exame físico? :: Tórax em tonel\nDiâmetro anteroposterior aumentado, por hiperinsuflação crônica.
 ![](_img/74a82576effc70b5.webp)\nRX de tabagista com DPOC: achados (5) :: Hipertransparência difusa, costelas horizontalizadas, cúpulas baixas e retificadas, câmaras direitas aumentadas, condensação nas bases.
 No caso de DPOC, qual a cadeia do enfisema até o óbito? :: Enfisema → cor pulmonale → insuficiência respiratória + insuficiência cardíaca (choque cardiogênico).\n*Outro braço: pneumonia → sepse.* :: Caiu em 2 parciais
 Bronquiectasia: definição :: Dilatação anormal e permanente de brônquios e bronquíolos. :: Caiu em 1 parcial
@@ -324,8 +324,8 @@ Atelectasia por absorção (corpo estranho): para que lado vai o mediastino? :: 
 Doença da membrana hialina × SDRA: mecanismo de cada :: RN: deficiência de surfactante (↑ tensão superficial)\nAdulto (SDRA): agressão à barreira alvéolo-capilar\nMorfologia igual nos dois.
 Doença da membrana hialina: fatores de risco (3) :: Prematuridade, diabetes materno, cesariana. :: Caiu em 1 parcial
 ![](_img/103b1a4909f697c2.webp)\nPeça: diagnóstico? :: Atelectasia\nParênquima vermelho-escuro, uniforme, liso, sem aeração.
-![](_img/ff174d29eb2ebe4a.webp)\nLâmina: as 3 estruturas anotadas (3) :: Bronquíolo, alvéolo com membranas hialinas, área de atelectasia.
-![](_img/a53566ff94476627.webp)\nO que reveste a parede alveolar nesta lâmina? :: Membranas hialinas\nMaterial eosinofílico, denso e homogêneo; reveste, não preenche a luz.
+![](_img/64a81168c64a74be.webp)\nLâmina: as 3 estruturas anotadas (3) :: Bronquíolo, alvéolo com membranas hialinas, área de atelectasia.
+![](_img/3289f258b82683a8.webp)\nO que reveste a parede alveolar nesta lâmina? :: Membranas hialinas\nMaterial eosinofílico, denso e homogêneo; reveste, não preenche a luz.
 ![](_img/e43625837a5ed11b.webp)\nLâmina de recém-nascido: diagnóstico? :: Doença da membrana hialina do RN\nMaterial acelular, fortemente eosinofílico, aderido à parede alveolar.
 
 # aula7 | 🫁 Resp 3 · Doenças Infecciosas do Pulmão
@@ -343,12 +343,12 @@ Hepatização vermelha × cinzenta: o que predomina em cada uma? :: Vermelha: hi
 ![](_img/b0a48845db2d96d3.webp)\nLâmina panorâmica, alvéolos cheios de exsudato: diagnóstico? :: Pneumonia lobar\nSeptos alveolares preservados, só comprimidos pelo exsudato\n*Lobar = liso; bronco = salpicado* :: Caiu em 1 parcial
 ![](_img/1cba444f992e8057.webp)\nPneumonia lobar: qual a fase? :: Hepatização vermelha\nCor avermelhada e congesta; na microscopia, leucócitos e bactérias\n*Vermelha = hemácias; cinzenta = fibrina + leucócitos* :: Caiu em 1 parcial
 ![](_img/e83ca4bbeeca0e96.webp)\nPneumonia lobar: qual a fase? :: Hepatização cinzenta\nMais pálida, pardo-acinzentada; deposição de fibrina\n*Vermelha = hemácias; cinzenta = fibrina + leucócitos* :: Caiu em 1 parcial
-![](_img/cd7e418cd03c5097.webp) ![](_img/7428576faf6508a7.webp) ![](_img/7520d13935a8e705.webp)\nPeça: diagnóstico? :: Broncopneumonia\nFocos nodulares firmes nos lóbulos, alternando com alvéolos normais\n*Lobar = liso; bronco = salpicado*
-![](_img/cf805e0758909690.webp)\nLâmina de broncopneumonia: o que a seta amarela indica? :: Septos interalveolares necróticos\nSetas verdes: exsudato fibrino-purulento nos espaços aéreos :: Caiu em 1 parcial
+![](_img/8c82644ad456c6e7.webp) ![](_img/7428576faf6508a7.webp) ![](_img/7520d13935a8e705.webp)\nPeça: diagnóstico? :: Broncopneumonia\nFocos nodulares firmes nos lóbulos, alternando com alvéolos normais\n*Lobar = liso; bronco = salpicado*
+![](_img/d9eb4d5d20fbdebe.webp)\nLâmina de broncopneumonia: o que a seta amarela indica? :: Septos interalveolares necróticos\nSetas verdes: exsudato fibrino-purulento nos espaços aéreos :: Caiu em 1 parcial
 ![](_img/e0bf0827438efd41.webp)\nLâmina: diagnóstico? :: Broncopneumonia\nEspaços alveolares fundidos por destruição septal, entre áreas ainda reconhecíveis\n*Lobar = liso; bronco = salpicado*
 Sintomas gerais da pneumonia bacteriana (4) :: Febre alta, fraqueza, inapetência, calafrios :: Caiu em 1 parcial
-![](_img/6a2281995dbabe0c.webp)\nComplicação pleural da pneumonia: diagnóstico? :: Pleurite fibrinosa\nMaterial fibrinoso esbranquiçado e irregular sobre a pleura (seta)
-![](_img/320ec827ff809aa6.webp)\nPeça de pleura: diagnóstico? :: Pleurite fibrinosa\nExsudato fibrinoso recobrindo a pleura; causa dor ventilatório-dependente
+![](_img/93f65d5792ae774c.webp)\nComplicação pleural da pneumonia: diagnóstico? :: Pleurite fibrinosa\nMaterial fibrinoso esbranquiçado e irregular sobre a pleura (seta)
+![](_img/9074501cb39c3831.webp)\nPeça de pleura: diagnóstico? :: Pleurite fibrinosa\nExsudato fibrinoso recobrindo a pleura; causa dor ventilatório-dependente
 Empiema × abscesso pulmonar: onde fica o pus? :: Empiema: espaço pleural (já existe)\nAbscesso: **neocavidade** no parênquima, por destruição tecidual :: Caiu em 4 parciais
 Endocardite de valva tricúspide (usuário de drogas injetáveis) → que lesão pulmonar? :: Abscesso pulmonar\nVegetação emboliza por via hematogênica → embolia séptica :: Caiu em 4 parciais
 Abscesso pulmonar por embolia séptica de endocardite tricúspide: agente mais esperado? :: *Staphylococcus aureus* :: Caiu em 4 parciais
@@ -359,8 +359,8 @@ Bacteremia na pneumonia: como causa CIVD (coagulação intravascular disseminada
 Pneumonia viral: infiltrado inflamatório típico :: Mononuclear: linfócitos, macrófagos, plasmócitos\n*Bacteriana = neutrofílico* :: Caiu em 1 parcial
 Na pneumonia viral, a agressão celular lesa a {{c1::membrana alvéolo-capilar}}, aumenta a permeabilidade vascular e forma {{c1::membrana hialina}}. :: Mesmo mecanismo do dano alveolar difuso. :: Caiu em 1 parcial
 Pneumonia viral × bacteriana: consolidação e raio-X :: Viral: sem consolidação; raio-X pode ser normal\nBacteriana: consolidação (exsudato enche os alvéolos)
-![](_img/aeacfed5dc8a110c.webp)\nLâmina de pneumonia viral: o que as setas indicam? :: Exsudato fibrinoso intra-alveolar (eosinofílico)\nEstágio inicial da membrana hialina :: Caiu em 1 parcial
-![](_img/a435889bc5044383.webp)\nLâmina em maior aumento: diagnóstico? :: Pneumonia viral\nGrumos de fibrina e células inflamatórias aderidos à parede alveolar
+![](_img/6bef87c37008742f.webp)\nLâmina de pneumonia viral: o que as setas indicam? :: Exsudato fibrinoso intra-alveolar (eosinofílico)\nEstágio inicial da membrana hialina :: Caiu em 1 parcial
+![](_img/baaadb6561ad1de7.webp)\nLâmina em maior aumento: diagnóstico? :: Pneumonia viral\nGrumos de fibrina e células inflamatórias aderidos à parede alveolar
 Tuberculose primária × secundária: estado imune do hospedeiro :: Primária: não imune, 1º contato (criança)\nSecundária: imune, já sensibilizado (adulto)\n*Primária = primeira vez; secundária = segunda vez* :: Caiu em 1 parcial
 Em qual forma de tuberculose os sintomas costumam ser mais evidentes? :: Secundária\n*Primária: na maioria, assintomática e evolui para cura* :: Caiu em 1 parcial
 Reação produtiva da tuberculose: como se forma o granuloma? :: Th1 libera IFN-γ → ativa macrófagos → células epitelioides → fusão em células gigantes multinucleadas
@@ -430,7 +430,7 @@ Carcinoma glótico: sintoma inicial e frequência de metástases :: **Rouquidão
 // Contradição: Barrett tem dois grifos (Seg. 6: 82,81,80,79,77 = 5 provas; Seg. 9: 79,80,81,82 = 4 provas); usei o do Seg. 6, que contém a resposta.
 // Contradição sem carta: Mallory-Weiss responde por "10 a 15%" das HDA no texto e "cerca de 10%" no quadro de residência; ficou fora do baralho.
 // Esquemas sem carta (tema fora do baralho ou já ilustrado por outro): _img/3449b61489b430b3.webp, _img/338061b01c99769a.webp, _img/3b45c8ae34b6d67e.webp, _img/839a1ee0f5f7ce34.webp, _img/b6ea0889aa9c9257.webp, _img/36bd5601157214fe.webp, _img/a07e5d123e4c9992.webp
-![](_img/dfd5b883bf4d0c75.webp)\nLâmina de esôfago normal: o que fica na submucosa? :: Glândulas esofágicas\nSecretam mucinas e bicarbonato, em pequena quantidade
+![](_img/4db0138268b69e0a.webp)\nLâmina de esôfago normal: o que fica na submucosa? :: Glândulas esofágicas\nSecretam mucinas e bicarbonato, em pequena quantidade
 ![](_img/3729035577a9acfa.webp)\nQue epitélio reveste o esôfago? :: Escamoso estratificado não queratinizado\nResiste à abrasão dos alimentos, mas não ao ácido
 Por que o câncer de esôfago invade cedo as estruturas vizinhas? :: **Ausência de serosa**: o tumor passa da adventícia direto ao mediastino (aorta, brônquio, traqueia).
 Barreira antirrefluxo (3) :: EEI, ligamento frenoesofágico, ângulo de His\nEES e cricofaríngeo → deglutição, não refluxo\n![](_img/24bf1f02fda5fc4f.webp) :: Caiu em 1 somativa
@@ -440,7 +440,7 @@ As varizes esofágicas ficam nos terços {{c1::distal e médio}} do esôfago. ::
 As veias esofágicas drenam para a porta pela {{c1::veia gástrica esquerda}}; na hipertensão portal o fluxo inverte e forma {{c2::colaterais portossistêmicas}}. :: As veias esofágicas dilatam e viram varizes.\n![](_img/b3f189fcfc52acfc.webp) :: Caiu em 2 somativas
 ![](_img/71385570a93ee4f4.webp)\nEDA: diagnóstico? :: Varizes esofágicas\nVeias azuladas, calibrosas e tortuosas, abaulando a luz do esôfago distal
 ![](_img/9a6fb239cb2a7109.webp)\nPeça macroscópica: diagnóstico? :: Varizes esofágicas\nEsôfago aberto com veias submucosas dilatadas e azuladas :: Caiu em 4 somativas
-![](_img/fdd378d2aa2cdc8e.webp)\nPeça em corte: diagnóstico? :: Varizes do esôfago\nVasos dilatados na parede
+![](_img/997e6a527df23aff.webp)\nPeça em corte: diagnóstico? :: Varizes do esôfago\nVasos dilatados na parede
 ![](_img/a132c61b60ed1656.webp)\nHistologia: diagnóstico? :: Varizes esofágicas\nGrandes vasos ectásicos ocupando a submucosa :: Caiu em 4 somativas
 ![](_img/9bdcb69d1f5f2fcc.webp)\nEDA de variz esofágica: qual a complicação? :: Hemorragia\nPonto de sangramento ativo na variz
 ![](_img/b2180c6e9ef93420.webp)\nQue tratamento endoscópico das varizes é este? :: Ligadura elástica\nPadrão-ouro endoscópico
@@ -485,7 +485,7 @@ No CCE {{c1::pouco diferenciado}} há pouca queratinização; as pérolas córne
 ![](_img/b125dcf6cfbce11e.webp)\nEsôfago aberto (escala em cm): diagnóstico? :: CCE de esôfago\nLesão ulcerada extensa
 ![](_img/37fc3314cc93589a.webp)\nLâmina: diagnóstico? :: CCE bem diferenciado\nPérolas córneas: ninhos de queratina concêntricos :: Caiu em 2 somativas
 ![](_img/859d23d090f84f1c.webp)\nLâmina: diagnóstico? :: CCE de esôfago\nNinhos neoplásicos escamosos em estroma desmoplásico :: Caiu em 2 somativas
-![](_img/27e6d0d05c04d609.webp)\nEDA: diagnóstico? :: Adenocarcinoma sobre Barrett\nMucosa de Barrett adjacente a lesão vegetante :: Caiu em 2 somativas
+![](_img/7a3fa941f5cd39f9.webp)\nEDA: diagnóstico? :: Adenocarcinoma sobre Barrett\nMucosa de Barrett adjacente a lesão vegetante :: Caiu em 2 somativas
 ![](_img/d553652142490de2.webp)\nPeça da junção esofagogástrica: diagnóstico? :: Adenocarcinoma de esôfago\nLesão vegetante e ulcerada, cor salmão, na JEG :: Caiu em 2 somativas
 ![](_img/62d866a87e87a4b0.webp)\nPeça de adenocarcinoma de esôfago: que complicação? :: Obstrução da junção esofagogástrica pelo tumor
 ![](_img/793dbbb46564355a.webp)\nLâmina panorâmica: diagnóstico? :: Adenocarcinoma sobre epitélio de Barrett :: Caiu em 4 somativas
@@ -500,9 +500,9 @@ No esôfago, o tumor que invade até a {{c1::adventícia}} é T3. :: T2 = muscul
 // data-refs sem letra (S/P): pela regra, a frequência ficou "provas", embora a aula diga que são todas somativas.
 // Sem carta (esquema didático): _img/0b2bc5149b67494e.webp, _img/166faf3871fbf26d.webp, _img/fe90c5b5a379bc2c.webp, _img/39bf60ccb9e4ba63.webp, _img/ba27e92d04e8aa26.webp, _img/4bcfa8e2faf778f1.webp, _img/f26093154b0a0a9f.webp, _img/c4af04a29179d75f.webp, _img/08db17206fad021e.webp, _img/5db98b2d0b54f196.webp, _img/63ee17bfa540b685.webp, _img/1036b9e5c803ac52.webp, _img/4dce9487c7718475.webp, _img/d6dd3b25ec0af63e.webp, _img/97bcaf6bfe75ac4d.webp, _img/d124f35c2d00cbe8.webp
 // Revisar: _img/604be02ad8b581c8.webp (sequência normal → adenocarcinoma) pode ser foto de lâminas ou esquema; ficou sem carta, e a sequência foi para uma carta cloze.
-![](_img/b3dcd696566b5589.webp)\nPeça aberta: o que a marca vermelha na pequena curvatura indica? :: Incisura angular\nTransição corpo–antro; ponto típico da úlcera gástrica.
-![](_img/3c4abe5cd1032075.webp)\nParede gástrica: quais as camadas, da luz para fora (4)? :: Mucosa, submucosa, muscular própria, serosa\nMucosa = epitélio + lâmina própria + muscular da mucosa.
-![](_img/74350690ad4def99.webp)\nQual mucosa no círculo vermelho e qual no verde? :: Vermelho: oxíntica (glândulas retas e densas)\nVerde: antral (fovéolas longas, glândulas mucosas)
+![](_img/1a54d702a3c85731.webp)\nPeça aberta: o que a marca vermelha na pequena curvatura indica? :: Incisura angular\nTransição corpo–antro; ponto típico da úlcera gástrica.
+![](_img/b98bb1d6cb7a996b.webp)\nParede gástrica: quais as camadas, da luz para fora (4)? :: Mucosa, submucosa, muscular própria, serosa\nMucosa = epitélio + lâmina própria + muscular da mucosa.
+![](_img/4a75a4c3ff9f4d13.webp)\nQual mucosa no círculo vermelho e qual no verde? :: Vermelho: oxíntica (glândulas retas e densas)\nVerde: antral (fovéolas longas, glândulas mucosas)
 ![](_img/b8f9d5b42c528517.webp)\nMucosa oxíntica (HE): qual célula é grande e rosa, e qual é azulada? :: Rosa: parietal (eosinofílica, cheia de mitocôndrias)\nAzulada: principal (basofílica, grânulos de zimogênio)
 ![](_img/9ceb0b6c8aeb0130.webp)\nLâmina: qual mucosa gástrica? :: Antral\nFovéolas longas com epitélio mucossecretor e glândulas mucosas curtas na base.
 Na mucosa oxíntica, a célula {{c1::parietal}} produz HCl e fator intrínseco; a célula {{c2::principal}} produz pepsinogênio. :: *Mnemônico: 2 P's, principal = pepsinogênio.* :: Caiu em 1 somativa
@@ -513,18 +513,18 @@ Gastrite crônica autoimune: alvo, ácido e gastrina :: Anticorpos contra célul
 Por que a gastrite autoimune cursa com hipergastrinemia? :: Antro poupado: sem HCl para frear, as células G hipertrofiam → gastrina sobe (bloqueio do feedback). :: Caiu em 4 somativas
 Na gastrite autoimune, por que surge anemia perniciosa? :: Menos parietal → menos fator intrínseco → deficiência de B12 → anemia megaloblástica\n*Também neuropatia.* :: Caiu em 1 somativa
 Por que a gastrite autoimune predispõe a tumor neuroendócrino? :: Gastrina trófica estimula sem parar as células ECL → hiperplasia neuroendócrina → carcinoide\n*Não ocorre na gastrite por H. pylori.* :: Caiu em 5 somativas
-![](_img/2c07f2ce1ccadd53.webp)\nEDA da gastrite autoimune (imagem da direita): qual o achado? :: Atrofia da mucosa oxíntica\nMucosa lisa, sem pregueamento (à esquerda, corpo normal com pregas).
-![](_img/db4d2c5c8657a377.webp)\nGastrite autoimune, painel esquerdo: quais achados? :: Infiltrado mononuclear na lâmina própria + atrofia glandular\n*À direita: metaplasia intestinal e grupos neuroendócrinos (setas).* :: Caiu em 3 somativas
+![](_img/6a2a34f9f815c5fd.webp)\nEDA da gastrite autoimune (imagem da direita): qual o achado? :: Atrofia da mucosa oxíntica\nMucosa lisa, sem pregueamento (à esquerda, corpo normal com pregas).
+![](_img/aa195f8414a6c76b.webp)\nGastrite autoimune, painel esquerdo: quais achados? :: Infiltrado mononuclear na lâmina própria + atrofia glandular\n*À direita: metaplasia intestinal e grupos neuroendócrinos (setas).* :: Caiu em 3 somativas
 ![](_img/d38c77c55bd9f7af.webp)\nGastrite autoimune, lâmina: qual o achado? :: Hiperplasia de células neuroendócrinas\nCélulas menores, citoplasma escasso, cromatina "em sal e pimenta". :: Caiu em 4 somativas
-![](_img/8a7ca5216c7b54b7.webp)\nMicroscopia eletrônica sobre o epitélio gástrico: qual o agente? :: H. pylori\nBacilo espiralado, gram-negativo, com flagelos.
+![](_img/698d9ed29a62e901.webp)\nMicroscopia eletrônica sobre o epitélio gástrico: qual o agente? :: H. pylori\nBacilo espiralado, gram-negativo, com flagelos.
 Gastrite autoimune × gastrite antral por H. pylori: local e ácido :: Autoimune: corpo e fundo → hipocloridria\nH. pylori: antro → hipercloridria\nAs duas: hipergastrinemia\n*Autoimune: gastrina alta, ácido baixo.* :: Caiu em 5 somativas
 Cepas cagA+ do H. pylori: qual o efeito? :: Inflamação mais intensa e maior risco de adenocarcinoma gástrico. :: Caiu em 2 somativas
 A urease do H. pylori converte ureia em {{c1::amônia (NH₃) e CO₂}}, que {{c2::alcaliniza::efeito no pH}} o microambiente. :: Favorece a sobrevivência da bactéria. :: Caiu em 3 somativas
 Gastrite antral por H. pylori → úlcera duodenal: qual a sequência? :: Urease → NH₃ → pH antral ↑ → gastrina ↑\n→ hipercloridria (parietais intactas)\n→ duodeno hiperácido → úlcera :: Caiu em 4 somativas
 ![](_img/90b5ac5485fc3e3f.webp)\nEDA: qual o achado e em que região? :: Hiperemia da mucosa antral, em mosaico\n*Com erosões e teste rápido da urease positivo: H. pylori.* :: Caiu em 3 somativas
-![](_img/168406f2f6290a97.webp)\nHE, mucosa antral (esquerda) × normal (direita): qual o achado? :: Inflamação da mucosa antral\nLâmina própria densamente infiltrada.
-![](_img/b7f1d8b277e0fca8.webp)\nCarbol-fucsina: o que aparece corado? :: Bacilos de H. pylori no muco da superfície\n*Não penetra a lâmina própria.* :: Caiu em 1 somativa
-![](_img/8d41614b7d8c1e70.webp)\nGastrite por H. pylori: que célula agride o epitélio glandular e o que indica? :: Neutrófilos → atividade\n*Setas (Giemsa): H. pylori na superfície, sem invadir a lâmina própria.* :: Caiu em 2 somativas
+![](_img/cc859c985b20bc3f.webp)\nHE, mucosa antral (esquerda) × normal (direita): qual o achado? :: Inflamação da mucosa antral\nLâmina própria densamente infiltrada.
+![](_img/8ef96c55b90f1490.webp)\nCarbol-fucsina: o que aparece corado? :: Bacilos de H. pylori no muco da superfície\n*Não penetra a lâmina própria.* :: Caiu em 1 somativa
+![](_img/44157bf456452aa6.webp)\nGastrite por H. pylori: que célula agride o epitélio glandular e o que indica? :: Neutrófilos → atividade\n*Setas (Giemsa): H. pylori na superfície, sem invadir a lâmina própria.* :: Caiu em 2 somativas
 Folículos linfoides na gastrite indicam qual fase? :: Fase crônica\n*Não aparecem de forma significativa na gastrite aguda.* :: Caiu em 1 somativa
 Pangastrite por H. pylori (antro + corpo): evolução e ácido :: Atrofia e MI multifocais (gastrite crônica atrófica multifocal)\nHipocloridria\n→ úlcera gástrica e maior risco de carcinoma :: Caiu em 1 somativa
 Gastrite por H. pylori: tratamento :: IBP + antibióticos\n*A pesquisa do bacilo define a causa e a terapia correta.* :: Caiu em 2 somativas
@@ -532,17 +532,17 @@ Gastrite por H. pylori: tratamento :: IBP + antibióticos\n*A pesquisa do bacilo
 Úlcera duodenal × gástrica: o que desequilibra a balança? :: UPD: ↑ ataque (hiperacidez por H. pylori)\nUPG: ↓ defesa (muco, prostaglandinas, fluxo)\n*Duodenal = ataque; gástrica = defesa.* :: Caiu em 5 somativas
 Úlcera gástrica: localização típica :: Incisura angular, na pequena curvatura\n*Região de maior vulnerabilidade da mucosa.*
 ![](_img/03f02394cc966b38.webp)\nPeça: diagnóstico? :: Úlcera péptica (aspecto benigno)\nRedonda, bordas regulares, fundo limpo, pregas convergentes. :: Caiu em 1 somativa
-![](_img/ae1e6d097117da21.webp)\nEDA: quais as duas úlceras mostradas? :: Úlcera duodenal (no bulbo) e úlcera gástrica (com fundo de fibrina)
+![](_img/da7f5d6376c9e932.webp)\nEDA: quais as duas úlceras mostradas? :: Úlcera duodenal (no bulbo) e úlcera gástrica (com fundo de fibrina)
 Úlcera gástrica: onde biopsiar para avaliar malignidade? :: Na **borda**\n*Por quê: o fundo é necrose e fibrina, sem o epitélio a avaliar.* :: Caiu em 2 somativas
 Úlcera gástrica: principal diagnóstico diferencial :: Neoplasia de padrão ulcerado: Borrmann II e III :: Caiu em 2 somativas
 A úlcera péptica superficial vai até a {{c1::submucosa}}; a profunda, até a {{c1::muscular própria}}. :: *Mnemônico: superficial = sub; profunda = muscular.* :: Caiu em 2 somativas
 Úlcera péptica terebrante: definição :: Atravessa todas as camadas, mas é tamponada por órgão adjacente (pâncreas)\n![](_img/4513c194e94dd1dc.webp)\n*Mnemônico: superficial = sub; profunda = muscular.* :: Caiu em 2 somativas
-![](_img/838f63985616b13e.webp)\nÚlcera, panorâmica: o que há na base e nas bordas? :: Base: fibrose\nBordas: gastrite crônica\n*A úlcera interrompe a mucosa e a muscular própria.*
-![](_img/65a202e70d407ab2.webp)\nÚlcera gástrica ativa (HE): camadas da superfície à base (4) :: Debris + PMNs, necrose fibrinoide, tecido de granulação, fibrose\n*Pegadinha: a 2ª é a necrose fibrinoide, não a granulação.* :: Caiu em 1 somativa
+![](_img/f70c6e0bf6f27ced.webp)\nÚlcera, panorâmica: o que há na base e nas bordas? :: Base: fibrose\nBordas: gastrite crônica\n*A úlcera interrompe a mucosa e a muscular própria.*
+![](_img/664552490ea81a61.webp)\nÚlcera gástrica ativa (HE): camadas da superfície à base (4) :: Debris + PMNs, necrose fibrinoide, tecido de granulação, fibrose\n*Pegadinha: a 2ª é a necrose fibrinoide, não a granulação.* :: Caiu em 1 somativa
 Condição × lesão pré-cancerosa gástrica :: Condição: atrofia e metaplasia intestinal (risco do portador)\nLesão: displasia de baixo e alto grau (risco da lesão) :: Caiu em 2 somativas
 ![](_img/3b6031a8feb23e68.webp)\nLâmina: quais as duas condições pré-cancerosas mostradas? :: Atrofia (perda das glândulas próprias, lâmina própria inflamada)\nMetaplasia intestinal (células caliciformes)
 ![](_img/e314d95ad40926af.webp)\nLâmina: o que são os vacúolos claros no epitélio gástrico? :: Células caliciformes (muco) → metaplasia intestinal\n*A incompleta (tipo II) é a de maior risco.*
-![](_img/58b0a148d764ba0c.webp)\nDisplasia: o que separa o alto do baixo grau? :: Alto: perda de polaridade, pleomorfismo, arquitetura complexa\nBaixo: núcleos alongados, estratificação discreta
+![](_img/a85a1144cd3634f3.webp)\nDisplasia: o que separa o alto do baixo grau? :: Alto: perda de polaridade, pleomorfismo, arquitetura complexa\nBaixo: núcleos alongados, estratificação discreta
 Cascata do carcinoma gástrico: gastrite crônica → {{c1::atrofia}} → {{c1::metaplasia intestinal}} → {{c1::displasia}} → adenocarcinoma. :: Via do tipo intestinal (Correa). :: Caiu em 2 somativas
 Carcinoma gástrico tipo intestinal: paciente típico e principal fator de risco :: Mais idosos (média 55 anos)\nInflamação crônica pelo H. pylori :: Caiu em 1 somativa
 Fatores dietéticos de risco do carcinoma gástrico (3) :: Alto consumo de sal; nitrosaminas, conservantes e defumados; dieta pobre em antioxidantes (vitaminas C e E)\n*Pegadinha: a dieta rica em antioxidantes protege.* :: Caiu em 2 somativas
@@ -551,23 +551,23 @@ Borrmann II × III: qual a diferença? :: II: ulcerado, bordas elevadas e bem de
 Tipo difuso de Lauren: qual via leva a ele? :: Fatores genéticos; não passa por MI e displasia (via pouco conhecida)\n*O intestinal segue a cascata de Correa.*
 ![](_img/02fbf9f42266bcf3.webp)\nPeça e lâmina: qual Borrmann e qual Lauren? :: Borrmann I + tipo intestinal (tubular)\nMassa vegetante polipoide; glândulas atípicas justapostas. :: Caiu em 3 somativas
 ![](_img/a36195356b0567e7.webp)\nPeça e lâmina: qual Borrmann e qual Lauren? :: Borrmann IV + tipo difuso\nParede espessada e rígida, sem massa; células isoladas com muco. :: Caiu em 5 somativas
-![](_img/bfee4e7bafc1170c.webp)\nLauren: qual o nome de cada padrão na OMS? :: Intestinal (glândulas atípicas justapostas) = carcinoma tubular\nDifuso (células isoladas em anel de sinete) = carcinoma pouco coeso :: Caiu em 6 somativas
-![](_img/b6e0e5c82c6da5f8.webp)\nQual o nome deste aspecto macroscópico e a célula típica? :: Linite plástica (Borrmann IV)\nCélulas em anel de sinete\n*"Estômago em garrafa de couro".* :: Caiu em 5 somativas
+![](_img/c7cdc745ae1b33de.webp)\nLauren: qual o nome de cada padrão na OMS? :: Intestinal (glândulas atípicas justapostas) = carcinoma tubular\nDifuso (células isoladas em anel de sinete) = carcinoma pouco coeso :: Caiu em 6 somativas
+![](_img/5001b20da4c4ba89.webp)\nQual o nome deste aspecto macroscópico e a célula típica? :: Linite plástica (Borrmann IV)\nCélulas em anel de sinete\n*"Estômago em garrafa de couro".* :: Caiu em 5 somativas
 ![](_img/8309066792ad27e4.webp)\nPeça de gastrectomia do caso: quais achados? :: Mucosa atrófica e lesão antral
 ![](_img/6e0f679ef63b7029.webp)\nLesão do caso: qual Borrmann? :: Borrmann III (úlcero-infiltrativo)\nÚlcera de bordas irregulares e infiltradas, fundo necrótico. :: Caiu em 1 somativa
 ![](_img/95ff5661ac501988.webp)\nCorte da parede tumoral: o que define o T? :: A profundidade de infiltração, não o diâmetro
-![](_img/4daf2d33047130c7.webp)\nMicro do caso: qual o pT? :: pT3\nAdenocarcinoma tipo intestinal até a subserosa; êmbolo neoplásico em vaso.
+![](_img/eec31dc9b0d5e3bd.webp)\nMicro do caso: qual o pT? :: pT3\nAdenocarcinoma tipo intestinal até a subserosa; êmbolo neoplásico em vaso.
 ![](_img/dea76b68c38add0a.webp)\nLinfonodo perigástrico: qual o achado? :: Metástase (pN+)\nGlândulas neoplásicas no linfonodo.
 Carcinoma gástrico precoce: definição :: Restrito à mucosa e à submucosa (T1)\nCom ou sem metástase linfonodal\n*Pegadinha: não é definido pelo tamanho.* :: Caiu em 1 somativa
-![](_img/a1df785986639b2c.webp)\nDisseminação do carcinoma gástrico: nome de cada achado (3) :: Umbigo: nódulo da Irmã Maria José\nSupraclavicular: Virchow (sinal de Troisier)\nOvário: tumor de Krukenberg
+![](_img/f4950f0452b7aa1b.webp)\nDisseminação do carcinoma gástrico: nome de cada achado (3) :: Umbigo: nódulo da Irmã Maria José\nSupraclavicular: Virchow (sinal de Troisier)\nOvário: tumor de Krukenberg
 
 # tgi3 | 🧫 TGI 3 · Patologia Intestinal I
-![](_img/0e355b9cc6790d70.webp)\nPeça (à direita): mucosa de qual segmento intestinal? :: Intestino grosso (cólon)\nSem vilosidades, com pregas transversais
-![](_img/43850be05320e8c3.webp)\nLâmina: quais as 4 camadas da parede intestinal, da luz para fora? :: Mucosa, submucosa, muscular própria, serosa\nMucosa com criptas basofílicas; muscular = faixa rosa espessa
-![](_img/3b5fd850b49d215f.webp)\nLâmina: qual segmento intestinal à esquerda e qual à direita? :: Esquerda: delgado (vilosidades em dedo de luva)\nDireita: grosso (criptas retas e paralelas, sem vilosidades)
-![](_img/04c203224edf4130.webp)\nEpitélio em grande aumento: o que identifica o delgado e o que identifica o grosso? :: Delgado: enterócitos com borda em escova\nGrosso: criptas tomadas por células caliciformes (vacúolos de muco)
+![](_img/9f15b33f11ae036a.webp)\nPeça (à direita): mucosa de qual segmento intestinal? :: Intestino grosso (cólon)\nSem vilosidades, com pregas transversais
+![](_img/3fe2be7a34f6438c.webp)\nLâmina: quais as 4 camadas da parede intestinal, da luz para fora? :: Mucosa, submucosa, muscular própria, serosa\nMucosa com criptas basofílicas; muscular = faixa rosa espessa
+![](_img/5e0aa6ef3f815c9f.webp)\nLâmina: qual segmento intestinal à esquerda e qual à direita? :: Esquerda: delgado (vilosidades em dedo de luva)\nDireita: grosso (criptas retas e paralelas, sem vilosidades)
+![](_img/5792a97885e5b5e8.webp)\nEpitélio em grande aumento: o que identifica o delgado e o que identifica o grosso? :: Delgado: enterócitos com borda em escova\nGrosso: criptas tomadas por células caliciformes (vacúolos de muco)
 Na fase inicial da isquemia intestinal, qual camada da parede é a mais afetada? :: Mucosa\n*Por quê: é a mais distante da serosa, por onde os vasos penetram.* :: Caiu em 1 somativa
-![](_img/396b4fde345421ac.webp)\nDelgado normal: o que são as pregas da mucosa aberta (à direita)? :: Pregas circulares (válvulas coniventes)\nÀ esquerda, serosa com o leque de vasos mesentéricos
+![](_img/69c0c8ffe2665901.webp)\nDelgado normal: o que são as pregas da mucosa aberta (à direita)? :: Pregas circulares (válvulas coniventes)\nÀ esquerda, serosa com o leque de vasos mesentéricos
 A AMS irriga {{c1::delgado (exceto o duodeno), ceco, cólon ascendente e transverso}}; a AMI irriga {{c1::flexura esplênica, descendente, sigmoide e reto}}. :: ![](_img/c84ea1f2c4d507f5.webp)
 Áreas mais acometidas pela isquemia intestinal (3) :: Jejuno distal, íleo, flexura esplênica\n*Por quê: a flexura esplênica é o limite AMS/AMI (divisor de águas).* :: Caiu em 2 somativas
 Isquemia intestinal: definição :: Fluxo sanguíneo deficiente para a parede intestinal\n*Idosos > 70 anos; desfecho decidido por intensidade e duração.* :: Caiu em 5 somativas
@@ -594,9 +594,9 @@ Apendicite: obstrução da luz → {{c1::retenção de muco}} → {{c1::prolifer
 Apendicite: onde começa a dor e para onde migra? :: Periumbilical (com hiporexia e náuseas) → quadrante inferior direito (FID)\n![](_img/1ff2abec2799f398.webp) :: Caiu em 2 somativas
 Na apendicite aguda, o hemograma mostra {{c1::leucocitose com desvio para a esquerda}}. :: Com febre, hiporexia, náuseas e vômitos. :: Caiu em 2 somativas
 Apendicite: qual dor o sistema nervoso autônomo conduz? :: A visceral (referida), periumbilical\nA somática parietal (FID) vai pelos nervos somáticos do peritônio :: Caiu em 1 somativa
-![](_img/cc42db0c8db83a87.webp)\nApendicite: qual a sequência evolutiva macroscópica? :: Hiperemia da serosa → dilatação com hiperemia difusa e vasos evidentes → necrose (parede esverdeada) → perfuração\n*Fim: apendicite gangrenosa supurativa.*
+![](_img/65004790c39396ef.webp)\nApendicite: qual a sequência evolutiva macroscópica? :: Hiperemia da serosa → dilatação com hiperemia difusa e vasos evidentes → necrose (parede esverdeada) → perfuração\n*Fim: apendicite gangrenosa supurativa.*
 ![](_img/1ee421b7b1f47492.webp)\nPeça: diagnóstico? :: Apendicite aguda\nApêndice aumentado, serosa hiperemiada com exsudato fibrinopurulento branco-amarelado
-![](_img/033f5b8cce3212ab.webp)\nLâmina (corte transversal): qual órgão normal? :: Apêndice normal\nMucosa com criptas e grandes folículos linfoides, submucosa, muscular, serosa
+![](_img/15e1e4b38fae2325.webp)\nLâmina (corte transversal): qual órgão normal? :: Apêndice normal\nMucosa com criptas e grandes folículos linfoides, submucosa, muscular, serosa
 ![](_img/2161632c44e5a87a.webp)\nLâmina (HE): diagnóstico? :: Apendicite aguda\nUlceração da mucosa; neutrófilos entre as fibras da muscular própria
 Na apendicite aguda precoce, os vasos {{c1::subserosos}} estão congestos e há infiltrado {{c2::neutrofílico}}. :: Caiu em 1 somativa
 ![](_img/28aa785ff97cbec9.webp)\nTC de abdome (diverticulite): o que a seta azul indica? :: Bolhas de gás extraluminal → perfuração\nVermelha: densificação da gordura pericólica; amarela: divertículos
@@ -611,7 +611,7 @@ Por que os divertículos predominam no cólon esquerdo (sigmoide)? :: Luz mais e
 ![](_img/23f1c0266636b840.webp)\nMucosa do sigmoide aberta: o que as setas indicam? :: Óstios diverticulares\nEnfileirados entre as pregas
 ![](_img/c67be627f419daef.webp)\nColonoscopia e peça do sigmoide: diagnóstico? :: Doença diverticular (diverticulose)\nMúltiplos óstios; parede espessada com pregas em "sanfona"
 ![](_img/c2c56a809f9d5068.webp)\nLâmina: que tipo de divertículo? :: Pseudodivertículo\nMucosa herniada através da muscular própria, sem muscular envolvendo o saco :: Caiu em 5 somativas
-![](_img/84aba4ace4b42389.webp)\nLâmina: diagnóstico? :: Diverticulite\nFecalito na luz do divertículo, mucosa inflamada, reação na gordura pericólica\n*"Apendicite ao contrário": dor em FIE.*
+![](_img/68e023969b3c3cf3.webp)\nLâmina: diagnóstico? :: Diverticulite\nFecalito na luz do divertículo, mucosa inflamada, reação na gordura pericólica\n*"Apendicite ao contrário": dor em FIE.*
 Doença diverticular: como se apresenta a maioria dos portadores? :: Assintomática :: Caiu em 2 somativas
 Complicações da diverticulite cobradas (6) :: Abscesso, obstrução intestinal, perfuração, fístulas, peritonite, sepse :: Caiu em 2 somativas
 // Frequência: os data-refs desta aula não têm letra (S/P); escrito "provas", embora o texto da aula diga que são somativas 77–82.
@@ -693,7 +693,7 @@ Via de carcinogênese mais frequente no CCR e pistas do caso que a indicam (3) :
 ![](_img/76d4f1f817990335.webp)\nAdenocarcinoma de cólon esquerdo, peça: padrão macroscópico? :: Úlcero-infiltrativo\nFundo necrótico e escurecido, parede espessada
 ![](_img/e6572b350846b078.webp)\nAdenocarcinoma de cólon esquerdo, peça: padrão macroscópico? :: Anular e constritivo → obstrução\nTumor circunda e estreita a luz; transição abrupta com mucosa normal
 Padrão macroscópico do adenocarcinoma: ceco × reto e sigmoide :: Ceco: exofítico\nReto e sigmoide: úlcero-infiltrativo :: Caiu em 1 somativa
-![](_img/d0c0eac0f25bd66f.webp)\nEnema opaco: nome do sinal e diagnóstico? :: Sinal da maçã mordida → adenocarcinoma anular de cólon esquerdo\nEstreitamento curto e irregular, bordas "em degrau"
+![](_img/fbf64ddd6005d37d.webp)\nEnema opaco: nome do sinal e diagnóstico? :: Sinal da maçã mordida → adenocarcinoma anular de cólon esquerdo\nEstreitamento curto e irregular, bordas "em degrau"
 Alteração do hábito intestinal e obstrução sugerem câncer de qual lado do cólon? :: Cólon esquerdo\n*Por quê: luz estreita, fezes sólidas, tumor anular. Direito sangra (anemia), esquerdo entope.* :: Caiu em 3 somativas
 ![](_img/f6bbed5d938221c8.webp)\nPanorâmica (H&E): o que a linha preta marca? :: Limite entre mucosa normal e tumor (adenocarcinoma)\nTumor mais corado invadindo a parede
 ![](_img/e7b21ad47f90f7cb.webp)\nCólon (H&E): diagnóstico? :: Adenocarcinoma\nGlândulas irregulares e ramificadas infiltrando a parede; criptas normais à esquerda
@@ -714,7 +714,7 @@ O que define o T do adenocarcinoma colorretal? :: Profundidade de invasão da pa
 A fibrose das hepatites virais começa na {{c1::zona 1 (periportal)}}; a da doença hepática alcoólica e gordurosa, na {{c1::zona 3 (centrolobular)}}. :: *Mnemônico: zona 1 = porta (vírus, ovos de esquistossomo); zona 3 = fim da linha (congestão, isquemia, álcool e gordura).* :: Caiu em 4 somativas
 Por que a hepatomegalia do fígado cardíaco é dolorosa? :: Distensão da **cápsula de Glisson**, que é inervada; o parênquima não dói. :: Caiu em 2 somativas
 ![](_img/cd37a518bf84895f.webp)\nPeça (superfície de corte): diagnóstico? :: Fígado cardíaco (noz-moscada)\nManchas vermelho-escuras (zona 3 congesta) alternando com áreas claras (periportais).\n![](_img/3ad9025120752012.webp) :: Caiu em 2 somativas
-![](_img/aeb2ee203014bf29.webp) ![](_img/963a4cd016d24bdd.webp) ![](_img/1b70462cc9f23bbc.webp)\nLâmina (HE), paciente com IC direita: qual o achado? :: Congestão centrolobular (zona 3)\nParênquima repleto de hemácias; nos casos intensos, necrose centrolobular com a periferia do lóbulo preservada. :: Caiu em 2 somativas
+![](_img/aeb2ee203014bf29.webp) ![](_img/963a4cd016d24bdd.webp) ![](_img/703da8a39ca78730.webp)\nLâmina (HE), paciente com IC direita: qual o achado? :: Congestão centrolobular (zona 3)\nParênquima repleto de hemácias; nos casos intensos, necrose centrolobular com a periferia do lóbulo preservada. :: Caiu em 2 somativas
 Síndrome de Budd-Chiari: definição :: Obstrução por **trombose das veias hepáticas** ou da veia cava inferior\n↑ pressão intra-hepática. :: Caiu em 5 somativas
 Na síndrome de Budd-Chiari, a maioria dos casos vem de {{c1::distúrbios trombogênicos}}; só cerca de {{c2::10%}} são idiopáticos. :: Pista clínica: jovem trombofílico, sem doença cardíaca. :: Caiu em 3 somativas
 ![](_img/642c9d0e7ee4eace.webp)\nPeça (corte): diagnóstico? :: Síndrome de Budd-Chiari\nParênquima vermelho-escuro, quase negro: congestão intensa com hemorragia e necrose. :: Caiu em 3 somativas
@@ -730,7 +730,7 @@ Por que classificar a cirrose em micro e macronodular tem pouca utilidade? :: V�
 ![](_img/6496cd0076e717e2.webp)\nPeça (superfície de corte): diagnóstico? :: Cirrose hepática\nNódulos arredondados separados por septos esbranquiçados.
 ![](_img/fe413681a4690c80.webp) ![](_img/21131010a2e060be.webp)\nCirrose: qual o padrão macroscópico? :: Micronodular\nNódulos de 2 a 3 mm, uniformes; septos uniformes; superfície regular.\n*Micro = miúdos e iguais; macro = variados.*
 ![](_img/4108d81c40f2ca5b.webp) ![](_img/8fe0148ee6e093da.webp)\nCirrose: qual o padrão macroscópico? :: Macronodular\nNódulos de tamanhos e formatos variados; septos de espessura variável; superfície irregular.\n*Micro = miúdos e iguais; macro = variados.*
-![](_img/c5f74fc4e290651d.webp) ![](_img/56de0f97e7bfca10.webp) ![](_img/debddfaf7eee83df.jpg)\nLâmina (tricrômico e HE): diagnóstico? :: Cirrose hepática\nNódulos de regeneração circundados por septos fibrosos (azuis no tricrômico): arquitetura subvertida. :: Caiu em 2 somativas
+![](_img/44d3cef1d1ca7235.webp) ![](_img/56de0f97e7bfca10.webp) ![](_img/debddfaf7eee83df.jpg)\nLâmina (tricrômico e HE): diagnóstico? :: Cirrose hepática\nNódulos de regeneração circundados por septos fibrosos (azuis no tricrômico): arquitetura subvertida. :: Caiu em 2 somativas
 ![](_img/beba00048dce6c15.jpg)\nCirrose, lâmina (HE): o que há no septo fibroso? :: Infiltrado inflamatório mononuclear e proliferação de ductos biliares.
 ![](_img/76314a5a6f15928a.webp) ![](_img/805a2c8846c24c46.webp)\nCirrótico: qual o sinal? :: Icterícia\nFalha na excreção e conjugação → ↑ bilirrubina direta e indireta.\n*Separe: icterícia = bilirrubina; aranhas, eritema e ginecomastia = estrogênio.*
 ![](_img/e3ce4fabdc7549e6.webp)\nHomem cirrótico: qual o sinal? :: Ginecomastia\n*Por quê: hiperestrogenismo (o fígado deixa de degradar o estrogênio).*\n*Estrogênio sobrando: aranhas, eritema palmar, ginecomastia, hipotrofia testicular.*
@@ -803,8 +803,8 @@ DHA × DHGNA: 3 diferenças histológicas (3) :: DHGNA: mais mononucleares, **me
 ![](_img/46968cb9971415c4.webp) ![](_img/bf9be14dfdda2006.webp) ![](_img/d590449585d7252f.webp)\nLâmina (HE): diagnóstico e achados? :: Hepatite aguda\nDegeneração hidrópica, corpos apoptóticos, linfócitos no lóbulo. :: Caiu em 1 somativa
 ![](_img/99752b605af3c25f.webp)\nHepatite aguda: o que preenche o canalículo? :: Pigmento biliar: **colestase canalicular**
 ![](_img/8860e5aadef9e417.webp) ![](_img/cc5af728befe55af.webp)\nPeça: diagnóstico? :: Hepatite aguda grave (fulminante)\nFígado menor, retraído, cápsula de Glisson enrugada, amolecido. :: Caiu em 1 somativa
-![](_img/9d048cbf82455618.webp) ![](_img/755091c1ea2e23f8.webp) ![](_img/dd3b61388699b938.webp)\nAchado? :: **Necrose em ponte**\nFaixas de necrose ligando estruturas vasculares (EP–VCL); trabéculas desfeitas.
-![](_img/4107cf12c6fe0bb6.webp)\nNecrose extensa: o que as setas verdes indicam? :: Ilhas de **parênquima remanescente**
+![](_img/81d535dd060edbf8.webp) ![](_img/755091c1ea2e23f8.webp) ![](_img/dd3b61388699b938.webp)\nAchado? :: **Necrose em ponte**\nFaixas de necrose ligando estruturas vasculares (EP–VCL); trabéculas desfeitas.
+![](_img/ddc0eb958cb642b1.webp)\nNecrose extensa: o que as setas verdes indicam? :: Ilhas de **parênquima remanescente**
 ![](_img/e4d54c10f3bfb734.webp)\nHepatite aguda grave: o que os círculos verdes mostram? :: **Reação ductular**: proliferação de ductos pequenos\n*Tentativa de regeneração do parênquima.*
 ![](_img/70f49d4c57191ca8.webp)\nImpregnação pela prata, hepatite aguda grave: achado? :: **Colapso das fibras de reticulina** (aproximadas e condensadas)\nNormal:\n![](_img/b841b7efcf02a1a5.webp) :: Caiu em 1 somativa
 ![](_img/0f6976a0108e21c1.webp)\nQual sinal se pesquisa nesta manobra? :: **Asterixis** (flapping)\nBraços estendidos, mãos em dorsiflexão; perda breve do tônus postural (encefalopatia hepática).
@@ -815,11 +815,11 @@ DHA × DHGNA: 3 diferenças histológicas (3) :: DHGNA: mais mononucleares, **me
 ![](_img/c49be256e565d9a4.webp)\nTricrômico: o que a seta indica? :: **Fibrose portal**: colágeno (azul) alarga o espaço porta.\n*Porta → ponte (septo) → pacote (nódulo).*
 ![](_img/09e19653c217d21e.webp)\nTricrômico: o que as faixas azuis formam? :: **Septos fibróticos** entre espaço porta e veia centrolobular.\n*Porta → ponte (septo) → pacote (nódulo).*
 ![](_img/3a46f3d105468ad6.webp) ![](_img/7b5fe8eda6d4d427.webp)\nDiagnóstico? :: **Cirrose**\nNódulos de hepatócitos circundados por fibrose; superfície granular.\n*Porta → ponte (septo) → pacote (nódulo).*
-![](_img/a581e808a32fb340.webp) ![](_img/f4294574e8b500e6.webp) ![](_img/esteatose-micro-unicamp.webp)\nLâmina: achado e zona inicial? :: **Esteatose macrovesicular**: vacúolo empurra o núcleo para a periferia\nInicialmente centrolobular (zona 3). :: Caiu em 2 somativas
+![](_img/a581e808a32fb340.webp) ![](_img/f4294574e8b500e6.webp) ![](_img/7efe35c47adcb1f8.webp)\nLâmina: achado e zona inicial? :: **Esteatose macrovesicular**: vacúolo empurra o núcleo para a periferia\nInicialmente centrolobular (zona 3). :: Caiu em 2 somativas
 ![](_img/ac97dc14192a784c.webp) ![](_img/esteatose-macro-webpath.webp)\nPeça: diagnóstico? :: **Esteatose hepática**\nHepatomegalia, amarelado, macio; **reversível**. :: Caiu em 2 somativas
 ![](_img/3b50fc1b534b6bb9.webp) ![](_img/aa4337018bb18c19.webp)\nLâmina: diagnóstico? :: **Esteato-hepatite**\nHepatócitos balonizados e Mallory-Denk (citoqueratinas agregadas). :: Caiu em 2 somativas
 ![](_img/6e47e3541eb14c02.webp)\nQue células rodeiam os hepatócitos com inclusões (setas) e em que lesão? :: **Neutrófilos**, em volta de Mallory-Denk\nEsteato-hepatite alcoólica. :: Caiu em 2 somativas
-![](_img/fb53d426dfdd812d.webp)\nTricrômico, esteatose: padrão da fibrose? :: Perivenular (zona 3) e **perissinusoidal**, em "tela de galinheiro"\n![](_img/c06200e244af0ce1.webp) :: Caiu em 2 somativas
+![](_img/32cfa0b0567e382d.webp)\nTricrômico, esteatose: padrão da fibrose? :: Perivenular (zona 3) e **perissinusoidal**, em "tela de galinheiro"\n![](_img/c06200e244af0ce1.webp) :: Caiu em 2 somativas
 ![](_img/21131010a2e060be.webp) ![](_img/9af2c8fd81e6c11e.webp)\nDiagnóstico? :: **Cirrose alcoólica** micronodular (Laennec)\nNódulos pequenos e uniformes; hepatócitos esteatóticos nos nódulos.
 ![](_img/4390959b957f16a0.webp)\nDHGNA, painel C: achado? :: Hepatócitos **balonizados** com infiltrado inflamatório (esteato-hepatite).
 // Sem carta (esquemas/gráficos didáticos, não reconhecimento): _img/52e6c03ca12f8d68.webp (curva HAV), _img/f21da671ce6f5479.webp (evolução HBV), _img/7ee49e1fcbbe77fd.webp (vírion HBV), _img/fb86bb6de246701a.webp (sorologia HBV), _img/ba41640f7c451e11.webp (evolução HCV), _img/b56907fc1ee59b25.webp (sorologia HCV), _img/27ccb808560d37b4.webp (esquema aguda × crônica), _img/32f88c45f50d2156.webp e _img/0aa4bb9767f410e0.webp (esquemas da hepatite crônica), _img/055ab3922745acf9.webp (vias do etanol), _img/75056dcc16b7fad0.webp (espectro da DHA).
