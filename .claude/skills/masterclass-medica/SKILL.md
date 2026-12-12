@@ -1,6 +1,6 @@
 ---
 name: "masterclass-medica"
-description: "Transforma um PDF de aula (slides, apostila ou aula + anotações) em uma masterclass interativa, aprofundada, segmentada e RICA EM IMAGENS para estudos de medicina. USE SEMPRE que o usuário enviar um PDF de aula com o comando “/masterclass” (em qualquer parte da mensagem), ou pedir para “transformar essa aula em masterclass”. A skill extrai e reaproveita as imagens do PDF (essencial para semiologia, propedêutica, microbiologia, farmacologia), segmenta o conteúdo, aprofunda cada segmento com explicações de nível professor e correlações clínicas (marcando o que é extra vs. do PDF), inclui 3 perguntas por segmento em estilo vinheta clínica de residência (algumas baseadas em imagem), monta um quiz final de 15 questões, e oferece um HTML interativo, visualmente moderno e com imagens embutidas. Dispare mesmo só com “/masterclass” e um PDF anexado."
+description: "Transforma um PDF de aula (slides, apostila ou aula + anotações) em uma masterclass interativa, aprofundada, segmentada e RICA EM IMAGENS para estudos de medicina. USE SEMPRE que o usuário enviar um PDF de aula com o comando “/masterclass” (em qualquer parte da mensagem), ou pedir para “transformar essa aula em masterclass”. A skill extrai e reaproveita as imagens do PDF (essencial para semiologia, propedêutica, microbiologia, farmacologia), segmenta o conteúdo, aprofunda cada segmento com explicações de nível professor e correlações clínicas (marcando o que é extra vs. do PDF), gera para cada segmento a verificação de aprendizado (3 fáceis, 5 médias, 2 difíceis e 1 aberta, com gabarito justificado, habilidades e micro-questões de conceito), monta um quiz final de 15 questões, e oferece um HTML interativo, visualmente moderno e com imagens embutidas. Dispare mesmo só com “/masterclass” e um PDF anexado."
 ---
 
 # Masterclass Médica
@@ -42,22 +42,47 @@ Explique de verdade: mecanismos, “porquês”, relações causa-efeito, tudo a
 • Sempre que uma imagem extraída ilustrar o que está sendo explicado, insira-a ali mesmo no texto com ![legenda](imagens/nome-do-arquivo.png), e escreva a legenda explicando o que observar na imagem — para matérias visuais, a legenda É o conteúdo (ex: “note a hiperextensão do quirodáctilo e a base ungueal em vidro de relógio, características do baqueteamento digital”). Não jogue as imagens soltas no fim do segmento; elas pertencem ao trecho que estão ilustrando.
 • Se o PDF não tiver uma imagem boa para algo claramente visual (ex: uma lesão clássica, um achado semiológico canônico), pesquise na internet, em livro de referência ou em artigo uma imagem ou esquema melhor, respeitando direitos autorais, e SEMPRE cite a fonte (ver seção B.1).
 
-3 perguntas de verificação — múltipla escolha, estilo vinheta clínica de residência brasileira: caso clínico curto (2-4 linhas) seguido de 4-5 alternativas, testando raciocínio sobre o segmento. Em matérias visuais, pelo menos 1 das 3 deve ser baseada em imagem — mostre a imagem e peça pra identificar/interpretar o achado, exatamente como cai em prova prática e em provas de residência com imagem. Depois das 3 perguntas, inclua um gabarito comentado: para cada questão, explique por que a correta está certa e por que as principais erradas estão erradas.
+**Verificação de aprendizado (obrigatória, no mesmo pedido).** Todo segmento sai com **3 fáceis, 5 médias, 2 difíceis e 1 aberta**, com gabarito justificado, habilidades e micro-questões de conceito. Não escreva "3 perguntas" no HTML da aula e não espere o aluno pedir: siga o passo 4.1.
 
-Exemplo de pergunta textual:
-Paciente de 45 anos, diabético tipo 1 em uso irregular de insulina, dá entrada no PS com dor abdominal, taquipneia e hálito cetônico. Glicemia capilar: 480 mg/dL. Qual o principal mecanismo fisiopatológico responsável pelo quadro?
-A) Resistência periférica à insulina com hiperglicemia compensatória
-B) Deficiência absoluta de insulina levando à lipólise e produção de corpos cetônicos
-C) Aumento da secreção de insulina com supressão do glucagon
-D) Desidratação por diurese osmótica isolada, sem alteração hormonal
+### 4.1 Questões de aprendizado da aula (fazer sempre, sem perguntar)
 
-Exemplo de pergunta baseada em imagem:
-![achado de exame físico](imagens/baqueteamento-digital.png)
-O achado demonstrado na imagem acima está classicamente associado a qual das seguintes condições?
-A) Anemia ferropriva
-B) Doença pulmonar obstrutiva crônica com hipoxemia crônica
-C) Hipotireoidismo
-D) Insuficiência renal aguda
+A aula **não está pronta** sem este passo. Exceções: DIC, TH e provas práticas. As regras de conteúdo estão nas seções E e I.2; aqui está a ordem e o formato.
+
+1. Termine e grave o HTML dos segmentos primeiro (cada segmento com o seu id definitivo).
+2. `py gerar_lotes_verificacao.py <chave>` exporta, em `_exportados/verificacao/<chave>/`, só o que falta: `lote_XX.json` (segmentos sem questões), `fase0.json` (molde das provas), `hab_lote_XX.json` (questões de prova sem habilidades, com o `hash` de cada uma) e `PROMPT.md` (o prompt de questões). Matéria nova: antes, acrescente a chave em `MASTERS` no script e, se a estrutura for diferente, o adaptador em `_tema/verificar.js` (`descobrirSegmentos`, `coletarConjuntos`).
+3. **Gere você mesmo** as questões de todos os lotes, seguindo o `PROMPT.md` e o `fase0.json`. Não peça ao aluno para levar a outro modelo, a não ser que ele queira.
+4. Acrescente (sem apagar o que já existe):
+   - em `_tema/questoes/<chave>.json`, dentro de `segs["<seg_id>"]`:
+     ```json
+     {"f": [3 objetivas], "m": [5], "d": [2], "a": {aberta}}
+     ```
+     Objetiva: `{"id": "<chave>-<seg_id>-f1", "enun": "<p>…</p>", "cmd": "…", "alts": [4], "gab": 0, "com": [4 justificativas, A a D], "porque": ["", "…", "…", "…"], "trecho": ["", "…", "…", "…"], "ref": "Aula N: …", "hab": [2 ou 3]}`
+     Aberta: `{"id": "<chave>-<seg_id>-a1", "enun": "…", "resp": "resposta ideal", "chaves": ["…", "…"], "lim": 500, "hab": [2 ou 3]}`
+     Habilidade: `{"t": "frase concreta na 3ª pessoa", "tag": "rótulo curto", "open": {"p": "pergunta de conceito", "r": "resposta esperada", "chaves": ["…"]}}`. O `open` é a questão de conceito que aparece quando a pessoa marca `Não` ou `Incerteza`, e volta em "Meus pontos frágeis".
+   - em `_tema/habilidades/<chave>.json`, dentro de `byHash["<hash do lote>"]`: a lista de 2 ou 3 habilidades de cada questão de prova.
+   - Micro e Farmacologia já têm níveis nativos: o `PROMPT.md` delas pede só o complemento.
+5. Valide até **zero pendência, zero erro e zero aviso**:
+   ```
+   py gerar_lotes_verificacao.py <chave> --conferir
+   py auditar_verificacao.py <chave> --detalhes
+   ```
+6. Abra a aula no navegador e confira que o botão **Verificar aprendizado** aparece em cada segmento novo, com as quatro abas.
+
+**Regras de elaboração (todas obrigatórias; o texto completo está na seção E, que manda em caso de dúvida).** Releia a seção E antes de escrever o primeiro lote.
+
+- [ ] **Fase 0:** antes de escrever, medir as provas e justificativas do professor atual (tamanho do enunciado e das alternativas, comando, vocabulário, formatos, tipos de distrator) e usar como molde. O aluno não deve distinguir a autoral da questão real.
+- [ ] **Níveis de verdade:** fácil = 1 passo, sem pegadinha; média = 2 passos, espelho da prova; difícil = 3 passos, integração, exceção ou diferencial muito próximo; aberta = comando direto, até 500 caracteres, com resposta ideal.
+- [ ] **4 alternativas, uma única defensável**, respaldada pelo texto do segmento. Questão inédita: não reaproveita a questão já cobrada nem copia simulado.
+- [ ] **Sem pista de tamanho ou estilo:** a certa nunca é a mais longa nem a mais curta de forma visível; mesma sintaxe e nível técnico nas quatro; sem "sempre/nunca" só nas erradas, sem "pode/geralmente" só na certa, sem repetir termo do enunciado só na certa.
+- [ ] **Gabarito distribuído** entre A, B, C e D, sem padrão.
+- [ ] **Justificativa de cada alternativa** (`com`), com a regra clínica e a cadeia do mecanismo; `porque` e `trecho` exatos nas três erradas, sem começar com "Errada".
+- [ ] **Habilidades concretas:** 3ª pessoa, 40 a 140 caracteres, conceito e o que se sabe dele; 2 ou 3 por questão, testando coisas diferentes; nada de "lembrou…", molde repetido ou rótulo vazio.
+- [ ] **Questão de conceito** testa o mesmo que a habilidade; a resposta esperada é só a resposta, completa.
+- [ ] **Imagem:** quando a prova real usar imagem, cerca de 25% das questões com imagem, sem anotação que entregue a resposta.
+
+O auditor não enxerga tudo (estilo do professor, se há uma só certa, se o nível é o declarado). Depois de gerar cada lote, releia as questões contra esta lista.
+
+Aula muito grande: gere por lotes e grave a cada lote, para não perder trabalho.
 
 ### 5. Quiz final — 15 questões
 Depois de todos os segmentos, monte um quiz único cobrindo múltiplos tópicos da aula inteira (não repita as perguntas dos segmentos). Características:
@@ -441,7 +466,7 @@ Todo master novo (de qualquer período, seja do Vinícius ou do Matheus) nasce i
 
 ## L.3 Ferramentas de estudo obrigatórias no padrão
 - **🎯 Verificação de aprendizado (`_tema/verificar.js` + `_tema/questoes/<chave>.json` + `_tema/habilidades/<chave>.json`)**: obrigatório em toda matéria teórica/clínica nova (exceção permanente: **DIC** e **TH** em todos os períodos; **práticas** como Patologia Prática 1 e 2 mantêm questões sempre abertas inline). Substitui a lista longa no fim do segmento pelo botão **Verificar aprendizado** → overlay 1-por-vez com anti-missclick (PC: 2 cliques/teclado; touch: botão Confirmar), abas `Das provas · Fácil (3) · Médio (5) · Difícil (2) · Aberta (1)`, checklist de habilidades (`Sim / Incerteza / Desatenção / Não`), rodada de micro-questões abertas de conceito e painel **"Meus pontos frágeis"**.
-- **🃏 Flashcards por aula (`_tema/flash/<chave>.txt`)**: obrigatório em toda matéria teórica/clínica nova (exceções práticas entram em `DISPENSA` no `conferir.py`). Formato do arquivo:
+- **🃏 Flashcards por aula (`_tema/flash/<chave>.txt`)**: fazem parte do padrão, mas **são feitos depois, só quando o aluno pedir** (decisão de 12/2026). Na criação da aula, não gere o baralho; apenas avise que os flashcards faltam (o `conferir.py` vai acusar, e está certo). Exceções práticas entram em `DISPENSA` no `conferir.py`. Formato do arquivo:
   - cabeçalho `@titulo ...` e `@sub ...`;
   - blocos por aula `# <id-da-aula> | <título da aula>` (usando o mesmo id da aula no master, ex.: `a1`, `a2`, `aula1`);
   - cartas `Frente :: Verso :: Frequência` (ex.: `Caiu em 3 somativas`), com suporte a **Cloze** (`{{c1::termo}}`, `{{c1::termo::dica}}`; o antigo `{{lacuna}}` continua valendo), negrito/itálico/código e imagens `![legenda](caminho)`. **Como escrever cada carta: seção L.3.1.**
@@ -560,7 +585,7 @@ Na febre reumática, a {{c1::proteína M}} do {{c1::S. pyogenes}} gera anticorpo
 
 ## L.4 Validação antes de dar por pronto
 1. `python publicar.py --local` — aplica tema, otimiza imagens, gera índices de busca.
-2. `python conferir.py` — **0 pendências** (se algum item não se aplica, registrar em `DISPENSA` com motivo).
+2. `python conferir.py` — **0 pendências** além dos flashcards adiados (se algum item não se aplica, registrar em `DISPENSA` com motivo).
 3. `python auditar_verificacao.py` — **0 erros e 0 avisos** em `_tema/questoes/` e `_tema/habilidades/`.
 4. `python auditar.py --detalhes` (ou `python conferir.py --auditar --detalhes`) — conferir 0 imagens quebradas, legendas/fontes, 0 alternativas desequilibradas em questões nossas, cobertura de `VG_PORQUE` e flashcards, 0 edições órfãs.
 5. Testar no navegador (desktop + celular, claro + escuro): abertura das aulas, Sidebar Padrão (`Treinar` + `Revisar`), overlay de Verificação de aprendizado (sem resetar scroll ao tocar na alternativa), faixa de flashcards da aula, Modo Reta Final, Valores (`Alt+V`), Simulado / Monte seu simulado, Modo Foco (`Ctrl+K`) e ausência de laço contínuo em `MutationObserver`.
@@ -568,7 +593,7 @@ Na febre reumática, a {{c1::proteína M}} do {{c1::S. pyogenes}} gera anticorpo
 ## L.5 Padronização direta ao adicionar uma aula nova a um master existente
 Sempre que uma matéria existente receber **mais uma aula** (em qualquer período), o padrão completo já entra **junto no mesmo trabalho** — nunca entregue a aula "só com texto":
 1. **Conteúdo e visual**: segmentos didáticos com `<mark>` de frequência nas questões de prova, figuras recortadas com fonte confirmada (nunca foto de slide inteiro), Referências, 3–6 widgets do `_tema/praticar.js`, quiz, **"⭐ O que mais é cobrado"** e **Arena**.
-2. **Layout novo de questões (`_tema/verificar.js`)**: para cada segmento novo, gerar no mesmo passo `_tema/questoes/<chave>.json` (`3 Fáceis + 5 Médias + 2 Difíceis + 1 Aberta`, com `com`, `porque`, `trecho` e `2–3 habilidades` concretas + micro-abertas) e atualizar `_tema/habilidades/<chave>.json` para todas as questões de prova da aula.
-3. **Flashcards da aula**: adicionar o bloco `# <id-da-aula> | <título>` em `_tema/flash/<chave>.txt` (com Cloze `{{lacuna}}` e frequência de prova), liberando automaticamente a faixa *"🃏 Flashcards desta aula"* e o baralho na sidebar.
+2. **Layout novo de questões (`_tema/verificar.js`)**: para cada segmento novo, gerar no mesmo passo `_tema/questoes/<chave>.json` (`3 Fáceis + 5 Médias + 2 Difíceis + 1 Aberta`, com `com`, `porque`, `trecho` e `2–3 habilidades` concretas + micro-abertas) e atualizar `_tema/habilidades/<chave>.json` para todas as questões de prova da aula. Siga o passo 4.1.
+3. **Flashcards da aula**: ficam para depois, só quando o aluno pedir (seção L.3). Avise que faltam.
 4. **Sidebar, busca e revisão**: atualizar **Revisão em 1 hora** e **O que mais cai · Raio-X** com os pontos da nova aula; a **Sidebar Padrão** (`Treinar` + `Revisar`) e os índices de busca (`p<N>.json`) se atualizam automaticamente ao rodar `python publicar.py --local`.
 5. **Validação obrigatória**: rodar `python conferir.py` e `python auditar_verificacao.py` (0 erros) antes de concluir.

@@ -13,6 +13,7 @@ Exceções permanentes (todos os períodos): DIC e TH ficam fora; práticas da P
 Uso:
   python gerar_lotes_verificacao.py              exporta todas as matérias elegíveis
   python gerar_lotes_verificacao.py semio port   exporta só as matérias pedidas
+  python gerar_lotes_verificacao.py semio --conferir   não grava nada; sai com erro se faltar algo
 """
 import html as html_mod
 import json
@@ -431,8 +432,11 @@ def extrair_port(path):
 
 
 def main(args):
-    alvos = [a.lower() for a in args] or list(MASTERS.keys())
-    OUT.mkdir(parents=True, exist_ok=True)
+    so_conferir = "--conferir" in args
+    alvos = [a.lower() for a in args if not a.startswith("--")] or list(MASTERS.keys())
+    falta = 0
+    if not so_conferir:
+        OUT.mkdir(parents=True, exist_ok=True)
     for k in alvos:
         if k not in MASTERS:
             print("chave desconhecida:", k)
@@ -453,13 +457,6 @@ def main(args):
         else:
             segs, fase0, qs_hab = extrair_port(p)
 
-        dst = OUT / k
-        dst.mkdir(parents=True, exist_ok=True)
-        for old in dst.glob("lote_*.json"):
-            old.unlink()
-        for old in dst.glob("hab_lote_*.json"):
-            old.unlink()
-
         q_arq = ROOT / "_tema" / "questoes" / f"{k}.json"
         prontos_segs = set()
         if q_arq.exists():
@@ -468,6 +465,26 @@ def main(args):
             except Exception:
                 pass
         pendentes = [sg for sg in segs if sg["seg_id"] not in prontos_segs]
+
+        h_arq = ROOT / "_tema" / "habilidades" / f"{k}.json"
+        prontos_h = set()
+        if h_arq.exists():
+            try:
+                prontos_h = set((json.loads(h_arq.read_text(encoding="utf-8")).get("byHash") or {}).keys())
+            except Exception:
+                pass
+        pend_h = [q for q in qs_hab if q["hash"] not in prontos_h]
+        if so_conferir:
+            falta += len(pendentes) + len(pend_h)
+            print(f"  {k:8}: {len(pendentes)} segmento(s) sem questões · {len(pend_h)} questão(ões) sem habilidades")
+            for sg in pendentes:
+                print("           falta:", sg["seg_id"])
+            continue
+
+        dst = OUT / k
+        dst.mkdir(parents=True, exist_ok=True)
+        for old in list(dst.glob("lote_*.json")) + list(dst.glob("hab_lote_*.json")):
+            old.unlink()
 
         tam = 3 if k not in ("micro", "farmaco") else 6
         for i in range(0, len(pendentes), tam):
@@ -479,14 +496,6 @@ def main(args):
         if fase0:
             (dst / "fase0.json").write_text(json.dumps(fase0, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        h_arq = ROOT / "_tema" / "habilidades" / f"{k}.json"
-        prontos_h = set()
-        if h_arq.exists():
-            try:
-                prontos_h = set((json.loads(h_arq.read_text(encoding="utf-8")).get("byHash") or {}).keys())
-            except Exception:
-                pass
-        pend_h = [q for q in qs_hab if q["hash"] not in prontos_h]
         htam = 15
         for i in range(0, len(pend_h), htam):
             (dst / f"hab_lote_{i // htam + 1:02d}.json").write_text(
@@ -503,10 +512,12 @@ def main(args):
         (dst / "PROMPT.md").write_text(prompt, encoding="utf-8")
         print(f"  {k:8} ({nome:26}): {len(segs):3} segs ({len(pendentes):3} pend -> {(len(pendentes)+tam-1)//tam if pendentes else 0:2} lotes) | hab provas/nat: {len(pend_h):3} pend ({(len(pend_h)+htam-1)//htam if pend_h else 0:2} lotes)")
 
+    return 1 if falta else 0
+
 
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))
