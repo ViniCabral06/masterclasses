@@ -157,6 +157,11 @@
 .fc-page .fc-grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .fc-page .fc-grades button{display:grid;gap:0;padding:8px;line-height:1.3}
 .fc-page .fc-grades small{font-weight:400}
+.fc-page .fc-grades button[data-n]{--cor:#e5484d;background:color-mix(in srgb,var(--cor) 16%,transparent);border:1px solid color-mix(in srgb,var(--cor) 60%,transparent);color:color-mix(in srgb,var(--cor) 72%,var(--vb-ink));box-shadow:none}
+.fc-page .fc-grades button[data-n="1"]{--cor:#f0883e}
+.fc-page .fc-grades button[data-n="2"]{--cor:#3fb950}
+.fc-page .fc-grades button[data-n="3"]{--cor:#3b82f6}
+.fc-page .fc-grades button[data-n]:hover{background:color-mix(in srgb,var(--cor) 28%,transparent)}
 .fc-page .fc-review .fc-grades,.fc-page .fc-review>.fc-btn-virar,.fc-page .fc-review>button{margin-top:20px}
 .fc-page .fc-review>p.fc-row{margin-top:20px;margin-bottom:0}
 .fc-page .fc-intervalo+.fc-row{margin-top:20px}

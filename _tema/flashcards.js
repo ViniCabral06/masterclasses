@@ -462,7 +462,7 @@
     '.vgfc-btn.dif{border-color:color-mix(in srgb,#f0883e 55%,transparent);color:#f0883e}' +
     '.vgfc-btn.ok{background:var(--vg-pill-pri,var(--fc-acc));border-color:transparent;color:var(--vb-on-brand,var(--vg-on-acc,#fff));box-shadow:var(--vg-pill-pri-sh,none)}' +
     '.vgfc-btn.ok:hover:not(:disabled){background:var(--vg-pill-pri,var(--fc-acc));filter:brightness(1.06)}' +
-    '.vgfc-btn.fac{border-color:color-mix(in srgb,#3fb950 55%,transparent);color:#3fb950}' +
+    '.vgfc-btn.fac{border-color:color-mix(in srgb,#3b82f6 55%,transparent);color:#3b82f6}' +
     '.vgfc-btn.sm{flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;flex-direction:row;gap:7px;white-space:nowrap}' +
     '.vgfc-acts-f .vgfc-btn.ok{flex:1 1 auto;min-width:0}' +
     '.vgfc-shuf{background:var(--fc-surf,var(--surface,var(--fc-bg)));font-size:14px;font-weight:600}' +
