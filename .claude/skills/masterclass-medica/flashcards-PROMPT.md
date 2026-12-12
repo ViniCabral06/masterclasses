@@ -24,7 +24,7 @@ Você é especialista em ciência da aprendizagem e repetição espaçada (regra
 
 ## Fonte
 - Use só a AULA enviada. Não invente nem traga dado de fora: nada de número, unidade, exemplo ou mnemônico que não esteja na aula (mnemônico novo pode, se só reorganizar o que a aula diz).
-- Conteúdo marcado como extra (caixa com classe `extra`, rótulo "EXTRA" ou "Extra — não está no PDF") é aprofundamento além da aula do professor: só vira carta se for a base para entender algo cobrado. Exceção: trecho extra **com grifo** caiu na prova; ele entra como qualquer outro, com a frequência do grifo (o grifo vale mais que o rótulo de extra).
+- Conteúdo marcado como extra (caixa com classe `extra`/`note-extra`, parágrafo que começa com "📌 EXTRA", rótulo "EXTRA" ou "Extra — não está no PDF") é aprofundamento além da aula do professor: **só vira carta o trecho grifado** (grifo dentro do extra = caiu na prova), com a frequência do grifo. O resto do extra não entra: nem como explicação no verso, nem como base de algo cobrado. Se um fato aparece no extra e também no texto da aula, a carta usa só o que está no texto da aula.
 - Se a aula se contradiz (um quadro-resumo diz "1–3 dias" e a tabela grifada diz "2–6 dias"), vale o texto grifado; sem grifo, o texto principal do segmento, e não o resumo. Avise numa linha `//` e use o mesmo valor em todas as cartas, inclusive nos porquês e mnemônicos.
 
 ## Frequência (3º campo)
@@ -97,7 +97,7 @@ Frente até ~160 caracteres; verso até 4 linhas e ~200 caracteres. O formato (p
 Quantidade: o baralho é o que mais cai, não a aula inteira. **De 20 a 30 cartas por aula**; até 35 só em aula muito densa. Aula com poucos grifos pode ficar abaixo de 20: a cota de cartas sem grifo vale mais que o mínimo. **Fotos de reconhecimento ficam fora do teto**: toda lâmina, peça ou exame real (RX, TC, USG, ECG de paciente, foto clínica) com legenda que diga o que mostra vira carta com a foto na frente, além das 20 a 30. Esquema didático não é foto de reconhecimento: conta no teto e vai no verso. Um baralho grande demais vira revisão diária pesada e é abandonado.
 1. **Um fato, uma carta.** Se o fato tem foto de reconhecimento, a carta dele é a da foto, com a foto na frente e o achado no verso, e não se repete em texto (a foto nunca vai só no verso de uma carta de texto sobre o mesmo fato). Uma segunda carta do mesmo grifo só se testar outra coisa: o mecanismo, ou a diferença do vizinho com que se confunde.
 2. **Primeiro os fatos com grifo**, do grifo mais alto para o mais baixo.
-3. **Sem grifo, no máximo 1 carta de texto em cada 4**, e só: a base sem a qual um fato grifado não se entende, ou a pegadinha que o quadro "O que mais cai" destaca. Definição óbvia, lista de componentes, curiosidade e detalhe ficam de fora, mesmo verdadeiros.
+3. **Sem grifo, no máximo 1 carta de texto em cada 4**, e só (sempre do texto da aula, nunca do extra): a base sem a qual um fato grifado não se entende, ou a pegadinha que o quadro "O que mais cai" destaca. Definição óbvia, lista de componentes, curiosidade e detalhe ficam de fora, mesmo verdadeiros.
 4. Passou do teto: corte primeiro as sem grifo, depois as segundas cartas de um mesmo grifo.
 
 ## Formato de saída (obrigatório)
@@ -126,7 +126,7 @@ Na célula beta, a glicose entra pelo {{c1::GLUT2}}, gera ATP, que fecha o canal
 2. Dá para acertar sem ter estudado, pelo resto da frase ou por eliminação? Na lacuna: a parte visível entrega a resposta? Se sim, esconda mais ou reescreva.
 3. O verso começa pela resposta e cabe em 4 linhas?
 4. Lista tem o (N)?
-5. Nome, sigla, número e unidade estão como na aula?
+5. Nome, sigla, número e unidade estão como na aula? Nada na frente nem no verso saiu de caixa ou parágrafo EXTRA, a não ser o trecho grifado dele?
 6. Grupo de cartas parecidas tem mnemônico e uma carta que separa?
 7. A frequência saiu do grifo cujo texto contém a resposta da carta (`data-refs`) ou do `"refs"` do segmento, contada certa? Sem grifo, sem frequência.
 8. A carta está numa linha só, com ` :: ` só entre os campos?

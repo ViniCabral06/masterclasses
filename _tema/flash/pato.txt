@@ -16,7 +16,6 @@ Em que pontos das artérias a placa se forma preferencialmente? :: Bifurcações
 ![](_img/aa9daa06a0d3458c.webp)\nAneurisma aberto: o que é o material aderido à parede? :: Trombo mural (parietal)\nAcastanhado, friável, estratificado; formado pelo fluxo turbulento e lento na dilatação
 Aneurisma associado à aterosclerose: segmento da aorta e perfil de paciente mais comuns :: Aorta abdominal\nHomens tabagistas :: Caiu em 1 parcial
 Sequência da patogênese da aterosclerose na íntima (6) :: Lesão endotelial → LDL retido e oxidado → monócitos aderem e viram macrófagos → células espumosas → CML migram da média → capa fibrosa\n*Célula espumosa não vem antes da lipoproteína.*
-Por que o macrófago engole LDL oxidado sem parar até virar célula espumosa? :: Capta pelos receptores scavenger (SR-A, CD36), sem regulação por feedback\n*O receptor de LDL clássico tem feedback negativo.* :: Caiu em 2 parciais
 O acúmulo de {{c1::células espumosas}} na íntima é, morfologicamente, a {{c2::estria gordurosa}}. :: Macrófagos e CML englobam lipídios.\n![](_img/350f9ed1da051b5c.webp) :: Caiu em 2 parciais
 CML da placa: origem e mudança de fenótipo :: Migram da média para a íntima; contrátil → sintético (colágeno e matriz)\nEstímulo: PDGF, FGF, TGF-β\n![](_img/734d183347c2b0de.webp)
 ![](_img/81be1d39aca94222.webp)\nAorta (à direita, corada pelo Sudan): qual a lesão? :: Estrias lipídicas\nManchas amareladas lineares, quase planas, sem obstruir a luz; Sudan cora lipídio em vermelho-alaranjado
@@ -26,7 +25,6 @@ CML da placa: origem e mudança de fenótipo :: Migram da média para a íntima;
 ![](_img/6816994d64e38537.webp)\nPlaca (HE): o que indica NC? :: Centro necrótico\nÁrea amorfa, mais clara, com fendas de colesterol em agulha
 ![](_img/6bc62ff05d63c0b5.webp)\nPlaca (HE): o que são as células de citoplasma volumoso e espumoso abaixo da capa fibrosa? :: Macrófagos xantomatosos\nAspecto em favo; é onde atuam as metaloproteinases
 ![](_img/223b1c01ae2af267.webp)\nLâmina de placa: achados (2) :: Células espumosas, cristais (fendas) de colesterol
-![](_img/bcd61f189993b5ff.webp)\nPor que esses espaços em agulha do centro necrótico aparecem vazios? :: Cristais de colesterol dissolvidos pelos solventes (xilol, álcool) no processamento\nFica só o molde: a fenda
 Placa estável ("dura"): composição e clínica :: Predomínio fibroso, pouco lipídio\nCresce e estenosa → angina estável, claudicação\n*Dura estenosa; mole rompe.*\n![](_img/19c8a6307869b989.webp) :: Caiu em 1 parcial
 ![](_img/328117e0f80dad54.webp)\nQual das duas coronárias (A ou B) tem lesão? :: As duas\nA: luz normal, íntima difusamente espessada; B: placa excêntrica, luz reduzida\n*Luz normal não exclui doença (Glagov).*
 ![](_img/88d91539a10aa628.webp)\nQual das duas placas tem mais risco de complicar? :: A da direita: instável ("mole")\nCentro necrótico volumoso, capa fina\n*Dura estenosa; mole rompe.* :: Caiu em 1 parcial
@@ -41,12 +39,10 @@ A rigidez arterial e a perda de complacência aórtica aumentam a {{c1::pós-car
 ![](_img/8aa76e1e31bbf3ca.webp)\nCoração (HE): qual a camada? :: Endocárdio\nEndotélio, camada subendotelial, mioelástica; transição para o miocárdio, mais eosinofílico
 ![](_img/afd07a1aeb3af10e.webp)\nCoração (HE): qual a camada? :: Epicárdio (pericárdio visceral)\nSubepicárdica rica em adipócitos, com vasos coronarianos; revestida por mesotélio
 Critérios diagnósticos da cardiopatia hipertensiva (2) :: Hipertrofia concêntrica do VE sem outra causa\nHAS clínica ou sinal morfológico de HAS em outro órgão (nefroesclerose, retinopatia) :: Caiu em 3 parciais
-![](_img/1d62af98fb4464ee.webp)\nCoração: 420 g, VE com 3,0 cm. Qual dado fecha o diagnóstico de hipertrofia? :: A espessura de 3,0 cm (critério > 2,0 cm; normal 1,3–1,5 cm)\n420 g fica abaixo do corte de 500 g
 ![](_img/90d8b2065357dd48.webp)\nCorte transversal ventricular: padrão de hipertrofia? :: Hipertrofia concêntrica do VE\nParede do VE muito espessa em relação ao VD; cavidade não dilatada, até reduzida :: Caiu em 3 parciais
 ![](_img/97e49cda0eee29c8.webp)\nVE hipertrófico: o que são as áreas esbranquiçadas e firmes apontadas pelas setas? :: Fibrose\nProduto da isquemia crônica que a própria hipertrofia gera
 ![](_img/f91d5ffee84a80a5.webp)\nHVE: o que indica o átrio esquerdo dilatado (asterisco)? :: Disfunção diastólica\nVE rígido enche mal → AE aumenta
 Por que, na cardiopatia hipertensiva, fibras hipertrofiadas acabam hipotróficas? :: Isquemia: ↑ demanda de O₂ + ↑ distância capilar–célula\n→ hipotrofia de fibras e fibrose :: Caiu em 1 parcial
-Hipertrofia concêntrica x excêntrica: tipo de sobrecarga :: Concêntrica: pressão (HAS, estenose aórtica), sarcômeros em paralelo\nExcêntrica: volume (insuficiência aórtica ou mitral), sarcômeros em série\n*Coração hipertenso começa concêntrico.*
 ![](_img/f2c2d9bdf5b1796a.webp)\nCardiopatia hipertensiva: qual a fase? :: Compensada\nParede do VE espessa, cavidade preservada ou reduzida; assintomática por décadas\n*Compensada engrossa; descompensada dilata e afina.*
 ![](_img/0ba9976275397826.webp)\nCardiopatia hipertensiva: qual a fase? :: Descompensada\nCavidade do VE dilatada, parede afinada → IC esquerda\n*Compensada engrossa; descompensada dilata e afina.* :: Caiu em 1 parcial
 No IAM, o infiltrado neutrofílico intenso surge em {{c1::1–3 dias}}; o tecido de granulação, em ~{{c2::10 dias}}. :: Granulação = colágeno frouxo + neovasos + macrófagos.
@@ -73,7 +69,7 @@ Angina instável: mecanismo? :: Ruptura de placa com **trombose parcial** (tromb
 Angina instável: por que é tratada como emergência? :: Geralmente antecede o infarto agudo do miocárdio :: Caiu em 1 parcial
 Angina de Prinzmetal: mecanismo? :: **Espasmo coronariano**, sem relação obrigatória com ateroma\n*Estável = Esforço; Instável = trombo mural; Prinzmetal = esPasmo* :: Caiu em 3 parciais
 Angina instável × Prinzmetal (ambas em repouso): o que as separa? :: Instável: placa rota + trombo; coronariografia alterada\nPrinzmetal: espasmo; coronária sem obstrução; jovem tabagista, de madrugada :: Caiu em 3 parciais
-Cerca de {{c1::25%}} dos infartos são assintomáticos (infarto silencioso). :: *Explicação clássica: neuropatia autonômica do diabético.* :: Caiu em 1 parcial
+Cerca de {{c1::25%}} dos infartos são assintomáticos (infarto silencioso). :: Caiu em 1 parcial
 ECG: achados clássicos de necrose transmural (2) :: Supradesnivelamento de ST, onda Q patológica\n![](_img/0e60d916efc3a815.webp) :: Caiu em 2 parciais
 Por que a região subendocárdica é a mais suscetível ao infarto? :: É a mais distante do suprimento: as coronárias correm pela superfície epicárdica\n![](_img/bebd6a6e780faa9b.webp) :: Caiu em 2 parciais
 No ECG, a lesão subendocárdica dá {{c1::infradesnivelamento}} de ST; a lesão transmural dá {{c1::supradesnivelamento}} de ST. :: Base da divisão das SCA em "sem supra" e "com supra". :: Caiu em 3 parciais
@@ -86,7 +82,7 @@ Na isquemia miocárdica, o dano celular fica irreversível entre {{c1::20 e 40 m
 ![](_img/161e1b17ad27cefc.webp)\nTempo de evolução do infarto? :: Mais de 4 a 6 semanas\nFibrose: colágeno denso no lugar dos miócitos (cicatriz branca)\n*Bandas → Neutrófilos → Granulação → Fibrose* :: Caiu em 2 parciais
 Infarto: ordem dos achados microscópicos (4) :: Bandas de contração → neutrófilos → tecido de granulação → fibrose\n*B-N-G-F* :: Caiu em 4 parciais
 Infarto: em que fase o miocárdio é mais frágil (risco de ruptura) e por quê? :: 2 a 6 dias\nNecrose com neutrófilos, arquitetura perdida, fibrose ainda não iniciada
-Paciente reperfundido (angioplastia/trombolítico) morre horas depois: achado histológico esperado? :: Necrose em bandas de contração\n*Por quê: Ca²⁺ reentra nas células lesadas → hipercontração dos sarcômeros* :: Caiu em 3 parciais
+Paciente reperfundido (angioplastia/trombolítico) morre horas depois: achado histológico esperado? :: Necrose em bandas de contração :: Caiu em 3 parciais
 Do que depende o benefício da reperfusão no IAM? :: Do tempo entre a oclusão e a reperfusão: quanto mais cedo, mais miocárdio salvo\n![](_img/4fb39c924fdabff6.webp) :: Caiu em 1 parcial
 ![](_img/c134441d27c56957.webp)\nPeça cardíaca: diagnóstico? :: Infarto hemorrágico (reperfusão tardia)\nÁreas vermelho-arroxeadas na zona infartada\n*Por quê: sangue sob pressão em microcirculação lesada → hemácias extravasam* :: Caiu em 1 parcial
 ![](_img/d9336bb947f3df37.webp)\nLâmina de miocárdio: qual o achado? :: Extravasamento de hemácias entre fibras necróticas\nLesão de reperfusão (infarto hemorrágico) :: Caiu em 1 parcial
@@ -137,7 +133,7 @@ Na fase aguda de Chagas, o mecanismo inicial é a {{c1::invasão direta dos card
 ![](_img/555f415adaf8e57d.webp)\nLâmina de Chagas aguda: qual o achado? :: Pancardite\nInfiltrado inflamatório entre os miocardiócitos, dissociando as fibras :: Caiu em 1 parcial
 ![](_img/72a1b2bcc7334506.webp)![](_img/d40f1e752381d982.webp)\nO que a seta aponta? :: Ninho de amastigotas\nAgregado de estruturas pequenas, arredondadas, basofílicas no citoplasma do cardiomiócito :: Caiu em 2 parciais
 Fase crônica de Chagas: parasitismo e diagnóstico :: Parasitismo escasso; anticorpos elevados e persistentes\n→ diagnóstico por sorologia
-Que tipo de IC a cardiopatia chagásica crônica causa? :: **Sistólica**: câmaras dilatadas, sobrecarga volumétrica, falha de bombear\nDiastólica (parede rígida, falha de encher) = cardiopatia hipertensiva :: Caiu em 4 parciais
+Que tipo de IC a cardiopatia chagásica crônica causa? :: **Sistólica**: sobrecarga volumétrica, dificuldade de bombear\nNão é diastólica :: Caiu em 4 parciais
 ![](_img/7316d971fac5af68.webp)\nDiagnóstico? :: Cardiopatia chagásica crônica\nCardiomegalia com dilatação de todas as câmaras (padrão global)
 Forma cardíaca crônica de Chagas: manifestações clínicas (4) :: Arritmias, tromboembolia, ICC, morte súbita (TV sustentada).
 Trombose intracavitária na Chagas: os três elos (3) :: IC/congestão (estase), pancardite (lesão endotelial), arritmia (turbilhonamento)\n*Tríade de Virchow dentro do coração.* :: Caiu em 1 parcial
@@ -148,7 +144,7 @@ Por que a cardiopatia chagásica forma aneurisma no ápice? :: Ápice já é mai
 ![](_img/da533a8a33ab5218.webp)\nLâmina (Chagas crônica): qual o achado? :: Fibrose do miocárdio\nFaixas amplas substituindo miocárdio perdido\n*Infiltrado → Faixas de fibrose → Fibrose em volta de cada fibra (endomisial).*
 ![](_img/a7521b137222c664.webp)\nLâmina (Chagas crônica): qual o achado? :: Fibrose endomisial\nEnvelope fibroso fino em cada fibra, isolando-a das vizinhas\n*Infiltrado → Faixas de fibrose → Fibrose em volta de cada fibra (endomisial).* :: Caiu em 2 parciais
 Cardiopatia chagásica crônica: alterações típicas no ECG :: BAV e BRD, muitas vezes com bloqueio divisional anterossuperior esquerdo\nFibrose do feixe de His e do ramo direito\n![](_img/8da596c2096d4532.webp) :: Caiu em 1 parcial
-Megaesôfago e megacólon chagásicos: lesão de quais plexos? (2) :: Submucoso (Meissner) e mioentérico (Auerbach) → aganglionose\nObstrução funcional (neurogênica), não mecânica :: Caiu em 2 parciais
+Megaesôfago e megacólon chagásicos: lesão de quais plexos? (2) :: Submucoso (Meissner) e mioentérico (Auerbach) → aganglionose :: Caiu em 2 parciais
 Megacólon chagásico: complicações obstrutivas (2) :: Volvo de sigmoide, obstrução intestinal. :: Caiu em 1 parcial
 Megaesôfago: aspecto radiológico característico e exame de escolha :: Lesão em "bico de pássaro" (afilamento distal pelo EEI não relaxado)\nRadiografia contrastada (esofagograma baritado)
 ![](_img/0c6899bed27f3f80.webp)\nDiagnóstico? :: Megaesôfago\nCalibre acentuadamente aumentado, paredes podendo estar espessadas
@@ -170,7 +166,7 @@ Megacólon chagásico: qual o risco de câncer em relação à população geral
 ![](_img/81970325258b39d5.webp)\nAparelho subvalvar mitral: diagnóstico? :: Aparelho mitral normal\nCordas tendíneas delgadas, longas e regulares presas aos músculos papilares
 Estenose x insuficiência valvar: qual a diferença? :: **Estenose**: não abre completamente → dificulta o fluxo para frente\n**Insuficiência**: não fecha completamente → sangue volta (regurgitação)\n![](_img/49448dc02c01ecc0.webp) :: Caiu em 1 parcial
 Estenose e insuficiência na mesma valva recebem o nome de {{c1::dupla lesão}}. :: Típica da cardiopatia reumática crônica: comissuras fundidas + cordas encurtadas. :: Caiu em 1 parcial
-Tríade clássica da estenose aórtica grave (3) :: Dispneia, síncope, angina de esforço\n*Por quê da síncope: o orifício estreitado não deixa o débito subir no esforço* :: Caiu em 1 parcial
+Tríade clássica da estenose aórtica grave (3) :: Dispneia, síncope, angina de esforço :: Caiu em 1 parcial
 ![](_img/4e1a3e4f4f8593d2.webp)\nDiagnóstico? :: Estenose aórtica calcificada\nMassas calcificadas, esbranquiçadas e irregulares nas cúspides; orifício reduzido
 Estenose x insuficiência: tipo de sobrecarga e de hipertrofia da câmara a montante :: Estenose → sobrecarga de **pressão** → hipertrofia concêntrica\nInsuficiência → sobrecarga de **volume** → hipertrofia excêntrica (dilatação) :: Caiu em 1 parcial
 Que câmara sofre a sobrecarga nas valvopatias mitrais e nas aórticas? :: Mitrais → átrio esquerdo\nAórticas → ventrículo esquerdo\n*Sempre a câmara a montante da valva doente*
@@ -179,8 +175,8 @@ Principal causa de estenose mitral :: Febre reumática, disparadamente :: Caiu e
 A estenose aórtica calcificada atinge cerca de {{c1::3%}} da população acima de 65 anos. :: Também chamada calcificação aórtica senil. :: Caiu em 1 parcial
 Causas de insuficiência mitral (3) :: Endocardite infecciosa, prolapso da valva mitral, ruptura de músculo papilar/cordas tendíneas :: Caiu em 1 parcial
 Que alteração da aorta causa insuficiência aórtica? :: Dilatação da aorta ascendente (por HAS ou envelhecimento)\n*Por quê: o anel dilata e as cúspides deixam de coaptar* :: Caiu em 1 parcial
-Em foco aórtico, sopro sistólico → {{c1::estenose}}; sopro diastólico → {{c1::insuficiência}}. :: *Semilunares abrem na sístole: sopro com a valva "aberta" = estenose; com ela "fechada" = insuficiência.* :: Caiu em 1 parcial
-Em foco mitral, sopro diastólico → {{c1::estenose}}; sopro sistólico → {{c1::insuficiência}}. :: *Atrioventriculares abrem na diástole: sopro com a valva "aberta" = estenose; com ela "fechada" = insuficiência.* :: Caiu em 1 parcial
+Em foco aórtico, sopro sistólico → {{c1::estenose}}; sopro diastólico → {{c1::insuficiência}}. :: *Semilunares abrem na sístole.* :: Caiu em 1 parcial
+Em foco mitral, sopro diastólico → {{c1::estenose}}; sopro sistólico → {{c1::insuficiência}}. :: *Atrioventriculares abrem na diástole.* :: Caiu em 1 parcial
 ![](_img/f28856aacd9283cf.webp)\nValva à direita: diagnóstico? :: Estenose aórtica calcificada\nMassas nodulares de cálcio; estenose pura, sem fusão de comissuras :: Caiu em 1 parcial
 Estenose aórtica calcificada x reumática: fusão das comissuras :: Calcificada (senil, >70 anos): ausente → estenose pura\nReumática: presente, em geral com lesão mitral associada :: Caiu em 2 parciais
 Febre reumática: autoimune ou imunomediada? :: Imunomediada, não autoimune\n*Por quê: há gatilho infeccioso (S. pyogenes); a proteína M faz reação cruzada com autoantígenos* :: Caiu em 1 parcial
@@ -208,7 +204,7 @@ Cardiopatia reumática crônica: que lesão gera a estenose e qual gera a insufi
 Endocardite infecciosa: agente mais comum, frequência e valva típica :: Streptococcus viridans, 50–60%\nValva previamente lesada; vem da flora da orofaringe :: Caiu em 2 parciais
 Endocardite por Staphylococcus aureus: frequência e grupo associado :: 10–30% dos casos\nUsuários de drogas injetáveis :: Caiu em 1 parcial
 A endocardite fúngica responde por apenas {{c1::0,5 a 1%}} dos casos. :: Sobretudo em imunossuprimidos; a maioria é bacteriana. :: Caiu em 1 parcial
-Endocardite em usuário de drogas injetáveis: valva mais acometida :: **Tricúspide**, em geral por S. aureus\n*Por quê: entrada pela pele → lado direito; êmbolos sépticos pulmonares* :: Caiu em 4 parciais
+Endocardite em usuário de drogas injetáveis: valva mais acometida :: **Tricúspide** :: Caiu em 4 parciais
 Vegetação da endocardite infecciosa x da cardite reumática aguda: aspecto :: Endocardite: grandes, friáveis, avermelhadas, destrutivas\nCardite reumática: pequenas, róseo-acinzentadas, delicadas
 ![](_img/deaf1d8a961d81cb.webp)\nDiagnóstico? :: Endocardite infecciosa (vegetações)\nMassas avermelhadas, volumosas e friáveis na borda das cúspides\n*FR: pequenas e delicadas; EI: grandes e destrutivas*
 ![](_img/24fb472223ed64d3.webp)\nValva: qual a lesão? :: Vegetações de endocardite infecciosa\nMassas pardacentas, irregulares, friáveis e destrutivas\n*FR: pequenas e delicadas; EI: grandes e destrutivas*
@@ -224,7 +220,7 @@ Aneurisma micótico: qual a origem, apesar do nome? :: Bacteriana, não fúngica
 
 # aula5 | 🫁 Resp 1 · Distúrbios Circulatórios Pulmonares
 ![](_img/0e9682b554a5d0f9.webp)\nLâmina: como diferenciar pneumócito tipo I do tipo II? :: Tipo I: achatado, núcleo alongado, citoplasma quase invisível\nTipo II: cuboide, núcleo arredondado, saliente na luz
-Pneumócito tipo II: funções (2) :: Produz **surfactante**; célula de **reparo** do epitélio alveolar\n*Substitui os pneumócitos tipo I lesados*
+Pneumócito tipo II: funções (2) :: Produz **surfactante**; célula de **reparo** do epitélio alveolar
 Suprimento arterial do pulmão: quais as duas fontes e o que cada uma faz? :: Ramos da a. pulmonar: sangue venoso para hematose\nArtérias brônquicas: nutrem o próprio tecido pulmonar\n*Duplo → fator protetor contra isquemia* :: Caiu em 1 parcial
 ![](_img/fdec53fcbe10a627.webp)\nDiagnóstico? :: TVP\nPanturrilha empastada, hiperemiada, mais edemaciada e tensa que a contralateral
 ![](_img/4b3d58dadf1a5ddc.webp)\nExame que confirma o TEP: qual é e qual o achado? :: **Angio-TC de tórax**\nFalha de enchimento em artéria pulmonar (trombo)\n*TVP: duplex scan* :: Caiu em 2 parciais
@@ -287,7 +283,7 @@ DAD: fase aguda/exsudativa {{c1::4 a 7 dias}}; proliferativa {{c2::7 dias a 3 se
 Na doença obstrutiva, a relação VEF1/CVF fica {{c1::reduzida}}; na restritiva, fica {{c1::normal ou aumentada}}. :: Obstrução dificulta a saída do ar: o VEF1 cai mais que a CVF. :: Caiu em 1 parcial
 DPOC reúne quais doenças (2)? :: Enfisema pulmonar e bronquite crônica, superpostos. :: Caiu em 2 parciais
 Doenças obstrutivas que ficam fora da sigla DPOC (2) :: Asma e bronquiectasia.\n*Fisiopatologia distinta.* :: Caiu em 1 parcial
-Cerca de {{c1::80%}} dos pacientes com DPOC foram expostos ao tabaco; só {{c2::35 a 50%}} dos tabagistas desenvolvem DPOC. :: Base dos fatores de suscetibilidade individual. :: Caiu em 1 parcial
+Cerca de {{c1::80%}} dos pacientes com DPOC foram expostos ao tabaco; só {{c2::35 a 50%}} dos tabagistas desenvolvem DPOC. :: Caiu em 1 parcial
 Enfisema: definição :: Aumento anormal e permanente dos espaços aéreos distais (ácinos) por **destruição dos septos**\nFibrose mínima, não evidente na macroscopia. :: Caiu em 1 parcial
 Ácino pulmonar: definição :: Conjunto de ductos alveolares e alvéolos ligados a um **bronquíolo respiratório**.\n![](_img/eb0c684db6b27fdd.webp) :: Caiu em 1 parcial
 Tipos anatômicos do enfisema (4) :: Centroacinar, panacinar, parasseptal, irregular.\n*Mais comum: centroacinar (95%).* :: Caiu em 1 parcial
@@ -303,14 +299,13 @@ Mecanismo central do enfisema :: Desequilíbrio protease/antiprotease → enzima
 ![](_img/a06a95c2d85b0c4a.webp)\nLâmina: o que mostra o lado direito? :: Enfisema (esquerda: normal)\nEspaços aéreos dilatados, septos rotos, poucos remanescentes. :: Caiu em 2 parciais
 Hipertensão pulmonar no enfisema: mecanismo principal :: Vasoconstrição das arteríolas pulmonares pela hipoxemia/hipercapnia.\n*Também: perda do leito vascular, compressão de capilares.* :: Caiu em 1 parcial
 Cor pulmonale crônico: definição :: Hipertrofia/dilatação do VD secundária a doença pulmonar crônica.\n*Ex.: DPOC, bronquiectasia, fibrose.* :: Caiu em 2 parciais
-Bronquite crônica: tosse com muco excessivo na maioria dos dias por {{c1::3 meses}}, em pelo menos {{c2::2 anos consecutivos}}. :: Diagnóstico clínico, pela história. :: Caiu em 1 parcial
+Bronquite crônica: tosse com muco excessivo na maioria dos dias por {{c1::3 meses}}, em pelo menos {{c2::2 anos consecutivos}}. :: Diagnóstico clínico. :: Caiu em 1 parcial
 ![](_img/2e0ae2a9c6bc4c81.webp)\nPeça (brônquio na pinça): diagnóstico? :: Bronquite crônica\nParede brônquica espessada e esbranquiçada.
-Bronquite crônica grave: sequência do epitélio (3) :: Metaplasia escamosa → displasia → carcinoma.\n*Carcinoma epidermoide.* :: Caiu em 1 parcial
+Bronquite crônica grave: sequência do epitélio (3) :: Metaplasia escamosa → displasia → carcinoma. :: Caiu em 1 parcial
 ![](_img/48ea5234e5e6cfa1.webp)\nLâmina de brônquio: achados (3) :: Glândulas submucosas hipertrofiadas, ↑ células caliciformes, luz obstruída por muco\nBronquite crônica. :: Caiu em 2 parciais
 ![](_img/bc1276c7e9b01a24.webp)\nLâmina de bronquite crônica: achado na submucosa? :: Infiltrado inflamatório crônico\nEntre feixes de conjuntivo, por irritação repetida.
-Índice de Reid normal: {{c1::até 0,4}}; na bronquite crônica: {{c1::> 0,5–0,7}}. :: Camada de glândulas submucosas ÷ parede brônquica: mede hipertrofia glandular. :: Caiu em 1 parcial
-Cor pulmonale na DPOC: na bronquite predominante é {{c1::comum}}; no enfisema predominante é {{c1::terminal}}. :: Bronquite retém CO₂ e hipoxemia cedo. :: Caiu em 1 parcial
-Blue bloater × pink puffer: qual polo da DPOC é cada um? :: Blue bloater: bronquite predominante (cianótico, edemaciado)\nPink puffer: enfisema predominante (magro, dispneico) :: Caiu em 1 parcial
+Índice de Reid normal: {{c1::até 0,4}}; na bronquite crônica: {{c1::> 0,5–0,7}}. :: Caiu em 1 parcial
+Cor pulmonale na DPOC: na bronquite predominante é {{c1::comum}}; no enfisema predominante é {{c1::terminal}}. :: Bronquite retém CO₂ e hipoxemia. :: Caiu em 1 parcial
 ![](_img/22aadd8e59b61863.webp)\nAchado do exame físico? :: Tórax em tonel\nDiâmetro anteroposterior aumentado, por hiperinsuflação crônica.
 ![](_img/74a82576effc70b5.webp)\nRX de tabagista com DPOC: achados (5) :: Hipertransparência difusa, costelas horizontalizadas, cúpulas baixas e retificadas, câmaras direitas aumentadas, condensação nas bases.
 No caso de DPOC, qual a cadeia do enfisema até o óbito? :: Enfisema → cor pulmonale → insuficiência respiratória + insuficiência cardíaca (choque cardiogênico).\n*Outro braço: pneumonia → sepse.* :: Caiu em 2 parciais
@@ -354,7 +349,7 @@ Hepatização vermelha × cinzenta: o que predomina em cada uma? :: Vermelha: hi
 Sintomas gerais da pneumonia bacteriana (4) :: Febre alta, fraqueza, inapetência, calafrios :: Caiu em 1 parcial
 ![](_img/6a2281995dbabe0c.webp)\nComplicação pleural da pneumonia: diagnóstico? :: Pleurite fibrinosa\nMaterial fibrinoso esbranquiçado e irregular sobre a pleura (seta)
 ![](_img/320ec827ff809aa6.webp)\nPeça de pleura: diagnóstico? :: Pleurite fibrinosa\nExsudato fibrinoso recobrindo a pleura; causa dor ventilatório-dependente
-Empiema × abscesso pulmonar: onde fica o pus? :: Empiema: espaço pleural (já existe)\nAbscesso: **neocavidade** no parênquima, por destruição tecidual\n*Distinção topográfica, não de agente* :: Caiu em 4 parciais
+Empiema × abscesso pulmonar: onde fica o pus? :: Empiema: espaço pleural (já existe)\nAbscesso: **neocavidade** no parênquima, por destruição tecidual :: Caiu em 4 parciais
 Endocardite de valva tricúspide (usuário de drogas injetáveis) → que lesão pulmonar? :: Abscesso pulmonar\nVegetação emboliza por via hematogênica → embolia séptica :: Caiu em 4 parciais
 Abscesso pulmonar por embolia séptica de endocardite tricúspide: agente mais esperado? :: *Staphylococcus aureus* :: Caiu em 4 parciais
 ![](_img/3c0b36e37edba1bd.webp)\nRadiografia: diagnóstico? :: Abscesso pulmonar\nCavidade de paredes espessas com nível hidroaéreo (pus embaixo, ar em cima) :: Caiu em 4 parciais
@@ -416,7 +411,7 @@ Tumor de Pancoast: tipo histológico mais provável? :: **Adenocarcinoma**\n*Por
 Por que o carcinoma de grandes células é diagnóstico de exclusão? :: Células anaplásicas sem diferenciação escamosa nem glandular reconhecível.\nIHQ: p40, p63 e TTF-1 todos negativos. :: Caiu em 1 parcial
 ![](_img/28b871fa03f44905.webp)\nPeça de pulmão: diagnóstico? :: Carcinoma de pequenas células\nMassa central, brancacenta; setas: infiltração de estruturas hilares\n*Macro: cavita → CCE · limites indefinidos → adeno · volumosa com hemorragia → grandes · central no hilo → pequenas*
 ![](_img/5b5f9dad434f1b81.webp)\nLâmina (HE): diagnóstico? :: Carcinoma de pequenas células ("oat cell")\nCélulas pequenas, redondas e azuis, citoplasma escasso
-![](_img/9e39d070de3dd98d.webp)\nRX de tórax (tabagista, tosse, perda de peso): o que sugeriu? :: Enfisema
+![](_img/9e39d070de3dd98d.webp)\nRX de tórax: diagnóstico sugerido? :: Enfisema
 ![](_img/9cf7528af3c876b4.webp)\nBroncoscopia: qual o achado? :: Lesão endobrônquica de aspecto neoplásico, obstruindo o brônquio (central)
 ![](_img/e59b0cd0d88e3adc.webp)\nBiópsia transbrônquica: laudo histológico inicial do caso? :: Carcinoma invasor pouco diferenciado\n*Não define o tipo → pedir imuno-histoquímica.*
 ![](_img/4fd743ae1bd51b7b.webp)\nIHQ para p40 com núcleos marrons: que tipo histológico indica? :: Carcinoma de células escamosas (p40 e p63 positivos, TTF-1 negativo)
@@ -464,14 +459,12 @@ Qual a diferença entre a hérnia de hiato por deslizamento e a paraesofágica? 
 ![](_img/5147c64ea7881592.webp)\nEDA: diagnóstico? :: Esofagite de refluxo\nErosões da mucosa distal (setas)
 ![](_img/81c28daca48c5f63.webp)\nEDA de esofagite: quais os achados? :: Hiperemia por lesão da mucosa e erosões lineares
 ![](_img/84417b04ac5d1d24.webp)\nEDA de esofagite crônica: que complicação? :: Estenose\nÚlceras cicatrizadas reduzindo o lúmen esofágico
-![](_img/eb0ac0e2d09faa25.webp)\nHomem, 22 anos, sobrepeso, tabagista, pirose pós-prandial e regurgitação. EDA: diagnóstico? :: Esofagite de refluxo
 Tríade histológica da esofagite de refluxo (3) :: Células inflamatórias intraepiteliais (eosinófilos, neutrófilos, linfócitos), hiperplasia da camada basal, alongamento das papilas\n*Mnemônico IHP: Inflamação, Hiperplasia, Papilas* :: Caiu em 5 somativas
 ![](_img/57eafdbc84bab4fe.webp)\nBiópsia de esofagite de refluxo: o que as setas indicam? :: Infiltrado inflamatório intraepitelial\n*Mnemônico IHP: Inflamação, Hiperplasia, Papilas* :: Caiu em 5 somativas
 ![](_img/a91265c31846f1f4.webp)\nQue células inflamatórias aparecem neste epitélio escamoso? :: Eosinófilos\nAchado da esofagite de refluxo :: Caiu em 5 somativas
 ![](_img/98cad528ff5ef54f.webp)\nEpitélio normal × esofagite de refluxo: qual a alteração? :: Hiperplasia da camada basal\nAté 20% da espessura do epitélio\n*Mnemônico IHP: Inflamação, Hiperplasia, Papilas* :: Caiu em 4 somativas
 ![](_img/126600b2c07caf4c.webp)\nBiópsia de esofagite de refluxo: qual a alteração? :: Alongamento das papilas da lâmina própria\n*Mnemônico IHP: Inflamação, Hiperplasia, Papilas* :: Caiu em 3 somativas
 ![](_img/252fa70c1357ec1f.webp)\nAlto aumento, epitélio esofágico: que célula? :: Eosinófilos\nAchado da esofagite de refluxo :: Caiu em 5 somativas
-Distratores da biópsia de esofagite de refluxo: o que cada um sugere (3) :: Granulação + macrófagos xantomizados → reparo/outras lesões\nNecrose fibrinoide, granulomas → vasculite, TB, Crohn\nMultinucleadas com moldagem nuclear → herpes :: Caiu em 1 somativa
 O esôfago de Barrett ocorre no {{c1::terço distal}}, junto à junção esofagogástrica. :: Refluxo ácido crônico lesa o escamoso, trocado por epitélio mais resistente. :: Caiu em 1 somativa
 Esôfago de Barrett: o que confirma o diagnóstico? :: Biópsia endoscópica com **metaplasia intestinal** (epitélio colunar com células caliciformes)\nMucosa salmão na EDA não basta :: Caiu em 5 somativas
 ![](_img/a2e7840ce50a5128.webp)\nEDA acima da JEG: diagnóstico? :: Esôfago de Barrett\nMucosa cor salmão com projeções digitiformes
@@ -605,7 +598,7 @@ Apendicite: qual dor o sistema nervoso autônomo conduz? :: A visceral (referida
 ![](_img/1ee421b7b1f47492.webp)\nPeça: diagnóstico? :: Apendicite aguda\nApêndice aumentado, serosa hiperemiada com exsudato fibrinopurulento branco-amarelado
 ![](_img/033f5b8cce3212ab.webp)\nLâmina (corte transversal): qual órgão normal? :: Apêndice normal\nMucosa com criptas e grandes folículos linfoides, submucosa, muscular, serosa
 ![](_img/2161632c44e5a87a.webp)\nLâmina (HE): diagnóstico? :: Apendicite aguda\nUlceração da mucosa; neutrófilos entre as fibras da muscular própria
-Na apendicite aguda precoce, os vasos {{c1::subserosos}} estão congestos e há infiltrado {{c2::neutrofílico}}. :: Diagnóstico histológico: neutrófilos na muscular própria. :: Caiu em 1 somativa
+Na apendicite aguda precoce, os vasos {{c1::subserosos}} estão congestos e há infiltrado {{c2::neutrofílico}}. :: Caiu em 1 somativa
 ![](_img/28aa785ff97cbec9.webp)\nTC de abdome (diverticulite): o que a seta azul indica? :: Bolhas de gás extraluminal → perfuração\nVermelha: densificação da gordura pericólica; amarela: divertículos
 Doença diverticular do cólon: congênita ou adquirida? :: Adquirida\n*"Não se nasce com divertículo no cólon."* :: Caiu em 1 somativa
 Divertículo falso × verdadeiro: quais camadas tem cada um? :: Falso (doença diverticular do cólon): só mucosa e submucosa\nVerdadeiro: todas as camadas\n![](_img/363a6e972497040a.webp) :: Caiu em 5 somativas
@@ -657,7 +650,7 @@ Granuloma não caseoso na Crohn: frequência e peso no diagnóstico :: ~35% dos 
 ![](_img/87468064878a68cb.webp)\nDoença de Crohn (HE): o que as setas indicam nas camadas profundas? :: Fibrose da parede\nSubstrato histológico da estenose; ulceração da mucosa acima
 ![](_img/e5a9aa120a1b027a.webp)\nDoença de Crohn (HE): o que as setas indicam? :: Fissura\nFenda estreita que parte da luz e penetra fundo na parede :: Caiu em 5 somativas
 ![](_img/4a898d02859e7b2b.webp)\nLâmina de Crohn, pequeno aumento: qual o achado principal? :: Fissura atravessando a parede\nInfiltrado linfoide denso ao lado :: Caiu em 5 somativas
-Manifestações extraintestinais que favorecem Crohn (3) :: Artrite, episclerite/uveíte, eritema nodoso\n*Colangite esclerosante primária associa-se mais à RCU.* :: Caiu em 2 somativas
+Manifestações extraintestinais que favorecem Crohn (3) :: Artrite, episclerite/uveíte, eritema nodoso :: Caiu em 2 somativas
 Úlceras: Crohn × RCU :: Crohn: estreitas e profundas\nRCU: largas e rasas (mucosa)\n*Crohn fura, RCU raspa.*\n![](_img/c61b3e58db6c5420.webp) :: Caiu em 3 somativas
 ![](_img/6d1c9f152be6a201.webp)\nRetocolite ulcerativa, colectomia: o que as setas amarelas marcam? :: Transição abrupta entre cólon sadio e doente\nMucosa doente escura, hemorrágica e granular
 ![](_img/52de3b205e1edbd2.webp)\nPeça de cólon: aspecto da mucosa e diagnóstico? :: Retocolite ulcerativa\nMucosa granular, hiperemiada, friável ("em carne viva")
@@ -834,8 +827,8 @@ DHA × DHGNA: 3 diferenças histológicas (3) :: DHGNA: mais mononucleares, **me
 
 # tgi7 | 🎗️ TGI 7 · Patologia Hepática III (pós-somativa)
 Cadeia da bilirrubina: heme → bilirrubina {{c1::indireta}} → ({{c2::UGT-1A1}}, no hepatócito) → bilirrubina {{c1::direta}} → estercobilina no intestino. :: A UGT-1A1 conjuga com ácido glicurônico.\n![](_img/f88391eb1e87c7a2.webp)
-No sangue, qual bilirrubina circula presa à albumina? :: **Indireta** (não conjugada): insolúvel em água.\n*Mnemônico: in-direta = in-solúvel, in-capaz de sair na urina.* :: Caiu em 1 somativa
-Qual bilirrubina sai na urina e causa colúria? :: **Direta** (conjugada): hidrossolúvel.\n*Mnemônico: in-direta = in-solúvel, in-capaz de sair na urina.* :: Caiu em 1 somativa
+No sangue, qual bilirrubina circula presa à albumina? :: **Indireta** (não conjugada): insolúvel em água. :: Caiu em 1 somativa
+Qual bilirrubina sai na urina e causa colúria? :: **Direta** (conjugada): hidrossolúvel. :: Caiu em 1 somativa
 ![](_img/adbef9e2c6770f10.webp)\nSinal? :: Icterícia na esclera\nEsclera rica em elastina (afinidade pela bilirrubina): primeiro lugar a amarelar
 ![](_img/240b2cf4b3037599.webp)\nDiagnóstico (recém-nascido)? :: Icterícia fisiológica do recém-nascido\nPele amarelada, da face para os pés conforme a bilirrubina sobe :: Caiu em 2 somativas
 Icterícia neonatal fisiológica: qual a causa? :: Imaturidade fisiológica dos sistemas de conjugação e excreção da bile (UGT-1A1 imatura). :: Caiu em 2 somativas
