@@ -30,7 +30,7 @@
       const S = { b:tudo?'todos':'lista', so:'hoje', semAula:false, limNov:0, ...raw,
         s,m,tudo,v:3, lib:raw.lib || [], custom:raw.custom || [], histDias:raw.histDias || {} };
       let migrado = raw.v !== 3 && Object.keys(raw).length > 0;
-      for (const id of ids) if (s[id]?.algo !== 'fsrs6') {
+      for (const id of ids) if (s[id]?.algo !== 'fsrs7') {
         s[id] = motor.normalizaCard(s[id],m[id],agora); migrado = true;
       }
       const dia = motor.dataStr(agora);
