@@ -87,7 +87,8 @@
   const marca = (acao,label,valor) => `<label><input type="checkbox" data-campo="${acao}" ${valor?'checked':''}>${label}</label>`;
   const cache = new Map(), abertas = new Set();
   let aba = 0, periodo, cat, perfil, stats, entradas = [], atual, virada, escopo, historico = [], ultimas = [];
-  let edicao = 0, versaoFila = 0, escopoPrevisao = '', avisoTimer, pendentes = 0;
+  let edicao = 0, versaoFila = 0, escopoPrevisao = '', avisoTimer, pendentes = 0, vistaTs = 0;
+  let revDias = 30, revTempo = false, revMat = '', revLogs = [];
   // Rascunho da carta: sobrevive a trocar de aba e a redesenhos vindos da sincronização.
   const rascunho = {mat:'',aula:undefined,frente:'',verso:'',fotos:{frente:[],verso:[]},turma:true};
   let matAnki = '', aulaAnki = '', avisoAnki = '', ocupadoAnki = false, turma = [];
@@ -232,7 +233,7 @@
     pendentes = Math.min(novas,restNov) + Math.min(revs,restRev) + opcoes.filter(x => !['new','rev'].includes(M.faseCard(x.st,x.m)) &&
       M.ehCardPendenteHoje(x.st,x.m,agora)).length;
     atual = M.escolherProximaCarta(opcoes,{agora,misturar:perfil.misturar,ultimasMats:ultimas,evitarId,
-      restNov,restRev,pesos:perfil.pesos}); virada=false;
+      restNov,restRev,pesos:perfil.pesos}); virada=false; vistaTs=agora;
   }
   function formatar(s,href) {
     // Processa imagens como tokens separados para não aplicar markdown dentro de atributos HTML.
@@ -292,7 +293,7 @@
     S.histDias[dia]=(S.histDias[dia] || 0)+1;
     D.gravaEstado(x.mat,S);
     D.registrarRevlog({id,ts:agora,per:periodo,mat:x.mat,cid:x.id,rating:nota+1,stateAntes:r.stateAntes,
-      dueAntes:r.dueAntes,elapsedDias:r.elapsedDias,schedDias:r.ivl,rPrevista:r.rPrevista,retAlvo:meta.retencao});
+      dueAntes:r.dueAntes,elapsedDias:r.elapsedDias,schedDias:r.ivl,rPrevista:r.rPrevista,retAlvo:meta.retencao,ms:Math.min(M.TETO_MS,agora-vistaTs)});
     undo.fragil=D.sincronizarPontoFragil(x.mat,{...x.c,id:x.id,baralhoId:x.bid,baralhoTitulo:x.b.t},r.card,nota,agora);
     historico.push(undo); ultimas.push(x.mat); escolher(x.id); desenhar();
   }
@@ -307,9 +308,45 @@
     if (--S.histDias[u.dia] <= 0) delete S.histDias[u.dia];
     D.gravaEstado(x.mat,S); D.removerRevlogPorId(u.id);
     if (u.fragil.mudou) D.restaurarPontoFragil(x.mat,u.fragil.key,u.fragil.prev);
-    escolher(); atual=x; virada=false; desenhar(); mensagem('Última avaliação desfeita.');
+    escolher(); atual=x; virada=false; vistaTs=Date.now(); desenhar(); mensagem('Última avaliação desfeita.');
   }
 
+  const FASES = [['maduras','Maduras'],['jovens','Jovens'],['reaprendendo','Reaprendendo'],['aprendendo','Aprendendo']];
+  const num = n => n.toLocaleString('pt-BR',{maximumFractionDigits:0});
+  const tempo = ms => ms < 60000 ? num(ms/1000)+' s' : ms < 3600000 ? num(ms/60000)+' min'
+    : (ms/3600000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' h';
+  const diaCurto = d => d.slice(8,10)+'/'+d.slice(5,7);
+  function painelRevisoes() {
+    const s=M.serieRevisoes({agora:Date.now(),eventos:revLogs,dias:revDias,mat:revMat});
+    const v=o => revTempo ? o.ms : o.n, fmt=x => revTempo ? tempo(x) : num(x);
+    const max=Math.max(...s.barras.map(v),1), total=v({n:s.total,ms:s.ms});
+    let soma=0;
+    const linha=s.barras.map((b,i) => {soma+=v(b); return `${(i+.5)/s.barras.length*100},${100-soma/Math.max(total,1)*100}`;}).join(' ');
+    const barras=s.barras.map(b => {
+      const quando=b.de===b.ate ? diaCurto(b.de) : diaCurto(b.de)+' a '+diaCurto(b.ate);
+      const partes=FASES.filter(([k]) => b[k].n).map(([k,n]) => n+' '+fmt(v(b[k]))).join(' · ');
+      const info=quando+' · '+(b.n ? fmt(v(b))+(revTempo?'':' revisões')+' ('+partes+')' : 'sem revisões');
+      return `<button type="button" data-acao="rev-barra" data-info="${esc(info)}" title="${esc(info)}" aria-label="${esc(info)}">${
+        FASES.map(([k]) => `<i class="fc-rev-${k}" style="height:${100*v(b[k])/max}%"></i>`).join('')}</button>`;
+    }).join('');
+    const item=(rotulo,valor) => `<div><dt>${rotulo}</dt><dd>${valor}</dd></div>`;
+    const porDia=x => revTempo ? tempo(x) : num(x)+' revisões';
+    return `<section class="fc-panel fc-rev"><h2>Revisões</h2>
+      <div class="fc-row">${[[30,'1 mês'],[90,'3 meses'],[365,'1 ano']].map(([d,t]) =>
+        `<button class="vg-chip" data-acao="rev-dias" data-n="${d}" aria-pressed="${revDias===d}">${t}</button>`).join('')}
+      ${marca('rev-tempo','Tempo',revTempo)}<label>Matéria <select data-campo="rev-mat"><option value="">Todo o período</option>${opcoesMat()}</select></label></div>
+      <p class="fc-muted">${revTempo?'Tempo gasto respondendo':'Quantas cartas você respondeu'}${s.passo>1?', por semana':', por dia'}.</p>
+      <div class="fc-rev-grafico"><span class="fc-rev-max">${fmt(max)}</span>
+        <div class="fc-rev-barras">${barras}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${total?`<polyline points="${linha}"/>`:''}</svg></div>
+        <div class="fc-row fc-between fc-muted"><span>${diaCurto(s.barras[0].de)}</span><span>Linha: acumulado até ${fmt(total)}</span><span>Hoje</span></div></div>
+      <p class="fc-rev-info" aria-live="polite">Toque numa barra para ver o detalhe.</p>
+      <div class="fc-rev-legenda">${FASES.map(([k,n]) => `<span><i class="fc-rev-${k}"></i>${n}</span>`).join('')}</div>
+      <dl>${item('Dias estudados',`${s.diasEstudados} de ${s.dias} (${num(100*s.diasEstudados/s.dias)}%)`)}
+      ${item('Total',porDia(total))}${item('Se você estudasse todos os dias',porDia(total/s.dias)+'/dia')}
+      ${item('Média dos dias estudados',porDia(total/Math.max(1,s.diasEstudados))+'/dia')}
+      ${revTempo?item('Tempo médio por carta',s.comTempo?(s.ms/s.comTempo/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s':'—'):''}</dl>
+      ${revTempo && s.comTempo<s.total?'<p class="fc-muted">Revisões antigas não têm tempo registrado; ele conta das novas em diante.</p>':''}</section>`;
+  }
   function estatisticas() {
     const s=stats, mm=s.maturidade, vals=[mm.novas,mm.aprendendo,mm.jovens,mm.maduras];
     const qtds=s.previsao30d.map(v => escopoPrevisao ? v.porMat[escopoPrevisao] || 0 : v.n);
@@ -319,6 +356,7 @@
     return `<h1>Estatísticas</h1><div class="fc-grid">
       ${kpi('Retenção em 30 dias',pct(s.retencao30d))}${kpi('Estabilidade média',dias(s.estabilidadeMedia))}
       ${kpi('Sequência / recorde',s.streak+' / '+s.recordeStreak+' dias')}${kpi('Revisões no perfil',s.totalRevlogGlobal+' / 400')}</div>
+      ${painelRevisoes()}
       <section class="fc-panel"><h2>Últimas 12 semanas</h2><div class="fc-heat">${s.heatmap.map(d =>
         `<span title="${d.data} · ${d.n} revisões" aria-label="${d.data}, ${d.n} revisões" style="--nivel:${d.n?Math.min(100,25+d.n*3):0}%"></span>`).join('')}</div></section>
       <section class="fc-panel"><h2>Maturidade das cartas</h2><div class="fc-stack">${vals.map((n,i) =>
@@ -520,11 +558,13 @@
     }
     const [logs,total]=await Promise.all([D.listarRevlog({per:periodo}),D.contarRevlogGlobal()]);
     if (n!==edicao) return;
+    revLogs=logs;
     stats=M.calcularEstatisticasPeriodo({agora:Date.now(),periodo,materias:cat.materias,...estadoCartas(),revlogPeriodo:logs,totalRevlogGlobal:total});
     const html=aba===BARALHOS ? await baralhos() : aba===ESTATISTICAS ? estatisticas() : await ajustes();
     if (n===edicao) {
       app.innerHTML=html;
       const select=app.querySelector('[data-campo="previsao"]'); if (select) select.value=escopoPrevisao;
+      const rev=app.querySelector('[data-campo="rev-mat"]'); if (rev) rev.value=revMat;
       const anki=app.querySelector('[data-campo="anki-mat"]'); if (anki && matAnki) anki.value=matAnki;
     }
   }
@@ -537,6 +577,8 @@
   async function acao(b) {
     const {acao:a,k,bid,n,id}=b.dataset;
     if (a==='aba') {aba=Number(n); return desenhar();}
+    if (a==='rev-barra') {app.querySelector('.fc-rev-info').textContent=b.dataset.info; return;}
+    if (a==='rev-dias') {revDias=Number(n); return desenhar();}
     if (a==='expandir') {
       if (abertas.has(k)) abertas.delete(k); else abertas.add(k);
     } else if (a==='gerenciar') {
@@ -622,6 +664,8 @@
       return;
     }
     if (campo==='previsao') escopoPrevisao=el.value;
+    else if (campo==='rev-mat') revMat=el.value;
+    else if (campo==='rev-tempo') revTempo=el.checked;
     else if (['pilotoAuto','misturar','semAula'].includes(campo)) salvarPerfil(campo,el.checked);
     else if (campo==='limNov' || campo==='limRev') {
       const max = campo==='limNov' ? 999 : 9999, n = Math.floor(Number(el.value));

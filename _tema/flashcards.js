@@ -854,8 +854,10 @@
         o('novas', 'Não vistas <small>' + c.nov + '</small>');
     }
 
+    var vistaId = null, vistaTs = 0;
     function cartao() {
       var x = cartaAtual();
+      if (x && x.id !== vistaId) { vistaId = x.id; vistaTs = Date.now(); }
       if (!x) {
         if (S.so === 'hoje' || !fila.length) {
           var h = resumoHoje(doBaralho());
@@ -1063,7 +1065,8 @@
       var novo = proxSrs(prevS,nota,ag,optsFsrs);
       S.s[x.id] = novo.card;
       undoRec.revlogId = crypto.randomUUID();
-      dadosFlash.registrarRevlog({id:undoRec.revlogId,ts:ag,per:periodo,mat:chave,cid:x.id,rating:nota+1,
+      var msResp = vistaTs ? Math.min(M.TETO_MS, ag - vistaTs) : 0; vistaId = null;
+      dadosFlash.registrarRevlog({id:undoRec.revlogId,ts:ag,ms:msResp,per:periodo,mat:chave,cid:x.id,rating:nota+1,
         dueAntes:novo.dueAntes,stateAntes:novo.stateAntes,elapsedDias:novo.elapsedDias,schedDias:novo.ivl,
         rPrevista:novo.rPrevista,retAlvo:optsFsrs.retencao});
       undoRec.fragil = dadosFlash.sincronizarPontoFragil(chave,{...x,baralhoId:x.b.id,baralhoTitulo:x.b.t},novo.card,nota,ag);

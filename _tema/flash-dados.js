@@ -104,7 +104,7 @@
       if (!browser || bloqueado || pausado) return;
       clearTimeout(timer); timer = setTimeout(() => sincronizarRevlog({apenasEmpurrar:true}),750);
     }
-    const campos = ['id','ts','per','mat','cid','rating','stateAntes','dueAntes','elapsedDias','schedDias','rPrevista','retAlvo'];
+    const campos = ['id','ts','per','mat','cid','rating','stateAntes','dueAntes','elapsedDias','schedDias','rPrevista','retAlvo','ms'];
     function metadados(e) { return Object.fromEntries(campos.filter(k => e[k] !== undefined).map(k => [k,e[k]])); }
     function registrarRevlog(ev) {
       const id = ev.id || globalThis.crypto.randomUUID();

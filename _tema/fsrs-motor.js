@@ -358,6 +358,31 @@
     return { retencao30d:retencao(vencidas), amostra30d:vencidas.length, estabilidadeMedia:media(estabilidade),
       streak, recordeStreak, totalRevlogGlobal, heatmap, maturidade, previsao30d, porMateria, calibracao };
   }
+  // Painel "Revisões": por dia (30) ou por semana (90 e 365), separadas por fase da carta.
+  const TETO_MS = 60000;
+  function serieRevisoes({ agora, eventos, dias = 30, mat = '' }) {
+    const passo = dias > 30 ? 7 : 1;
+    const zero = () => ({ n:0, ms:0 });
+    const barras = Array.from({length:Math.ceil(dias/passo)}, (_,i) => {
+      const ate = (Math.ceil(dias/passo)-1-i)*passo, de = Math.min(dias-1,ate+passo-1);
+      return { de:dataStr(inicioDia(agora,-de)), ate:dataStr(inicioDia(agora,-ate)),
+        aprendendo:zero(), reaprendendo:zero(), jovens:zero(), maduras:zero(), ...zero() };
+    });
+    const estudados = new Set();
+    let total = 0, ms = 0, comTempo = 0;
+    for (const e of eventos) {
+      if (e.apagado || e.ts > agora || (mat && e.mat !== mat)) continue;
+      const idade = -diasAteData(dataStr(e.ts),agora);
+      if (idade >= dias) continue;
+      const b = barras[barras.length-1-Math.floor(idade/passo)];
+      const tipo = e.stateAntes === 'relearn' ? 'reaprendendo' : e.stateAntes !== 'rev' ? 'aprendendo'
+        : e.elapsedDias >= 21 ? 'maduras' : 'jovens';
+      const t = Math.min(TETO_MS,Math.max(0,e.ms || 0));
+      b.n++; b.ms += t; b[tipo].n++; b[tipo].ms += t;
+      estudados.add(idade); total++; ms += t; if (t) comTempo++;
+    }
+    return { barras, passo, dias, total, ms, comTempo, diasEstudados:estudados.size };
+  }
   function deveIrParaPontoFragil(c) {
     const taxa = c?.reps ? (c.reps - (c.erros || 0)) / c.reps : null;
     return { elegivel:c?.reps >= 3 && taxa < 0.7 && (c.erros >= 2 || c.lapses >= 1), taxa };
@@ -384,7 +409,8 @@
   const api = { W_PADRAO, MIN, DIA, PASSOS_APR, PASSOS_REAPR, inicioDia, normalizaPesos, retrievability,
     intervalo, migrarCardSm2, normalizaCard, proxSrs, faseCard, ehCardPendenteHoje, ehLeech, rotIvl, rotProx };
   Object.assign(api, { ehAula, resolverProvaCarta, diasAteData, normalizarFocoProva, resolverProvaMateria, resumirBlocosProximos, escolherProximaCarta });
-  Object.assign(api, { hash, nivelProva, lacuna, nsLacunas, idCarta, dataStr, lerTextoBaralho, mesclarEstadoBackup, calcularEstatisticasPeriodo });
+  Object.assign(api, { hash, nivelProva, lacuna, nsLacunas, idCarta, dataStr, lerTextoBaralho, mesclarEstadoBackup, calcularEstatisticasPeriodo,
+    serieRevisoes, TETO_MS });
   Object.assign(api, { deveIrParaPontoFragil, montarPontoFragilDeCard });
   if (typeof module === 'object' && module.exports) module.exports = api;
   else raiz.VGFsrsMotor = api;
