@@ -76,6 +76,7 @@ Toda foto de reconhecimento da aula (lâmina, peça, RX, TC, USG, ECG de pacient
 - Imagem na frente: `![](_img/iam-12-24h.webp)\nTempo de evolução do infarto? :: 12–24 h\nPalidez demarcada, necrose de coagulação nítida`. Outros comandos: "Diagnóstico?", "O que a seta indica?", "Lâmina (HE): qual o achado?". Sempre um comando curto dizendo o que se quer. O verso dá a resposta e, embaixo, o achado da imagem que leva a ela.
 - Texto na frente, imagem no verso: "Estria lipídica: aspecto macroscópico :: Faixas branco-amareladas na íntima\n![](_img/estria-lipidica.webp)".
 - Na frente, a imagem vai sem legenda (`![](…)`, colchetes vazios): a legenda aparece na tela e entregaria a resposta.
+- **A foto não pode trazer a resposta escrita nela.** Muitas fotos de slide têm rótulo gravado nos pixels ("ATEROMAS", "TROMBO PARIETAL", "ENDOCÁRDIO", "Mucosa antral", seta com o nome do achado) ou uma figura-pista (anel para "anel de sinete", maçã para "maçã mordida"). Antes de pôr uma imagem na frente, abra a imagem e olhe: se tiver texto ou figura que entregue a resposta, ou faça a carta com uma versão da foto com o rótulo tampado (retângulo escuro por cima do texto, salva como `_img/<hash>.webp` nova; a original fica no verso), ou não use essa foto na frente. Rótulo que só nomeia o que a pergunta cita ("o que indica NC?") pode ficar. Se você não consegue ver a imagem, avise numa linha `//` com o caminho dela, para quem revisa tampar.
 - Fotos que mostram o mesmo achado (cinco peças de carcinoma escamoso, duas lâminas do mesmo ninho) viram **uma** carta, com até 3 delas na frente; não repita a mesma pergunta em cartas quase iguais.
 - Seta ou letra (A, B) só quando a pergunta usa. Uma pergunta por carta: figura com painéis A, B, C pode servir a várias cartas, uma por painel.
 - Esquema didático (fluxograma, desenho, gráfico) não se reconhece na prova como uma lâmina: vai no verso, ilustrando a resposta.
@@ -130,7 +131,7 @@ Na célula beta, a glicose entra pelo {{c1::GLUT2}}, gera ATP, que fecha o canal
 6. Grupo de cartas parecidas tem mnemônico e uma carta que separa?
 7. A frequência saiu do grifo cujo texto contém a resposta da carta (`data-refs`) ou do `"refs"` do segmento, contada certa? Sem grifo, sem frequência.
 8. A carta está numa linha só, com ` :: ` só entre os campos?
-9. Carta com imagem: a frente tem um comando, a imagem vai sem legenda, e a resposta está escrita na legenda ou no texto da aula sobre ela?
+9. Carta com imagem: a frente tem um comando, a imagem vai sem legenda, e a resposta está escrita na legenda ou no texto da aula sobre ela? A foto da frente não tem a resposta escrita nem desenhada nela (rótulo, seta com nome, legenda gravada, figura-pista)?
 10. Sem contar as fotos de reconhecimento, o baralho tem de 20 a 30 cartas, no máximo 1 em cada 4 sem frequência? Toda lâmina, peça ou exame real com legenda virou carta com a foto na frente? Nenhum fato aparece em duas cartas? Se não, ajuste.
 
 ID DA AULA:
